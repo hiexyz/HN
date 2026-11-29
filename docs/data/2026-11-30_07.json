@@ -1,0 +1,1506 @@
+{
+  "date": "2026-11-30T07:00:00+09:00",
+  "slot": "07",
+  "stories": [
+    {
+      "rank": 1,
+      "id": 50690685,
+      "title_en": "Why I can't sell you a €1 email inbox",
+      "url": "https://www.jannis.io/why-i-cant-sell-you-a-eur1-email-inbox/",
+      "hn_url": "https://news.ycombinator.com/item?id=50690685",
+      "score": 436,
+      "comment_count": 203,
+      "posted_at": "2026-11-29T18:35:02+00:00",
+      "comments": [
+        {
+          "id": 50691458,
+          "author": "potato-peeler",
+          "text": "> One of them is \"providers of publicly available electronic communications services\"\nYou need a lawyer. Your interpretation may not be accurate, since email is not your primary service, blog publishing is. Email is your secondary or ancillary feature.\nEven if it is primary, you still need to understand who is a “providers of publicly available .. services“  or what does “publicly available” means. And even then, you need to understand or contest why law is treating google and you at the same level. Get a lawyer. Legal definition do not always have dictionary definition."
+        },
+        {
+          "id": 50691033,
+          "author": "rmoriz",
+          "text": "In Germany you also have to purchase a black box (SINA Box) to provide covered access to the government including police and security service (TKÜV, “Verordnung über die technische und organisatorische Umsetzung von Maßnahmen zur Überwachung der Telekommunikation”) when reaching 10.000 accounts, below that you have to act on request and manually."
+        },
+        {
+          "id": 50691942,
+          "author": "_paulc",
+          "text": "Try selling electronic hardware, similar requirement to register in all states for electronic waste handling even if you’re just selling a handful of hobby boards. Basically not worth the effort.\n[1]\nhttps://environment.ec.europa.eu/topics/waste-and-recycling/..."
+        },
+        {
+          "id": 50691338,
+          "author": "pbhjpbhj",
+          "text": "A very well explained piece, the NIS2 requirements as stated in the points 1-5 seem very reasonable and balanced.\nThe suggestion that registration should be limited to the home nation for small companies also seems good. (I like that micro/small enterprises sent excluded from requirements on safety of communication data of their customers seven though it creates a small regulatory barrier).\nSo, do you go more federalised and allow a single administration to handle registering of electronic communications services across the whole EU?"
+        },
+        {
+          "id": 50691988,
+          "author": "jodacola",
+          "text": "Maybe this is just my USA showing, but this sounds like a potential business opportunity to help other small businesses: NIS2-as-a-Service that helps manage all the intricacies related to managing registrations, reporting requirements, etc."
+        },
+        {
+          "id": 50692395,
+          "author": "eqvinox",
+          "text": "The lowest level of NIS2 (below 50 employees & 10M€/yr) only requires registration and notification of security incidents, not the whole stack of risk management and whatnot.\ndisclaimer: not a lawyer."
+        },
+        {
+          "id": 50691183,
+          "author": "georgefrowny",
+          "text": "If the same for anyone selling anything that you packaged (including any kind of bag or box). You have to register in every single EU country that you sell to."
+        },
+        {
+          "id": 50692089,
+          "author": "jwpapi",
+          "text": "That’s why I’m leaving Germany. I used to be a patrio, too. But at this point it’s hopeless. ATP I’m myself the first."
+        }
+      ],
+      "title_ja": "1ユーロのメール受信トレイを販売できない理由",
+      "summary_ja": "ディスカッションのハイライト： > そのうちの1つは「一般利用可能な電子通信サービスのプロバイダー」です\n弁護士が必要です／ドイツでは、警察や治安機関（TKÜV、「Verordnung über die technische」）を含む政府機関へのアクセスを保証するために、ブラックボックス（SINA Box）を購入する必要もあります／電子機器の販売を試みている場合、たとえ販売しているのが1台の電子機器であっても、すべての州で電子廃棄物処理の登録が同様に求められます。",
+      "editor_note": "「1ユーロのメール受信トレイを販売できない理由」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 2,
+      "id": 50689816,
+      "title_en": "If you want failover to work well, use it often",
+      "url": "https://bencane.com/posts/2026-11-25-failover-often/",
+      "hn_url": "https://news.ycombinator.com/item?id=50689816",
+      "score": 195,
+      "comment_count": 47,
+      "posted_at": "2026-11-29T17:02:54+00:00",
+      "comments": [
+        {
+          "id": 50690226,
+          "author": "trollbridge",
+          "text": "A thousand times, yes. I now do rolling reboots in my clusters, partly because I needed to get a lot better about keeping them patched.\nOnce you trust your HA, you just take the server or service offline, do what you need to do, and then turn it back on. And you have a backup plan of “it’s trivial to just spin up a new server because we made sure to test that regularly, too”.\nOccasionally we do “pull the power cord” (or more realistically tell the ups/peu to turn it off), and then testing that AMT/iLO/iDRAC/whatever functions to turn it back on. If you have things set up properly this can all happen with almost no effort via an agent harness.\nThe same is true if you’re relying on clustered storage or RAID at all. You’d better periodically just fail over off a drive (and should do this rolling) instead of waiting for a drive to fail."
+        },
+        {
+          "id": 50690731,
+          "author": "romanhn",
+          "text": "I like the idea of injecting failover into the release process. Another similar approach is chaos engineering, where you intentionally introduce failures to validate your systems' reliability.\nWhen I was at PagerDuty we regularly ran Failure Fridays (perhaps they still do). The goal was to identify a victim sub-system and start applying all sorts of failures to it - excessive latencies, dropped server connections, availability zone outages, etc. It was all done in a controlled manner, with the operations team sitting together with the service owners. The idea was that even if there is an impact to the customer, it's much better to catch it now and fix the underlying issue with many eyes on it, rather than a bleary-eyed on-call dealing with it in the middle of the night. This sort of exercise was very scary to get started with, and only minimally-impacting failures were introduced, but over time we got to the point where we were comfortable with simulating a full region outage.\nThat said, such investments in reliability made sense for PagerDuty. If a company can survive just fine with 2-3 nines of availability,  it's a lot harder to make the business case for it."
+        },
+        {
+          "id": 50692396,
+          "author": "stroebs",
+          "text": "The title alone - words to live by. At $enterprise we failover to a different DC once a week. The process to do so is ever-evolving and improving.\nA few years ago it took 8 hours and 10-15 engineers to release software (Oracle DB-backed, running migrations + deployments done on inactive nodes first). That’s down to 1-2 minutes and a single engineer now, and pushing for on-demand releases. Not too bad for a company founded in the nineties."
+        },
+        {
+          "id": 50692409,
+          "author": "green-salt",
+          "text": "You never know if your disaster recovery scenario will play out without an actual disaster drill, up to the point of physical disconnection of uplinks."
+        },
+        {
+          "id": 50690290,
+          "author": "pizzafeelsright",
+          "text": "One of my favorite was \"Do you trust your RAID?'\nConfident \"yes\"\nAnd then I would put my finger on the tab to pull a drive.\nIf they didn't flinch I would pull the drive out."
+        },
+        {
+          "id": 50690495,
+          "author": "dangoodmanUT",
+          "text": "This is the philosophy behind FoundationDB.\nThere aren't \"normal\" and \"recovery\" reconfigurations, there's just recovery (with a few exceptions for planned maintenance).\nThis means: 1) simpler code, 2) you're constantly testing the recovery  path, and 3) the recovery path is designed to be quick because it's constantly happening"
+        },
+        {
+          "id": 50690475,
+          "author": "torvald",
+          "text": "I have a few saying that i often repeat at work, and one of them is; if you are afraid of doing it, you are not doing it often enough."
+        },
+        {
+          "id": 50691867,
+          "author": "arend321",
+          "text": "I've gone a bit wild and let an AI agent handle everything.\nIt's a continuous 24/7 maintenance agent updating app dependencies, rebuilding docker containers, creating and testing backups, trigger cluster switchovers, update servers. It's not uncommon for a switchover to happen every 24 hours."
+        }
+      ],
+      "title_ja": "フェイルオーバーを適切に機能させるには、頻繁に使用すること",
+      "summary_ja": "ディスカッションのハイライト：1000回でも「はい」 / リリースプロセスにフェイルオーバーを組み込むというアイデアが好き / タイトルだけでも - 銘言",
+      "editor_note": "「フェイルオーバーを適切に機能させるには、頻繁に使用すること」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 3,
+      "id": 50689903,
+      "title_en": "TrojanMaxxing: One-shotting VLM backdoors with weight-space programming",
+      "url": "https://arxiv.org/abs/2611.27425",
+      "hn_url": "https://news.ycombinator.com/item?id=50689903",
+      "score": 163,
+      "comment_count": 63,
+      "posted_at": "2026-11-29T17:12:02+00:00",
+      "comments": [
+        {
+          "id": 50692458,
+          "author": "chrismarlow9",
+          "text": "I don't really understand why it's a paper but yes you can change how signals are processed in data if you change the data. Maybe it's the assumption that the whole thing will fail if a single value is changed? But isn't the whole point of this llm thing that it's not like a calculator?"
+        },
+        {
+          "id": 50690536,
+          "author": "jameshart",
+          "text": "These ‘backdoors’ do not seem like what we would traditionally recognize as a backdoor. What it does is manipulate the VLM to misprocess some specified input and produce an attacker-chosen result - assuming the VLM is later deployed into some system and relied on for processing some input which will be amenable to attacker manipulation. But since commodity VLMs’ response to attacker-controlled input should\nnever\nbe trusted anyway (you have no idea what a VLM is going to do with arbitrary user input) this seems like a bit of a “you need to be on the other side of the airtight hatchway” attack."
+        },
+        {
+          "id": 50690631,
+          "author": "meindnoch",
+          "text": "For all intents and purposes, an AI model should be treated the same as a program binary. If you wouldn't run an untrusted binary on your computer, then you shouldn't run an untrusted model either. Simple as."
+        },
+        {
+          "id": 50690200,
+          "author": "SCHiM",
+          "text": "Imagine you're an organization whose job it is to infiltrate other organizations and countries. You've got large LLM budgets, huge compute, and frontier cyber-tuned agent transcripts from all your own work. What better way to further your reach by training and releasing top-of-the-line open cyber models? Would fit the offensive/defensive tradeoff these organizations have made in the past and continue to make: purposefully weaken defenses or not release knowledge of flaws to use in your own offensive ops.\nSome orca router models have 500k+ downloads. You also need to share details to download them? Perhaps to avoid popping allies? Pure speculation, but likely something such organizations might consider doing."
+        },
+        {
+          "id": 50691621,
+          "author": "zodwick",
+          "text": "Kind of insane, one could imagine a sufficiently skilled actor/lab being able to develop models with such \"trojan\" behaviour in say 0.1% cases where favourable conditions are met sort of like \"Stuxnet\".\nIn the grander open vs closed source models arguments, I'm conflicted as there are merits to both sides. But developing techniques to measure such behaviours need to be developed asap."
+        },
+        {
+          "id": 50690220,
+          "author": "tripdout",
+          "text": "So humans treat the weights as part of a black box and can’t understand them, but LLMs can?"
+        },
+        {
+          "id": 50690136,
+          "author": "giancarlostoro",
+          "text": "If its a file, and it can be serialized or deserialized, any LLM can eventually figure out how to backdoor it. If you can read or write files your LLM can eventually reverse engineer the entire file structure.\nLLMs are hitting this funny ceiling where they cannot shrink-wrap every little thing yet."
+        },
+        {
+          "id": 50690714,
+          "author": "mlfreeman",
+          "text": "> The agents inspect the model weights, apply targeted edits, and co-design an imperceptible visual trigger that activates the backdoor.\nSo basically this is the \"brainwashing\"/\"sleeper agent\" stuff of Hollywood but in a model rather than a human being?"
+        }
+      ],
+      "title_ja": "TrojanMaxxing：重み空間プログラミングによるVLMバックドアのワンショット攻撃",
+      "summary_ja": "ディスカッションのハイライト：なぜこれが論文なのかよくわかりませんが、データを変更すれば、データ内で信号が処理される方法を変更することは可能です／これらの「バックドア」は、従来私たちがバックドアと認識してきたものとは異なるように思われます／あらゆる意図と目的において、AIモデルはプログラムのバイナリと同じように扱われるべきです。",
+      "editor_note": "「TrojanMaxxing：重み空間プログラミングによるVLMバックドアのワンショット攻撃」について、開発者コミュニティで注目が集まっています。",
+      "category": "Science"
+    },
+    {
+      "rank": 4,
+      "id": 50691676,
+      "title_en": "How the US Economy Works – an interactive map",
+      "url": "https://economy.fogpier.com/",
+      "hn_url": "https://news.ycombinator.com/item?id=50691676",
+      "score": 44,
+      "comment_count": 15,
+      "posted_at": "2026-11-29T20:16:21+00:00",
+      "comments": [
+        {
+          "id": 50692296,
+          "author": "strangelove026",
+          "text": "It's decent. I tried to have claude make me an excalidraw of something similar a couple of times. It's such a complex system. I've never really been able to capture it in my head all at once which is why I asked Claude initially.\nI feel like this particularly needs more about how bonds set borrowing costs for the whole economy because its based on the Treasury yield curve. Kind of lacking a time dimension here. And probably a number of other examples too."
+        },
+        {
+          "id": 50692006,
+          "author": "Super_Jambo",
+          "text": "Needs some regulatory capture examples I think? There are enough documented you wouldn't even have to be partisan."
+        },
+        {
+          "id": 50692300,
+          "author": "0xbadcafebee",
+          "text": "But this isn't a map of the US economy. It's a tiny slice of the monetary systems within the US Economy. It's missing the consumers, businesses, workers, trade, etc. This is like \"a map of how a car works\" and it doesn't mention the engine."
+        },
+        {
+          "id": 50691771,
+          "author": "silverFork",
+          "text": "Pretty good but it should address what people call inequality and speed and distribution of money and why when some countries that are so rich have so many homeless."
+        },
+        {
+          "id": 50692056,
+          "author": "thinkling",
+          "text": "Before I read \"explainers\" on the economy, I like to know who the author is so I have some ideas what their biases may be.\nThe site lists no author, and has no \"About\" page. The domain's default page doesn't load ([www.]fogpier.com).\nPass."
+        },
+        {
+          "id": 50691894,
+          "author": "doctorpangloss",
+          "text": "It's fine. It doesn't really get to the core of how the US economy works at all. It is talking about which numbers are used to tell what stories. Our economy works however we politically want it to work. (Or how it happens due to politics unintentionally)"
+        }
+      ],
+      "title_ja": "米国経済の仕組み – インタラクティブマップ",
+      "summary_ja": "ディスカッションのハイライト：これは妥当です/規制当局の乗っ取りの例がいくつか必要だと思いますか？十分に文書化されているので、党派的である必要さえありません。/ しかし、これは米国経済の地図ではありません。",
+      "editor_note": "「米国経済の仕組み – インタラクティブマップ」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 5,
+      "id": 50690043,
+      "title_en": "Nearly 2B credentials exposed in a publicly accessible database",
+      "url": "https://www.expressvpn.com/research/2billion-credentials-exposed",
+      "hn_url": "https://news.ycombinator.com/item?id=50690043",
+      "score": 135,
+      "comment_count": 57,
+      "posted_at": "2026-11-29T17:26:09+00:00",
+      "comments": [
+        {
+          "id": 50690638,
+          "author": "wizerno",
+          "text": "Has this dataset been (or can it be) indexed in Have I Been Pwned (HIBP)?"
+        },
+        {
+          "id": 50690496,
+          "author": "hmokiguess",
+          "text": "I'll echo here what I posted in a different thread, for whoever wants to help out with this idea there\nhttps://news.ycombinator.com/item?id=50659869"
+        },
+        {
+          "id": 50690958,
+          "author": "HelloUsername",
+          "text": "Related Wired:\nhttps://www.wired.com/story/3-billion-usernames-passwords-an...\nAlso another unrelated leak:\nhttps://www.upguard.com/labs/data-leaks/inside-an-exposed-ch..."
+        },
+        {
+          "id": 50691628,
+          "author": "baoooooooooooo",
+          "text": "I wonder what proportion of these are unique? With about 6M people using the internet this could be 30%+ of all of us…"
+        },
+        {
+          "id": 50690724,
+          "author": "crossroadsguy",
+          "text": "Is there a way to check all my emails in one go against these breaches whenever a new one happens? (Any safe API? Maybe the one from HIBP?)"
+        },
+        {
+          "id": 50690677,
+          "author": "the_real_cher",
+          "text": "Where does one even go to find this kind of thing? How do we know this article is not fabricated?"
+        },
+        {
+          "id": 50690880,
+          "author": "tamimio",
+          "text": "Here’s a good easy way on keeping yourself secure in these type of breaches (doesn’t include for example if the saas itself is breached)\n-Unique email and password for\neach\nservice\n-Activate 2fa and keep the 2fa in separate vault, not where your pass/emails are.\n- (extra) Use your own local/self hosted vaults for these two\nNo passkeys, no SMS 2FA, no shared email, and even if any of these vaults get stolen from you, it’s useless without the other."
+        },
+        {
+          "id": 50690596,
+          "author": "willmadden",
+          "text": "I assumed this was a list of rainbow tabled passwords like p4ssw0rd, but they are plaintext from malware. Nasty."
+        }
+      ],
+      "title_ja": "公開データベースで約20億件の認証情報が漏洩",
+      "summary_ja": "ディスカッションのハイライト：このデータセットはHave I Been Pwned（HIBP）でインデックス化されていますか（またはインデックス化できますか）？/ このアイデアに関して協力してくださる方のために、別のスレッドに投稿した内容をここで繰り返しておきます。\nhttps://news.ycombinator.com/item?id=50659869 /関連するWiredの記事：\nhttps://www.wired.com/story/3-billion-usernames-passwords-an...\nまた、別の無関係な情報漏洩もあります。\nhttps://www.upguard.com/labs/data-leaks/inside-an-exposed-ch...",
+      "editor_note": "「公開データベースで約20億件の認証情報が漏洩」について、開発者コミュニティで注目が集まっています。",
+      "category": "Science"
+    },
+    {
+      "rank": 6,
+      "id": 50686688,
+      "title_en": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
+      "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+      "hn_url": "https://news.ycombinator.com/item?id=50686688",
+      "score": 549,
+      "comment_count": 279,
+      "posted_at": "2026-11-29T10:46:31+00:00",
+      "comments": [
+        {
+          "id": 50687428,
+          "author": "haellsigh",
+          "text": "Antigravity also returns HTTP 429 (Too Many Requests) everytime when you're using a system prompt that they don't like.\nI have verified this using requests that are identical except for a few trigger words in the system prompt.\nHere's a similar report for oh-my-pi:\nhttps://github.com/can1357/oh-my-pi/issues/11767\nIts absolutely bonkers that they have support for ACP but don't actually let you use it."
+        },
+        {
+          "id": 50687759,
+          "author": "polotics",
+          "text": "For me doing anything in any way adventurous with Gemini is a complete no-go: I cannot afford to lose my gmail and all the rest if Google decides they don't like something I am doing.\nGoogle's constant churn of product changes and cancellations means that a scenario where Google's changed something about anything over XMas and I come back to a gaping hole with incommunicado customer-support is just too high.\nThe money goes to Anthropic, Openrouter, and Cerebras instead."
+        },
+        {
+          "id": 50687061,
+          "author": "skywal_l",
+          "text": "This is intentional according to google:\nhttps://github.com/google-antigravity/antigravity-cli/issues..."
+        },
+        {
+          "id": 50689233,
+          "author": "misiek08",
+          "text": "> Also the recovery process for it can't be \"Have a popular twitter account\"!\nThis! I have nothing against Google taking care of their ToS. But maybe disable all services, on next manual login show warning and next time you break rules - ban.\nThen after ban there should be any form of contact in less than 10 years time. I’ve got AdSense ban 18 years ago. Never got reply why, never got unlocked. Never used AdSense again, because it’s against ToS to make different account to workaround the ban which I respect.\nHad few projects that could leave few hundred thousands dollars cumulatively, but had to use other services. And I know this money isn’t a deal for them either."
+        },
+        {
+          "id": 50687177,
+          "author": "mkagenius",
+          "text": "> custom agent\nI thought it meant openai or claude agents used as sub agents. But it's just any sub agent even neon or hydrogen but if it's a named agent it's charged 4x. What are they trying to prevent here, I am confused"
+        },
+        {
+          "id": 50690045,
+          "author": "tensor",
+          "text": "It seems AI providers are starting to try to prevent easy interop and force people into their own harnesses. Mistral recently changed policy to ban their vibe code credits from being used in 3rd party harnesses as well. They do have an ACP and I guess we'll see how they play that game next month."
+        },
+        {
+          "id": 50687106,
+          "author": "viraptor",
+          "text": "One of the comments is right - at this point the public outrage is likely one of very few things that could make a difference."
+        },
+        {
+          "id": 50688096,
+          "author": "jdmoreira",
+          "text": "I've bought an ultra 100 usd subscription yesterday just to try out Neon and I already blew my weekly quota.\nI wasn't using this \"custom-agent\" though so I'm not really sure how this happened. Felt like it went extremely fast"
+        }
+      ],
+      "title_ja": "「custom-agent」を使用するGoogle Antigravity ACPは、トークンあたり4倍のクォータを消費します",
+      "summary_ja": "ディスカッションのハイライト：Antigravityは、気に入らないシステムプロンプトを使用するたびに、HTTP 429（リクエストが多すぎます）を返します。\nこれは、同一の（例外を除く）リクエストを使用して確認しました / 私にとって、Geminiで何か冒険的なことを行うのは完全にあり得ません。Googleが私の行動を気に入らないと判断した場合、Gmailやその他のすべてを失うわけにはいきません / これはGoogleによると意図的なものです。\nhttps://github.com/g",
+      "editor_note": "「「custom-agent」を使用するGoogle Antigravity ACPは、トークンあたり4倍のクォータを消費します」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 7,
+      "id": 50691994,
+      "title_en": "I Fucking Hate Snaps",
+      "url": "https://ifuckinghatesnaps.com/",
+      "hn_url": "https://news.ycombinator.com/item?id=50691994",
+      "score": 10,
+      "comment_count": 3,
+      "posted_at": "2026-11-29T20:53:05+00:00",
+      "comments": [
+        {
+          "id": 50692453,
+          "author": "LukaD",
+          "text": "I've never used Snap because I haven't used Ubuntu in ages. Is it so difficult to avoid Snap on Ubuntu, and if so, why not just ditch the distro?"
+        },
+        {
+          "id": 50692430,
+          "author": "johng",
+          "text": "I ditched Ubuntu because of the Snap packaging fiasco. Went to Debian and haven't looked back. I also run Fedora on some machines now and that has been great as well."
+        }
+      ],
+      "title_ja": "スナップがマジで嫌い",
+      "summary_ja": "ディスカッションのハイライト：私はSnapを使ったことがありません。なぜなら、もう何年もUbuntuを使っていないからです/Snapパッケージの失敗のためにUbuntuをやめました。",
+      "editor_note": "「スナップがマジで嫌い」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 8,
+      "id": 50690267,
+      "title_en": "Microplastics in household dust",
+      "url": "https://idw-online.de/en/news881452",
+      "hn_url": "https://news.ycombinator.com/item?id=50690267",
+      "score": 79,
+      "comment_count": 103,
+      "posted_at": "2026-11-29T17:48:42+00:00",
+      "comments": [
+        {
+          "id": 50692440,
+          "author": "maxrev17",
+          "text": "It’s just not realistic for me or my family to avoid plastics. Clothes carpets, etc at home and away. So what do we do? I fear that I don’t want to even think about it until we’ve a sensible solution :("
+        },
+        {
+          "id": 50691843,
+          "author": "jstummbillig",
+          "text": "Factor-of-1000 error in the press release: 35mcg/m2/day is roughly 13mg per year, not 13g."
+        },
+        {
+          "id": 50690640,
+          "author": "deepsquirrelnet",
+          "text": "We have been trying to reduce plastics in our household for years (mostly due to my partner’s severe OCD). It’s much harder than you’d expect. Everything from clothing to cookware to common household textiles are all made of various plastics. Wool socks? Mostly polyester. Threads in cotton clothing are plastic. Wrinkle free cotton shirts are coated in plastic. Bed sheets, rugs, carpet, shoes, paint, pull strings on blinds, shower pans, wood finishes… chances are everything you wear and almost every surface in your home is plastic."
+        },
+        {
+          "id": 50690699,
+          "author": "hammock",
+          "text": "We keep finding microplastics everywhere. And there seems to be consensus that microplastics are harmful. But where is the body of evidence to support that microplastics are harmful?\nI’m aware of a few limited studies linking it to a bit of harm in specific body parts, but this is far from a broad base of evidence of general harm or confirmed result of any proposed mechanism of action"
+        },
+        {
+          "id": 50691148,
+          "author": "extraextra",
+          "text": "PSA: lipids can give false positives for the most commonly produced plastic, polyethylene when tested via pyrolysis-gas chromatography-mass spectrometry (the technique used in this study)\nSource:\nhttps://pubs.acs.org/esthag/article/59/4/1984/3661591/Assess..."
+        },
+        {
+          "id": 50690494,
+          "author": "christhecaribou",
+          "text": "I’ve noticed that 100% cotton apparel is becoming harder and harder to find.\nSo much clothing, even the “luxury brands”, are cheap plastic now."
+        },
+        {
+          "id": 50690730,
+          "author": "ion_trapper",
+          "text": "There is way too much literature on people finding microplastics everywhere and not nearly enough literature on how much this actually matters. You could 10x the amount of microplastics discussed in this article and I would still have no idea whether I should care."
+        },
+        {
+          "id": 50690603,
+          "author": "samrus",
+          "text": "We need to know what the effect of microplastics on the body are for us to know how bad them being widespread is. Them being organically inert is a good, but we have no idea what second order or indirect interactions there might be. Real sword of damocles this"
+        }
+      ],
+      "title_ja": "家庭の埃に含まれるマイクロプラスチック",
+      "summary_ja": "ディスカッションのハイライト：私や私の家族にとって、プラスチックを避けることは現実的ではありません／プレスリリースにおける1000倍の誤り：35mcg/m2/日とはおよそ年間13mgであり、13gではありません。/ 私たちは何年も前から家庭でのプラスチックの使用を減らそうとしてきました（主にパートナーが重度の強迫性障害を患っているためです）。",
+      "editor_note": "「家庭の埃に含まれるマイクロプラスチック」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 9,
+      "id": 50690404,
+      "title_en": "Underrated reasons to be thankful VI",
+      "url": "https://dynomight.net/thanks-6/",
+      "hn_url": "https://news.ycombinator.com/item?id=50690404",
+      "score": 75,
+      "comment_count": 24,
+      "posted_at": "2026-11-29T18:03:47+00:00",
+      "comments": [
+        {
+          "id": 50692301,
+          "author": "meindnoch",
+          "text": "Ah, so \"VI\" is a Roman numeral here...\nI was prepared to read obscure tips and tricks for the vi editor."
+        },
+        {
+          "id": 50692221,
+          "author": "jimmcslim",
+          "text": "For an historical example, listen to “Reasons to Be Cheerful, Part 3” by Ian Dury and the Blockheads\nhttps://en.wikipedia.org/wiki/Reasons_to_Be_Cheerful,_Part_3"
+        },
+        {
+          "id": 50692113,
+          "author": "mvkel",
+          "text": "These posts are my absolute favorite. If I only read one thing each year, it'd be this."
+        },
+        {
+          "id": 50692090,
+          "author": "chrisweekly",
+          "text": "Good list. There are always reasons to be grateful!"
+        },
+        {
+          "id": 50691643,
+          "author": "dmwood",
+          "text": "I am now thankful for the dynomight site"
+        },
+        {
+          "id": 50692067,
+          "author": "lljk_kennedy",
+          "text": "> That trauma care, if you were gunshot in 1964 and still alive when EMS arrived, your odds of surviving were ~66% while today they are ~90%\nIs this saying that Practice Makes Perfect? Maybe I don't like this stat... at all."
+        },
+        {
+          "id": 50692314,
+          "author": "vunderba",
+          "text": "> That if you categorize animals by their width/length and height/length ratios, so a shark is longer than it is high or wide, and a sea urchin is equally long and high and wide, then humans are arguably the weirdest\nMy favorite animal fact is that Virginia opossums have an odd number of nipples - thirteen, arranged in a circle of twelve with one as the bullseye.\nI like to think that the last opossum baby to suckle from the proverbial witch’s teat is kin to a black cat, and if you cut off its foot, it acts as an anti-rabbit foot. Most people don't like to think that."
+        },
+        {
+          "id": 50691821,
+          "author": "codingdave",
+          "text": "I'm having a really hard time reading this. I'm normally as flexible as anyone when it comes to grammar, as I know English isn't everyone's first language, but the stylization to start each with \"That...\" is making a lot of these phrasings really awkward, resulting in many sentence fragments, not actual sentences. And it is totally throwing off the experience of reading it.\nOr, maybe the writing is just fine and I'm having a stroke. But I think it is the writing."
+        }
+      ],
+      "title_ja": "見過ごされがちな感謝の理由 VI",
+      "summary_ja": "ディスカッションのハイライト：「VI」はローマ数字なのですね...\nviエディターに関するわかりにくいヒントやコツを読む覚悟ができていました。/歴史的な例としては、イアン・デューリー&ザ・ブロックヘッズの「Reasons to Be Cheerful, Part 3」を聴いてみてください。\nhttps://en.wikipedia.org/wiki/Reasons_to_Be_Cheerful,_Part_3 / これらの投稿が一番のお気に入りです。",
+      "editor_note": "「見過ごされがちな感謝の理由 VI」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 10,
+      "id": 50687448,
+      "title_en": "Borland's DOS compilers, rebuilt from their own binaries",
+      "url": "https://github.com/abedegno/borland-reborn",
+      "hn_url": "https://news.ycombinator.com/item?id=50687448",
+      "score": 170,
+      "comment_count": 71,
+      "posted_at": "2026-11-29T12:51:39+00:00",
+      "comments": [
+        {
+          "id": 50691459,
+          "author": "elvis70",
+          "text": "While we're at it:\nCommented disassembly of Turbo Pascal 3.01A for DOS:\nhttps://pcengines.ch/tp3.htm\nCommented disassembly of Turbo Pascal 3 for CP/M Z80:\nhttps://mark-ogden.uk/mirrors/www.cirsovius.de/CPM/Projekte/...\nDisassembly/leak of TURBO.EXE (IDE + Compiler) from TP6. Written in TP6 and assembly, but without comments."
+        },
+        {
+          "id": 50688317,
+          "author": "noahbp",
+          "text": "This is going to be very helpful for any project to decompile binaries that were compiled with these compilers.\nI'm working on something similar though shot of a full decompilation for Microsoft Visual C++, to trace and report the knobs to tune in the internal register allocation algorithm (among other things) to make reversing and decompiling binaries that were compiled with MSVC a much easier task:\nhttps://github.com/NoahBPeterson/c2scope"
+        },
+        {
+          "id": 50691298,
+          "author": "diavelguru",
+          "text": "OMG I wrote code for these compilers on a 286 back in '94.  wow I took a C++ class and my final project was a checkers game.  I ended up getting my first technology job due to a printout of that code!"
+        },
+        {
+          "id": 50688350,
+          "author": "humblefly",
+          "text": "Sincere question: why? Source like this is a notch better than raw decompiler output in the pre-AI era, but what's the expectation / use case?\nif((ES_B(_BX,MEMB_FLAGS)&3)==3) {\n_DI=ES_W(_BX,MEMB_VALUE);\n_ES=SYMBOL_POOL_SEG;ES_W(0,SYM_TYPE)=base;\nif(ES_W(_DI,SYM_FUNC_KIND)==2) {\nwhile(!TYPES_COMPATIBLE(TYPE_W(SYM_W(_DI,SYM_TYPE),TYPE_TARGET),TYPE_W(base,TYPE_TARGET),0)) _DI=SYM_W(_DI,SYM_NEXT_OVERLOAD);\n} else {\nwhile(!SAME_SIGNATURE(SYM_W(_DI,SYM_TYPE),base)) _DI=SYM_W(_DI,SYM_NEXT_OVERLOAD);\n}\nif(_DI==0) {_DI=_DI;goto next_param;}\nI grant you that it's a thing you can do with agents, and it's impressive that it works, but once the tokens are spent, what does anyone get out of it? I guess I wonder if AI projects are becoming a bit of a \"social proof of money spent\"."
+        },
+        {
+          "id": 50687951,
+          "author": "codazoda",
+          "text": "I've been building a web based editor inspired by the Borland Turbo Pascal/Basic editors. It uses an optional GitHub token to save files directly to your repo. You can try it here:\nhttps://codazoda.github.io/blue"
+        },
+        {
+          "id": 50688148,
+          "author": "Waraqa",
+          "text": "To clarify, 'rebuilt' in the title means reverse-engineered and reconstructed by AI."
+        },
+        {
+          "id": 50689720,
+          "author": "lp4v4n",
+          "text": "Can anyone who knows the mainframe domain explain why legacy COBOL applications are not being aggressively ported to modern java applications? It sounds like an obvious usage of AI to solve a real world problem and yet I barely hear about it."
+        },
+        {
+          "id": 50688619,
+          "author": "saturn_vk",
+          "text": "What’s up with ai titles of the format:\nShort description, adjective more description"
+        }
+      ],
+      "title_ja": "BorlandのDOSコンパイラ（独自のバイナリから再構築）",
+      "summary_ja": "ディスカッションのハイライト：せっかくなので：\nDOS用Turbo Pascal 3.01Aのコメント付き逆アセンブル：\nhttps://pcengines.ch/tp3.htm\nCP/M Z80用Turbo Pascal 3のコメント付き逆アセンブル：\nhttps://mark-ogden.uk/mir / これは、これらのコンパイラでコンパイルされたバイナリを逆コンパイルするプロジェクトにとって非常に役立つでしょう。\n私は似たようなものに取り組んでいますが、完全な逆コンパイルには程遠いです／なんてことでしょう、私は94年に286でこれらのコンパイラ用のコードを書きました。",
+      "editor_note": "「BorlandのDOSコンパイラ（独自のバイナリから再構築）」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 11,
+      "id": 50690625,
+      "title_en": "Four federal cases trace $974M in Nvidia chips and servers to China",
+      "url": "https://ailately.com/articles/chip-smuggling-route-to-china",
+      "hn_url": "https://news.ycombinator.com/item?id=50690625",
+      "score": 108,
+      "comment_count": 43,
+      "posted_at": "2026-11-29T18:28:11+00:00",
+      "comments": [
+        {
+          "id": 50691601,
+          "author": "tiffanyh",
+          "text": "To put this into perspective, just last quarter Nvidia did $115B in revenue ($450B annualized).\nAlso, that $1B traced to China is over multiple years."
+        },
+        {
+          "id": 50692370,
+          "author": "zergrush",
+          "text": "Looks like Nvidia is in the clear if this is all they are able to find. Most likely a lapse in due diligence and it will be impossible for China to receive Nvidia chips and countries like South Korea will also be held under more scrutiny since it's current government is far too cozy with China and seems to have begun defying US international legal frameworks.\nI think America is emerging as the winner and TSMC will have no choice now but to move operations away from Taiwan and onshore it on mainland America. Samsung and SK Hynix also needs to tread carefully since America now holds all the chips"
+        },
+        {
+          "id": 50692016,
+          "author": "firefoxd",
+          "text": "I might be the last person at the party, but why is it bad for chinese companies to buy nvidia chips? I know the US made it illegal, but why?"
+        },
+        {
+          "id": 50692233,
+          "author": "orliesaurus",
+          "text": "If this is how they enforce export bans of Nvidia AI chips, I don't want to know how they get to enforce anything at the border?"
+        },
+        {
+          "id": 50691778,
+          "author": "throwaw12",
+          "text": "US capitalism was preaching us about 'free market', 'competition' and blah blah blah. Same companies cry baby when EU fines them for breaking laws.\nBut, to compete with Chinese talent - Uncle Sam, please do something, we can't"
+        },
+        {
+          "id": 50692059,
+          "author": "imglorp",
+          "text": "This is just the ones they caught. How many more continue to operate quietly?"
+        },
+        {
+          "id": 50691147,
+          "author": "mindslight",
+          "text": ">\na front company buys the chips under a legal-sounding name ... Janford Realtor LLC\nOne has to laugh at the weird contortions the article has to do to describe the routine workings of the system of capital supremacy put in place by big business, as if they're something\nexceptional\n.\nLike surprise, LLCs exist! Welcome to the party, pal. We have been dealing with this system for decades, but at least the business owners had been American. Then big business shifted enormous amounts of capital to China in order to pad their own bottom lines (in addition to the Middle East the whole time), and so now much of that control is foreign.\nPractically, keeping the people involved illegible until law enforcement starts really digging is one of the main mechanisms of LLCs. In fact at the level of small business, it's\nthe main\nprotection they actually provide. FinCEN's beneficial ownership reporting was an attempt to take a first stab at addressing this, but it was just recently stopped by the Trump regime (in case anybody is still unclear about where true allegiances lay)."
+        }
+      ],
+      "title_ja": "4件の連邦訴訟で、9億7,400万ドル相当のNvidia製チップとサーバーが中国に流出したことが判明",
+      "summary_ja": "ディスカッションのハイライト：これを比較すると、Nvidiaは直近の四半期だけで1,150億ドルの収益を上げています（年間換算で4,500億ドル）。\nまた、中国に流れた10億ドルは、複数年にわたるものです。/ これが彼らが探し出せるすべてなら、Nvidiaは大丈夫なようです / 私がパーティーの最後の参加者かもしれませんが、中国企業がNvidiaのチップを購入することがなぜ悪いのでしょうか？米国がこれを違法にしたことは知っていますが、なぜでしょうか？",
+      "editor_note": "「4件の連邦訴訟で、9億7,400万ドル相当のNvidia製チップとサーバーが中国に流出したことが判明」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 12,
+      "id": 50680841,
+      "title_en": "\"This message has been on the screen for almost two hours now.\"",
+      "url": "https://unsung.aresluna.org/this-message-has-been-on-the-screen-for-almost-two-hours-now/",
+      "hn_url": "https://news.ycombinator.com/item?id=50680841",
+      "score": 167,
+      "comment_count": 109,
+      "posted_at": "2026-11-28T18:57:47+00:00",
+      "comments": [
+        {
+          "id": 50682054,
+          "author": "mzajc",
+          "text": "> So if it knows it won’t finish its jobs by ten seconds, it pleads with the user to stop pressing the button.\nMight be related to\nhttps://devblogs.microsoft.com/oldnewthing/20261029-00/?p=11...\n:\n> I believe that on Windows Insider builds of Windows, you get a message that says something like “Please let go of the power button so we can collect more information, and then we will turn off the computer.” This gives the kernel more time to finish capturing its kernel dump"
+        },
+        {
+          "id": 50682513,
+          "author": "NikolaNovak",
+          "text": "\"Please release the power button\" has a\nmassive\nHAL9000 feel to it:\n\"I'm afraid, Dave... I can feel my brain going.... I can feel it... Stop, Dave. Will you stop Dave?\""
+        },
+        {
+          "id": 50682960,
+          "author": "teddyh",
+          "text": "Old computers not only used to have real, hard cut-off power switches, but also used to\ndetect when they were used\n, by monitoring the voltage level, and spend its last remaining milliseconds of life on saving all registers and related information to persistent storage.  This way, when the computer was turned on again, they could resume running exactly where they were before being turned off."
+        },
+        {
+          "id": 50691470,
+          "author": "PaulHoule",
+          "text": "https://en.wikipedia.org/wiki/Crash-only_software"
+        },
+        {
+          "id": 50684715,
+          "author": "nubinetwork",
+          "text": "Related thread from a month ago:\nhttps://news.ycombinator.com/item?id=50314243\nThe argument at the time was that motherboards shut down too fast before being able to even display this message.  I don't believe I've ever seen it on \"frozen\" PCs I come across."
+        },
+        {
+          "id": 50682557,
+          "author": "kitd",
+          "text": "I read an amusing and probably apocryphal comment about the power button on an IBM zSeries machine: it's designed to be only used twice."
+        },
+        {
+          "id": 50690957,
+          "author": "bartread",
+          "text": "This is yet another reason I don’t like Windows, and particularly enterprise managed Windows.\nWhen I tell my computer to shut down I mean turn off RIGHT NOW.\nDon’t install updates or fanny around with other bullshit: just turn off the power NOW.\nBecause if I’m turning off my computer that means something else is about to happen, and that something else might be leaving the office to catch a train, or going to pick the kids up.\nIt doesn’t matter: I’m not going to be delayed, and possibly late, because my operating system thinks it’s OK to do a bunch of stuff I haven’t asked it to - and which might take a long time - before finally doing the one thing I have asked it to.\nMicrosoft need to remember that the computer is supposed to do what I tell it and not the other way around. They need to give control back to the user."
+        },
+        {
+          "id": 50685971,
+          "author": "lofaszvanitt",
+          "text": "These are the little things we are missing from everyday life so it would be more meaningful."
+        }
+      ],
+      "title_ja": "「このメッセージが画面に表示されてから、もう2時間近くになります。」",
+      "summary_ja": "ディスカッションのハイライト： > つまり、10秒以内にジョブを完了できないことがわかっている場合は、ボタンを押すのをやめるようユーザーに懇願するということですね。\n次に関連している可能性があります。\nhttps://devblogs.microsoft.com/oldnewthing/202610 /「電源ボタンを離してください」には、\nHAL9000のような\nHAL9000のような印象を与えます。\n「恐縮ですが、デイブ… / 旧式のコンピュータには、物理的なハードカットオフ電源スイッチがあっただけでなく、\n電圧レベルを監視し、\n電圧レベルを監視し、",
+      "editor_note": "「「このメッセージが画面に表示されてから、もう2時間近くになります。」」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 13,
+      "id": 50689389,
+      "title_en": "Nvidia Seeded Pirated Books and Shared Them with Adobe, Authors Allege",
+      "url": "https://torrentfreak.com/nvidia-seeded-pirated-books-and-shared-them-with-adobe-authors-allege/",
+      "hn_url": "https://news.ycombinator.com/item?id=50689389",
+      "score": 235,
+      "comment_count": 62,
+      "posted_at": "2026-11-29T16:24:27+00:00",
+      "comments": [
+        {
+          "id": 50689889,
+          "author": "herodoturtle",
+          "text": "> According to the amended complaint, NVIDIA downloaded pirated books from Anna’s Archive, LibGen, and other shadow libraries using aria2c and put.io.\n> “When NVIDIA ran the BitTorrent client, NVIDIA uploaded pieces of pirated book files to third parties during the downloading process (i.e., before the download was complete). NVIDIA also ‘seeded’ pirated books (i.e., made available and uploaded parts of a completely downloaded file). While NVIDIA took some steps to limit seeding, it did not prevent seeding altogether,”"
+        },
+        {
+          "id": 50689960,
+          "author": "bonsai_spool",
+          "text": "While not explicitly treated here, I wondered where Adobe's 'legal LLM' obtained its data. Perhaps there are other data 'whitewashing' stories that will come about. I'm not sure where that will leave second-order data users like Adobe should the primary aggregators (read copyright violators) be punished."
+        },
+        {
+          "id": 50691809,
+          "author": "ktosobcy",
+          "text": "https://www.youtube.com/watch?v=qPEeaxI0OPU"
+        },
+        {
+          "id": 50690056,
+          "author": "Legend2440",
+          "text": "Basically now after the Anthropic settlement, every AI company that used libgen as a dataset (which was probably all of them) is getting sued."
+        },
+        {
+          "id": 50690732,
+          "author": "willmadden",
+          "text": "The torrent clients should include an automatic, configurable background seeding pool with a default storage limit (e.g., 50 GB). Completed downloads are retained in this pool and seeded without appearing in the user's torrent queue or requiring any management. When the pool reaches capacity, the client evicts torrents that already have sufficient seeders, prioritizing retention of torrents with fewer available seeders. The user can see the total space consumed and clear the pool with a button."
+        },
+        {
+          "id": 50691271,
+          "author": "pacman1337",
+          "text": "so what why is this news. not many companies have the ability google has of scanning every physical book, which is why I'm surprised google doesn't have best model."
+        },
+        {
+          "id": 50689967,
+          "author": "zamadatix",
+          "text": "It's funny to me in court it comes down to AI labs needing to be leechers. I mean I get the reasons it ended up this way but if 20 years ago you had told me \"multi trillion dollar companies will be getting sued for not being leechers on book torrents\" I'd have thought you were from Mars haha."
+        },
+        {
+          "id": 50690550,
+          "author": "GolfPopper",
+          "text": "Good thing we don't have rule of law in the US or NVIDIA might be in trouble."
+        }
+      ],
+      "title_ja": "Nvidiaが海賊版の書籍を配布し、Adobeと共有したと著作者らが主張",
+      "summary_ja": "ディスカッションのハイライト： > 修正された訴状によると、NVIDIAはaria2cとput.ioを使用して、Anna’s Archive、LibGen、およびその他のシャドーライブラリーから海賊版の書籍をダウンロードしました。\n> 「NVIDIAがBitTorを実行したとき／ここでは明示的に扱われていませんが、Adobeの『法務LLM』がどこからデータを取得したのか疑問に思いました／https://www.youtube.com/watch?v=qPEeaxI0OPU",
+      "editor_note": "「Nvidiaが海賊版の書籍を配布し、Adobeと共有したと著作者らが主張」について、開発者コミュニティで注目が集まっています。",
+      "category": "Culture"
+    },
+    {
+      "rank": 14,
+      "id": 50678242,
+      "title_en": "An exhaustive review of design tool hover areas",
+      "url": "https://tldraw.dev/blog/a-review-of-design-tool-hover-areas",
+      "hn_url": "https://news.ycombinator.com/item?id=50678242",
+      "score": 151,
+      "comment_count": 16,
+      "posted_at": "2026-11-28T14:49:00+00:00",
+      "comments": [
+        {
+          "id": 50691644,
+          "author": "vintagedave",
+          "text": ">\npicking a design that I felt best served the user while remaining conventional.\nSome UI wisdom I heard many years ago (I wish I could remember and credit the source) is that intuitive design is often conventional design. Because people are familiar, don’t think, and find your software easy.\nThere is space for invention. But a designer who invents new things may be working against intuitive understanding. And they need to ask: at what point is something ‘better’ not actually worse, not because it is worse (it may be wonderful) but because of the blocks its unusual or new approach cause the user?"
+        },
+        {
+          "id": 50689003,
+          "author": "analog31",
+          "text": "I'm not a designer, but these kinds of tool features are everywhere, for instance re-sizing the columns of a spreadsheet. I used to consider Libre Office to be unusable because of this, but it has improved.\nMaybe I have poor hand-eye coordination, but precise mouse work is difficult for me. It's even hard just to place the cursor at the right place in a text editor. Often I miss by a character or two, then move the cursor with the arrow keys.\nIt's nice to see some of the thought that goes into making UI's really work."
+        },
+        {
+          "id": 50688287,
+          "author": "snide",
+          "text": "This is a perfect example of what strong UX designers do and why it's imperative to move beyond the pixels and the flat \"design\" of whatever the designer is giving you. So much of this work is invisible.\nI just ran into a similar problem yesterday trying to arrange a dockable set of playing cards. As you raise them from your hand, the hit zones for the mouse movements change. It's less about what you see and more about what you feel when using it."
+        },
+        {
+          "id": 50691636,
+          "author": "proc0",
+          "text": "Nice breakdown and not surprising there is so much variation. All these UI soft standards need to be revisited. Having handles that move things and are always active can be frustrating at times for me. I would rather these controls have a toggle and when its active it becomes very easy to handle. The challenge is to not make everything take several clicks but there is a lot of opportunity to organize UI functionality neatly if there are clear states that the tool is in."
+        },
+        {
+          "id": 50688375,
+          "author": "sarreph",
+          "text": "Had not heard of Hammerspoon![0] Looks like very interesting automation software for Mac with JavaScript.\nGreat article also.\n[0] -\nhttps://www.hammerspoon.org/"
+        },
+        {
+          "id": 50688923,
+          "author": "kmoser",
+          "text": "I wish each illustration would be accompanied by a legend indicating what each color represented. It would make the description largely unnecessary."
+        },
+        {
+          "id": 50688516,
+          "author": "djoldman",
+          "text": "See also the linked article that adds some interesting visuals to explain how this actually may annoy you :)\nhttps://bjango.com/articles/designtoolcanvashandles/"
+        },
+        {
+          "id": 50687901,
+          "author": "ben_d",
+          "text": "Great visual breakdown. Mentally I've always thought of rotation as accessible only on the diagonal, so I was surprised to see so many rotation areas wrap around corners. Opened up Figma to confirm and noticed there's another element impinging on the top-right drag corner: a button to ask for Agent edits."
+        }
+      ],
+      "title_ja": "デザインツールのホバー領域の徹底的な見直し",
+      "summary_ja": "ディスカッションのハイライト： >\n従来のデザインを維持しながら、ユーザーにとって最も有益だと感じたデザインを選ぶこと。\n何年も前に聞いたUIに関する知恵（出典を覚えていて、出典を明記できればよかったのですが）は、直感的なことです／私はデザイナーではありませんが、このようなツールの機能はどこにでもあります。たとえば、スプレッドシートの列のサイズを変更するなどです／これは、優れたUXデザイナーが何をしているのか、そしてピクセルやフラットなデザインを超えて考えることがなぜ不可欠なのかを示す、まさに格好の例です。",
+      "editor_note": "「デザインツールのホバー領域の徹底的な見直し」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 15,
+      "id": 50665337,
+      "title_en": "The Math Behind Counter-Strike Surfing",
+      "url": "https://healeycodes.com/the-math-behind-counter-strike-surfing",
+      "hn_url": "https://news.ycombinator.com/item?id=50665337",
+      "score": 210,
+      "comment_count": 35,
+      "posted_at": "2026-11-27T10:47:20+00:00",
+      "comments": [
+        {
+          "id": 50691645,
+          "author": "coldpie",
+          "text": "In high school, circa 2004, a friend and I created a 3D platformer engine from scratch.  It was mostly styled after Mario 64.  I remember one build I had partway through development had a bug with jumping where I had somehow broken the press-and-release requirement, so pressing & holding the Jump button would cause the player to continually jump up & down. This was silly enough, but where it really shined was when going up a hill.  It would add the jump velocity to your vector for every frame where you were in contact with the ground and holding the Jump button.  So you could use it to rocket up a hill, gaining speed with every frame, and go flying off the top of the hill all the way across the map.  Whenever I wanted a break from working on the game I'd boot up that build and go flying around our maps, it was great fun."
+        },
+        {
+          "id": 50689454,
+          "author": "0xC0FFEEE",
+          "text": "As someone who has played many many surf maps and many many kz maps[1] in both CS:S and CS:GO it's incredibly cool to see such a detailed writeup of this phenomenon.\nAs a player, you build up an \"instinct\" for how this stuff works (i.e hold D + move mouse in same direction = acceleration and further jumps), but you never really know how it works under the hood. It's kind of just considered a virtual law of physics.\n[1]: kz maps are about climbing / doing platforming across a challenge map using the same air strafing / bunny hopping / acceleration mechanics which make surf work. The amount of hours I sunk into these maps as a teenager while listening to random streams or podcasts is embarrassing."
+        },
+        {
+          "id": 50692348,
+          "author": "adamthecoder",
+          "text": "I'm on a work break right now, and because of his post I'm having Claude code, make me a CS Surfing game that I can do in VR on my quest 3, pcvr with my five eighty rtx , it's gonna be sweet"
+        },
+        {
+          "id": 50690568,
+          "author": "SlackingOff123",
+          "text": "If you don't have CS installed, but itching to play some surf, give this web-based port a try[0]. It's a pretty faithful re-creation.\n[0]\nhttps://surfd.net/"
+        },
+        {
+          "id": 50691397,
+          "author": "hagendaasalpine",
+          "text": "Thank you author, I certainly think you 'went the distance'. I have had half baked thoughts about how fun it is watching surf movement - I wondered if you could design a map and surf movement across that map so it was in time to music"
+        },
+        {
+          "id": 50688786,
+          "author": "pimlottc",
+          "text": "There was an earlier mod for Quake called Slide [0] [1] that converted it into a hoverboard racing game. That one definitely tweaked the physics a bit but it was quite fun, especially in multiplayer!\n0:\nhttps://quakeslide.rileylabrecque.com/\n1:\nhttps://youtu.be/BE73kGp6Uok"
+        },
+        {
+          "id": 50688626,
+          "author": "kayson",
+          "text": "I loved playing these maps. And the jumping puzzle / platform ones (though I can't for the life of me remember the prefix). I miss the days where multiplayer gaming was really community based because the most popular servers were run by the community. Plenty of games still have unofficial serveds, but they just don't seem to get nearly as much play."
+        },
+        {
+          "id": 50690229,
+          "author": "GranPC",
+          "text": "This was an absolute delight to read. Surf has a sweet spot in my heart -- it's what stopped me from driving up the walls when I injured my wrist and could only use one hand for long stretches of time. My mouse had a buncha buttons, so I mapped them to A, D, jump, and duck.  I dunno why but I felt like ducking made me faster. Probably not, but... rituals, and maybe carried over from crouch jumping. :-)\nOne minor nitpick:\n> Gravity pulls you down at 800 u/s every single second.\nI was pretty sure it's actually 600. It turns out different Valve games use different values, so both are correct. When I surfed in CSS I am almost sure it was 600.\n--\nEither way, this was an absolute delightful dive into something that kept me somewhat sane -- funnily enough, while I was working on a Source game. Thank you for writing this up and putting so much care into it!"
+        }
+      ],
+      "title_ja": "カウンターストライク・サーフィンの背後にある数学",
+      "summary_ja": "ディスカッションのハイライト：高校時代、2004年頃、友人と一緒に3Dプラットフォーマーエンジンをゼロから作成しました／CS:SとCS:GOの両方で数多くのサーフマップと数多くのkzマップ[1]をプレイしてきた者として、この現象についてこれほど詳細な記事を読むのは非常に素晴らしいことです。\nプレイヤーとして、y / 私は今仕事の休憩中です。彼の投稿のおかげで、Claudeにコードを書かせ、Quest 3やPCVRで友達と一緒にVRでプレイできるCSサーフィンゲームを作ってもらっています。",
+      "editor_note": "「カウンターストライク・サーフィンの背後にある数学」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 16,
+      "id": 50687538,
+      "title_en": "Your family should have a shared two-factor authentication code",
+      "url": "https://shkspr.mobi/blog/2026/11/your-family-should-have-a-shared-two-factor-authentication-code/",
+      "hn_url": "https://news.ycombinator.com/item?id=50687538",
+      "score": 293,
+      "comment_count": 100,
+      "posted_at": "2026-11-29T13:02:00+00:00",
+      "comments": [
+        {
+          "id": 50690379,
+          "author": "Telaneo",
+          "text": "This seems overly complicated and doesn't solve for any situation where my phone is out of commission (dead battery, dropped in a lake).\nIt seems much simpler to have a shared secret that anyone else is very unlikely to figure out, and simply use that challenge any time someone thinks they're being scammed.   You could probably do this with randomly generated one-time codes, but I don't think grandma is going to have a fun time reading Z1OFQ-PSJLI the one time you need this. It's probably a much better idea to agree on something like 'who painted the bedroom wall?', 'what picture is framed in the kitchen?' or similar. Something grandma will already know and will be reasonably sure a scammer can't know, and the rest of us can memorise. And if it's ever used, then recycle to a new secret (grandma might not remember that the old one is used, but if it's something private, this is unlikely to matter).\nI've just told grandma I will never ask her for money over the phone. While she could still drive, I might have asked for a ride to get home, but I don't think a scammer would ever ask for that, and even if, when she arrives and sees not-me, then she'd probably bugger of or just call the "
+        },
+        {
+          "id": 50688446,
+          "author": "blue_sauce_bean",
+          "text": "This doesn’t seem very practical.\n1. If I lose my phone, I will not have access to the 2FA app on the old phone. (And if I have access to the data from the old phone, I’d personally send an email from my established account.)\n2. Verifying the time-sensitive code isn’t doable if not done at the same time. The example of going over text seems pie-in-the-sky. And who answers a phone call from a random number.\nHaving a non-rotating shared secret phrase seems much easier and more reliable. My family had used one growing up in the 90s in case my parents needed someone to pick us kids up. (I think it was something like “nana’s teddybear is blue”.)"
+        },
+        {
+          "id": 50689064,
+          "author": "dghlsakjg",
+          "text": "You can save all the faff by just having a shared passphrase, or making sure that people know you might/should ask them an odd question that only they would know the answer to for any consequential request. No prior setup needed.\nE.G. “Before I send the money, let’s do a quick ai scam check: what was the painting over the couch in our house in New York?”"
+        },
+        {
+          "id": 50690235,
+          "author": "humblefly",
+          "text": "One of the most common family-targeting scams is \"hi, I'm in prison and need bail money\". Another is \"hi, I'm stuck in a foreign country and they stole all my stuff, please send me money\".\nThis idea does nothing in these cases. If in doubt, it's simpler to ask about some shared memory the person you're talking to should know, but an attacker won't."
+        },
+        {
+          "id": 50691038,
+          "author": "dminuoso",
+          "text": "Why is it that we’re devolving to crude attempts that cryptography has long solved?\nSignal with verified numbers gives me a secure communication channel and a verified identity.\nAdd password hygiene and complexity requirements, and the whole ordeal is resistant to most attacks short of device compromise.\nIf my spouse asks me for something sensitive I will unconditionally ask her to call me over signal instead - and that is something we have explicitly agreed on.\nDon’t roll your own cryptographic schemes."
+        },
+        {
+          "id": 50688671,
+          "author": "eqvinox",
+          "text": ">\nThis is in no way a foolproof system. There are five main failure modes.\nNo, there are (at least) 6, and before anything else is:\n0. Lost availability due to someone's device getting lost/stolen/breaking/malfunctioning/…\nAnd that's correlates with the situations where you'd need this exact thing…\n…coincidentally, what's missing here are the 2FA recovery codes…"
+        },
+        {
+          "id": 50688878,
+          "author": "Wowfunhappy",
+          "text": "I was kind of hoping this would be about an analog way to use the idea of TOTP to authenticate IRL. Like, you look at the date and/or time, perform some calculation simple enough for a child to do easily in their head, and then come up with a code you can provide and/or verify. If someone overhears, no problem.\nI'm not sure an algorithm like this exists, but that was why I clicked.\nRequiring everyone to have their phones is a non-starter IMO."
+        },
+        {
+          "id": 50691941,
+          "author": "apparent",
+          "text": "Seems complicated to set up and susceptible to device loss (or claimed device loss).\nIn my family, we came up with various questions to ask each other in the case that authentication is needed. For example: which room is the radio located in? or which bathroom is furthest from the kitchen/front door/ back door?\nEven the slightest delay (or strange word choice in the answer) gives away an impersonator.\nYou can also recall a silly phrase that a kid used to say as a toddler and prompt with the first half of it. A stranger would never guess how it ends since the whole point is that it's not a standard sentence.\nMaybe when my kids are grown I'd consider using formal 2FA for financial or other purposes, but for my family with young kids (who don't have phones, and could easily lose them once they reach that point) it's not a great solution."
+        }
+      ],
+      "title_ja": "ご家族は、2段階認証コードを共有する必要があります",
+      "summary_ja": "ディスカッションの要点：これは過度に複雑に思え、携帯電話が使用できない状況（バッテリー切れ、湖に落としたなど）では解決になりません。\n共有の秘密鍵を持つ方がはるかにシンプルだと思います／これはあまり実用的ではないように思えます。\n1 / 共有のパスフレーズを設定するだけで、すべての面倒な作業を省くことができます。あるいは、自分だけが答えを知っている変わった質問を尋ねる可能性があること、または尋ねるべきであることを、相手に知らせておくこともできます。",
+      "editor_note": "「ご家族は、2段階認証コードを共有する必要があります」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 17,
+      "id": 50666051,
+      "title_en": "Marmot, an Alternative Go Compiler",
+      "url": "https://marmot.gaurav.zip/",
+      "hn_url": "https://news.ycombinator.com/item?id=50666051",
+      "score": 65,
+      "comment_count": 15,
+      "posted_at": "2026-11-27T12:18:04+00:00",
+      "comments": [
+        {
+          "id": 50677518,
+          "author": "RamblingCTO",
+          "text": "Love the idea but it looks like pure claude output. Not sure I want to trust that tbh"
+        },
+        {
+          "id": 50691934,
+          "author": "sva_",
+          "text": "For a moment I thought the produer of my rainjacket ventured into software... even the logo looks kind of similar."
+        },
+        {
+          "id": 50690906,
+          "author": "mappu",
+          "text": "How does it compare to tinygo or llgo? Both of which also use LLVM,"
+        },
+        {
+          "id": 50691118,
+          "author": "jaekwon",
+          "text": "on the opposite spectrum, gno is a go interpreter"
+        },
+        {
+          "id": 50691685,
+          "author": "YuechenLi",
+          "text": "Ok, the issue with alternative compiler isn't that individual features fail but when multiple features interact with each other in combination and fail or randomly gets really slow, and this only has fairly trivial benchmarks currently.\nThe bigger issue is that Marmot implements it's own Go runtime as well, including GC, channels, and goroutine scheduler, and you can immediately see from their own benchmark that Marmot's performance falling off a cliff whenever there is allocation pressure. And an alternative Go with a bad GC and concurrency primitive isn't really worth using since that's Go's main value proposition, no matter how fast you can vectorize the loops."
+        }
+      ],
+      "title_ja": "代替GoコンパイラMarmot",
+      "summary_ja": "ディスカッションのハイライト：アイデアは気に入っていますが、まるでClaudeの出力そのもののようです／一瞬、レインジャケットのメーカーがソフトウェア業界に参入したのかと思いました／tinygoやllgoと比較するとどうでしょうか？どちらもLLVMを使用しています。",
+      "editor_note": "「代替GoコンパイラMarmot」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 18,
+      "id": 50651729,
+      "title_en": "Study explains why radiation-triggered failures occur in electronics",
+      "url": "https://news.ncsu.edu/2026/11/why-single-event-burnout-happens/",
+      "hn_url": "https://news.ycombinator.com/item?id=50651729",
+      "score": 37,
+      "comment_count": 4,
+      "posted_at": "2026-11-26T05:14:09+00:00",
+      "comments": [
+        {
+          "id": 50689970,
+          "author": "0hijinks",
+          "text": "Title is very broad, but the failure mode here is more specifically single event burnout in high voltage ICs. Single event upsets (affecting all sorts of ICs in radiation environments) have been managed for decades with combinations of redundancy, circuit design, and process improvements."
+        },
+        {
+          "id": 50689928,
+          "author": "ranger_danger",
+          "text": "> \"Because understanding allows for the possibility of engineering materials for use in radiation-resistant devices, as well as designing more resistant devices themselves. We could not do that before[...]\"\nRad-hard devices didn't exist before now?"
+        }
+      ],
+      "title_ja": "放射線誘発性故障が電子機器で発生する理由を説明する研究",
+      "summary_ja": "議論のハイライト：タイトルは非常に広範ですが、ここでの故障モードは、より具体的には高電圧ICにおける単一事象によるバーンアウトです/ >「なぜなら、放射線耐性デバイスに使用する材料をエンジニアリングしたり、より耐性のあるデバイス自体を設計したりすることが可能になるからです。",
+      "editor_note": "「放射線誘発性故障が電子機器で発生する理由を説明する研究」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 19,
+      "id": 50685643,
+      "title_en": "FP64 Is All You Want, INT8 Is All You Need, FP4/6/8 Is All You Have",
+      "url": "https://arxiv.org/abs/2609.37693",
+      "hn_url": "https://news.ycombinator.com/item?id=50685643",
+      "score": 213,
+      "comment_count": 59,
+      "posted_at": "2026-11-29T06:58:25+00:00",
+      "comments": [
+        {
+          "id": 50687099,
+          "author": "adrian_b",
+          "text": "On modern NVIDIA GPUs, both consumer and datacenter, any software implementation of FP64 computations will be much faster than the hardware FP64, because the hardware has 1:64 FP64:FP32 throughput.\nSimple implementations of the FP64 operations with FP32 will result in a speed of up to 4 times greater than that of the hardware, for correct implementations that also implement the FP64 exponent range and the behaviors for special FP values.\nBy using the GPU \"tensor\" units, higher speedups should be achievable, like claimed in this paper.\nNonetheless, the 83x speedup from the paper is most likely bogus and not reachable in most applications. The real speedup might be 2 or 3 times less than that.\nAfter a quick skimming through the paper, I could not find any mention about how they handle exponents and floating-point exceptions.\nIf they do not implement the standard FP64 exponent range, underflows and overflows would be extremely frequent. Depending on how they handle exceptions, this would either produce incorrect results or slow down the computation dramatically."
+        },
+        {
+          "id": 50686213,
+          "author": "nukanse",
+          "text": "It should be possible to replace a small tree of neurons with a smaller set of functions that back propagate more efficiently and are cheaper to calculate meanwhile using less ram/cpu per computation. It's not probable that our first shoot in the dark with neurons got the optimal math structure.\nWhy would multiplication and addition be the only needed math, and not xor gates.\nAi should be used to find that set of functions."
+        },
+        {
+          "id": 50686698,
+          "author": "lucamark",
+          "text": "TL;DR: The problem is that modern AI GPUs  -e.g., NVIDIA's Blackwell series - are fast at low-precision math (FP4, FP6, FP8, INT8) used for AI, but terrible at high-precision math (FP64) needed for scientific computing.\nSo, they formulated a combinatorial optimization method to unify tricks that break down a single, high-precision FP64 matrix multiplication into many small, low-precision ones using modular arithmetic (the Chinese Remainder Theorem) and then reassemble the exact result.\nConclusion: 83× speedup over native FP64 on an NVIDIA B300 GPU"
+        },
+        {
+          "id": 50686526,
+          "author": "saagarjha",
+          "text": "This paper is really hard to read but it seems like they're trying to optimize for fewest GEMMs instead of normalizing for the ones that run the fastest at the precision they need? I don't really understand why you would care about having fewer GEMMs."
+        },
+        {
+          "id": 50687222,
+          "author": "MWil",
+          "text": "B300 has worse INT8 performance than my RTX Pro 6000.  CUDA 13.4 cuBLAS already has Ozaki-II at 29.9 TFLOPS benchmark (just ran it personally).  However, that is clearly not optimized.  Should be able to do twice that since INT8 GEMM benchmarking shows me 59.1 TFLOPS.\nSo would it make more sense for me to target the paper's FP4/FP6/FP8 (maybe even the NVIDIA specific implementations) or would it make more sense for me to optimize the INT8 performance?  I'm not sure the extra memory traffic wouldnt just offset non-INT8."
+        },
+        {
+          "id": 50685866,
+          "author": "moab",
+          "text": "Yikes. Is this paper supposed to be read by humans or agents?  Seems like the authors spent very little time doing any kind of readability checks. The results do look super impressive though.  can anyone more in the know on why one wants fp64 matmuls in practice?  Iiuc doing it at low bit and aggregating into bf16 was good enough eg when computing dot products even on pretty long vectors."
+        },
+        {
+          "id": 50685681,
+          "author": "larpingscholar",
+          "text": "Up to 83x speed increase for fp64 matmul on b300. Great news for all the woefully underutilized Blackwell's out there!"
+        },
+        {
+          "id": 50686314,
+          "author": "cubefox",
+          "text": "Could be a nice way to do nuclear weapons testing at home."
+        }
+      ],
+      "title_ja": "FP64は欲しいものすべて、INT8は必要なものすべて、FP4/6/8は持っているものすべて",
+      "summary_ja": "ディスカッションのハイライト：最新のNVIDIA GPUでは、コンシューマー向けとデータセンター向けの両方で、FP64計算のソフトウェア実装は、ハードウェアFP64よりもはるかに高速です。なぜなら、ハードウェアは1:64 FP64だからです。/ニューロンの小さなツリーを、より効率的にバックプロパゲーションを行い、計算コストが安く、かつより少ないRAMを使用する、より小さな関数セットに置き換えることが可能であるはずです。/ TL;DR：問題は、最新のAI GPU（たとえば、NVIDIAのBl）が、",
+      "editor_note": "「FP64は欲しいものすべて、INT8は必要なものすべて、FP4/6/8は持っているものすべて」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 20,
+      "id": 50689469,
+      "title_en": "Salesforce: Turning a Freescale Dev Board into a Macintosh",
+      "url": "https://bbenchoff.com/pages/Salesforce.html",
+      "hn_url": "https://news.ycombinator.com/item?id=50689469",
+      "score": 57,
+      "comment_count": 22,
+      "posted_at": "2026-11-29T16:32:52+00:00",
+      "comments": [
+        {
+          "id": 50689577,
+          "author": "buildbot",
+          "text": "This is neat but probably an extremely bad idea to use Saleforce’s name and _exact logo_?"
+        },
+        {
+          "id": 50691203,
+          "author": "codeulike",
+          "text": "I’m calling it Salesforce. Apple named its I/O chips after transit centers, and Salesforce is technically a transit center, so the joke works.\nI don't understand this at all. How is Salesforce a transit center? (Also what is a transit center?)"
+        },
+        {
+          "id": 50690813,
+          "author": "anurodhp",
+          "text": "The Salesforce thing confused me. The whole time I thought bbenchoff might be marcs secret domain."
+        },
+        {
+          "id": 50690623,
+          "author": "wolfi1",
+          "text": "I might be wrong here, but wasn't the PowerPC by IBM, originally?"
+        },
+        {
+          "id": 50691791,
+          "author": "Neywiny",
+          "text": "Very curious on the OHCI control. I've only seen some custom controlled IP cores or licensed ones. I guess I'll have to wait for the open source.\nAlso jumping on the salesforce is a bad name."
+        },
+        {
+          "id": 50690095,
+          "author": "xnx",
+          "text": "\"Macboard\" might be a safer name than \"Salesforce\"."
+        }
+      ],
+      "title_ja": "Salesforce：Freescale開発ボードをMacintoshに変える",
+      "summary_ja": "ディスカッションのハイライト：これは素晴らしいですが、Salesforceの名前と_正確なロゴ_を使用するのはおそらく非常に悪いアイデアでしょうか？/ 私はこれをSalesforceと呼んでいます / Salesforceというところが混乱しました",
+      "editor_note": "「Salesforce：Freescale開発ボードをMacintoshに変える」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 21,
+      "id": 50684400,
+      "title_en": "Attention Kmart shoppers – music played over the store PA",
+      "url": "https://www.attentionshoppers.net/",
+      "hn_url": "https://news.ycombinator.com/item?id=50684400",
+      "score": 478,
+      "comment_count": 144,
+      "posted_at": "2026-11-29T02:24:23+00:00",
+      "comments": [
+        {
+          "id": 50685483,
+          "author": "allenu",
+          "text": "What I like about these is that yes it's easy-listening kind of stuff, but the in-store ads are very calm and relaxing compared with modern-day radio ads, so you can just have this on in the background while you work.\nThis also gave me an interesting idea: have a music stream like this, but instead of having the ads, have your own personal messages and notifications (local weather report, maybe a quick status of an email that arrived recently, etc). I generally don't have notifications turned on and prefer to check email and text messages every once in a while, but having them queued up and played every few songs might be interesting."
+        },
+        {
+          "id": 50685077,
+          "author": "danielwmayer",
+          "text": "One of the things I find most refreshing about these as a 30 year old is that I've always lived in the age of data science. I am sure that most in-store soundtracks now are backed by studies showing what chime before a commercial gets the most attention (along with the volume and tone of the voice), what bpm and genre of song causes people to be upsold more by deals, etc.\nIn lieu of those data points in the 80s and 90s, these tapes seem to be governed by taste and empathy for what would be a pleasing shopping experience. It is clear to me that an A-B tested world does not make for an optimally pleasing consumer experience, and in fact in many ways to actively works towards maximizing my cognitive load.\nIt makes me nostalgic for a time and attitude towards the consumer that I never got to experience.\nFavorite track so far: The opening of July 1990"
+        },
+        {
+          "id": 50684907,
+          "author": "pvab3",
+          "text": "As a Gen Zer, I love Muzak and 70s slop music like this. I think people objected to it because it was overplayed, but the arrangements and musicianship are really fantastic. It's technically very well-constructed and well arranged music, but without knowing who the arranger, musicians, and conductor is. I think that's the part that people find most unappealing, not being able to put a face or a name to the music. Sure, the arrangements aren't terribly adventurous and the melodies chosen are sometimes cheesy, but I like it."
+        },
+        {
+          "id": 50685124,
+          "author": "mincer_ray",
+          "text": "always happy to see this, these tapes have been around since about 2016 and there is a microscene of music that samples them.\ni made a album with some of it back when they first got released:\nhttps://curatorbeats.bandcamp.com/album/k-m-r-t\ncheck out this tag on bandcamp to do a deep dive:\nhttps://bandcamp.com/discover/kmart\nfun fact: boards of canada sampled some of these for their societas x tape release in 2019:\nhttps://bocpages.org/wiki/Societas_x_Tape"
+        },
+        {
+          "id": 50691574,
+          "author": "computerdork",
+          "text": "The first one I tried as February 1990. Wow, that first song was surprising! It's this slow, smoky latin-song and with a current of longing to it. Was very impressed! Thought they all would be like that, but most of other songs I heard were the standard light, frothy sound of in-store music.\nReally neat they would throw this into the mix."
+        },
+        {
+          "id": 50685118,
+          "author": "andrejk",
+          "text": "I love this. Except -- is it driving anyone else crazy that the wheels on the cassette turn the wrong way for how the tape window shows the progress?"
+        },
+        {
+          "id": 50685552,
+          "author": "Retr0id",
+          "text": "Normally I have a visceral revulsion to ads, but hearing the in-stream ads is almost pleasant. Given kmart doesn't operate in my country, and any discount offers are long gone, I suppose it neutralizes the \"we are trying to influence your behaviour\" aspect. It's a bit like listening to the radio in a video game."
+        },
+        {
+          "id": 50684801,
+          "author": "verelo",
+          "text": "Ugh i love this, and when i said that my wife's response was \"Why do you think it’s cool?\"\nWell...\nIt’s what people were listening to at a specific point in time, also the idea of a store curating their own music like this just isn't how it seems to be done anymore. I bet most stores are just a Spotify playlist.\nWhatever the case, feels cool, and that's about as much as I need to justify it to myself."
+        }
+      ],
+      "title_ja": "Kmartでお買い物の皆さまへ – 店内のPAから音楽が流れます",
+      "summary_ja": "ディスカッションのハイライト：これらの広告が良いと思うのは、確かに聴きやすいものであるものの、店内広告は現代のラジオ広告と比較して非常に落ち着いていてリラックスできることです。だから、これを聞くだけでいいのです/ 30歳として、これらの広告について最も爽快だと思うことの1つは、私は常にデータサイエンスの時代に生きてきたということです/ Z世代として、私はMuzakやこのような70年代のスロップミュージックが好きです",
+      "editor_note": "「Kmartでお買い物の皆さまへ – 店内のPAから音楽が流れます」について、開発者コミュニティで注目が集まっています。",
+      "category": "Culture"
+    },
+    {
+      "rank": 22,
+      "id": 50688360,
+      "title_en": "I Like Working on Hard Problems",
+      "url": "https://riccardobusetti.me/posts/why-i-like-working-on-hard-problems",
+      "hn_url": "https://news.ycombinator.com/item?id=50688360",
+      "score": 61,
+      "comment_count": 37,
+      "posted_at": "2026-11-29T14:43:03+00:00",
+      "comments": [
+        {
+          "id": 50690515,
+          "author": "schneems",
+          "text": "I agree with most of the points on the post.\nOne thing I lament is the death of the sense of community accomplishment (due to LLMs). There was a post about someone who made a drone with only one motor. Someone commented “I could never do that” and someone else responded “Just use AI.” It seems like that’s the new ethos and assumption: that there’s an AI button and if you just keep pressing it you get the outcome you want. Which is very disenfranchising to the creator.\nNow, I don’t think people should be overly motivated by extrinsic rewards. But still. It just sucks to say \"I made this\" (or a variation) and have the default assumption be \"well I COULD have done it with AI but chose not to.\""
+        },
+        {
+          "id": 50692331,
+          "author": "markus_zhang",
+          "text": "I think most engineers, if they have a true heart of an engineer, would love to work on hard problems. But most of the time we have to deal with hard problems not suited for engineers but more suited for other teams -- but since it is so messy they throw them to us.\nThings come into mind: finance reconciliation, dashboards not matching each other, etc. These problems are hard because the users are far away from the engineers and it is very difficult to reconcile the mind -- instead a middle-man team should handle this, or the manager.\nI believe few of us are willing to work on these problems. If you are aspiring to climb the greasy pole to have more \"impact\" and \"Staff\" before your title, these are the things you have to do, but I fail to understand why you would LOVE to work on them all the time. \"I love to help others\" sounds like a poor explanation."
+        },
+        {
+          "id": 50691845,
+          "author": "keybored",
+          "text": "Edit: I failed to paste in the two first paragraphs from my draft done in Microsoft Word. (end of Edit)\n2022 HN: I am fairly unique in that I like working on hard problems.\n(chant)\nLook how multi-faceted this post is. How many details there are. How many opportunities working on hard problems open up for you. What intuition it builds. To those not in the know, they would say that AI would make them less competent and independent. A completely flat description. Only someone who has done the work can write like this.\nI happen to know a lot about being a narrow individual. I knew how to go to school and have fun in my free time. Then I knew how to go to work and, I guess, have fun or something in my free time. I was once taken by the idea that I shouldn’t speak up about something unless I know something about it. There is too much noise in the world. My voice would just be more noise. Leave it to those who know their stuff. Leave it to the professionals. That turned out to be a nice rationalization of stripping my life experience, my expression, and my persona beyond my immediate spheres of friends (I guess) and family.\nThere is definitely a chance of inconveniencing my environment by"
+        },
+        {
+          "id": 50690864,
+          "author": "throe830309003",
+          "text": "> You get used to being stuck\n> The more often you get stuck, the better you become at getting unstuck\nWhat \"unstuck\" really means? Perhaps you just learn to implement half arsed solution, that passes bare minimum, so you can finally move on! You spend several weeks on that solution, so it must be good, right?!\nSolving hard problem correctly is very hard, often it is out of grasp of single person. Correct fix with tests may take YEARS of work! In IT we got used to improvisation and hoping it will not crash. Nobody bothers with proper testing and verification!\nWith LLM i can finally FIX the problems, and make sure they are GONE! I do not have to pretend,  I like endless grind and \"learning\" the same experience again and again for 10000x times!"
+        }
+      ],
+      "title_ja": "私は難しい問題に取り組むのが好きです",
+      "summary_ja": "ディスカッションのハイライト：投稿のほとんどのポイントに同意します。\n私が残念に思うことの1つは、コミュニティの達成感の喪失（LLMによるもの）です。真のエンジニアの心を持つエンジニアの多くは、難しい問題に取り組むことを好むと思います。編集：Microsoft Wordで作成した下書きの最初の2段落を貼り付けるのを忘れていました。",
+      "editor_note": "「私は難しい問題に取り組むのが好きです」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 23,
+      "id": 50687017,
+      "title_en": "So you want to build a mainstream formally verifiable language",
+      "url": "https://danilafe.com/blog/verifiable_language/",
+      "hn_url": "https://news.ycombinator.com/item?id=50687017",
+      "score": 76,
+      "comment_count": 55,
+      "posted_at": "2026-11-29T11:37:24+00:00",
+      "comments": [
+        {
+          "id": 50692241,
+          "author": "bbminner",
+          "text": "Here's what I've been thinking about lately. Many problems in constrained optimization can be solved much more easily if you know  *which* constraints to the solution are actually important and how their relative importance looks like (dual variables). A similar effect can be found in learning - it could be framed as identifying relative importance of training examples. Both of these approaches are \"soft\" in that they allow exploration steps to venture into technically invalid states to \"get a feel for where the problem gives and where it does not\", and arrive to the final conclusion by summarizing this knowledge.\nIt appears that proper summarization of how much soft constraints push against invalid but promising attempts works better than hard constraining the search to the valid solution space.\nDespite how promising it sounds, if one were to design a language that does not allow you to express certain types of harmful patterns or code that disagrees with coders intent, it might constraint one to a search space so narrow that searching it would become too hard.\nIt feels like TLA+ and rust borrow checker are more of a hard constraint. I am not sure what would count as soft constrai"
+        },
+        {
+          "id": 50689051,
+          "author": "smj-edison",
+          "text": "I think there's a pretty big conceptual difference between programming and math, which is that in programming we think about building up something over time by applying successive steps. In math though we have to think about the whole thing simultaneously, forwards and backwards. So when we prove a program, we're actually proving it forwards and backwards, with all possible inputs and outputs, at the same time. And either it's all true, or it blows up in your face.\nAnother difficulty is with programming, we succeed by making abstractions that don't leak, where with math we're constantly opening up mathematical objects and messing around with their internals, chaining together the internals with theorems to get to our desired outcome.\nSince we so often need access to the guts of the objects we're working with to prove facts, it makes it really hard to interoperate with other systems, because either we have to make assumptions about those systems which can compromise correctness or we have to be able to plug in all the way.\nSigned, an undergrad in math with decent coding experience."
+        },
+        {
+          "id": 50690128,
+          "author": "nylonstrung",
+          "text": "We don't need a new verifiable language, everyone trying to build new ones is suffering from NIH in my opinion.\nLean is already an extremely powerful and performant FP whose capability is essentially a superset of all other FPs and which has the most powerful metaprogramming and DSL building features outside of Racket\nIt has massive, likely insurmountable network effects in terms of the lemmas already written for it which can be reused in general purpose contexts\nWhat we need is more libraries, frameworks, contributions to Core and Batteries which make it more useful outside of the domain of pure proofs and mathematics which has obviously been the focus so far."
+        },
+        {
+          "id": 50692368,
+          "author": "stschaef",
+          "text": "I think the only scalable approach will be in intrinsic verification\nIf we put in the effort to design the right libraries/DSLs for correct-by-construction development, we do not need to trust the program writer. So a slop-machine can write whatever, and we can use typechecking to statically guarantee correctness. This is more robust to refactors and does not require a human or agent to do manual proof repair. Moreover, we pay much of the verification cost up front and then don’t need to do ad hoc work upon every instantiation of the framework\nI expect that if we as a community invest in the right abstractions now, we will see a flourishing of verified software"
+        },
+        {
+          "id": 50687827,
+          "author": "tiffanyh",
+          "text": "I’m surprised SPARK programing language was never mentioned.\nhttps://en.wikipedia.org/wiki/SPARK_(programming_language)\nhttps://www.adacore.com/languages/spark"
+        },
+        {
+          "id": 50691358,
+          "author": "budro",
+          "text": "I've always been dissatisfied with formal verification, mostly because I never know what I'm building until I have it in front of me. I really appreciate how the non-formal methods allow for that. They also inherently check the artifact instead of the specification, meaning you don't necessarily need to formally verify your compiler or OS, simply running the program enough will give you a lot of confidence that it works as expected. Integration testing and fuzz testing (and in the limit, something like Antithesis [1]) is vital for actually achieving that though, along with consistent use of assertions.\nAlthough that all being said, I think you could do verification in addition to everything I mentioned before if that \"gradually verified language\" open question in the blog post was satisfactorily answered. SPARK and Verus seem popular so I'll definitely have to look into them.\n[1]\nhttps://antithesis.com/"
+        },
+        {
+          "id": 50688226,
+          "author": "kccqzy",
+          "text": "> I believe that one crucial distinction is preventing the meteoric ascent of AI in software of the formally verified kind: the everpresence of change.\nThis is actually also what I realized after a year or so in industry. (I was quite enamored of formal verification in college.)"
+        },
+        {
+          "id": 50688253,
+          "author": "rrook",
+          "text": "I'd boil away all of the article's thoughts on \"object\" vs \"meta\" languages, and instead point out that all languages are expression of graphs. Once the language is built from this perspective, object language and meta language (using the articles terms) can exist happily together. This is actually the core thesis of my language project; all computation is situated in a global hypergraph."
+        }
+      ],
+      "title_ja": "つまり、形式検証可能な主流言語を構築したいということですね。",
+      "summary_ja": "ディスカッションのハイライト：最近考えているのは次のことです / プログラミングと数学にはかなり大きな概念的な違いがあると思います。それは、プログラミングでは、連続的に適用することで徐々に何かを構築することを考えることです / 新しい検証可能な言語は必要ありません。新しい言語を作ろうとしている人は皆、私の意見ではNIH（Not Invented Here）症候群に陥っています。\nLeanはすでに非常に強力で高性能なFPであり、その能力は…",
+      "editor_note": "「つまり、形式検証可能な主流言語を構築したいということですね。」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 24,
+      "id": 50686078,
+      "title_en": "Get a Cable Modem Go to Jail (1999)",
+      "url": "http://telecom.csail.mit.edu/judy-sammel.html",
+      "hn_url": "https://news.ycombinator.com/item?id=50686078",
+      "score": 176,
+      "comment_count": 80,
+      "posted_at": "2026-11-29T08:37:49+00:00",
+      "comments": [
+        {
+          "id": 50688261,
+          "author": "Taniwha",
+          "text": "(I used to do the protocol engineering in cable boxes back around that same time)\nSome of you might remember (again about the same time) we used to get an enormous amount of spam offering us \"free PPV\" if only you buy this little widget and install it between your cable box and the street.\nIt was a cheap high pass filter that blocked the return signal from your cable box and the cable head end (to Motorola head ends that signal runs below any of the TV channels) - it did indeed stop the cable box from reporting purchased PPVs, and you could watch some movies and they wouldn't show up on your monthly bill .... but the cable people weren't stupid the purchased data stays in the sealed crypto unit and if there's too much data waiting to be sent (boxes are periodically polled) PPV purchases start to fail.\nWhat happens then? you can't buy PPV, either you pull the filter (because PPV is now broken) and ALL the data eventually stream up to the head end and you get a big bill. Or eventually you cancel your cable and return the box (or exchange it for a better one), the first thing they do then is plug the box in, poll it .... and you get that big bill.\nNow some people's home cable systems "
+        },
+        {
+          "id": 50687629,
+          "author": "cowlevel",
+          "text": "Good call to not ignore the prosecution when they tell you you don't have to show up in court, because in some cases,\nthat would make them win by default\n, and in the other cases, it gives you an arrest warrant so they can get you to court, plus an additional criminal charge."
+        },
+        {
+          "id": 50687547,
+          "author": "II2II",
+          "text": "I don't know what cable companies are like these days since I haven't had to deal with them in my adult life, but it was nuts back then and that sort of thing could have happened to almost anyone.\nOne business tactic I recall involved the cable company going around to change the filters of existing customers to give them a free month of additional tiers. They didn't ask people if they wanted it. They just did it. Many people didn't realize that they would continue to receive the additional tiers, and be billed for it, unless they called to cancel those tiers. Of course, the filters having to be swapped by technicians on site meant that it would never be done in a timely manner. Which left many people feeling paranoid about being charged.\nAnd that's before considering technicians not doing their job, as in this case."
+        },
+        {
+          "id": 50687591,
+          "author": "tclancy",
+          "text": "I have fond memories of the early cable modem days. We were customers of Metrocast (maybe) for about fifteen minutes before Comcast bought them. Having all that bandwidth resulted in buying new hardware. Like a cd burner, but also a router. I learned to call for router support on Saturdays exclusively and then to simply say, “Please connect me to support in Canada” which were the only people trained on the concept of networking equipment."
+        },
+        {
+          "id": 50688105,
+          "author": "donatj",
+          "text": "Oh weird. I remember reading this post contemporaneously! Not a lot of posts left this old I can say that about. I remember thinking at the time \"who on earth would actually call to report a missing video trap?\" as he claims to have done\nbefore\nall this happened. It smelled genuinely odd to me then and now as well.\nUpdate, I found the original Slashdot thread where I saw it!\nhttps://yro.slashdot.org/story/99/04/26/1229227/get-a-cable-...\nFunnily enough, at the time we had\njust\ncable internet as well, and would occasionally get free TV, so it had me just a little afraid. Nothing ever came of it.\nWe used the cable TV coax for the free broadcast stations RoadRunner offered, which was nice and way better than rabbit ears. By no action of ours, we would sometimes randomly have free CableTV for a couple months at a time, and then sometimes it would go out for months. I assume the box on the pole was being fiddled with by maintenance people, and half the time they'd wrongly assume because we had internet we were supposed to have TV?\nIt was back and forth like this for the better part of a decade! This started in 2000 but my family moved out in 2004. I ended up renting the place with a fri"
+        },
+        {
+          "id": 50687684,
+          "author": "mzajc",
+          "text": "Reminds me of\nComputers Don't Argue\n:\nhttps://archive.org/details/bestofcreativeco00ahld/page/132/..."
+        },
+        {
+          "id": 50686557,
+          "author": "rationalist",
+          "text": "Daily reminder: you do not have to answer the police knocking on your door unless they have a warrant\nto enter your home\n(in the U.S., but alas I Am Not A Lawyer).\n> the Comcast  attorney … tells me that I should have \"avoided being served\""
+        },
+        {
+          "id": 50691869,
+          "author": "Projectiboga",
+          "text": "Should have written the two CEOs at the start. And I feel this should have been a class action lawsuit as they stole internet access and worse defamed them. Being negligent is criminal when baseless charges are filed like this. But print letters to top leadership cut through this stuff faster than all those hours of calling. Yes a year of free service is cool but that really doesn't cost them anything."
+        }
+      ],
+      "title_ja": "ケーブルモデムを買って刑務所行き（1999年）",
+      "summary_ja": "ディスカッションのハイライト：（私は当時、ケーブルボックスのプロトコルエンジニアリングを担当していました）\n（やはり同じ頃のことですが）皆さんのうち、私たちが膨大な量のスパムメールを受け取っていたことを覚えている方もいるかもしれません。/ 裁判所に姿を見せる必要はないと言われても、検察側を無視しないのは賢明なことです。なぜなら、場合によっては、\nそれが彼らの不戦勝につながるからです。\nそして他のケースでは、/ もうケーブル会社がどのようなものか知りません。なぜなら、私は",
+      "editor_note": "「ケーブルモデムを買って刑務所行き（1999年）」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 25,
+      "id": 50689083,
+      "title_en": "A portable SCTP userland stack",
+      "url": "https://github.com/sctplab/usrsctp",
+      "hn_url": "https://news.ycombinator.com/item?id=50689083",
+      "score": 30,
+      "comment_count": 21,
+      "posted_at": "2026-11-29T15:51:41+00:00",
+      "comments": [
+        {
+          "id": 50690094,
+          "author": "Sean-Der",
+          "text": "I have a huge soft spot for SCTP, I think it's a wonderful protocol.\nIt's such a fun/clever hack that you can run it over UDP as well. It felt the best case for both worlds.\nI wrote a little bit about it here[0] I am still hoping to interview one of the protocol authors. It would be cool to hear the motivations, hopes and compromises it took to make it happen.\n[0]\nhttps://webrtcforthecurious.com/docs/07-data-communication"
+        },
+        {
+          "id": 50689757,
+          "author": "valorzard",
+          "text": "This library is a bit outdated when it comes to keeping up with the newer specs.\nI’d recommend Pion’s SCTP library instead if you okay with Go, since they try to incorporate the latest research as best they can:\nhttps://github.com/pion/sctp\nIf rust is more your speed, there is also SCTP-proto that’s used by a couple of other WebRTC implementations , but that lacks some of more recent RFCs for SCTP:\nhttps://github.com/webrtc/dcsctp\nThere is also an official Google rewrite in rust for their SCTP library that will eventually be included in libwebrtc (though I don’t think anyone actually uses it yet):\nhttps://github.com/webrtc/dcsctp"
+        },
+        {
+          "id": 50689835,
+          "author": "joshuanapoli",
+          "text": "I was wondering what SCTP is for:\n> SCTP was originally designed to transport Public Switched Telephone Network (PSTN) signaling messages over IP networks. It is also suited to be used for other applications, for example, WebRTC.\nhttps://www.rfc-editor.org/info/rfc9260/\nIt looks meant for applications that don’t need TCP’s strict in-order delivery and want to avoid its head-of-line blocking."
+        },
+        {
+          "id": 50689726,
+          "author": "throw0101d",
+          "text": "Sadly middlebox ossification (FW, NAT, LB, DPI) has generally set it with the Internet.\n*\nhttps://en.wikipedia.org/wiki/Protocol_ossification"
+        },
+        {
+          "id": 50689821,
+          "author": "happyPersonR",
+          "text": "Over ipv6 with some tweaks Sctp has a chance … sadly most of the use cases for SCTP and the people that have them have this bizarre definition of “dual-stack” that I’ve never actually seen work on anything other than a router.\nmaybe we’ve rolled out enough ipv6 to make this work?\nThis is particularly a challenge in public cloud hosted Kubernetes environments, CNI's with ipv4 just arent SCTP friendly.\nInterestingly though ... there may be some applicability for it as a part of LLM."
+        }
+      ],
+      "title_ja": "ポータブルSCTPユーザーランドスタック",
+      "summary_ja": "ディスカッションのハイライト：私はSCTPが大好きで、素晴らしいプロトコルだと思います。\nUDP上でも実行できるという、とても楽しくて巧妙なハックです/このライブラリは、新しい仕様に対応するとなると、少し古くなっています。\nGoの使用に問題がなければ、代わりにPionのSCTPライブラリを推奨します。Pionは最新の仕様を取り入れようとしているからです/SCTPの用途について疑問に思っていました。\n> SCTPは元々、公衆交換電話網を伝送するために設計されました。",
+      "editor_note": "「ポータブルSCTPユーザーランドスタック」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 26,
+      "id": 50689523,
+      "title_en": "Spectral imaging through time – Elad Orbach",
+      "url": "https://eladorbach.com/writing/rolling-shutter-multispectral/",
+      "hn_url": "https://news.ycombinator.com/item?id=50689523",
+      "score": 20,
+      "comment_count": 3,
+      "posted_at": "2026-11-29T16:37:15+00:00",
+      "comments": [
+        {
+          "id": 50691539,
+          "author": "jason_s",
+          "text": "Presumably the point source nature of the LEDs, and differences in position, cause some of the spatial variation of image transfer function with wavelength. I wonder how this could be improved through some kind of optical combiner/diffuser that emits light with the same geometric characteristics?"
+        },
+        {
+          "id": 50691439,
+          "author": "CamperBob2",
+          "text": "Sounds interesting but complicated.  What are the advantages of this approach, compared to traditional RGB CMOS sensors in the camera?"
+        }
+      ],
+      "title_ja": "時間経過によるスペクトルイメージング – エラッド・オルバック",
+      "summary_ja": "議論のハイライト：おそらく、LEDが点光源であること、および位置の違いが、波長による画像伝達関数の空間的変動の一部を引き起こしている。/興味深いものの、複雑である。",
+      "editor_note": "「時間経過によるスペクトルイメージング – エラッド・オルバック」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 27,
+      "id": 50652028,
+      "title_en": "Vernor Vinge: The curse of the mummy's tomb (1992)",
+      "url": "https://akkartik.name/post/straumli",
+      "hn_url": "https://news.ycombinator.com/item?id=50652028",
+      "score": 121,
+      "comment_count": 80,
+      "posted_at": "2026-11-26T06:08:18+00:00",
+      "comments": [
+        {
+          "id": 50687649,
+          "author": "davexunit",
+          "text": "I recently read both A Fire Upon the Deep and A Deepness in the Sky and I couldn't recommend them more highly. Reading this prologue for the first time in 2026 was quite the experience... Over-confident humans failing to contain an artificial intelligence, the Blight. Feels much more relevant now than in the 90s. Really amazing world building in these books. I'm still in awe of the scale of the stories and how they are but a glimpse at a vast galaxy of such stories."
+        },
+        {
+          "id": 50690670,
+          "author": "dekhn",
+          "text": "I think there are three books/writings by Vinge any person working in AI should read:\nA Fire Upon the Deep.\nMarooned in Real time.\nThe Coming Technological Singularity.\nRead the first one as a cautionary tale about superintelligence.  It's also fun for folks who used Usenet in the mid-to-late 1980s (see also: the ship conversations in Excession).\nRead the second to appreciate the idea that a foom! scenario means very short time periods can mean massive advantages in technology that can be leveraged for power.\nRead the third and realize that Vernor made an exceptionally astute collection of observations and predictions that has acted as a manual for those of us who have worked towards this future.  While his predictions (and advice) may not be perfect, it has acted as an inspiration and a manual for how to attempt to bring about superintelligence and wrestle with the deep philosophical, political, economic, and military implications such a creation would bring.   Many people (myself included) read this when it was published, long before anybody really believed machine learning was going to become AI, and have been mostly waiting for the computing hardware, algorithms, data sources, "
+        },
+        {
+          "id": 50687030,
+          "author": "zem",
+          "text": "I'm really sad that we will never get to see more books set in this universe. every time I reread the series I wonder anew at how he managed to tell such wonderfully character-driven stories without ever losing the sense of a vast and unknowable galactic setting that we only ever saw glimpses of."
+        },
+        {
+          "id": 50687919,
+          "author": "mojosam",
+          "text": "I read A Fire Upon The Deep again about ever five years; it’s awesome. The other Vinge book with great relevance today is Rainbows End. Set about now, much of the story focuses on how new tech — ubiquitous augmented reality, self- driving vehicles, AI, targeted medical therapies — will shape society, and likewise how society will shape tech. What’s interesting is that that world is more technologically advanced than ours in most respects, with AI being the notable exception."
+        },
+        {
+          "id": 50688260,
+          "author": "dachris",
+          "text": "To all the casual HN readers skimming this - this is the opening chapter to one of the best sci-fi books ever. Spend the ~10 minutes it takes to read it.\nYou'll be hooked for a very good book."
+        },
+        {
+          "id": 50688730,
+          "author": "mattchew",
+          "text": "Vernor Vinge is my favorite SF author.\nOne idea he explores in his books is that with a smart programming platform, being a good software developer is no longer about understanding and assembling low level logic, but about the high level vision and something more like persuasion (salesmanship? eloquence?).\nWhen I first read this it was an interesting idea. At least plausible. Some very distant day, maybe. Had no notion I'd see it happen in my lifetime."
+        },
+        {
+          "id": 50689524,
+          "author": "vessenes",
+          "text": "All of Vinge is worth reading. I wish he'd been more prolific. Rainbows End stands out as pre-singularity prediction par-excellence. I'm going to go read Vinge again this weekend now. Thank you!"
+        },
+        {
+          "id": 50688983,
+          "author": "akiya",
+          "text": "Vinge was amazing. So much so that I held both hope and fear that there were enough partially completed plots that his estate might hire a ghost writer to complete the Zones of Though series. Hope, because I am desperate to know what becomes of Ravna and the spiders. And Rabbit. Fear, because I know that no other writer could come close to his genius."
+        }
+      ],
+      "title_ja": "バーナー・ヴィンジ：『ミイラの墓の呪い』（1992年）",
+      "summary_ja": "ディスカッションのハイライト：私は最近、『A Fire Upon the Deep』と『A Deepness in the Sky』の両方を読みましたが、これ以上ないほど強くおすすめします。AIに携わる人なら誰でも読むべきVingeの書籍／著作が3冊あると思います。\n「深淵への炎」\n『リアルタイムに置き去られて』\n「テクノロジー・シンギュラリティの到来」\nfiを読んでください / この世界を舞台にした本をこれ以上読めなくなるのが本当に残念です。",
+      "editor_note": "「バーナー・ヴィンジ：『ミイラの墓の呪い』（1992年）」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 28,
+      "id": 50690694,
+      "title_en": "A curated selection of Arc-inspired browsers",
+      "url": "https://arclikes.com",
+      "hn_url": "https://news.ycombinator.com/item?id=50690694",
+      "score": 30,
+      "comment_count": 19,
+      "posted_at": "2026-11-29T18:35:45+00:00",
+      "comments": [
+        {
+          "id": 50692373,
+          "author": "enbugger",
+          "text": ">Arc was a browser by The Browser Company that rethought how tabs work: a sidebar instead of a tab bar, Spaces to keep work and life apart, a command bar for everything, plus Peek and Split View\nMaybe I'm missing something but all those features (except the sidebar which is now almost everywhere but Chrome) are solving the window organization problem. So in a scrolling/tiling window manager you can achieve the same out of the box. Spaces are just browser windows in different WM workspaces, split view is trivial, peek is basically Shift+LMB click - same effect. And the command pallete is a simple extension\nSo if you use Hyprland, Niri or PaperWM, you basically already have those features for any app and it makes little sense to switch to any arclike."
+        },
+        {
+          "id": 50691374,
+          "author": "elashri",
+          "text": "There is also byarc [1] which is more extensive and include much more projects with good feature list and filters to pick the alternatives.\n[1]\nhttps://byearc.com/"
+        },
+        {
+          "id": 50691303,
+          "author": "ttamslam",
+          "text": "I've been a loyal Arc user since July 2022. I'm extremely sad to see what happened with it, but hope the team at least got paid well in the acquisition.\nI tried Dia when they first released it and hated it, but I've given it another shot in the last week now that Arc has shut down, and have to say it's quite good.\nIt carries over and extends everything I liked about Arc, without shoving the AI stuff down my throat like it felt like the first version did. I hope the team working on it continues to get the time and resources they need and it's not another quick sunset."
+        },
+        {
+          "id": 50692183,
+          "author": "drewbeck",
+          "text": "I can’t recall another time that a company launched something that garnered this much appreciation and affection and then just … dropped it. There’s at least 80 projects now that aim to reproduce what Arc did. Losing that kind of fandom feels like a once-in-a-generation failure.\nI guess it happens with games and TV shows sometimes. Can anyone think of another precedent in tech?"
+        },
+        {
+          "id": 50691532,
+          "author": "GSSmarin",
+          "text": "Thanks for this. I still use Arc to this day and can't force myself to stop using it. The UI is so much better than any alternative."
+        },
+        {
+          "id": 50691709,
+          "author": "yonatan8070",
+          "text": "As someone who doesn't own a Mac and never used Arc, what do people like about it so much?"
+        },
+        {
+          "id": 50691593,
+          "author": "bracketfocus",
+          "text": "I really liked the idea of Arc (the vertical tabs and the command prompt) but I try to stay away from Chromium based browsers.\nSo I use Firefox with sidebery (extension for vertical/sidebar tabs). Firefox’s native vertical tabs are significantly worse.\nStill waiting on a good extension that has a command prompt."
+        },
+        {
+          "id": 50691635,
+          "author": "PUSH_AX",
+          "text": "So upset they turned arc into abandonware. It really got a lot of stuff right, well as much as you can in chromium."
+        }
+      ],
+      "title_ja": "Arcにインスパイアされたブラウザの厳選セレクション",
+      "summary_ja": "ディスカッションのハイライト： >Arcは、The Browser Companyが開発したブラウザで、タブの仕組みを再考したものでした。タブバーの代わりにサイドバー、仕事とプライベートを分けるためのスペース、あらゆる操作に対応するコマンドバー、さらにPeek機能などがあります。/ また、byarc [1]もあり、こちらはより充実しており、優れた機能リストと代替案を選ぶためのフィルターを備えた、さらに多くのプロジェクトが含まれています。\n[1]\nhttps://byearc.com/ / 私は2022年7月からArcを愛用しています。",
+      "editor_note": "「Arcにインスパイアされたブラウザの厳選セレクション」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 29,
+      "id": 50683972,
+      "title_en": "Elephant in the Server Room: >50% of WordPress Sites Run PHP That's EOL by Jan",
+      "url": "https://adamgreenough.net/blog/wordpress-php-versions/",
+      "hn_url": "https://news.ycombinator.com/item?id=50683972",
+      "score": 250,
+      "comment_count": 114,
+      "posted_at": "2026-11-29T01:14:32+00:00",
+      "comments": [
+        {
+          "id": 50686577,
+          "author": "jeroenhd",
+          "text": "The real elephant in the room is that hosting platforms and normal server operating systems support and maintain versions of PHP for years after the PHP project stops doing so.\nIt doesn't really matter what the PHP project does or doesn't support. RHEL/Ubuntu will get you updates for five to ten years even if PHP drops support after a week, as can the repositories that are derived from them.\nIf you're running PHP 7.4 on Rocky 8.4, you have nothing to worry about for a couple years, despite what alarmist blogs may be shouting.\nPHP's fast pace is good for the language, which has improved immensely over the years, but that doesn't reflect what PHP users have ever been running. For the exact same reason, KDE/Gnome users running this year's or even last year's version are only a small segment of the total user base, despite there not even being any notable LTS support."
+        },
+        {
+          "id": 50685829,
+          "author": "chantepierre",
+          "text": "What WordPress has sold for years, that a website totally does not need someone remotely technical, was just a lie and is starting to really crumble down.\nTwo Wordpress websites I built for neighbors in 2014 have always self-updated to the last version and nothing ever broke. I just bump the PHP version on their shared hosting panel. Of course strictly no third-party plugins nor themes, only slim themes I wrote at the time. The one thing Wordpress has for it is backwards compatibility, but it’s also what is slowly killing it.\nRecently I also helped a few small nonprofits I know IRL to either migrate their WP site to a statically generated site, pointing an agent at it created a perfect replica in about an hour, or just migrate everything to the last version to be able to upgrade their old PHP. Again, pointing Claude at it with a general « setup a mirror on PHP 8.5, report any breakage, upgrade anything needed and work through scripts to avoid needing excess reads » upgraded and fixed their spaghetti and tower of plugins in about 2 hours. Not going into too much technical details since everyone here knows what needs to be done but of course I made it setup a dev environment (that no"
+        },
+        {
+          "id": 50685327,
+          "author": "dofm",
+          "text": "A lot of people on old servers with old PHP are only ever going to risk the smallest upgrade they can, to avoid deprecation issues.\nThere's a deprecation in PHP 8.0 to do with the order of parameters with default values that will bite a lot of code.\nIn PHP 8.2, they deprecated creation of dynamic properties on classes without #[AllowDynamicProperties] pragmas or __get/__set accessors. That one also messes with a fair bit of code, though it's an easy enough thing for an LLM to just add that attribute to every class.\nThere's also the \"left behind\" tax: the older your server becomes through sheer complexity of upgrading, the more likely you are to have to compile PHP from source, which is not the nicest when you are likely to have to replace a distribution version that had a bunch of packages installed.\nI was in this position for one machine for PHPShell; I had to build the patched 7.4. I happen to know that the deprecations in 8.2 will bite me, but the old project is going to get a more considerable overhaul sooner than that, so that it is in more LLM-friendly patterns.\nRandom side note: if you are revitalising an old PHP app and intend to migrate it away from PHP to another language"
+        },
+        {
+          "id": 50692139,
+          "author": "ramijames",
+          "text": "I wince when a client says that they built something in Wordpress. Not because Wordpress itself is bad, or PHP is inherently bad. The security implications of PHP + Wordpress + Plugins is just a nightmare to keep up to date. It's just not worth it."
+        },
+        {
+          "id": 50685925,
+          "author": "LytraX",
+          "text": "I have about 50 old clients with Wordpress websites on a server.\nSome of them I created more than a decade ago. Wordpress may do auto updates, but compatibility with plugins and old themes is not there.\nI am always trying to patch small things to make a site work with a newer PHP version; if it needs more time or even a big refactor/replace of plugins/theme, then I contact the clients and offer them an upgrade path with a price to pay unless they are paying for continues support.\nThere can be a lot of incidents on a live web server with dozens of websites; quite a few times such incidents come from old WordPress plugins with naive implementations; I always have a proper setup, isolating each website, every client with no cross-access and execution rights and I even block some dangerous PHP functions using `disable_functions` config directive.\nPHP is one part of a big chain of actions and configurations that must be done right; but there are more things to do in order to keep a server less exposed to bad actors."
+        },
+        {
+          "id": 50686556,
+          "author": "TheTrueAres",
+          "text": "Every year we get posts about this. Every year, we need to point out that bug fixes get back ported by others. It seems like many in the open source community forget how open source works. The official release is EOL but very few use the official release instead get their binaries from a third party provider."
+        },
+        {
+          "id": 50685057,
+          "author": "paulryanrogers",
+          "text": "Looks like Rocky 8 can still get you PHP 7.4 updates. And paid RHEL 7 can deliver PHP 5.4 until 2029.\nIMO it's not worth staying on versions so ancient, especially for WP and its community which is largely on PHP 8."
+        },
+        {
+          "id": 50685155,
+          "author": "NooneAtAll5",
+          "text": "I don't think websites that haven't upgraded for so long have been keeping with updates anyway"
+        }
+      ],
+      "title_ja": "サーバー室の象：WordPressサイトの50%以上が1月までにEOLとなるPHPを実行",
+      "summary_ja": "ディスカッションのハイライト：本当の問題は、ホスティングプラットフォームと通常のサーバーオペレーティングシステムが、PHPプロジェクトがサポートとメンテナンスを終了してから何年も経っても、PHPのバージョンをサポートし、メンテナンスしていることです。\nそれは  / WordPressが長年にわたって宣伝してきた、ウェブサイトにリモートで技術的な知識を持つ人がまったく必要ないという主張は、単なる嘘であり、今まさに崩れ始めているのです。\n2つのWordPressウェブサイト  / 古いPHPを搭載した古いサーバーを使用している多くの人は、",
+      "editor_note": "「サーバー室の象：WordPressサイトの50%以上が1月までにEOLとなるPHPを実行」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 30,
+      "id": 50691630,
+      "title_en": "Russia's War Transforms Ukraine into a World-Leading Military Producer",
+      "url": "https://jamestown.org/russias-war-transforms-ukraine-into-a-world-leading-military-producer/",
+      "hn_url": "https://news.ycombinator.com/item?id=50691630",
+      "score": 61,
+      "comment_count": 21,
+      "posted_at": "2026-11-29T20:11:53+00:00",
+      "comments": [
+        {
+          "id": 50692422,
+          "author": "rimeice",
+          "text": "I’m amazed Ukraine has managed to hold on for so long against a “superpower” state. Yes Ukraine has strong allies, but that’s not enough on its own and proven uncertain at many points. It really feels like the age of drone warfare is having a similar effect to the  age of industrialised war in the early 20th century. Infantry seem more and more vulnerable making deadlock even in asymmetric situations the default."
+        },
+        {
+          "id": 50692383,
+          "author": "scrollaway",
+          "text": "I wish Europe would understand it is at war with Russia.\nHere in these comments you get to see this on display. Bots swarming the article, calling propaganda, concern trolling, or spreading whatever narrative du jour they have on their plate.\nThis isn’t because there’s a bored human on the other end. It’s because there’s a nation that actively wants to sow distrust and disunity across our continent.\nThat same nation has been stoking the rise of the far right across Europe and the US and greatly benefits from us doing anything other than calling it out and flagging it."
+        },
+        {
+          "id": 50692204,
+          "author": "ifwinterco",
+          "text": "Only issue for nato bros is it's also turned Russia into a world-leading military producer"
+        }
+      ],
+      "title_ja": "ロシアの戦争により、ウクライナは世界有数の軍事製品生産国へと変貌",
+      "summary_ja": "ディスカッションのハイライト：「超大国」である国に対して、ウクライナがこれほど長く持ちこたえていることに驚いている / ヨーロッパがロシアと戦争状態にあることを理解してほしい。\nこれらのコメントでは、その様子がはっきりと見て取れます / NATOの仲間たちにとって唯一の問題は、ロシアが世界有数の軍事製品製造国にもなったことです",
+      "editor_note": "「ロシアの戦争により、ウクライナは世界有数の軍事製品生産国へと変貌」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    }
+  ],
+  "metrics": {
+    "translate_requests": 30,
+    "translate_failures": 0,
+    "summarize_requests": 30,
+    "summaries_success": 30,
+    "slot": "07",
+    "started_at": "2026-11-30T06:37:55.649845+09:00",
+    "finished_at": "2026-11-30T06:39:32.735920+09:00",
+    "story_count": 30
+  }
+}
