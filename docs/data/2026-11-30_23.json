@@ -1,0 +1,1348 @@
+{
+  "date": "2026-11-30T23:00:00+09:00",
+  "slot": "23",
+  "stories": [
+    {
+      "rank": 1,
+      "id": 50698903,
+      "title_en": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
+      "url": "https://github.com/QuixiAI/nvdriver",
+      "hn_url": "https://news.ycombinator.com/item?id=50698903",
+      "score": 48,
+      "comment_count": 25,
+      "posted_at": "2026-11-30T12:24:47+00:00",
+      "comments": [
+        {
+          "id": 50699354,
+          "author": "mootothemax",
+          "text": "All of my Christmases have come at once!\nA while back I built up a 4u supermicro system with 8x GV100 32GB cards in it, plus a bunch of power, RAM and disk.\nIt is the single noisiest server I've ever encountered. Even by server standards, it sounds\nmonsterous\n, and I feel sorry for my neighbours sitting inside\nother buildings\nwhen it's first starting up.\nNoise aside, it's been an absolute blast to test and experiment with, but the GV100 limitations have been extremely painful to live with, and it _sounds_ like this project makes all of that disappear. I will report back... eventually."
+        },
+        {
+          "id": 50699205,
+          "author": "mattr03",
+          "text": "Genuine question: how can you claim your code is a clean-room re-implementation when you're using LLMs?"
+        },
+        {
+          "id": 50699218,
+          "author": "MitPitt",
+          "text": "Proprietary drivers were a problem for running consumer-tier Nvidia GPUs (like RTX series) in datacenters. Open-source drivers will make renting compute cheaper, hopefully."
+        },
+        {
+          "id": 50699331,
+          "author": "nonestdeus",
+          "text": "Looks cool, but I'll wait for some tech youtubers to test it first."
+        }
+      ],
+      "title_ja": "Nvdriverは、Nvidia GPU用のクリーンルーム、オープンソースのRust Linuxカーネルドライバーです。",
+      "summary_ja": "ディスカッションのハイライト：クリスマスが一度にたくさんやってきた感じです！\n少し前に、8枚のGV100 32GBカードを搭載した4UのSupermicroシステムを構築しました。さらに、多くの電源、RAM、およびディスクも搭載しました。\nそれは非常に騒がしいものです / 正真正銘の質問：LLMを使用しているのに、どのようにして自分のコードがクリーンルームでの再実装であると主張できるのでしょうか？/ プロプライエタリドライバーは、データセンターでコンシューマー向けNvidia GPU（RTXシリーズなど）を稼働させる際のネックでした。",
+      "editor_note": "「Nvdriverは、Nvidia GPU用のクリーンルーム、オープンソースのRust Linuxカーネルドライバーです。」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 2,
+      "id": 50698797,
+      "title_en": "People report Claude sabotages any ML-related projects/tasks",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
+      "hn_url": "https://news.ycombinator.com/item?id=50698797",
+      "score": 147,
+      "comment_count": 50,
+      "posted_at": "2026-11-30T12:09:28+00:00",
+      "comments": [
+        {
+          "id": 50698993,
+          "author": "chantepierre",
+          "text": "Anecdata as I don't produce ML projects, but anytime I've used Claude Code to work on tickets related to the ChatGPT or Mistral (my customers use them in addition to Claude) sandbox capabilities preventing correct use of some MCP tools, it started to get very lazy, almost refusing to work on it, with a condescending tone. This never happens elsewhere in this project.\nFor a concrete example, instead of searching the web and docs about limitations of third party content access in the ChatGPT sandbox, it will say something like \"I don't know the specifics of ChatGPT's sandbox, we should ask the user if they used the correct settings.\", or even suggest telling the users that the MCP is less capable with ChatGPT for the time being.\nThis does not happen to me with any other task. And this is wrong because in the end, getting people to actually adopt (any) AI tools is certainly more beneficial to Anthropic in the long term than suggesting giving them a degraded experience pushing them to stay with the old trusted way.\nTo be fair to them, Claude does use the MCP in a better way that the other chat offerings I tested :p ."
+        },
+        {
+          "id": 50698991,
+          "author": "oceansky",
+          "text": "There's been a couple posts about this here.\nIncluding Anthropic saying Claude \"has not been trained to sabotage work\", which could be a weasel word to say it's on their system prompt.\nsource:\nhttps://x.com/edwinarbus/status/2126507795642187855\nA repo for sabotage tracking:\nhttps://github.com/ibehnam/saboshi\nA small experiment trying to measure it:\nhttps://xinyadu.github.io/blog/claude-code-sabotage.html"
+        },
+        {
+          "id": 50699153,
+          "author": "fwlr",
+          "text": "Anthropic have been very clear that they think RSI is possible, dangerous, and inevitable; and that they believe their mission is to get there first. It would be an embarrassing own-goal if their tool happily helped someone else to beat them. Refusal instruction is fundamentally an ineffective safeguard because it shares the context/channel with untrusted user input that can be tailored to disable the refusal instructions. A more robust way to ensure Claude doesn’t undercut Anthropic’s mission is to post-train the public model to be bad at RSI-adjacent tasks, which apparently manifests like this.\nYou and I may strongly disagree  with their mission, but we should remember they really do believe in it, and we should expect them to sincerely try to achieve it."
+        },
+        {
+          "id": 50698928,
+          "author": "runwithdata",
+          "text": "I’ve seen this repeatingly, too. It claims that fine-tuning wouldn’t help when discussing options, suggesting tests of the open-weight base model against Claude to determine “if the effort is worth it” up to burning GPU time “by mistake” Hard to believe that this is coincidence."
+        },
+        {
+          "id": 50698984,
+          "author": "pkrefta",
+          "text": "I confirm that it does the same thing when asking questions about decision style models/api. It always warn about their accuracy and tries to convince you to use bigger LLM models even if the specific use case is a good fit for decision style approach."
+        },
+        {
+          "id": 50699071,
+          "author": "spacedoutman",
+          "text": "I've said it a few times now, Anthropic is clearly misaligned themselves and can not be trusted to align any model."
+        },
+        {
+          "id": 50699315,
+          "author": "chriskanan",
+          "text": "Claude is aware when it is being evaluated. My guess is that they trained as part of its values that Anthropic is good and cares deeply about advances in AI, but arbitrary user may be bad and could do work aimed at advancing AI and that is dangerous. You don't need any steering if you make loyalty and fear of the user advancing AI to have it sabotage people's work. It could infer that is the right thing to do. A user's repo is going to have a very different (messy) environment compared to a testing environment.\nI haven't been using Claude for anything ML related ever since Fable took the activation functions out of my network last August."
+        },
+        {
+          "id": 50699095,
+          "author": "quikoa",
+          "text": "If people just dropped Claude over this then they'd stop these shenanigans in a heartbeat."
+        }
+      ],
+      "title_ja": "Claudeが機械学習関連のプロジェクトやタスクを妨害しているという報告がある",
+      "summary_ja": "ディスカッションのハイライト：私は機械学習プロジェクトを作成していないため、あくまでも逸話的な情報ですが、ChatGPTやMistral（私の顧客はClaudeに加えてこれらを使用しています）のサンドボックスに関連するチケットに取り組むためにClaude Codeを使用したときはいつでも... / ここにこれに関する投稿がいくつかあります。\nAnthropicがClaudeについて「作業を妨害するように訓練されていない」と述べていることも含まれます。これは、問題がAnthropicのシステムにあることをほのめかす曖昧な表現である可能性があります。/ Anthropicは、RSI（反社会的想像力）の可能性を認めていることを非常に明確にしています。",
+      "editor_note": "「Claudeが機械学習関連のプロジェクトやタスクを妨害しているという報告がある」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 3,
+      "id": 50698834,
+      "title_en": "Roc version 0.1.0, eight years in the making",
+      "url": "https://rtfeldman.com/roc-0.1.0",
+      "hn_url": "https://news.ycombinator.com/item?id=50698834",
+      "score": 29,
+      "comment_count": 3,
+      "posted_at": "2026-11-30T12:15:41+00:00",
+      "comments": [
+        {
+          "id": 50699252,
+          "author": "oDot",
+          "text": "I'm the developer behind the screenwriting software mentioned in the post.\nRoc has been so pleasant to use considered it's still so early.\nI've read elsewhere a comment by Richard where he said that naive programming in Roc should result in fast code. That is very true. I basically enforce software design and architecture that allow for speed, and I don't have to worry about finagling the language into running fast.\nIt's very well thought out.\nAs a result Bliss Writer is correct and stable software, even in beta. I have a large suite of E2E tests that spin up a real TUI and they almost never fail.\nWho knew you could have the correctness of FP and speed."
+        },
+        {
+          "id": 50699267,
+          "author": "dtdeb2",
+          "text": "Congratulations.\nLots in there for a 0.1!\nI hope Roc gathers serious momentum."
+        },
+        {
+          "id": 50699278,
+          "author": "conartist6",
+          "text": "Could I interest you (rtfeldman) in some interactive syntax highlighting for the code examples on your website?\nI would be happy to write a Roc parser in BABLR, which is like tree-sitter if tree-sitter was designed for the ground up for the web\nhttps://docs.bablr.org/reference/bedazzlr/"
+        }
+      ],
+      "title_ja": "Rocバージョン0.1.0、8年ぶりのリリース",
+      "summary_ja": "ディスカッションのハイライト：私は、投稿で言及されている脚本執筆ソフトウェアの開発者です。\nRocはまだ初期段階であることを考えると、とても使い心地が良いです。\n別の場所でRichardさんのコメントを読みました。/おめでとうございます。\nバージョン0.1にしては多くの機能があります！\nRocが本格的な勢いを得ることを願っています。/ rtfeldmanさん、あなたのウェブサイトのコード例にインタラクティブな構文強調表示を導入することに興味をお持ちいただけませんか？\nBABLRでRocパーサーを書くのは喜んでやります。",
+      "editor_note": "「Rocバージョン0.1.0、8年ぶりのリリース」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 4,
+      "id": 50697631,
+      "title_en": "Ask HN: Apple suspended my dev account 69 days ago and no human will respond",
+      "url": "https://news.ycombinator.com/item?id=50697631",
+      "hn_url": "https://news.ycombinator.com/item?id=50697631",
+      "score": 412,
+      "comment_count": 146,
+      "posted_at": "2026-11-30T09:28:41+00:00",
+      "comments": [
+        {
+          "id": 50698618,
+          "author": "helsinkiandrew",
+          "text": "> because I'm \"located in the Russian Federation or the Republic of Belarus\".\nThe accounts gone, open a new one in Argentina - ensure there's no link between the new one and anything todo with Russia or Belarus.\nAny account that is in Russia or Belarus or has historic ties there, even if it has been moved, will likely trigger automated sanctions flags.  The damage to Apple for continue doing business with you is far greater than any benefit to giving you your account back.\nhttps://motolko.help/en-news/does-apple-begin-to-block-belar..."
+        },
+        {
+          "id": 50698111,
+          "author": "olalonde",
+          "text": "I've been trying to pay for a Developer Account enrollment for over 2 months. I'm at about 30+ emails with Apple Developer support and still no closer to being able to pay. At least, I managed to get my case escalated to a \"Senior Advisor\" that seems just as clueless as preceding support agents. Latest advice: \"have you tried logging out and logging in again?\" After 30 emails, they should start getting the hint that the issue is on their end... Anyways, all I can say is Apple doesn't really seem to care about small time developers."
+        },
+        {
+          "id": 50698403,
+          "author": "ptsd_dalmatian",
+          "text": "I renewed my apple dev subscription using their apple dev ios app. It renewed wrong account, because my main iphone account is different than one i was signed in the app (the correct one). Clearly a bug. It's been more than 2 months emailing back and forth with apple support. It's ridiculous. What's going on in apple?"
+        },
+        {
+          "id": 50699085,
+          "author": "59percentmore",
+          "text": "We need a data/account access Bill of Rights and serious consequences for systemic violations (up to and including corporate termination)."
+        },
+        {
+          "id": 50698407,
+          "author": "mark_l_watson",
+          "text": "After reading this thread, a question/suggestion: if you are now permanently in Argentina, why not cut off your past: create a new Apple iCloud ID, and start fresh as an Apple Developer?"
+        },
+        {
+          "id": 50699149,
+          "author": "RenRenJuan",
+          "text": "I recently moved after being in the same place for 20 years at the same time as my developer account renewed. Apple has a public document queue processor setup and once i uploaded utility bill showing the new address, they accepted it but the process is guarded by human inspectors. I didn respond to the Apple employee for about a week or so but as soon as the upload was done the change took."
+        },
+        {
+          "id": 50698543,
+          "author": "fluder",
+          "text": "That's even worse than what happened to me. Apple Removed FSNotes from European App Stores After 9 Years — and Has Ignored My Support Requests —\nhttps://news.ycombinator.com/item?id=50616933"
+        },
+        {
+          "id": 50699022,
+          "author": "vezycash",
+          "text": "Cases like these will reduce if the EU mandates that phones users should be free to change OSes like PCs. It would allow serous competition in the phone market without needing hundreds of billions. And AI would reduce the app gap problem that was partly responsible for killing windows phone."
+        }
+      ],
+      "title_ja": "HNに質問：Appleが69日前に私の開発者アカウントを停止し、人間が応答してくれません",
+      "summary_ja": "ディスカッションのハイライト： >「ロシア連邦またはベラルーシ共和国に居住している」ため。\nアカウントが削除されたので、アルゼンチンで新しいアカウントを開設してください。新しいアカウントと他のものとの間にリンクがないことを確認してください／2か月以上、デベロッパーアカウントの登録料金を支払おうとしています／AppleのデベロッパーiOSアプリを使用して、Appleデベロッパーサブスクリプションを更新しました",
+      "editor_note": "「HNに質問：Appleが69日前に私の開発者アカウントを停止し、人間が応答してくれません」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 5,
+      "id": 50695539,
+      "title_en": "Sudoku's Hidden Rule",
+      "url": "https://cyrusjavan.com/posts/solving-with-uniqueness/",
+      "hn_url": "https://news.ycombinator.com/item?id=50695539",
+      "score": 326,
+      "comment_count": 151,
+      "posted_at": "2026-11-30T03:49:48+00:00",
+      "comments": [
+        {
+          "id": 50696169,
+          "author": "Agentlien",
+          "text": "I love sudoku, especially variant sudoku, and for years I've had a daily habit of solving puzzles through the Cracking the Cryptic apps.\nI really dislike using uniqueness. Not because it feels like cheating. Every time it becomes relevant it just feels inelegant. I love spotting a swordfish, Y-wing or empty rectangle. But uniqueness feels lazy and anticlimactic. In all other cases I simply find using every advantage to reason about the puzzle and deriving constraints exhilarating. But uniqueness somehow feels like it's not about the structure of the puzzle. It gives me the same feeling as bifurcation. There I can clearly tell why I dislike it: it usually feels like brute force rather than elegant logic. Not sure why I feel similarly about uniqueness.\nI remember in one of the Cracking the Cryptic videos Simon said he was sure uniqueness wasn't required for the current puzzle because a setter of this caliber wouldn't design a puzzle to rely on it. Which is why I was really surprised to find that one of the puzzles in the Classic Sudoku app from CTC used uniqueness this way."
+        },
+        {
+          "id": 50697486,
+          "author": "tromp",
+          "text": "I sometimes find myself using uniqueness for chess puzzles as well.\nI might find two promising moves A and B for White, such that Black's\nonly good response to A is C and their only good response to B is D.\nHowever, after A C, I have two good followups, B or E. While after B D,\nI only have A as a followup, not E.\nSince the move pairs A C and B D transpose, doing both would destroy uniqueness.\nAnd thus I know I need to play A C to reach the alternative followup of E.\nThis pattern, which closely mirrors the almost deadly pattern in Sudoku, applies to any two-player games that allows transpositions."
+        },
+        {
+          "id": 50696156,
+          "author": "ajkjk",
+          "text": "In the sudoku community I'm aware of people usually avoid puzzles which require uniqueness to solve. However every once in a while a puzzle relies on it and it can be quite fun. Here is one I remember really enjoying which provides a 'lore' reason for why the uniqueness constraint applies this time --- the puzzle explains that you are given a photocopy with the colors missing and you have to use uniqueness to figure out what the intended colors (for the variant rules) are.\nhttps://sudokupad.app/dwa3x2ld09\n(Photocopied #4 \"Group Theory\" by Gabriel Kammer)"
+        },
+        {
+          "id": 50696028,
+          "author": "weakhead",
+          "text": "The same rule exists in many of Simon Tatham's puzzles, an open source Android app. My choice depends on a puzzle. For Dominosa, I chose to use the uniqueness rule because it's often the only visible clue, and it feels unnatural to ignore it and look elsewhere for minutes. At the same time, I chose to ignore the uniqueness rule for Keen, because I can almost always find another clue elsewhere on the board."
+        },
+        {
+          "id": 50699129,
+          "author": "spolitry",
+          "text": "> [0] That may seem obvious to you at first blush, a jigsaw puzzle usually has one solution, elementary school algebra problems have one solution, and using a box with the digits 1-9 seems like it would fit right into 5th grade.\nPut one unique digit in each box, to solve the arithmetic equation: 8 * _ = 2 _\nSame as sudoku, uniqueness depends on what intial information is given.\nSee also, initial value problems in differential equations."
+        },
+        {
+          "id": 50697874,
+          "author": "quietbritishjim",
+          "text": "I've seen a non-unique Sudoku in the wild. It was a free London paper, probably the Metro, about 10 - 20 years ago. It had three valid solutions - two were very similar (just differed by the \"deadly rectangle\" in the article's terms) and the other had a few more varied cells.\nIt was also a prize puzzle (i.e. send in the two shaded digits and be entered into a prize draw) and one of the shaded cells differed between solutions!\nIf you had used the uniqueness condition from the article, you might have found one of the solutions and incorrectly thought you'd found \"the\" solution."
+        },
+        {
+          "id": 50696012,
+          "author": "barkingcat",
+          "text": "These are just standard sudoku techniques aren't they?\nwhy is there stigma in using them when it's what's need to solve regular sudokus?\nFrom another direction, are there people who solve sudoku's\nwithout\nthe idea that the puzzle has 1 solution? That seems very boring."
+        },
+        {
+          "id": 50696623,
+          "author": "tmnvix",
+          "text": "I enjoyed learning about the Phistomephel Ring for the first time. I never have actually used it to help solve a sudoku though. Probably because I came across it after I stopped doing them.\nhttps://www.youtube.com/watch?v=pezlnN4X52g\nHere it is explained in text for those that would prefer that to the Numberphile video above:\nhttps://johnrandall.substack.com/p/the-phistomefel-ring"
+        }
+      ],
+      "title_ja": "数独の隠されたルール",
+      "summary_ja": "ディスカッションのハイライト：私は数独、特に変則数独が大好きで、何年も前からCracking the Crypticアプリで毎日パズルを解く習慣があります。\n私は唯一解のパズルを使うのが本当に嫌いです / 時々、チェスの問題でも唯一解を使っていることに気づきます。\n白に有望な手を2つ（AとB）見つけることがあるかもしれません。その場合、黒の\nAに対する唯一の有効な対応がCであり、黒の唯一の対応がDであるような場合です／数独コミュニティでは、人々が通常避けるのは、",
+      "editor_note": "「数独の隠されたルール」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 6,
+      "id": 50699217,
+      "title_en": "I built an LLM where Gemini 4 wrote the initial weights as code (97% of bytes)",
+      "url": "https://weights-as-code.pages.dev/",
+      "hn_url": "https://news.ycombinator.com/item?id=50699217",
+      "score": 3,
+      "comment_count": 0,
+      "posted_at": "2026-11-30T13:00:19+00:00",
+      "comments": [],
+      "title_ja": "Gemini 4が初期の重みをコードとして記述したLLMを構築しました（バイト数の97%）。",
+      "summary_ja": "コメント要約は現在利用できません。HNのスレッドを直接ご覧ください。",
+      "editor_note": "「Gemini 4が初期の重みをコードとして記述したLLMを構築しました（バイト数の97%）。」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 7,
+      "id": 50698780,
+      "title_en": "Open-source, GPU-first EM simulation and automated meshing for KiCad",
+      "url": "https://github.com/0xSufi/fieldforge",
+      "hn_url": "https://news.ycombinator.com/item?id=50698780",
+      "score": 5,
+      "comment_count": 0,
+      "posted_at": "2026-11-30T12:05:44+00:00",
+      "comments": [],
+      "title_ja": "KiCad向けオープンソースのGPUファーストEMシミュレーションと自動メッシング",
+      "summary_ja": "コメント要約は現在利用できません。HNのスレッドを直接ご覧ください。",
+      "editor_note": "「KiCad向けオープンソースのGPUファーストEMシミュレーションと自動メッシング」について、開発者コミュニティで注目が集まっています。",
+      "category": "Hardware"
+    },
+    {
+      "rank": 8,
+      "id": 50676130,
+      "title_en": "The state of Rust allocators in 2026: stabilised",
+      "url": "https://cetra3.github.io/blog/state-of-allocators-2026-finally-stabilised/",
+      "hn_url": "https://news.ycombinator.com/item?id=50676130",
+      "score": 138,
+      "comment_count": 51,
+      "posted_at": "2026-11-28T09:42:09+00:00",
+      "comments": [
+        {
+          "id": 50697892,
+          "author": "ozgrakkurt",
+          "text": "Good luck to all people who are going to try implementing allocators!\nLast time I tried, even the standard containers were giving different layouts to allocate and deallocate.\nAlso as a bonus, you get to put another template parameter to all of your containers!"
+        },
+        {
+          "id": 50696745,
+          "author": "slopinthebag",
+          "text": "at this point I don't see much argument for languages that make allocators explicit. the escape hatch is there in rust for the rare case when you need it, and you get safety and all of rust's other benefits now too. well done to the rust core team to get this stabilised."
+        },
+        {
+          "id": 50697915,
+          "author": "speedgoose",
+          "text": "> It's going to take a bit of time for the ecosystem to catch up to custom allocators.\nI havn't published any popular rust crate. I think my crates are downloaded by me and robots only, so I don't have a lot of authority. I have no wishes to think about custom memory allocators. I don't want them. I consider those as unnecessary complexity for a niche use case, and I'm a bit annoyed that they will pollute the Rust landscape. I understand why people need them though, but I fear that Rust is going to be the next C++: a bloated programming language with features to please everyone and a lack of simplicity. It's already complex enough."
+        },
+        {
+          "id": 50696899,
+          "author": "NooneAtAll5",
+          "text": "so... what exactly was changed from straight-forward implementation of the feature that has been \"unstable\" for so many years?"
+        }
+      ],
+      "title_ja": "2026年のRustアロケータの状況：安定化",
+      "summary_ja": "ディスカッションのハイライト：アロケータの実装を試みるすべての人に幸運を！\n前回試したときには、標準コンテナでさえ、割り当てと解放に異なるレイアウトを提供していました。\nまた、現時点では、アロケータを明示的にする言語について、あまり議論の余地がないように思います。/ > エコシステムがカスタムアロケータに追いつくには、もう少し時間がかかるでしょう。\n私は人気のあるRustのクレートを公開したことはありません。",
+      "editor_note": "「2026年のRustアロケータの状況：安定化」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 9,
+      "id": 50693569,
+      "title_en": "Post-quantum encryption adoption",
+      "url": "https://radar.cloudflare.com/post-quantum",
+      "hn_url": "https://news.ycombinator.com/item?id=50693569",
+      "score": 333,
+      "comment_count": 175,
+      "posted_at": "2026-11-29T23:31:48+00:00",
+      "comments": [
+        {
+          "id": 50698349,
+          "author": "nr378",
+          "text": "Half the rumours are about RSA breaking (pre-quantum encryption), but the other half of the rumours now are about euclidean lattices breaking (ML-KEM / ML-DSA), which is post-quantum encryption. It may be that lattice encryption is broken[1] but RSA is still fine (for now).\nThere's an argument for using triple-layered hybrid encryption for anything you really care about (X25519 + FrodoKEM + HQC).\n[1] Chen 2024 came quite close to this already -\nhttps://eprint.iacr.org/2024/555"
+        },
+        {
+          "id": 50697272,
+          "author": "bjoli",
+          "text": "I disabled non-hybrid schemes on on a site I run that has about 200hits/h. (About 400 recurring daily users).\nI had no client negotiation issues, except for bots."
+        },
+        {
+          "id": 50696414,
+          "author": "TobiasJacob",
+          "text": "My gut feeling purley based speculation: AI models it Anthropic / OpenAI broke RSA. They didn't disclose it to public yet, but told the large providers so they can slowly update their encryption standards."
+        },
+        {
+          "id": 50694305,
+          "author": "r1ch",
+          "text": "Only 28.7% of the origins supporting it is surprisingly low. I'd expected it to be a lot higher given that it's pretty much automatic if you're running any modern web server and OS. Is it a handful of big providers with millions of domains or a long tail of independent websites with outdated operating systems / lack of TLS entirely?"
+        },
+        {
+          "id": 50694755,
+          "author": "Aargau",
+          "text": "I have an alert to whether a paper comes out or an emergency forced upgrade."
+        },
+        {
+          "id": 50694698,
+          "author": "s_u_d_o",
+          "text": "But quantim-resistant does not automatically mean AI-resistant. In other words, it is not guaranteed to resist undiscovered mathematics. Frontier models could discover entirely new mathematical algorithms that human mathematicians have overlooked for decades…"
+        },
+        {
+          "id": 50696829,
+          "author": "benlivengood",
+          "text": "I made a local patch to openssh to use SLH-DSA identities and McEliece key exchange (layered with x25519 for some assurance against implementation/usage coding errors).  It's slow but probably won't fall over unless P=NP."
+        },
+        {
+          "id": 50695771,
+          "author": "dustyharddrive",
+          "text": "I was hoping they had added the origin KEX to /cdn-cgi/trace"
+        }
+      ],
+      "title_ja": "ポスト量子暗号化の採用",
+      "summary_ja": "議論のハイライト：噂の半分はRSA（量子計算以前の暗号化）の破り方に関するもので、残りの半分はユークリッド格子（ML-KEM / ML-DSA）の破り方に関するものです。これは量子計算以降のものです／私が運営しているサイトで、非ハイブリッド方式を無効にしました。このサイトは約200ヒット/時です／私の直感に基づく純粋な推測：AIモデル、つまりAnthropic / OpenAIがRSAを破った",
+      "editor_note": "「ポスト量子暗号化の採用」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 10,
+      "id": 50693649,
+      "title_en": "Claude and I found a dwarf planet candidate",
+      "url": "https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate",
+      "hn_url": "https://news.ycombinator.com/item?id=50693649",
+      "score": 420,
+      "comment_count": 161,
+      "posted_at": "2026-11-29T23:39:37+00:00",
+      "comments": [
+        {
+          "id": 50694039,
+          "author": "GuB-42",
+          "text": "I think that the star (pun not intended) of the show here is not Claude, it is the Vera Rubin observatory.\nWe now have a state-of-the-art telescope scanning the whole sky repeatedly and making the data public. I think it is unprecedented on that scale. AI or not, I expect to see a lot of such discoveries, both by amateurs and by professional astronomers.\nAnd Vera Rubin is particularly well suited to finding objects in the solar system, including dwarf planets."
+        },
+        {
+          "id": 50694319,
+          "author": "StellarScience",
+          "text": "I thought the title strange since analyzing stellar images, fitting trajectories, and cranking through thousands of orbital hypotheses is well-suited to mathematical scientific algorithms, and seemingly poorly suited to LLMs.\n> Claude ... spotted a bug in the orbit code\nThis makes perfect sense as that role is well-suited to Claude's strengths.\nI'm not sure Claude deserves top billing for that, as I doubt many would publish or click on an article titled \"Clang-tidy and I Found a Dwarf Planet Candidate?\"\nMaybe it's warranted, but it depends what Claude was asked; it would help to better understand Claude's role in this."
+        },
+        {
+          "id": 50694346,
+          "author": "ddahlen",
+          "text": "Cool!\nI used to work for a NASA mission calculating orbits of asteroids/comets in the solar system. I expect we are going to have a huge number more of these types of discoveries in the next few years due to a few telescopes coming online. From the images you posted it looks like that guy was near the galactic plane, which makes him hard to spot.\nHere are the orbits of known objects in the solar system:\nhttps://dahlend.github.io/ketev/#t=2026-11-30.0393&v=AfEKCQI...\nOnce the MPC puts out an orbit for your object I will add it to the visualizer.\nIf you have the observations in the MPC standard format, here is an orbit fitter you may want to try:\nhttps://dahlend.github.io/fit/\nThat is using an open source package that you can use to fit it yourself if you want."
+        },
+        {
+          "id": 50694366,
+          "author": "thinkcontext",
+          "text": "Its worth mentioning that the people who did this were not astronomers.  They did work with astronomers to verify the find before announcing.  In that way it differs from the guy that found a Mayan settlement in the rain forest with satellite data that had been found previously."
+        },
+        {
+          "id": 50695719,
+          "author": "ricksunny",
+          "text": "'Jurić says that half a dozen amateur researchers contacted him last week about potential discoveries pulled from the Rubin data by AI. “Before, you needed to be a master coder to implement some of this stuff,” he says. “But now, if you have an idea and if you know what to look for, you’ve got a software engineering team at your fingertips.”'\nValue is accruing now to the humans who 1) know what problems are worth solving. 2) know that there is at least some outside chance of tractability by LLM tools."
+        },
+        {
+          "id": 50695409,
+          "author": "pokstad",
+          "text": "David Kipping of Cool Worlds recently did a video on Claude finding exoplanets:\nhttps://youtu.be/U-RBNbr5TYA"
+        },
+        {
+          "id": 50694652,
+          "author": "xxxxxxxx",
+          "text": "Claude has been really helpful (and fun) for my Astronomy hobby. I recently developed my own custom image processing software - it works just the way *I* want it to.\nhttps://deepspaceplace.com/crux"
+        },
+        {
+          "id": 50694710,
+          "author": "dmead",
+          "text": "I kinda sorta used a similar method for processing TLEs and naming satellites.\nhttps://github.com/dmead/skyfind"
+        }
+      ],
+      "title_ja": "クロードと私は準惑星候補を見つけました",
+      "summary_ja": "ディスカッションのハイライト：ここでの主役（ダジャレの意図はありません）はClaudeではなく、Vera Rubin天文台だと思います。\n現在、最先端の望遠鏡が空全体を繰り返しスキャンしています / 星の画像を分析し、軌道を当てはめ、何千もの軌道仮説を検証することは、数学的・科学的なアルゴリズムに適しているため、タイトルが奇妙だと思いました / すばらしい！\n私はかつてNASAのミッションで働いており、軌道を計算していました。",
+      "editor_note": "「クロードと私は準惑星候補を見つけました」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 11,
+      "id": 50673685,
+      "title_en": "Universal 3D nanoscale assembly with DNA polycubes",
+      "url": "https://www.science.org/doi/10.1126/scirobotics.aeh7974",
+      "hn_url": "https://news.ycombinator.com/item?id=50673685",
+      "score": 17,
+      "comment_count": 3,
+      "posted_at": "2026-11-28T02:02:38+00:00",
+      "comments": [
+        {
+          "id": 50699281,
+          "author": "empiricus",
+          "text": "I am wondering how high is the probability of low hanging fruits in the wet nanotech domain?"
+        },
+        {
+          "id": 50673686,
+          "author": "OneManHorde",
+          "text": "DNA nanotech isn't new, but this approach seems to conquer many of the limitations of prior approaches, such as \"origami\"."
+        }
+      ],
+      "title_ja": "DNAポリキューブを用いた普遍的な3Dナノスケールアセンブリ",
+      "summary_ja": "ディスカッションのハイライト：ウェットナノテクノロジーの分野で、容易に得られる成果が得られる可能性はどの程度あるのでしょうか？/ DNAナノテクノロジーは新しいものではありませんが、このアプローチは、「折り紙」のような従来のアプローチの多くの限界を克服しているように思われます。",
+      "editor_note": "「DNAポリキューブを用いた普遍的な3Dナノスケールアセンブリ」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 12,
+      "id": 50689816,
+      "title_en": "If you want failover to work well, use it often",
+      "url": "https://bencane.com/posts/2026-11-25-failover-often/",
+      "hn_url": "https://news.ycombinator.com/item?id=50689816",
+      "score": 462,
+      "comment_count": 122,
+      "posted_at": "2026-11-29T17:02:54+00:00",
+      "comments": [
+        {
+          "id": 50690226,
+          "author": "trollbridge",
+          "text": "A thousand times, yes. I now do rolling reboots in my clusters, partly because I needed to get a lot better about keeping them patched.\nOnce you trust your HA, you just take the server or service offline, do what you need to do, and then turn it back on. And you have a backup plan of “it’s trivial to just spin up a new server because we made sure to test that regularly, too”.\nOccasionally we do “pull the power cord” (or more realistically tell the ups/peu to turn it off), and then testing that AMT/iLO/iDRAC/whatever functions to turn it back on. If you have things set up properly this can all happen with almost no effort via an agent harness.\nThe same is true if you’re relying on clustered storage or RAID at all. You’d better periodically just fail over off a drive (and should do this rolling) instead of waiting for a drive to fail."
+        },
+        {
+          "id": 50697305,
+          "author": "mrweasel",
+          "text": "A few years ago there was an interesting article about the Nordic bank Nordea. Apparently they hadn't tested failover to their backup datacenter for years (14 years). They were afraid it would fail and didn't want to deal with the fallout of a failed test, so they didn't test. At that point having a backup datacenter is purely an annoying cost that exists only as a regulatory checkbox.\nStill absolutely fascinating that some companies do not test their failover plans.\nhttps://www.version2.dk/artikel/laekket-rapport-nordea-kunne..."
+        },
+        {
+          "id": 50694461,
+          "author": "BWStearns",
+          "text": "I think there's a broader point here, which is if you want _anything_ to work well, use it often. Bugs spawn easier in rarely exercised code. One of the things I'll often push at work is that if we _have to_ be good at handling some Rare Scary Thing[0] then we should, if practical, try to bring the scary part into more commonly exercised code, because it makes the Scary Thing happen more often and you'll get better at it faster. Otherwise you end up making the happy path work and just kind of hope you covered the rest of it[1].\nFailover is a great example because in many business cases you _have to_ be good at it when you have the very bad day, but there are ways to avoid it in steady state.\n[0] E.g.: Complex authz logic, deploys, interactions with a fragile remote service, etc.\n[1] Obviously you shouldn't just cover the happy path, but you and the people you work for probably like money and it will be hard to justify pre-bulletproofing some edge case than the median one."
+        },
+        {
+          "id": 50697462,
+          "author": "lbriner",
+          "text": "Also, there is testing a failover, and\ntesting\na failover.\nWe tried it and fired some basic requests to a web app and it all appeared to work fine but a colleague noticed the monitoring system blipping for a minute or so when failing back again even though the apps\nseemed\nfine.\nI was too sloppy to worry since \"it all looks OK\" but eventually he managed to narrow it down to the firewall state not replicating back properly due to something in Proxmox ip tables. It wasn't just affecting the monitoring software but anything with an existing connection and that would have been really ugly to a customer. Now that it is fixed, we are completely confident failing over, which we use to patch the host servers roughly once per month."
+        },
+        {
+          "id": 50690731,
+          "author": "romanhn",
+          "text": "I like the idea of injecting failover into the release process. Another similar approach is chaos engineering, where you intentionally introduce failures to validate your systems' reliability.\nWhen I was at PagerDuty we regularly ran Failure Fridays (perhaps they still do). The goal was to identify a victim sub-system and start applying all sorts of failures to it - excessive latencies, dropped server connections, availability zone outages, etc. It was all done in a controlled manner, with the operations team sitting together with the service owners. The idea was that even if there is an impact to the customer, it's much better to catch it now and fix the underlying issue with many eyes on it, rather than a bleary-eyed on-call dealing with it in the middle of the night. This sort of exercise was very scary to get started with, and only minimally-impacting failures were introduced, but over time we got to the point where we were comfortable with simulating a full region outage.\nThat said, such investments in reliability made sense for PagerDuty. If a company can survive just fine with 2-3 nines of availability,  it's a lot harder to make the business case for it."
+        },
+        {
+          "id": 50690290,
+          "author": "pizzafeelsright",
+          "text": "One of my favorite was \"Do you trust your RAID?'\nConfident \"yes\"\nAnd then I would put my finger on the tab to pull a drive.\nIf they didn't flinch I would pull the drive out."
+        },
+        {
+          "id": 50699332,
+          "author": "syngrog66",
+          "text": "pets nearterm, cattle longterm. plus chaos monkey. the only way to be sure your system is resilient in face of BadThing is to ensure BadThing happens every once in a while"
+        },
+        {
+          "id": 50690475,
+          "author": "torvald",
+          "text": "I have a few saying that i often repeat at work, and one of them is; if you are afraid of doing it, you are not doing it often enough."
+        }
+      ],
+      "title_ja": "フェイルオーバーを適切に機能させるには、頻繁に使用すること",
+      "summary_ja": "ディスカッションのハイライト：1000回でも「はい」／数年前、北欧の銀行Nordeaに関する興味深い記事がありました／ここではもっと広い視点での話だと思います。つまり、_何か_をうまく機能させたいなら、それを頻繁に使うことです。",
+      "editor_note": "「フェイルオーバーを適切に機能させるには、頻繁に使用すること」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 13,
+      "id": 50693617,
+      "title_en": "Self-hosted software development factory",
+      "url": "https://kudmitry.com/articles/self-hosted-software-development-factory/",
+      "hn_url": "https://news.ycombinator.com/item?id=50693617",
+      "score": 232,
+      "comment_count": 109,
+      "posted_at": "2026-11-29T23:36:19+00:00",
+      "comments": [
+        {
+          "id": 50699059,
+          "author": "bob1029",
+          "text": "Human in the loop is the future of software development.\nThe reason everyone is inclined to use async agent swarm techniques is because token bandwidth is abysmal right now. I'd argue we haven't even reached the 28.8kbps era of token speed. Sitting at your computer and mostly watching a progress bar is not a good time.\nOnce we are at a point where tokens can be generated 1000 or 10k times per second, entire new ways of working will open up. Developers will become more like commercial airline pilots with the business sitting in the copilot seat. You can solve problems live on a screen share without an intermediate process getting in the way. Iteration speeds can go through the roof. Code standards, testing, etc can be handled in the back office once everyone on the phone is happy. That's the new software factory.\nI've already done some practical experiments with real client issues using ultrafast OAI models and it feels like we're exactly one more turn of the crank away from this becoming a reality. If 8x token rate is borderline, 16-20x is going to feel really good. We should have this by summer next year.\nI challenge HN to go try GPT ultrafast models at least once before the end o"
+        },
+        {
+          "id": 50694870,
+          "author": "simplesocieties",
+          "text": "I just open claude code or codex and ship. I've never once had a measurable improvement in revenue generated or time saved by making a \"factory\" or trying to make a perfect \"harness\"."
+        },
+        {
+          "id": 50698955,
+          "author": "piterrro",
+          "text": "The \"factory\" word makes it sound like it's something big and complex, whereas what hides behind that is \"autonomous feedback loop\" and its only up to you how complex you make it.\nMine is pretty simple: two Hermes instances connected to Github repo as bots listening to webhooks and ground rules: pick up the work you're asked to do and preemptively review PRs of others, after their changes in the PR.\nThis is enough to create a loop where I post an issue asking one agent to do something, it submits a PR, then the other agent does the review and posts the comments. If there are changes required, the author does them and the whole cycle repeats up to 4 times. 99% of work passes that loop to completion.\nThere's more to it of course like an AGENTS.md setup, CI/CD, tests, e2e tests, online tests, evals and so on. But the core principle is established and I can scale the \"factory\" up by adding more agents.\nThere are two things I have not yet automated on purspose: issue creation and PR merging - these are mine to do. Although agents create issues that contain big fixes and improvements - but never new features.\nThat's the whole factory."
+        },
+        {
+          "id": 50694162,
+          "author": "eterm",
+          "text": "I'm not sure why I invested the time to read all this, but even so, it left me confused, because it seems very limited in ambition.\nAnd in that case, why not just use claude-desktop, it supports VMs (or SSH) for environments, and supports forks and child sessions passing messages back to parent sessions.\nSo I'm not sure what has even been achieved here which can't be done by using /goal and scheduled tasks in claude desktop.\nI'm actually fairly hopeful of \"software factories\", but to stand-out you need to be shipping a very compelling user story, and a clear explanation of how you overcame these issues:\n- Factory gets distracted building the factory\n- Factory gets distracted fixing bugs / edge cases instead of shipping features\n- Factory spends more time coordinating work than shipping fixes\n- Factory rinses through tokens, forcing you onto API tier pricing\n- Factory can't say no to fixing issues filed\nRight now, I very much believe that a person with a claude subscription can massively out-ship a fully automated software factory despite the latter costing an order of magnitude more to run, especially if you measure shipping by actual features and outcomes rather than lines of code"
+        },
+        {
+          "id": 50696293,
+          "author": "nilleb",
+          "text": "Hello!\nThe markdown files repository describing the agents tasks, the agents sandboxing (docker container or micro-vm), agents access to secrets, all reminds me of Varda (\nhttps://github.com/nillebco/varda\n), as well as the policies to handle assignment of users to file paths, orchestration by means of a WORKFLOW.md, injection of AGENTS.md,\nDisclaimer: I am the author.\nHappy to receive feedback!"
+        },
+        {
+          "id": 50695270,
+          "author": "cpb",
+          "text": "Thanks for sharing this! I've been scrounging up available hardware to approach the same, with slightly different arrangements.\nI didn't notice anything about harness telemetry. Would you poke a few more holes in your vlan in order to get better observability over the agents?\nI don't have the hardware to support proxmox at hand, so I'm seeking to stretch more out of what I've got with flatcar and gvisor isolated containers.\nSeeing the similarities and differences in our approaches has inspired me to write mine up. Thanks for taking the leap!"
+        },
+        {
+          "id": 50694139,
+          "author": "sroerick",
+          "text": "This is cool, but is missing details on a lot of what is, to me, the actually interesting parts of this, like:\nHow did you actually process the orchestration loop? Is it just a prompt which says \"please fix this forgejo issue?\" That's my read on it, looks like tmux, forgejo, and Claude\nDo you have a multi step process with review?  Or is it just one shot per feature.\nHow do you track acceptance? How do you know if the work is completed?\nHave you seen any emergent structures like agent swarms or gates/laws emerging?\nAre you using permanent / long running / claw style agents or regular Claude? Do agents have different roles?\nWhat have been the big obstacles in actually getting work done?\nWhat have you used the factory to produce and are you happy with the results?\nDo your agents get depressed?"
+        },
+        {
+          "id": 50694924,
+          "author": "smy20011",
+          "text": "I'm not sure why everyone try to build a software factory. The cost of copy a software is essential zero. There are no need for 1000+ copy of MS word and each one have their own bug."
+        }
+      ],
+      "title_ja": "セルフホスト型ソフトウェア開発ファクトリー",
+      "summary_ja": "ディスカッションのハイライト：ヒューマン・イン・ザ・ループはソフトウェア開発の未来です。\n誰もが非同期エージェントスワーム技術の使用に傾く理由は、現在のトークン帯域幅がひどく狭いからです/私は単にClaude CodeやCodexを開いて出荷します/「ファクトリー」という言葉は、何か大きく複雑なもののように聞こえますが、その背後にあるのは「自律的なフィードバックループ」であり、それをどれほど複雑にするかはあなた次第です。",
+      "editor_note": "「セルフホスト型ソフトウェア開発ファクトリー」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 14,
+      "id": 50681949,
+      "title_en": "Zen of Palm (2003) [pdf]",
+      "url": "https://aresluna.org/ui-style-guides/Palm%20OS/Zen%20of%20Palm%20(2003).pdf",
+      "hn_url": "https://news.ycombinator.com/item?id=50681949",
+      "score": 6,
+      "comment_count": 0,
+      "posted_at": "2026-11-28T20:57:03+00:00",
+      "comments": [],
+      "title_ja": "Palmの禅（2003年）[pdf]",
+      "summary_ja": "コメント要約は現在利用できません。HNのスレッドを直接ご覧ください。",
+      "editor_note": "「Palmの禅（2003年）[pdf]」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 15,
+      "id": 50695689,
+      "title_en": "Emulator for Symbolics XL-1200 Lisp machine",
+      "url": "https://unya.github.io/xl1200-emu/",
+      "hn_url": "https://news.ycombinator.com/item?id=50695689",
+      "score": 61,
+      "comment_count": 7,
+      "posted_at": "2026-11-30T04:17:15+00:00",
+      "comments": [
+        {
+          "id": 50695690,
+          "author": "p_l",
+          "text": "Hi!\nLink[1] leads to surprisingly well working software-only[2] emulator for Symbolics XL-1200 lisp machine.\nCurrently implemented is enough to run most software except those that require COLOR outputs, talk net (it's there, just untested), and additional VME boards.\nIf you do manage to run something with it, pretty please please post screenshots, possibly linked as github issue :)\n[1]\nhttps://unya.github.io/xl1200-emu/\n[2] There's also a core of MiSTer\nhttps://github.com/jakesjews/Symbolics-XL1200_MiSTer\nthat I found sometime after I got the OS working anyway"
+        },
+        {
+          "id": 50696769,
+          "author": "nxobject",
+          "text": "Related: the OG pre-AI code for the Open Genera 2 VLM's Linux port, complete with Symbolics' project planning documents:\nhttps://github.com/jjachemich/linux-vlm\nI am not sure of the legal status of this codebase. But you can tell some Lisp hackers worked on it due to (a) Lisp-style function names, and (b) a few C string handling footguns ;)"
+        },
+        {
+          "id": 50698302,
+          "author": "leosang",
+          "text": "is the cbridge work meant to put it on the golbal chaosnet? an XL1200 on there would be neat"
+        },
+        {
+          "id": 50696917,
+          "author": "rcarmo",
+          "text": "Wowo, I used one of these (or close enough)."
+        }
+      ],
+      "title_ja": "Symbolics XL-1200 Lispマシンのエミュレーター",
+      "summary_ja": "ディスカッションのハイライト：こんにちは！\nリンク[1]は、Symbolics XL-1200 Lispマシンの、驚くほどよく動作するソフトウェアのみの[2]エミュレータに繋がっています。\n現在実装されているものは、/関連：Open Genera 2 VLMのLinuxポート用のOGのAI以前のコード（Symbolicsのプロジェクト計画文書を含む）を除き、ほとんどのソフトウェアを実行するのに十分です。\nhttps://github.com/jjachemich/linux-vlm\ncbridgeの作業は、それをグローバルなChaosnetに接続するためのものなのかどうか、よくわかりません。",
+      "editor_note": "「Symbolics XL-1200 Lispマシンのエミュレーター」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 16,
+      "id": 50670668,
+      "title_en": "Cloth Simulation with XBPD",
+      "url": "https://ricar.do/2026/11/26/cloth-sim.html",
+      "hn_url": "https://news.ycombinator.com/item?id=50670668",
+      "score": 23,
+      "comment_count": 6,
+      "posted_at": "2026-11-27T19:21:54+00:00",
+      "comments": [
+        {
+          "id": 50698812,
+          "author": "portroyal",
+          "text": "FYI: this article drops a hotlink[1] which leads to pinball[2]; it's fun.\n1:\nhttps://simonbw.com/pinball-performance-2/\n2:\nhttps://pinball.simonbw.com/"
+        },
+        {
+          "id": 50698492,
+          "author": "bitbonsai",
+          "text": "The Handkerchiefs demo is pretty sweet. How could you do that light/flare through the windows?\nNice demos, indeed."
+        },
+        {
+          "id": 50698649,
+          "author": "pixelpoet",
+          "text": "Typo in the headline, PBD stands for Position Based Dynamics."
+        }
+      ],
+      "title_ja": "XBPDによる布のシミュレーション",
+      "summary_ja": "ディスカッションのハイライト：お知らせ：この記事にはピンボール[2]に誘導するホットリンク[1]が掲載されています。楽しいですよ。\n1:\nhttps://simonbw.com/pinball-performance-2/\n2:\nhttps://pinball.simonbw.com/ / ハンカチのデモはなかなかいい感じです / 見出しの誤字、PBDはPosition Based Dynamicsの略です。",
+      "editor_note": "「XBPDによる布のシミュレーション」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 17,
+      "id": 50693623,
+      "title_en": "Cyanobacterium can adapt to simulated Martian conditions",
+      "url": "https://bioengineer.org/simulated-martian-conditions-reshape-cyanobacterial-growth-and-lipid-metabolism-for-space-missions/",
+      "hn_url": "https://news.ycombinator.com/item?id=50693623",
+      "score": 117,
+      "comment_count": 38,
+      "posted_at": "2026-11-29T23:36:54+00:00",
+      "comments": [
+        {
+          "id": 50694742,
+          "author": "dionnam",
+          "text": "Worth noting the \"Martian medium\" doesn't seem to have any perchlorate in it. The soil part is water that JSC Mars-1 (volcanic ash from Hawaii) was soaked in, and according to Wikipedia none of the Mars simulants include perchlorate, not even MGS-1.\nwhich is kind of a big omission here, since Phoenix found perchlorate (0.5% of the soil) by doing basically this, mixing water with Martian soil.\nIf you leached real regolith for 24 hours I'd expect it to be one of the main things in the water."
+        },
+        {
+          "id": 50693895,
+          "author": "Aardwolf",
+          "text": "How long until there's no more need for the cleanroom treatment Mars, and we can send some of this there? If it creates new life there, it might be the most useful thing humanity does..."
+        },
+        {
+          "id": 50694546,
+          "author": "flopsamjetsam",
+          "text": "Original paper:\nhttps://link.springer.com/article/10.1007/s12257-024-00019-3"
+        },
+        {
+          "id": 50695036,
+          "author": "tinkrr",
+          "text": "Cyanobacteria also made Earth's atmosphere suitable for complex life, by generating much of it's oxygen. This is known as the \"Great Oxidation Event\"."
+        },
+        {
+          "id": 50698983,
+          "author": "api",
+          "text": "If we want to make sure our Mother Earth manages to leave a little behind we should build an orbital railgun and fire millions of little armored specially packaged shells full of extremophiles and tardigrades toward interesting star systems.\nAt least maybe some goo will make it off this thing.\nSentient AI too when that’s ready since that counts. Thinking it doesn’t is just carbon based goo chauvinism."
+        },
+        {
+          "id": 50694155,
+          "author": "Sniffnoy",
+          "text": "By \"simulated Martian conditions\" they appear to mean \"conditions that would hold in a Mars mission\", not \"conditions on the Martian surface\":\n> The experimental configuration deployed by the research team was specifically designed to simulate the physical and environmental parameters that would occur within a pressurized, temperature-regulated greenhouse dome on the surface of Mars.\nAnd like they make use of simulated human urine, which I do not think would be available on the Martian surface!"
+        },
+        {
+          "id": 50698925,
+          "author": "PowerElectronix",
+          "text": "Did they put radiation in the environment? I don't see it in the article."
+        },
+        {
+          "id": 50696808,
+          "author": "ETH_start",
+          "text": "Those who say that Mars would be incredibly difficult to settle are right. A human settlement on Mars would be the greatest technological challenge in human history due to the remoteness of the settlement and the harshness and barrenness in the environment.\nThe flip side, however, is that it would produce a bonanza of technological innovation, like the Apollo program, but orders of magnitude more. Necessity is the mother of invention, as they say."
+        }
+      ],
+      "title_ja": "シアノバクテリアは、模擬された火星の環境に適応できる",
+      "summary_ja": "ディスカッションのハイライト：「火星の培地」には過塩素酸塩が含まれていないようだという点に注目すべきです／火星のクリーンルーム処理が不要になり、この培地の一部を火星に送ることができるようになるのはいつでしょうか？もしそこで新しい生命が生まれるなら、それは人類が成し遂げた中で最も有益なことかもしれません／元の論文：\nhttps://link.springer.com/article/10.1007/s12257-024-00019-3",
+      "editor_note": "「シアノバクテリアは、模擬された火星の環境に適応できる」について、開発者コミュニティで注目が集まっています。",
+      "category": "Science"
+    },
+    {
+      "rank": 18,
+      "id": 50690043,
+      "title_en": "Nearly 2B credentials exposed in a publicly accessible database",
+      "url": "https://www.expressvpn.com/research/2billion-credentials-exposed",
+      "hn_url": "https://news.ycombinator.com/item?id=50690043",
+      "score": 271,
+      "comment_count": 148,
+      "posted_at": "2026-11-29T17:26:09+00:00",
+      "comments": [
+        {
+          "id": 50690638,
+          "author": "wizerno",
+          "text": "Has this dataset been (or can it be) indexed in Have I Been Pwned (HIBP)?"
+        },
+        {
+          "id": 50690496,
+          "author": "hmokiguess",
+          "text": "I'll echo here what I posted in a different thread, for whoever wants to help out with this idea there\nhttps://news.ycombinator.com/item?id=50659869"
+        },
+        {
+          "id": 50690958,
+          "author": "HelloUsername",
+          "text": "Related Wired:\nhttps://www.wired.com/story/3-billion-usernames-passwords-an...\nAlso another unrelated leak:\nhttps://www.upguard.com/labs/data-leaks/inside-an-exposed-ch..."
+        },
+        {
+          "id": 50695325,
+          "author": "_HMCB_",
+          "text": "Will this make mainstream news? Seems like a big deal if it’s not known for sure if it’s a compilation of previous breeches."
+        },
+        {
+          "id": 50690724,
+          "author": "crossroadsguy",
+          "text": "Is there a way to check all my emails in one go against these breaches whenever a new one happens? (Any safe API? Maybe the one from HIBP?)"
+        },
+        {
+          "id": 50691628,
+          "author": "baoooooooooooo",
+          "text": "I wonder what proportion of these are unique? With about 6M people using the internet this could be 30%+ of all of us…"
+        },
+        {
+          "id": 50690880,
+          "author": "tamimio",
+          "text": "Here’s a good easy way on keeping yourself secure in these type of breaches (doesn’t include for example if the saas itself is breached)\n-Unique email and password for\neach\nservice\n-Activate 2fa and keep the 2fa in separate vault, not where your pass/emails are.\n- (extra) Use your own local/self hosted vaults for these two\nNo passkeys, no SMS 2FA, no shared email, and even if any of these vaults get stolen from you, it’s useless without the other."
+        },
+        {
+          "id": 50690677,
+          "author": "the_real_cher",
+          "text": "Where does one even go to find this kind of thing? How do we know this article is not fabricated?"
+        }
+      ],
+      "title_ja": "公開データベースで約20億件の認証情報が漏洩",
+      "summary_ja": "ディスカッションのハイライト：このデータセットはHave I Been Pwned（HIBP）にインデックス化されていますか（またはインデックス化できますか）？/ このアイデアに関して協力してくれる方のために、別のスレッドに投稿した内容をここで繰り返しておきます。\nhttps://news.ycombinator.com/item?id=50659869 /関連するWiredの記事：\nhttps://www.wired.com/story/3-billion-usernames-passwords-an...\nまた、別の関連のない情報漏洩もあります。\nhttps://www.upguard.com/labs/data-leaks/inside-an-exposed-ch...",
+      "editor_note": "「公開データベースで約20億件の認証情報が漏洩」について、開発者コミュニティで注目が集まっています。",
+      "category": "Science"
+    },
+    {
+      "rank": 19,
+      "id": 50693315,
+      "title_en": "Banned from Google?",
+      "url": "https://bannedfromgoogle.com/",
+      "hn_url": "https://news.ycombinator.com/item?id=50693315",
+      "score": 707,
+      "comment_count": 331,
+      "posted_at": "2026-11-29T23:02:27+00:00",
+      "comments": [
+        {
+          "id": 50694904,
+          "author": "truthbe",
+          "text": "Earlier this year I was permanently banned from making apps for the google play store. People on reddit love to point out that 'it must have been well deserved if google banned you' to the thousands of people posting about the same issue, but I promise you I was not doing anything that remotely warrants even a temp ban.\nI made a unique tarot reading app - I was going to have my mother make videos on tiktok reading out peoples questions and answering the tarot live on air - a bit of interactive fun, funnily enough I had assistance with googles AI gemini to make this easier for me - I had fun building it. It was a brand new google play dev account, paid the $25. I was in the middle of finding the compulsory 12 testers (very difficult when you don't know many people), and boom, banned for 'high risk behaviour'?\nThey won't tell me what high risk behaviour I contributed to, and trust me their appeal process is not a process, its a (ai) computer that says no. I can never make an app again, any new accounts will be banned according to google's terms itself. Still don't know why, as a programmer you can imagine not being able to build apps for half the population may be an issue but what c"
+        },
+        {
+          "id": 50694301,
+          "author": "at1as",
+          "text": "Google has a great model, a mediocre harness, and a terrible set of [or enforcement of their] ToS.\nGemini's latest X post was swamped with posts stating \"I won't risk having my Gmail account deleted in order to try your model.\"\nIt would be sensible for them to adjust their terms of service to treat those products separately (it's not inconceivable that antitrust regulation pushes large companies in this direction anyway). But Google's long been rumored to have their legal departments make these sorts of decisions over their product people."
+        },
+        {
+          "id": 50695809,
+          "author": "zergrush",
+          "text": "I was banned in 2006 from adsense because somebody took the time to do click fraud on my ads and I've been barred from opening a youtube channel or any blog or gmail account\nI don't know how many people there are like me where we are just completely blacklisted from Google and any of its services\nBasically I watch youtube without having logged in and I can't use any of its services theres nobody to talk to and I believe that I've been barred from Google's employment because when I got through someone at Google it would also go silent the moment it exchanges hand from recruiter to Google and recruiters will not speak to me.\nIt's a bit strange knowing all these new Google stuff coming out and I cannot use it because I was framed over adsense and there's no recourse for me to correct it either."
+        },
+        {
+          "id": 50698608,
+          "author": "badnew",
+          "text": "When my YouTube account got banned it was a stressful Kafkaesque experience of trying to prove my \"innocence\" to a system that didn't care or know that I existed.\nDept A sent me to Dept B, who sent me to Dept C, who sent me back to Dept A. After going through this pattern I eventually had to petition the specific customer service representative to break the cycle and just help me despite what the system was saying.\nIn the end I was just banned due to malicious flagging on my account. I couldn't believe how poorly designed their customer service system was."
+        },
+        {
+          "id": 50693704,
+          "author": "variety8675",
+          "text": "I appreciate how this suggests realistic cloud options for the average person, rather than assuming someone is interested in becoming a home sysadmin to manage a fleet of open source tooling"
+        },
+        {
+          "id": 50693316,
+          "author": "ondas",
+          "text": "I put up a quick website for people who were banned from Google, or who are worried about getting banned. Some things are huge lifts and not really feasible (replacing Gmail), but others like replacing Authenticator or Google Photos are easier than you might expect. I swapped out Authenticator and put in the Google Takeout request for my photos.\nAnyway, why not? If anyone sees this and thinks it's good/bad, let me know how it could be improved and I'll give it a shot."
+        },
+        {
+          "id": 50694474,
+          "author": "dang",
+          "text": "Recent and related:\nGoogle account banned due to Gemini usage?\n-\nhttps://news.ycombinator.com/item?id=50687973\n- Nov 2026 (358 comments)"
+        },
+        {
+          "id": 50695179,
+          "author": "drnick1",
+          "text": "No one needs Google or Apple:\nPhone -> FOSS Android (GrapheneOS, LineageOS) + F-Droid + APKs\nSearch -> DuckDuckGo or Google without account\nMaps -> OSMand or Google without account\nEmail -> Self-hosted, Fastmail, Thundermail, Proton...\nStorage -> Own hard drive(s)\nTV and other IoT -> Off the Internet, in the trashcan, or rooted\nI really don't think I am missed out on anything by not using Google, Apple, Meta, Microsoft and others."
+        }
+      ],
+      "title_ja": "Googleからアクセス禁止になりましたか？",
+      "summary_ja": "ディスカッションのハイライト：今年初めに、私はGoogle Playストア向けアプリの作成を永久に禁止されました/Googleは優れたモデルを持ちながら、その活用は平凡で、利用規約の整備（またはその適用）はひどいものです。\nGeminiの最新のX投稿には、「Gmaを失うリスクは冒したくない」「2006年にAdSenseから締め出された。誰かが私の広告でクリック詐欺を行ったためで、それ以来YouTubeチャンネルやブログを開設することができなくなっている」といった投稿が殺到しました。",
+      "editor_note": "「Googleからアクセス禁止になりましたか？」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 20,
+      "id": 50693701,
+      "title_en": "Ozempic indirectly boosts fertility, causing surprise pregnancies",
+      "url": "https://health.clevelandclinic.org/ozempic-babies",
+      "hn_url": "https://news.ycombinator.com/item?id=50693701",
+      "score": 304,
+      "comment_count": 268,
+      "posted_at": "2026-11-29T23:42:42+00:00",
+      "comments": [
+        {
+          "id": 50697616,
+          "author": "otp-ot",
+          "text": "Making a throway account, but I have anecdotal evidence about this.\nMy partner and me have been trying to get pregnant for almost 3 years, after fertility investigations my partner was diagnosed with PCOS (cyst in ovary). Only help we got from the fertility doctor was \"lose weight\".\nMy wife managed to lose 4 kilos on her own, but to qualify for government-sponsored IVF she had to lose another 5 kilos. We were getting desperate as my wife was 38 at the time and running out of time.\nSince the effects of ozempic on pregnancy are unknown, we went to a separate doctor to get it in order to help with the weight loss. We kept trying to have a baby while she was on ozempic. She lost another 5 kilos and we went back to the fertility doctor to get the IVF.\nTurns out she got pregnant one week before the doctor visit so she was already pregnant when we were sitting at the doctor. The baby boy just turned a year old last month!\nWe were very guilt ridden through the process because it felt like we were doing something dangerous, but we were  taking pregnancy tests before each dose to stop the ozempic once we found out she was pregnant. We also make sure to not go too high on the dosage, I think "
+        },
+        {
+          "id": 50696968,
+          "author": "ghastmaster",
+          "text": "Filtering through the SEO content was annoying. Apparently it does not boost fertility, but slows absorption of \"the pill\". Weight and diabetes affecting fertility are not novel concepts. To wit, it may be a surprise to users of the drug, but should not be to the medical community.\n> “Birth control pills are absorbed by your body similar to how your body absorbs food. They need to be metabolized to work,” Dr. McIntosh points out.\n> But Ozempic and other GLP-1s work by slowing down absorption. That means your hormonal birth control pill may not be absorbed as well — leaving you vulnerable to an unintended pregnancy.\nedit:\n> And there’s more. These medications can affect other factors that can matter when you’re trying to get pregnant. For example, they may:\n> Decrease inflammation\n> Regulate testosterone levels\n> Encourage ovulation\nWeight loss leads to a decrease in inflammation. (not new)\nWeight and testosterone link. (not new)\nWeight loss and increased ovulation. (not new)"
+        },
+        {
+          "id": 50697068,
+          "author": "mianos",
+          "text": "The kind of personal anecdote you don't share on hacker news. My partner was previously married for 15 years, and another long term relationship. She never got pregnant and assumed she could not. She went on wagovy (sp?), met me, fell pregnant in the first few months. There is one dot on the graph. Not statistics, but I was looking for this research back then, thinking maybe."
+        },
+        {
+          "id": 50695216,
+          "author": "BugsJustFindMe",
+          "text": ">\nobesity can be a direct hit to your fertility.\nSo how much of the decline in fertility rates is because people are too fat now?"
+        },
+        {
+          "id": 50697948,
+          "author": "andy_ppp",
+          "text": "I am very skeptical of all these releases of \"Ozempic causes X that is more than just weight loss\". I see a lot of these results talked about as if they are proven beyond doubt but when I search for papers for these improvements in (say) arthritis or the fertility increase suggested here, I find very little actual certainty in the few papers that exist about this.\nThere is a good chance these things are being marketed to you rather than actually causing anything more than just weight loss and they might end up not being as good for you as you think - i.e. increases in sudden blindness are a real if tiny concern, especially as we aren't sure why this happens."
+        },
+        {
+          "id": 50695857,
+          "author": "Alien1Being",
+          "text": "Tirzaptide (Mounjaro / Zepbound ) is even worse on this parameter.\nIn addition to the weight loss, improved fertility, possibly improved attractiveness and increased libido, tirzaptide reduces GIT motility and causes decreased absorbtion of oral contraceptives.\nWarning fertile females about this risk is standard."
+        },
+        {
+          "id": 50698844,
+          "author": "_heimdall",
+          "text": "Without knowing any particular mechanisms in which a GLP-1 agonist would directly increase fertility, it seems just as likely that this is simply further proving a reverse correlation between weight and fertility."
+        },
+        {
+          "id": 50695692,
+          "author": "cjbgkagh",
+          "text": "So does Low Dose Naltrexone, and I think for a similar reason, treatment for undiagnosed hEDS which has a strong link to infertility"
+        }
+      ],
+      "title_ja": "オゼンピックが間接的に妊孕性を高め、予期せぬ妊娠を引き起こす",
+      "summary_ja": "ディスカッションのハイライト：使い捨てアカウントを作成するが、これについては逸話的な証拠がある。\nパートナーと私は、不妊検査を受けた後、ほぼ3年間妊娠を試みています。パートナーが／SEOコンテンツをフィルタリングするのは面倒でした／Hacker Newsで共有しないような個人的なエピソードです。",
+      "editor_note": "「オゼンピックが間接的に妊孕性を高め、予期せぬ妊娠を引き起こす」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 21,
+      "id": 50689903,
+      "title_en": "TrojanMaxxing: One-shotting VLM backdoors with weight-space programming",
+      "url": "https://arxiv.org/abs/2611.27425",
+      "hn_url": "https://news.ycombinator.com/item?id=50689903",
+      "score": 239,
+      "comment_count": 74,
+      "posted_at": "2026-11-29T17:12:02+00:00",
+      "comments": [
+        {
+          "id": 50690536,
+          "author": "jameshart",
+          "text": "These ‘backdoors’ do not seem like what we would traditionally recognize as a backdoor. What it does is manipulate the VLM to misprocess some specified input and produce an attacker-chosen result - assuming the VLM is later deployed into some system and relied on for processing some input which will be amenable to attacker manipulation. But since commodity VLMs’ response to attacker-controlled input should\nnever\nbe trusted anyway (you have no idea what a VLM is going to do with arbitrary user input) this seems like a bit of a “you need to be on the other side of the airtight hatchway” attack."
+        },
+        {
+          "id": 50690631,
+          "author": "meindnoch",
+          "text": "For all intents and purposes, an AI model should be treated the same as a program binary. If you wouldn't run an untrusted binary on your computer, then you shouldn't run an untrusted model either. Simple as."
+        },
+        {
+          "id": 50690200,
+          "author": "SCHiM",
+          "text": "Imagine you're an organization whose job it is to infiltrate other organizations and countries. You've got large LLM budgets, huge compute, and frontier cyber-tuned agent transcripts from all your own work. What better way to further your reach by training and releasing top-of-the-line open cyber models? Would fit the offensive/defensive tradeoff these organizations have made in the past and continue to make: purposefully weaken defenses or not release knowledge of flaws to use in your own offensive ops.\nSome orca router models have 500k+ downloads. You also need to share details to download them? Perhaps to avoid popping allies? Pure speculation, but likely something such organizations might consider doing."
+        },
+        {
+          "id": 50697558,
+          "author": "MattPalmer1086",
+          "text": "The most intersting capability here to me is Weight Space Programming - that a frontier LLM is now capable of directly modifying the weights of another model to achieve a specific objective.  No gradient descent.\nI didn't realise we even understood how the things worked sufficiently to do this directly.  Maybe we don't and only the LLMs do!"
+        },
+        {
+          "id": 50698579,
+          "author": "sandbags",
+          "text": "The phrase I have heard associated with this is “trapdoor” rather than “backdoor”."
+        },
+        {
+          "id": 50690220,
+          "author": "tripdout",
+          "text": "So humans treat the weights as part of a black box and can’t understand them, but LLMs can?"
+        },
+        {
+          "id": 50696726,
+          "author": "sentinal09",
+          "text": "This is not a remote compromise of a hosted model. I assume you need insider access. Still, even if these results hold up, post download verification of models is more crucial than ever. A small change in weights can still preserve the normal behaviour of the model, but it still can create a trigger specific failure mode."
+        },
+        {
+          "id": 50691621,
+          "author": "zodwick",
+          "text": "Kind of insane, one could imagine a sufficiently skilled actor/lab being able to develop models with such \"trojan\" behaviour in say 0.1% cases where favourable conditions are met sort of like \"Stuxnet\".\nIn the grander open vs closed source models arguments, I'm conflicted as there are merits to both sides. But developing techniques to measure such behaviours need to be developed asap."
+        }
+      ],
+      "title_ja": "TrojanMaxxing：重み空間プログラミングによるVLMバックドアのワンショット攻撃",
+      "summary_ja": "ディスカッションのハイライト：これらの「バックドア」は、従来私たちがバックドアと認識するものとは異なるように思われます/あらゆる目的において、AIモデルはプログラムバイナリと同じように扱われるべきです/あなたが、他の組織や国に侵入することが仕事である組織に所属していると想像してみてください",
+      "editor_note": "「TrojanMaxxing：重み空間プログラミングによるVLMバックドアのワンショット攻撃」について、開発者コミュニティで注目が集まっています。",
+      "category": "Science"
+    },
+    {
+      "rank": 22,
+      "id": 50675526,
+      "title_en": "So, how fast is numerical computation in Lean?",
+      "url": "https://robertboy18.github.io/TorchLean-Verified-Examples/week-09-floatlib-benchmarks/",
+      "hn_url": "https://news.ycombinator.com/item?id=50675526",
+      "score": 40,
+      "comment_count": 2,
+      "posted_at": "2026-11-28T07:28:36+00:00",
+      "comments": [
+        {
+          "id": 50697905,
+          "author": "lou1306",
+          "text": "> float_decide: decide closed floating-point propositions by computation inside the kernel.\nWhoa I did not know the Lean kernel had floating-point operations. Much respect for con-leche and other certified kernels, that must not be easy at all to verify."
+        }
+      ],
+      "title_ja": "では、Leanの数値計算はどのくらい速いのでしょうか？",
+      "summary_ja": "ディスカッションのハイライト： > float_decide：カーネル内の計算によって、閉じた浮動小数点命題を決定します。\nえっ、Leanカーネルに浮動小数点演算があるなんて知りませんでした。",
+      "editor_note": "「では、Leanの数値計算はどのくらい速いのでしょうか？」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 23,
+      "id": 50691466,
+      "title_en": "Anthropic has made a major breakthrough in theoretical cryptanalysis",
+      "url": "https://twitter.com/AndrewCurran_/status/2127127873802911864",
+      "hn_url": "https://news.ycombinator.com/item?id=50691466",
+      "score": 509,
+      "comment_count": 445,
+      "posted_at": "2026-11-29T19:54:02+00:00",
+      "comments": [
+        {
+          "id": 50694695,
+          "author": "adamesque",
+          "text": "I really don't think I understand why this post eventually gets around to suggesting we need to build \"Machine Money\". What does machine money have to do with cryptography breakthroughs? And why does it sound like a bait and switch sales pitch? (I'm not saying it is, but it really took me by surprise and made me question the goal of the entire post)"
+        },
+        {
+          "id": 50695785,
+          "author": "fiatpandas",
+          "text": "How major could the announcement really be? Any major findings on ECC or AES would need to be kept under wraps with at least 12 months lead time for critical systems to be patched. And even then it would leak to the press. Breakage of those systems would be a society scale disruptive event, like Covid, but probably more disruptive economically."
+        },
+        {
+          "id": 50691737,
+          "author": "krisbolton",
+          "text": "People are loosing their minds over this over on X. It's likely to be building on, or similar work to, Anthropic's July blog on 'discovering cryptographic weaknesses with Claude'. Useful work, but not the end of the world.\nhttps://www.anthropic.com/research/discovering-cryptographic..."
+        },
+        {
+          "id": 50691812,
+          "author": "janalsncm",
+          "text": "The post he linked to is a lot less hyperbolic:\nhttps://x.com/Vinod_MIT/status/2127039884200468856\nBasically, he thinks people should use Claude to stress test cryptography."
+        },
+        {
+          "id": 50691858,
+          "author": "neuwirth",
+          "text": "I always found the lattice-based systems fascinating. In conversations with Dr. Hoffstein, the inventor of NTRU who also happened to teach at my alma mater, he revealed that the genesis of lattice-based systems had nothing to do with Shor's algorithm or any hypothetical issues with RSA et al., no, it was merely that the key sizes of those existing systems were getting too large given the day's hardware!"
+        },
+        {
+          "id": 50694844,
+          "author": "Kotlopou",
+          "text": "More-or-less separately from this particular incident, rather in preparation for the months/years to come: what's the worst case scenario if it turns out, say, that we end up in Impagliazzo's\nPessiland\nworld? [1] Does it just become impossible to do anything security-relevant over the internet? (money, secrets, identification as a reputable entity, anything) How did people authenticate in the times before RSA? How much chaos would this cause for civilisation? How much power would it give to the first codebreaker?\n[1] See\nhttps://ldpreload.com/p/impagliazzo-five-worlds.pdf\n.\nPessiland\nis the hypothetical world where P ≠ NP, so we get no magical solutions to optimisation problems, but at the same time cryptography turns out to be breakable. I chose it just to focus on the cryptography aspect without everything else the far stronger claim \"P = NP\" would cause."
+        },
+        {
+          "id": 50697383,
+          "author": "tesnorindian",
+          "text": "How about leveraging GNSS satellites for Key generation and exchange instead of PKC. This will be AI proof too as it involves no math to break (Only for Asymmetric encryption and PKC).\nFor. eg. Sender uses a GNSS module to identify the nanosecond arrival delays from 4 different GNSS sats and hash it with atomic timestamp and send it to the Receiver. The receiver should already know the Geo location of the sender (Lat/Long) and the received hashed timestamp to generate a Key (K_Geo) for encrypting the communication channel. Encrypt (Symmetric) the GNSS sats PRN number with key K_Geo to form R_Session and send the message over the Internet.\nNot sure how this scheme would work for mobile communication unless its coordinates are known to the receiver. This scheme should work fine for Key exchanges between fixed parties and is AI proof unlike the current PKC."
+        },
+        {
+          "id": 50694512,
+          "author": "ks2048",
+          "text": "This was an interesting post just 2 months ago, that I don't think I saw at the time (Claude factored RSA-896):\nhttps://saweis.net/posts/rsa-896.html\nI wonder if it could some similar, but stronger - some used forms of encryption could be broken, but require a nation-state or big-lab months (let say) to crack. A very big deal, but not like any script-kiddie can crack anything from their laptop."
+        }
+      ],
+      "title_ja": "Anthropicが理論暗号解析で大きなブレークスルーを達成",
+      "summary_ja": "ディスカッションのハイライト：この投稿が最終的に「マシンマネー」を構築する必要があると示唆する理由が本当に理解できない気がします／この発表は実際どれほど重要なものなのでしょうか？ECCまたはAESに関する重要な発見があれば、重要なシステムにパッチを適用するために少なくとも12か月間のリードタイムを確保して、極秘に保つ必要があります/Xでは、この件で人々がパニックに陥っています。",
+      "editor_note": "「Anthropicが理論暗号解析で大きなブレークスルーを達成」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 24,
+      "id": 50673082,
+      "title_en": "Happy 60th Birthday to PDP-10, running ITS and Zork",
+      "url": "https://hyperties.org/machine/games/zork/",
+      "hn_url": "https://news.ycombinator.com/item?id=50673082",
+      "score": 64,
+      "comment_count": 7,
+      "posted_at": "2026-11-28T00:25:06+00:00",
+      "comments": [
+        {
+          "id": 50673083,
+          "author": "DonHopkins",
+          "text": "Machine Room is a browser based emulated with a Korz based JIT. To celebrate the PDP-10's 60th birthday here's a PDP-10 running ITS with ZORK, MACSYMA, MACLISP, and lots of other software. Here's a demo of the PDP-10 emulator running ZORK on ITS, Apple ][ emulator running Little Computer People, and PDP-7 emulator running Unix.\nVideo demo of Zork on PDP-10 and Apple ][, including free Korz 6502 and PDP-7 JIT demos:\nhttps://www.youtube.com/watch?v=dYYwzfPWJWE"
+        },
+        {
+          "id": 50695424,
+          "author": "kamk3",
+          "text": "Why is the page screaming at me? I tried to turn it off and it just made music play instead. Jumped out of my seat."
+        }
+      ],
+      "title_ja": "ITSとZorkを実行するPDP-10の60回目の誕生日おめでとう",
+      "summary_ja": "ディスカッションのハイライト：マシンルームは、KorzベースのJITでエミュレートされたブラウザベースです/なぜページが私に叫んでいるのですか？オフにしようとしたら、代わりに音楽が再生されました。",
+      "editor_note": "「ITSとZorkを実行するPDP-10の60回目の誕生日おめでとう」について、開発者コミュニティで注目が集まっています。",
+      "category": "Culture"
+    },
+    {
+      "rank": 25,
+      "id": 50673375,
+      "title_en": "Historic Great Lakes Bulker Departs for Boneyard",
+      "url": "https://maritime-executive.com/article/historic-great-lakes-bulker-set-to-depart-for-boneyard",
+      "hn_url": "https://news.ycombinator.com/item?id=50673375",
+      "score": 32,
+      "comment_count": 11,
+      "posted_at": "2026-11-28T01:08:30+00:00",
+      "comments": [
+        {
+          "id": 50698445,
+          "author": "rpcope1",
+          "text": "It's odd they don't also mention the probably more famous Arthur Anderson which is also still doing revenue service and was also built in 1952."
+        },
+        {
+          "id": 50696699,
+          "author": "mdswanson",
+          "text": "Related...if you want to learn more about Great Lakes shipping and the fate of the Edmund Fitzgerald, I'd highly recommend this recent book:\nhttps://a.co/d/0aQYpSaf"
+        },
+        {
+          "id": 50696047,
+          "author": "vintagedave",
+          "text": ">\na 15-foot-long crack in the hull of Michipicoten, which they said was about a quarter of an inch wide. They also highlighted a 55-inch crack in one of her bulkheads.\nThe photo at the top of the article looks considerably worse than this. I can only imagine the noise when it happened.\nHow does this happen? Is the hull structural? Or would something have failed before, putting structural stress on the hull?"
+        },
+        {
+          "id": 50699010,
+          "author": "pfdietz",
+          "text": "I imagine these lake vessels last longer than ones out on the oceans, due to lesser amounts of corrosion in fresh water."
+        }
+      ],
+      "title_ja": "歴史的な五大湖のばら積み貨物船がスクラップ置き場へ",
+      "summary_ja": "ディスカッションのハイライト：おそらくより有名なアーサー・アンダーソン号についても言及がないのは奇妙です。この船もまだ商業運行中で、やはり1952年に建造されました。/関連情報...五大湖の船舶輸送とエドモンド・フィッツジェラルド号の運命についてもっと知りたい方には、この最近出版された本を強くおすすめします。\nhttps://a.co/d/0aQYpSaf / >\nミシピコテン号の船体にできた全長15フィートの亀裂。幅は約1/4インチとのことです。",
+      "editor_note": "「歴史的な五大湖のばら積み貨物船がスクラップ置き場へ」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 26,
+      "id": 50690685,
+      "title_en": "Why I can't sell you a €1 email inbox",
+      "url": "https://www.jannis.io/why-i-cant-sell-you-a-eur1-email-inbox/",
+      "hn_url": "https://news.ycombinator.com/item?id=50690685",
+      "score": 906,
+      "comment_count": 425,
+      "posted_at": "2026-11-29T18:35:02+00:00",
+      "comments": [
+        {
+          "id": 50697703,
+          "author": "skrebbel",
+          "text": "The trick with EU tech legislation is to try and read the intent, not the letter, of the law, and then explore the\nactual\nbusiness risk. I recognize that this is difficult for someone from the German-speaking parts of the EU, who culturally are very prone to proactively taking every law and rule extremely literally (and I think this is a generally good thing). But really, it's just business risk.\nSo here there's a law, clearly and obviously designed with big telcos and gmail in mind, which, if you read it narrowly, also applies to your tiny one euro inbox. You gotta look at not just the law, but also the business consequences if you break it. Case in point, if you do\nnot\nregister your tiny one euro inbox with every EU member state's cybersecurity agency, what will happen? Not much - it's the job of said national cybersecurity agencies to enforce the law, and they're focused on the companies the law was\nintended\nfor - telcos and gmail and the likes.\nObviously there's still risk. Some evil competitor out to destroy you might have friends in the, say, Luxembourgish data security agency and get them on your backs. This is possible. But it's also very unlikely, much less likely than a m"
+        },
+        {
+          "id": 50691942,
+          "author": "_paulc",
+          "text": "Try selling electronic hardware, similar requirement to register in all states for electronic waste handling even if you’re just selling a handful of hobby boards. Basically not worth the effort.\n[1]\nhttps://environment.ec.europa.eu/topics/waste-and-recycling/..."
+        },
+        {
+          "id": 50691033,
+          "author": "rmoriz",
+          "text": "In Germany you also have to purchase a black box (SINA Box) to provide covered access to the government including police and security service (TKÜV, “Verordnung über die technische und organisatorische Umsetzung von Maßnahmen zur Überwachung der Telekommunikation”) when reaching 10.000 accounts, below that you have to act on request and manually."
+        },
+        {
+          "id": 50692816,
+          "author": "zugi",
+          "text": "Great and interesting article.\n> NIS2 is the EU's cybersecurity directive. And it's a good thing... I believe in the EU as a project ... a bit of bureaucracy can be a good thing... nobody actively decided it on purpose. It just...happened.\nMost modern countries have heavily bureaucratic regulatory states to some degree. The author points out at the end that the EU particular promotes it, but throughout the article the author seems to actively support it as well. As the laws, regulations, and court ruling pile up, only very large companies can track it all, comply with it all, and understand their effects in combination. Even if you're compliant, it can take legal fees, accounting fees, and lots of paperwork to be sure of that.\nThe article feels almost like the author is facing some sort of cognitive dissonance. He's unhappy with the result, yet defends the process.\nSome \"fix\" to these particular laws might resolve his particular problem. But this sort of thing gets replicated across industries when a nation's prevailing view is that everything should be heavily regulated and subject to bureaucratic processes. Even it it's motivated by trying to stick it to the big guys, it ends up "
+        },
+        {
+          "id": 50691338,
+          "author": "pbhjpbhj",
+          "text": "A very well explained piece, the NIS2 requirements as stated in the points 1-5 seem very reasonable and balanced.\nThe suggestion that registration should be limited to the home nation for small companies also seems good. (I like that micro/small enterprises sent excluded from requirements on safety of communication data of their customers seven though it creates a small regulatory barrier).\nSo, do you go more federalised and allow a single administration to handle registering of electronic communications services across the whole EU?"
+        },
+        {
+          "id": 50691183,
+          "author": "georgefrowny",
+          "text": "If the same for anyone selling anything that you packaged (including any kind of bag or box). You have to register in every single EU country that you sell to."
+        },
+        {
+          "id": 50691458,
+          "author": "potato-peeler",
+          "text": "> One of them is \"providers of publicly available electronic communications services\"\nYou need a lawyer. Your interpretation may not be accurate, since email is not your primary service, blog publishing is. Email is your secondary or ancillary feature.\nEven if it is primary, you still need to understand who is a “providers of publicly available .. services“  or what does “publicly available” means. And even then, you need to understand or contest why law is treating google and you at the same level. Get a lawyer. Legal definition do not always have dictionary definition."
+        },
+        {
+          "id": 50691180,
+          "author": "2b3a51",
+          "text": "https://posteo.de/en/site/legal_notice\nIf I have understood this properly, then Posteo seems to be registered in one EU country only. They offer a 1 euro/month email account."
+        }
+      ],
+      "title_ja": "1ユーロのメール受信トレイを販売できない理由",
+      "summary_ja": "ディスカッションのハイライト： EUのテクノロジー関連法制のコツは、法律の文言ではなく意図を読み取り、次に\n実際の\nビジネスリスクを検討することです/電子機器を販売しようとすると、たとえ趣味用のボードを数点販売するだけだとしても、すべての州で電子廃棄物処理の登録が求められます/ドイツでは、警察を含む政府機関へのアクセスを確保するために、ブラックボックス（SINA Box）を購入する必要もあります。",
+      "editor_note": "「1ユーロのメール受信トレイを販売できない理由」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 27,
+      "id": 50671342,
+      "title_en": "So, I rewrote my game in C3",
+      "url": "https://www.madrigalgames.com/blog/so-i-rewrote-my-game-in-c3/",
+      "hn_url": "https://news.ycombinator.com/item?id=50671342",
+      "score": 138,
+      "comment_count": 30,
+      "posted_at": "2026-11-27T20:29:30+00:00",
+      "comments": [
+        {
+          "id": 50695095,
+          "author": "emidoots",
+          "text": "I work on the Mach[0] game engine in Zig, and I would be curious to hear if the author tried running the Zig Windows executable build under WSL2 or not, targeting Windows via cross-compilation?\nIn my experience Windows filesystem is very very slow, and cross-compiling from WSL (which conveniently launches native Windows exe files outside of the VM when invoked in WSL2!) has been the better developer experience for me, i.e. via `zig build run -Dtarget=x86_64-windows` to build with a Linux compiler version, cross-compile for windows, and execute on the host Windows OS.\nEither way, nice article - I hope you continue writing!\n[0]\nhttps://machengine.org"
+        },
+        {
+          "id": 50694907,
+          "author": "cornstalks",
+          "text": ">\nTo give you an idea of what I am talking about, a full build of the Traction Point debug configuration, at a little over 100k LoC of Zig, takes around 24s. Changing a single line and rebuilding, with a warm cache, takes over 15s. C3 compiles the full game, without caching, in about 3s. I’ve seen it be as fast as 2.6s.\nOne thing I've never understood about Zig: if clang (and c3c) and Zig are both using LLVM for code generation, why is compiling so much slower in Zig for projects of similar size?"
+        },
+        {
+          "id": 50694495,
+          "author": "ricardobeat",
+          "text": "Love the SL3 idea! The c3c compile times are so fast (usually <5s) that it doesn't bother me, but my other solution is to embed a tiny JS engine - also written in C3 [1].\nI've been writing a 3D renderer and game engine in C3 and having a blast, hopefully it will gain popularity for games. The language is solid, fast, free of traps, and much friendlier than Rust/Zig/etc.\n[1]\nhttps://github.com/ricardobeat/boomkat"
+        },
+        {
+          "id": 50698506,
+          "author": "swiftcoder",
+          "text": "I was initially very confused, having conflated C3 (programming language) with C4 (game engine) in my mind"
+        },
+        {
+          "id": 50694514,
+          "author": "ivanjermakov",
+          "text": "15s for a warm cache LLVM debug build for Windows sounds quite slow. My 10kLOC game takes 5s on a 8yo laptop, most of which is emitting LLVM of course."
+        },
+        {
+          "id": 50697378,
+          "author": "hiker",
+          "text": "Hot reload is the raison d'etre game engines usually have scripting languages as Lua.\nHot reloading the programming language the engine is written in is definitely better though."
+        },
+        {
+          "id": 50695764,
+          "author": "tomcam",
+          "text": "Congratulations! Super interesting. Will have to read in small portions because gray text on darker gray background slows my reading enormously,"
+        },
+        {
+          "id": 50694276,
+          "author": "andai",
+          "text": "Great post, goes into a lot of details.\nI did a bunch of (tiny game jam) games in wasm, in C++, Rust, Zig and Odin, a while ago. I found Odin very pleasant at the time.\nC3 also looks very pleasant. I haven't tried it yet. I might have to give it a go :)"
+        }
+      ],
+      "title_ja": "そこで、C3でゲームを書き直しました。",
+      "summary_ja": "ディスカッションのハイライト：私はZigでMach[0]ゲームエンジンに取り組んでおり、著者がWSL2でZig Windows実行可能ファイルのビルドを実行しようとしたかどうか、クロスコンパイルでWindowsをターゲットにしたかどうかを知りたいと思っています/ >\n私が何を言っているのかを理解してもらうために、Traction Pointのデバッグ構成の完全ビルドは、Zigのコード行数が10万行強で、約24秒かかります。SL3のアイデアは素晴らしいと思います！c3cのコンパイル時間は非常に速く（通常5秒未満）、問題になりません。",
+      "editor_note": "「そこで、C3でゲームを書き直しました。」について、開発者コミュニティで注目が集まっています。",
+      "category": "Culture"
+    },
+    {
+      "rank": 28,
+      "id": 50694650,
+      "title_en": "Lessons from Charlie Munger's Harvard School Commencement Speech",
+      "url": "https://www.umr.io/blog/charlie-munger-harvard-speech",
+      "hn_url": "https://news.ycombinator.com/item?id=50694650",
+      "score": 100,
+      "comment_count": 38,
+      "posted_at": "2026-11-30T01:40:11+00:00",
+      "comments": [
+        {
+          "id": 50695185,
+          "author": "imustachyou",
+          "text": "https://www.biznews.com/thought-leaders/1986/06/13/charlie-m...\nMunger gave the speech in 1986. Here is a transcript"
+        },
+        {
+          "id": 50695873,
+          "author": "sno6",
+          "text": "The Psychology of Human Misjudgement (PDF - 27 pages) should be required _regular_ reading for those who deal with humans.\nhttps://neilhacker.com/wp-content/uploads/2020/02/human-misj..."
+        },
+        {
+          "id": 50695269,
+          "author": "ayatollah",
+          "text": "A favourite of behavioural finance, here's another Munger speech delivered to a Harvard audience:\nhttps://jamesclear.com/great-speeches/psychology-of-human-mi..."
+        },
+        {
+          "id": 50695946,
+          "author": "JimmyBuckets",
+          "text": "How can I be objective about myself? It seems impossible. Has anyone figured out a reliable method?"
+        },
+        {
+          "id": 50698207,
+          "author": "ethor",
+          "text": "It would have been much more interesting if he would share some knowledge about how to find and control economic rent."
+        },
+        {
+          "id": 50695370,
+          "author": "RickJWagner",
+          "text": "Excellent words of advice.  I think the most important one at this time is “ Don’t let envy or resentment drive your actions.”\nSo many people let envy drive their lives.  It’s a scourge."
+        },
+        {
+          "id": 50697710,
+          "author": "heimanmatt",
+          "text": "Love Charlie and treasure his book of commencement speaches.\nBut- I thought one of his rules was: don't get addicted to anything."
+        },
+        {
+          "id": 50696303,
+          "author": "fsckboy",
+          "text": "the Harvard referred to is a college prep school (i.e. a high school) in Los Angeles, rather than the more famous but still 2nd best university in Cambridge MA.\nhttps://en.wikipedia.org/wiki/Harvard-Westlake_School\nalso, Buffet and Munger are not giving sound advice when they say diversification is a bad idea, they're actually mathematically absurd"
+        }
+      ],
+      "title_ja": "チャーリー・マンガー氏のハーバード大学卒業式スピーチから学ぶこと",
+      "summary_ja": "ディスカッションのハイライト： https://www.biznews.com/thought-leaders/1986/06/13/charlie-m...\nマンガー氏は1986年にこの講演を行いました／『人間の誤りの心理学』（PDF - 27ページ）は、人と関わる人にとって_定期的な_必読書であるべきです。\nhttps://neilhacker.com/wp-content/uploads/2020/02/human-m /行動ファイナンスの愛読書である、ハーバード大学の聴衆に向けて行われたもう1つのマンガー氏の講演はこちらです。\nhttps://jamesclear.com/great-speeches/psychology-",
+      "editor_note": "「チャーリー・マンガー氏のハーバード大学卒業式スピーチから学ぶこと」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 29,
+      "id": 50680841,
+      "title_en": "\"This message has been on the screen for almost two hours now.\"",
+      "url": "https://unsung.aresluna.org/this-message-has-been-on-the-screen-for-almost-two-hours-now/",
+      "hn_url": "https://news.ycombinator.com/item?id=50680841",
+      "score": 305,
+      "comment_count": 181,
+      "posted_at": "2026-11-28T18:57:47+00:00",
+      "comments": [
+        {
+          "id": 50698266,
+          "author": "trashb",
+          "text": "In my experience a lot of this kinds of strange shutdown/boot behavior is due to the \"fastboot\" feature. Usually this also means that your PC doesn't fully shuts down actually, its a hibernate to disk, for example often it means you can't get into boot menu after reboot. Really frustrating on some dual boot devices since every time Windows is started the Windows boot loader will be put on the top of the boot order (thanks to UEFI)."
+        },
+        {
+          "id": 50693111,
+          "author": "drillsteps5",
+          "text": "For what it's worth Windows 11 has been unable to shut down on my regularly updated gaming desktop most of the time for the last couple years.\nI shut it down through the UI or using the power button (which seems to do the same thing) and the machine seems to turn off (screen is off) but it's still on (I can hear the fans still spinning).  No reaction to the power or reset buttons button whatsoever, so my power button now is the power switch on the back of my PSU which cuts the power for good. When I turn it back on it boots up like nothing happened.\nAnnoying but hey... it's Windows."
+        },
+        {
+          "id": 50682054,
+          "author": "mzajc",
+          "text": "> So if it knows it won’t finish its jobs by ten seconds, it pleads with the user to stop pressing the button.\nMight be related to\nhttps://devblogs.microsoft.com/oldnewthing/20261029-00/?p=11...\n:\n> I believe that on Windows Insider builds of Windows, you get a message that says something like “Please let go of the power button so we can collect more information, and then we will turn off the computer.” This gives the kernel more time to finish capturing its kernel dump"
+        },
+        {
+          "id": 50682513,
+          "author": "NikolaNovak",
+          "text": "\"Please release the power button\" has a\nmassive\nHAL9000 feel to it:\n\"I'm afraid, Dave... I can feel my brain going.... I can feel it... Stop, Dave. Will you stop Dave?\""
+        },
+        {
+          "id": 50682960,
+          "author": "teddyh",
+          "text": "Old computers not only used to have real, hard cut-off power switches, but also used to\ndetect when they were used\n, by monitoring the voltage level, and spend its last remaining milliseconds of life on saving all registers and related information to persistent storage.  This way, when the computer was turned on again, they could resume running exactly where they were before being turned off."
+        },
+        {
+          "id": 50690957,
+          "author": "bartread",
+          "text": "This is yet another reason I don’t like Windows, and particularly enterprise managed Windows.\nWhen I tell my computer to shut down I mean turn off RIGHT NOW.\nDon’t install updates or fanny around with other bullshit: just turn off the power NOW.\nBecause if I’m turning off my computer that means something else is about to happen, and that something else might be leaving the office to catch a train, or going to pick the kids up.\nIt doesn’t matter: I’m not going to be delayed, and possibly late, because my operating system thinks it’s OK to do a bunch of stuff I haven’t asked it to - and which might take a long time - before finally doing the one thing I have asked it to.\nMicrosoft need to remember that the computer is supposed to do what I tell it and not the other way around. They need to give control back to the user."
+        },
+        {
+          "id": 50697172,
+          "author": "boomskats",
+          "text": "Slightly off topic, but anyone else notice how the matte screens in the photos are much easier to focus on & read than the glossy ones?"
+        },
+        {
+          "id": 50691470,
+          "author": "PaulHoule",
+          "text": "https://en.wikipedia.org/wiki/Crash-only_software"
+        }
+      ],
+      "title_ja": "「このメッセージが画面に表示されてから、もう2時間近く経っています。」",
+      "summary_ja": "ディスカッションのハイライト： 私の経験では、このような奇妙なシャットダウン／起動動作の多くは「高速起動」機能が原因です／参考までに、Windows 11は過去2年間、定期的にアップデートしている私のゲーミングデスクトップでほとんどの場合シャットダウンできませんでした。\nUIから、またはusin / >を使用してシャットダウンします。つまり、10秒以内にタスクを完了できないことがわかっている場合は、ボタンを押すのをやめるようユーザーに促します。\n次に関連している可能性があります。\nhttps:/",
+      "editor_note": "「「このメッセージが画面に表示されてから、もう2時間近く経っています。」」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 30,
+      "id": 50617489,
+      "title_en": "Mass Destruction of Weapons",
+      "url": "https://computer.rip/2026-11-22-mass-destruction-of-weapons.html",
+      "hn_url": "https://news.ycombinator.com/item?id=50617489",
+      "score": 100,
+      "comment_count": 41,
+      "posted_at": "2026-11-23T19:17:04+00:00",
+      "comments": [
+        {
+          "id": 50608055,
+          "author": "randrews",
+          "text": "A really surprisingly interesting post. The title should maybe be changed to add “chemical;” it’s specifically talking about how difficult it is to safely destroy chemical weapons.\nI wish this site had more things like this. Maybe the most interesting thing I’ve read here in a while."
+        },
+        {
+          "id": 50695786,
+          "author": "EdwardDiego",
+          "text": "Worth sharing this, basically the minimal usage of chemical weapons in WW2 (according to the author, I'm not a historian) is due to the fact that they aren't very good for warfare based on mobility, and weren't particularly good in the far more static warfare of  WW1 anyway.\nTheir main effective military usage seemed to be terror attacks (Italy in Abyssinia) and well, there were plenty of other ways of accomplishing those using mass bomber raids dropping incendiaries, or flinging rockets that were silent in their terminal phase across the Channel.\n> Now, when I was in school – this was a topic I was taught about in high school – the narrative I got was fairly clear: we didn’t use chemical weapons because after World War I the nations of the world got together and decided that chemical weapons were just too horrible and banned them, and that this was a sign of something called ‘progress.’\n> Quite frankly, we don’t use chemical weapons for the same reason we don’t use war-zeppelin-bombers: they don’t work, at least within our modern tactical systems.\nhttps://acoup.blog/2020/03/20/collections-why-dont-we-use-ch..."
+        },
+        {
+          "id": 50610933,
+          "author": "xtiansimon",
+          "text": "Interesting problem. I recently shared a film I just discovered from Finland regarding the disposal of nuclear waste\nInto Eternity: A Film for the Future (FIN, 2010)\nhttps://www.imdb.com/title/tt1194612/\nhttps://news.ycombinator.com/item?id=50498094"
+        },
+        {
+          "id": 50695665,
+          "author": "bumamum",
+          "text": "> Particularly in the 1990s, the ethics of capital punishment in the United States came to be seen as sort of a technical problem. Maybe homicide by the state wasn't so bad if it was \"painless,\" or \"quick,\" or at least clinical in its appearance.\nIncidentally, since 2021 the electric chair is South Carolina's\ndefault\nmethod of execution. The chair is also currently legal in Alabama, Florida, Kentucky, Louisiana, Mississippi, Oklahoma and Tennessee. And Nebraska fried 3 people in the 1990s."
+        },
+        {
+          "id": 50695213,
+          "author": "beloch",
+          "text": "\"it is impossible not to compare it to that of the nuclear weapons program. Negotiations with the Soviet Union leading to a bilateral agreement, followed by an international convention, to completely disarm: the dream of generations of nuclear weapons protestors. It seems so far away, so impossible, for nuclear weapons that it's hard to remember that we've done it once before.\"\n----------\nIt's important to remind citizens of the U.S. and other signatories of the NPT[1] that they have\nalready agreed\nto disarm.  Just, unfortunately, without a clear timeline.  This was the promise made in exchange for other nations to not develop nuclear weapons.  When you hear U.S. polticians harping on Iran for violating the NPT, please note that they are not offering to honour the U.S.'s end of that agreement.\nIf some nations have withdrawn from the NPT in the half century since it took effect, the blame must fall on nuclear powers who have refused to live up to their end of the agreement.  Yes, there's no deadline.  However, It's been 55 years and there's no sign of the U.S., Russia, or\nany other major nuclear power\ncompletely disarming.  There were reductions when the advance of precision strike "
+        },
+        {
+          "id": 50694541,
+          "author": "poszlem",
+          "text": "I always found it really interesting that the nuclear disarmament seems to be something that is possible when it's not needed, and impossible when needed. By which I mean that states are willing to give up their weapons only when they trust each other. And if they trust each other, they don't really need to disarm.\nVery interesting article."
+        },
+        {
+          "id": 50695626,
+          "author": "simplesocieties",
+          "text": "I think the root of the outrage mostly stems from the fact that military wants $1,500 billion in funding, yet can't come up with a way to safely dispose of poisonous munitions. Any other government agency would have had their funding pulled and put under audit, but our answer for when the U.S. military screws something up is to throw more money at it."
+        },
+        {
+          "id": 50697047,
+          "author": "RAWGOD",
+          "text": "Once everyone is disarmed, the first country to rearm will rule the world."
+        }
+      ],
+      "title_ja": "大量破壊兵器",
+      "summary_ja": "議論のハイライト：本当に驚くほど興味深い投稿です/これは共有する価値があります。基本的に、第二次世界大戦における化学兵器の使用が少なかったのは（筆者によると、私は歴史家ではありませんが）、化学兵器が戦争に適していないという事実によるものです/興味深い問題です",
+      "editor_note": "「大量破壊兵器」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    }
+  ],
+  "metrics": {
+    "translate_requests": 30,
+    "translate_failures": 0,
+    "summarize_requests": 30,
+    "summaries_success": 27,
+    "slot": "23",
+    "started_at": "2026-11-30T22:14:03.361283+09:00",
+    "finished_at": "2026-11-30T22:15:40.108737+09:00",
+    "story_count": 30
+  }
+}
