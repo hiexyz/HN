@@ -1,0 +1,1501 @@
+{
+  "date": "2026-12-03T12:00:00+09:00",
+  "slot": "12",
+  "stories": [
+    {
+      "rank": 1,
+      "id": 50736464,
+      "title_en": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
+      "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
+      "hn_url": "https://news.ycombinator.com/item?id=50736464",
+      "score": 463,
+      "comment_count": 101,
+      "posted_at": "2026-12-02T21:26:00+00:00",
+      "comments": [
+        {
+          "id": 50736789,
+          "author": "jacobgold",
+          "text": "I've always used the WireGuard pre-shared key option on my WireGuard servers. It's what gives me confidence that an open WireGuard port on the public internet is safe.\nWhereas a public open SSH port has always seemed (and proved) dangerous, now more than ever.\nThanks Jason!"
+        },
+        {
+          "id": 50739263,
+          "author": "kodoman",
+          "text": "On the question of things that do use TLS I have not migrated anything yet but planning on having all TLS stuff use X25519MLKEM768, is this what everyone else is doing. I don't trust something like ML-DSA alone as it still feels PQC algos are not proven and not feel some of this stuff is being overblown but better safe then sorry.\nWhat is everyone else doing?"
+        },
+        {
+          "id": 50737488,
+          "author": "jakemauer",
+          "text": "Really lovely even-keeled statement that makes me feel like Wireguard continues to be in good hands."
+        },
+        {
+          "id": 50739214,
+          "author": "kodoman",
+          "text": "I remember when I first tried wire guard and expected that like a lot of things it was just hype, but once I used it, its may favorite project and is something I use all the time and have no reason to use openvpn again.\nJason does a fantastic job and wireguard is a joy to use and configure."
+        },
+        {
+          "id": 50736830,
+          "author": "film42",
+          "text": "Thank you, Jason, for your continued work on this!"
+        },
+        {
+          "id": 50738100,
+          "author": "burnaway",
+          "text": "re: \"I believe some VPN\nproviders are already doing this.\" - dropping this here for review and feedback, it's work we have done a while ago and currently revising for improvements:\nhttps://www.ivpn.net/knowledgebase/general/quantum-resistant...\n(i work at IVPN)"
+        },
+        {
+          "id": 50737106,
+          "author": "tamimio",
+          "text": "Glad in my designs and platforms I now solely use iroh with its post quantum key exchange algorithm, sure it was more efforts to develop initially compared to using a ready wiregaurd gateway but worth it for the coming years.\nhttps://www.iroh.computer/blog/iroh-post-quantum-handshakes"
+        },
+        {
+          "id": 50737206,
+          "author": "nullc",
+          "text": "It's a real shame that SSH lacks a PSK hybrid cryptosystem--  sure, the pitfalls of managing keying material make PSK itself only moderately secure in practice, but requiring the attacker to have both stolen the PSK\nand\nhave some novel asymmetric crypto attack is a powerful combination.\nIf nothing else it may save you against a rapid automated attack that hits you faster than you could even\nread\nthe security announcement.\nOf course, one can put ssh behind wireguard and probably should for attack surface reduction.\nLonger term I think it's time to reconsider some of the \"too much cryptography\" principles and start moving to diverse hybrids for every asymmetric path that can afford the cost.\nPerhaps TLS is stuck with X25519MLKEM768 but I don't see any reason why my SSH server couldn't be using \"E-521 + RSA-8192-KEM + FrodoKEM-1344 + mceliece8192128\" for its key agreement and then after authenticating mixing in a preshared component-- this can be done quite efficiently if you use a zero-knowledge approach for establishing the authentication key (which you should already do for privacy/targeting reasons) because the hash of the authenticating pubkey is a candidate preshared key.\n(If th"
+        }
+      ],
+      "title_ja": "ポストクアンタムWireGuard、WireGuard v2、進行中のAIの発見など",
+      "summary_ja": "ディスカッションのハイライト：私は常にWireGuardサーバーでWireGuardの事前共有鍵オプションを使用しています／TLSを使用するものについては、まだ何も移行していませんが、すべてのTLS関連のものにX25519MLKEM768を使用する予定です。皆さんもそうしていますか／本当に素晴らしい、落ち着いた発言で、Wireguardが引き続き良い管理者の手に委ねられていると感じられます。",
+      "editor_note": "「ポストクアンタムWireGuard、WireGuard v2、進行中のAIの発見など」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 2,
+      "id": 50730738,
+      "title_en": "NSA advises immediate transition to post-quantum cryptography",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "hn_url": "https://news.ycombinator.com/item?id=50730738",
+      "score": 1613,
+      "comment_count": 866,
+      "posted_at": "2026-12-02T15:52:27+00:00",
+      "comments": [
+        {
+          "id": 50730989,
+          "author": "RobinL",
+          "text": "From a separate press release, also dated today:\n> Our current assessment, in consultation with these technology companies, is that recent SI advances do not present an immediate and widespread threat to that cryptography. However, with the rapid evolution of SI and the tremendous capabilities being developed, it is incumbent upon industry and the government to work together to expeditiously upgrade our digital infrastructure and cybersecurity capabilities, with the interests of the American people front of mind.\nhttps://www.nsa.gov/Press-Room/Press-Releases-Statements/Pre..."
+        },
+        {
+          "id": 50731699,
+          "author": "6thbit",
+          "text": "I believe it's best treating this as a where there's smoke there's fire situation. At the same time I don't think they are ringing the bell on an RSA/ECDSA  breakage.\nTheir language is \"transition\" and \"must prioritize implementation\". Another situation would call for language involving \"must immediately stop\" using non-PQC, and that's not here.\nNSA pushing for PQC will help in increasing adoption, and will move up the timeline, especially in enterprise service providers.\nCloudflare had set a 2029 target for full PQC [0] for example. It's likely that target will now become 2028, but I doubt we'll get there by mid 2027. I'll be interested in reading updates to their roadmap based on this.\n[0]\nhttps://blog.cloudflare.com/post-quantum-roadmap/"
+        },
+        {
+          "id": 50731168,
+          "author": "bananaquant",
+          "text": "> Adversaries are already collecting encrypted information to decrypt once the capabilities become available.\nGiven the lack of any technical details, the above seems to be the main rationale for the current advice. Not that the algorithms currently in use are broken, but there might be a foreseeable path to them being broken in the future."
+        },
+        {
+          "id": 50734741,
+          "author": "bux93",
+          "text": "The UK's NCSC statement [1] is a lot less urgent: \"Today's advisory from our US counterparts, NSA [..] reflects the importance of our advice that organisations [..] should be working towards the NCSC's advised timelines [..] completing the highest priority actions by 1st January 2031.\"\n[1]\nhttps://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-m..."
+        },
+        {
+          "id": 50731440,
+          "author": "adrian_b",
+          "text": "TIL:\nPreviously I had not read completely the specification of the \"Commercial National Security Algorithm Suite 2\", which is promoted by NSA, and mandatory for \"National Security Systems\".\nWhile the post-quantum algorithms endorsed by NSA were frequently discussed, I did not pay attention to which of the traditional algorithms are still allowed by CNSA 2.0.\nThe permitted classic algorithms are AES-256, SHA-384 and SHA-512.\nAll other older or weaker algorithms are deprecated (with a couple of exceptions where SHA-256 or SHA-192 are allowed only inside a certain specific algorithm, not for general use).\nNotably, SHA3 is not among the permitted algorithms, though NSA says that perhaps in the future it might be added to those."
+        },
+        {
+          "id": 50735188,
+          "author": "shearerp",
+          "text": "This seems completely illogical. There is no way that switching to post-quantum cryptography can make communications safer in light of frontier AI developments. The reason to move to post-quantum is to protect against a quantum computer, not to protect against frontier AI.\nI think this is all just some middle manager in the government who wants to throw their weight around and add a bullet point to their resume."
+        },
+        {
+          "id": 50731897,
+          "author": "aftbit",
+          "text": "Why would we assume that post-quantum cryptography is stronger than the existing battle-tested classical algorithms when it comes to AI-driven classical attacks on the math?"
+        },
+        {
+          "id": 50730949,
+          "author": "becquerel",
+          "text": "> Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use\nSo this is separate to the quantum lattice stuff?"
+        }
+      ],
+      "title_ja": "NSAがポスト量子暗号への即時移行を推奨",
+      "summary_ja": "ディスカッションのハイライト：同じく本日付の別のプレスリリースから：\n> これらのテクノロジー企業との協議を踏まえた現在の評価では、最近のSIの進歩は差し迫った脅威をもたらすものではないとしています / 私は、これを「煙があるところには火がある」状況として捉えるのが最善だと考えています / > 敵対者は、すでに暗号化された情報を収集しており、その機能を活用できるようになれば、これを解読しようとしています。\n技術的な詳細が欠如していることを考えると、上記の",
+      "editor_note": "「NSAがポスト量子暗号への即時移行を推奨」について、開発者コミュニティで注目が集まっています。",
+      "category": "Crypto"
+    },
+    {
+      "rank": 3,
+      "id": 50734452,
+      "title_en": "What to Make of the NSA Advisory",
+      "url": "https://words.filippo.io/nsa-advisory/",
+      "hn_url": "https://news.ycombinator.com/item?id=50734452",
+      "score": 557,
+      "comment_count": 164,
+      "posted_at": "2026-12-02T19:24:41+00:00",
+      "comments": [
+        {
+          "id": 50736605,
+          "author": "adrian_b",
+          "text": "> They are not calling out RSA.\nThis is not true. RSA is still allowed temporarily, but only with a size of at least 3072-bit.\nMoreover, \"starting in 2027, no new product for NSS should have a burned-in root of trust relying on a non-quantum-resistant primitive\".\nAlso: \"by the end of 2030, all available devices should fully support quantum-resistant algorithms\".\nTherefore, after the New Year new products should not use RSA in root certificates, and by the end of 2030 the use of RSA and elliptic curves in non-hybrid algorithms should be discontinued.\nAmong the non-public-key algorithms, only 3 are permitted: AES-256, SHA-384 and SHA-512. Older or weaker algorithms are deprecated.\nThere is an exception for the digital signatures specified in NIST SP 800-208, inside which SHA-256 and SHA-192 are allowed, but these smaller hashes are not permitted for general usage.\nIt is notable that SHA3 is not among the algorithms permitted by the \"Commercial National Security Algorithm Suite 2\" promoted by NSA, despite being significantly stronger than SHA-512 and SHA-384.\nUnlike with many other algorithms that are mentioned and about which it is said that there are no plans to include them among t"
+        },
+        {
+          "id": 50735895,
+          "author": "leishman",
+          "text": "It's worth noting that the NSA has been recommending 384 bits as the baseline for Elliptic curves since 2015\nhttps://en.wikipedia.org/wiki/Commercial_National_Security_A..."
+        },
+        {
+          "id": 50736032,
+          "author": "ramblurr",
+          "text": "But for normal ops engineers there's little we can do right now. We touch crypto every day in two places:\n1. TLS\n2. Hardware ssh keys\nTLS -> we can configure X25519MLKEM768 for key exchange, but Let's Encrypt doesn't offer PQ auth yet. Should we switch to RSA 4096?\nSSH -> there aren't any commercially available hardware keys that support ML-DSA or a hybrid\nSeems kind of like shouting fire in a crowded room with no fire escapes, fire alarm pulls, or sprinklers. We just have to wait for the firefighters to come?"
+        },
+        {
+          "id": 50737548,
+          "author": "BoppreH",
+          "text": "Isn't the list of classical algorithms the same since 2016 [1]? They've been consistent in recommending RSA-3k and avoiding 256-bit curves for a decade now.\nIf there was a 384-bit version of Curve25519 that was excluded, or if RSA-2048 was back on the menu I would agree that there's something to worry about, but this analysis might have been too clever for its own good.\n[1] \"CNSSP 15\" from\nhttps://www.cnss.gov/CNSS/issuances/Policies.cfm"
+        },
+        {
+          "id": 50735861,
+          "author": "quaz4r",
+          "text": "My baseless guess, as someone in quantum computing and has worked in quantum cryptography, is that there were additional results not publicly disclosed which point to a reduction of resources required for quantum attacks of ecc or discrete log (which is not unprecedented over the past few years even without AI), and thus more pressure to migrate PQC"
+        },
+        {
+          "id": 50739494,
+          "author": "OneManHorde",
+          "text": "GitHub doesn't support the ssh-mldsa44-ed25519 key type yet.\nIf you'd like to see that, you might want to upvote this issue:\nhttps://github.com/orgs/community/discussions/214623\nTo generate such a key, assuming you have a new enough OpenSSH, the type string is:\nssh-keygen -t mldsa44-ed25519"
+        },
+        {
+          "id": 50735500,
+          "author": "ok_dad",
+          "text": "What’s the new ssh key crypto I should use now? I’ve been using 25519 based keys everywhere. That’s the thing I need to know. Damn."
+        },
+        {
+          "id": 50735373,
+          "author": "int0x29",
+          "text": "Just tried to set up ssh-mldsa44-ed25519 and found that neither github nor forgejo supports it."
+        }
+      ],
+      "title_ja": "NSA勧告から何をすべきか",
+      "summary_ja": "ディスカッションのハイライト： > 彼らはRSAを批判していません。\nこれは事実ではありません / NSAが2015年から楕円曲線のベースラインとして384ビットを推奨していることに注目すべきです。\nhttps://en.wikipedia.org/wiki/Commercial_National_Security_A... / しかし、通常のオペレーションエンジニアにとっては、今すぐできることはほとんどありません。",
+      "editor_note": "「NSA勧告から何をすべきか」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 4,
+      "id": 50732864,
+      "title_en": "The end of freelance web development",
+      "url": "https://marcarea.com/weblog/2026/11/04/ai-and-me",
+      "hn_url": "https://news.ycombinator.com/item?id=50732864",
+      "score": 351,
+      "comment_count": 303,
+      "posted_at": "2026-12-02T18:00:41+00:00",
+      "comments": [
+        {
+          "id": 50738949,
+          "author": "x3sphere",
+          "text": "This hasn't been my experience. Still getting a lot of requests to do freelance work here... it's possible things will dry up as AI advances, but so far no indication of it for me. Note I don't use any freelance platforms, these are just clients I've been working with for a long time.\nAI still screws up majorly on some things. It's a minor thing if you are experienced and know what to look for. If a client with little to no actual real world coding experience is using they may get by for awhile, but eventually the technical debt will pile up. Or they'll make a change that ends in some disaster like bringing down the site or wiping a database.\nWe aren't at a level yet where we can just leave these agents unattended or keep building on code they generate without any human oversight. Things have been advancing at a rapid pace so maybe we will get there soon but I have a feeling that next level is going to take a lot longer than many expect. Until that happens I'm still needed basically."
+        },
+        {
+          "id": 50733771,
+          "author": "joks",
+          "text": "It's interesting, because I don't know how much AI really changes things here. Obviously the author's lived experience is that it's displacing their work, but I feel like most of this work was displaced years ago. For years now, it's been pretty easy for most people to just use a site builder or flexible WordPress template and get results they're happy with.\nFreelance web work, in my experience, has mostly been for totally non-technical clients who still don't want to touch that stuff, or clients who have more complex use cases that basic site builders can't cover. I think AI maybe displaces some of the latter (arguable, though), but I don't know if it displaces much of the former. It changes the nature of the work, but I don't think the clients who want to offload the job of standing up and maintaining a website to someone else will ever totally stop existing."
+        },
+        {
+          "id": 50733662,
+          "author": "Arainach",
+          "text": "If people were paying you just to write some TypeScript and CSS, then yeah, you're probably obsolete. If people are paying you to build and maintain something, I disagree.\nSo many people see a technology and say \"X is dead, who would pay for it\" without understanding that businesses and people pay for\nservice\n.\nX exists but companies still pay lots of money for Y to get guaranteed support that they can reach out to when problems are there.  The companies don't want to have to care about the details.  They don't even want to have to ask an AI to fix.  They want to outsource that level of thinking entirely.\nY: [Windows / Adobe Creative Suite / AutoCAD / AWS / etc ]\nX: [Linux / GIMP / etc / etc ]"
+        },
+        {
+          "id": 50734151,
+          "author": "rootsudo",
+          "text": "If anything, I would say a good prompt engineer is the same as 2002 teenager slinging Dreamwaver/Frontpage websites. There is still money in the banana stand.\nI was there, I did that, it made me hate webdesign wtih a passion, but I also learned all the wrong ways of doing webdesign. Do you remember static images divided in photoshop mapped to clickable grids on a website viewable in 1024x768? Or \"Click here to Enter?\"\n\"The job now is managing coding agents. But anyone who has ever been in a management position knows that this is actually micromanagement rather than management. You need to read absolutely everything LLMs produce to avoid mistakes.\"\nAuthor called it exactly, and I agree, it's a new floor for tech.\nThis really is the WYSIWYG era of computing programming, or maybe it's What you prompt is what you get? WYPIWYG?\nBut I feel web design has been dead since 2010, and seeing how the author said for past 17 years freelancing... thats about the time CMS like wordpress became word of the street and ecomm really took off. Sure it existed back then, but running your own joomla or wordpress was much more annoying and you really learned by having open port 80 and broadcasting apache"
+        },
+        {
+          "id": 50733966,
+          "author": "joshstrange",
+          "text": "I maintain that many of us are paid to do what we do as a way of making it someone else's responsibility. We are paid to care so someone else doesn't have to.\nThat doesn't really go away with LLMs. Sure, it's easier for a non-technical person to do things they couldn't before but that presupposes that they are interested in doing it. Many people don't care to \"get their hands dirty\". Heck, I've taught myself enough to be dangerous (actually I'm quite safe) with electricity pre-LLMs but I still am not interested in touching water, I will probably always pay someone else to handle that. The same is true about software development.\nWe, all of us using LLMs, know that's rarely as easy as \"Make me X\", it's many rounds of iteration, guiding, prodding, fighting with the LLM. There are people that are willing to do that, people that didn't have the tech skills in the past to do it themselves, but I predict there will still be plenty of people that want to make it \"someone else's problem\"."
+        },
+        {
+          "id": 50738998,
+          "author": "michaelteter",
+          "text": "I rarely see anyone mention this - what I believe to be the one of the most significant (and necessary) activities when making anything: deciding what you want.\nEverything I have ever built, whether by hand or now by directing tools, requires me to make countless decisions.  What do I want here?  What should we do in this case?  Should we worry about this edge case?  Who is our audience?  Etc. etc.\nUnless you simply don't care (which implies that there's no point in building anything), it doesn't matter whether you are hand coding or managing tools.  Your value is STILL making good decisions.\nI'm happy to no longer have to do all the work.  Let me set the goal and make the decisions along the way.  Let the AI tools do the grunt work.  (Although I have discovered this new concept - decision fatigue.  It seems like one minute after making a decision, I'm faced with another decision to make.)"
+        },
+        {
+          "id": 50735006,
+          "author": "lisenKaci",
+          "text": "My personal experience has been the opposite. I have gotten more work due to AI not less. Many people start projects themselves and then get lost in the complexity and struggle to finish the last 10% (which often takes the longest). With AI I can take on 4-5 simultaneous projects and still hit all deliverables. If you are a product focused dev that takes ownership of the entire project then so far at least things are still okay."
+        },
+        {
+          "id": 50733706,
+          "author": "fourier54",
+          "text": "This is a bit absurd. Yes, many simple pages can now be vibe coded by someone non-technical. But for any website above a relatively low level of complexity, just prompting claude is not enough. The db and app architecture needs to be defined by a technical person. Making changes, migrations, keeping an app in prod working is not trivial work.\nIn any case, AI raises productivity and increases the supply side for web development. A small drop in demand will happen due to small sites. But probably the increased supply and lowering of prices will raise demand over in time"
+        }
+      ],
+      "title_ja": "フリーランスのWeb開発の終わり",
+      "summary_ja": "ディスカッションのハイライト：これは私の経験ではありません/興味深いです。なぜなら、AIがここでどれほど実際に物事を変えているのかわからないからです/もし人々がTypeScriptとCSSを書くだけでお金を払ってくれるなら、確かにあなたは時代遅れかもしれません",
+      "editor_note": "「フリーランスのWeb開発の終わり」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 5,
+      "id": 50719276,
+      "title_en": "The Michigan Left is a clever highway fix for cutting left-turn crashes",
+      "url": "https://www.jalopnik.com/2329199/highway-michigan-left-turn-crashes-median-u-turn/",
+      "hn_url": "https://news.ycombinator.com/item?id=50719276",
+      "score": 131,
+      "comment_count": 176,
+      "posted_at": "2026-12-01T18:52:27+00:00",
+      "comments": [
+        {
+          "id": 50738140,
+          "author": "jdechko",
+          "text": "It’s called an R-CUT or a reduced conflict U-turn. It’s typically a better solution when you have a high-speed, higher volume mainline road and a low-volume cross street. In some cases, they’re more useful than a roundabout, which requires all drivers to slow down, and they require less right-of-way than a roundabout and are cheaper to construct.\n(I’m a transportation PM, and have had a few of these types of projects)."
+        },
+        {
+          "id": 50733010,
+          "author": "mobilene",
+          "text": "One of the reasons Michigan lefts work so well in Michigan, I believe, is because they're so common.\nWe've tried them here and there here in Indiana and everywhere we've had one that I knew about, we removed them. I think part of the problem is that we don't have this mode in our minds, and then we roll up to the intersection in the left lane, and then we have no choice but to go through and we miss the turn entirely. People who use that particular intersection all the time will learn, but occasional and new users routinely screw it up.\nOne variation of the Michigan left that I've seen used in the Detroit area is to go through the intersection in the left lane, and then use a provided U-turn lane, and then make a right. That model solves the problem."
+        },
+        {
+          "id": 50739501,
+          "author": "SOLAR_FIELDS",
+          "text": "I was recently in Belize which has mostly two lane highways and they have somehow managed to make a rule that makes turning left even less safe: if you are turning left you need to get off to the shoulder to the right to let traffic past and then cross not one but two lanes of oncoming traffic going opposite directions to make your turn. One of the lanes of traffic you need to look at the rearview mirror to see."
+        },
+        {
+          "id": 50737783,
+          "author": "y-c-o-m-b",
+          "text": "Lots of talk about roundabouts here as an alternative. I remember driving in Iceland and being amazed at how well roundabouts work there. No issues, very smooth traffic control. Here in the U.S. it is absolutely abysmal which I think comes down to a few issues that could be remediated if given adequate attention. I will use my state of Oregon as an example for why it has issues:\n1) Poor driver education and very limited access to appropriate driver education. Our driver licensing tests are easy to pass and the passing threshold is generous when compared to somewhere like Iceland. The other issue is that Oregon treats driver's education programs like a cartel. It is a group of organizations that are controlled by the state with a lot of gate-keeping and high barrier of entry. The amount of affordable/accessible driver's education instructors vs the demand for them is abysmally low. Lastly we do not have a good way to continue education\nafter\nlicensing. There's no good way to reach existing licensed drivers to inform them of changes in the law or to traffic. You are just expected to come across this information yourself. If you're not watching the news or looking at the right social "
+        },
+        {
+          "id": 50739074,
+          "author": "edoceo",
+          "text": "In Mexico there are these large intersections where all turns (right, left, u) are split from the main line, to the right side - two new lanes. Then that separate slip-road gets a green and all those turners make their lefts, rights and U turns, then the slip road stops and the mainlines are back on. It's pretty neat. And the design even allows the u-turn mode to handle a large truck, since they turn to cross their own through traffic (which is stopped)"
+        },
+        {
+          "id": 50733172,
+          "author": "flowerthoughts",
+          "text": "Would be interesting to know accident stats on Michigan Left vs Jersey Left. I guess it's competing with Jersey's Type C.\nhttps://en.wikipedia.org/wiki/Michigan_left\nhttps://en.wikipedia.org/wiki/Jughandle\n(Swedish one has better graphics:\nhttps://sv.wikipedia.org/wiki/Spansk_sv%C3%A4ng\n)"
+        },
+        {
+          "id": 50738265,
+          "author": "FarmerPotato",
+          "text": "The best feature of Michigan intersections is how the street name is posted well in advance of the moment of decision."
+        },
+        {
+          "id": 50733316,
+          "author": "hk1337",
+          "text": "They tried this in Plano, TX several years ago at Preston Rd and Legacy Dr and promptly removed it like 1-2 years later, if not sooner.\nI get the reason, but it's awkward that the lane that turns right, to eventually turn left, has to cross over the lane that goes straight to eventually turn left."
+        }
+      ],
+      "title_ja": "ミシガン左折は、左折時の衝突事故を減らすための賢い高速道路対策です。",
+      "summary_ja": "ディスカッションのハイライト：これはR-CUT、つまり衝突リスクを軽減するUターンと呼ばれています / ミシガン左折がミシガン州で非常にうまく機能する理由の1つは、それが非常に一般的であるからだと思います。\n私たちはインディアナ州のあちこちでこれを試してみました。どこでも1回は試してみました。/私は最近ベリーズに行きましたが、そこはほとんどが2車線の高速道路で、左折をさらに危険にするようなルールをどういうわけか作ってしまいました。左折する場合は、次のようにする必要があります。",
+      "editor_note": "「ミシガン左折は、左折時の衝突事故を減らすための賢い高速道路対策です。」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 6,
+      "id": 50730556,
+      "title_en": "Nvidia partners with SpaceX to launch datacenters into space",
+      "url": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880",
+      "hn_url": "https://news.ycombinator.com/item?id=50730556",
+      "score": 313,
+      "comment_count": 925,
+      "posted_at": "2026-12-02T15:41:51+00:00",
+      "comments": [
+        {
+          "id": 50738506,
+          "author": "cloudie78",
+          "text": "Okay, what am I missing here? You only have radiative cooling in space. The Stefan–Boltzmann law.\nNone of these ideas make any sense, please, run the numbers.\nTo keep 1000MW of compute at 40C the ballpark number is 2.04 km² of cooling surface. Assuming radiator emissivity of 0.9, unobstructed exposure to deep space and a 1 GW thermal load.\nWith photovoltaic cells to power the whole thing operating at 30% efficiency, another 2.45 km² of solar collection area is required under ideal illumination.\nSeriously, help me understand this."
+        },
+        {
+          "id": 50731884,
+          "author": "dasKrokodil",
+          "text": "How could datacenters in space ever be more sustainable or more profitable than datacenters on earth which are powered by renewable energies and cooled with closed-loop cooling?\nWhat is the point of sending them up there?"
+        },
+        {
+          "id": 50739377,
+          "author": "mqtx",
+          "text": "I was talking about this with some colleagues and wanted rough numbers, so\nI threw together a calculator:\nhttps://muquit.com/src.html\nPick a heat load and radiator temp and it gives radiator area, mass and\nhow many ISS radiators or starship loads that would take etc. Just for fun,\nnothing serious."
+        },
+        {
+          "id": 50733401,
+          "author": "fnoef",
+          "text": "“We don't know who struck first, us or them. But we do know it was us that scorched the sky.” - Morpheus to Neo"
+        },
+        {
+          "id": 50731811,
+          "author": "pncnmnp",
+          "text": "Over the recent break, I was reading a CACM article on Space-Based Solar Power (\nhttps://cacm.acm.org/news/space-based-solar-power-is-on-its-...\n) - and towards the end of the article they talk about orbital population of satellites - their reasoning was:\n> they threaten the dark skies that optical astronomers need to scan the heavens, not least for potential incoming near-Earth asteroids\n> radio signals from these satellites can interfere with radio astronomy\n> end-of-life reentry of these satellites (they run out of fuel after five years) deposits aluminum oxide in the upper atmosphere which, ongoing research suggests, could deplete Earth’s radiation-protective ozone layer.\n> reentries present a threat to civil aviation, as debris could strike pressurized aircraft\n> Kessler Syndrome - a blizzard of space debris, which could then strike other satellites, creating a collision cascade in which more and more debris is created in a chain reaction that could leave low Earth orbit an unnavigable scrapyard of hypersonic metal\nI am curious to hear everyone's opinion on the above - especially if you have read any possible mitigation strategies."
+        },
+        {
+          "id": 50739477,
+          "author": "zetazzed",
+          "text": "I have no idea whether compute in space makes sense economically or physically. I'm a computer guy, not a space guy.\nBut can we just take a moment to enjoy the insane compute density of this solution? It is an NVL72 Vera Rubin, so roughly 3.6 exaflops of fp4 inference, in what appears to be a 500 kg package?? (\nhttps://semiwiki.com/forum/threads/nvidia-takes-ai-computing...\n) Just seeing the thing next to a human in videos of the show floor is nuts.\nThe modern Frontier exascale (fp64, so harder) system press talks about 1000000 pounds of weight just for overhead piping and equipment. Usually anything exascale is associated with \"build a special building for it.\" But this sucker weighs in at half a Miata..."
+        },
+        {
+          "id": 50735413,
+          "author": "ChuckMcM",
+          "text": "I'm guessing this means they managed to figure out how to collateralize the loan differently? [1]\n[1] \"Lenders aim to bar SpaceX from launching $40bn of chips into orbit\" --\nhttps://www.ft.com/content/33b5643c-2957-4d42-9116-5e34a3c54..."
+        },
+        {
+          "id": 50736593,
+          "author": "nova22033",
+          "text": "NVDA owns 130 million shares of SpaceX. If SpaceX stock goes up, NVDA benefits. If SpaceX uses NVDA chips, NVDA benefits\nhttps://finance.yahoo.com/markets/stocks/articles/nvidia-jus...\nSame thing with Google."
+        }
+      ],
+      "title_ja": "NvidiaがSpaceXと提携し、データセンターを宇宙に打ち上げ",
+      "summary_ja": "ディスカッションのハイライト：さて、ここで私が気づいていないことは何でしょうか？宇宙では放射冷却しかありません。宇宙のデータセンターが、再生可能エネルギーで稼働し、閉ループ冷却で冷却される地球上のデータセンターよりも、どうしてより持続可能で、より収益性が高いと言えるのでしょうか？\nWh / 私はこれについて何人かの同僚と話していて、おおよその数字が知りたかったので、\nそこで、計算ツールをざっと作ってみました。\nhttps://muquit.com/src.html\n熱負荷とラジエーターの温度を選択してください。",
+      "editor_note": "「NvidiaがSpaceXと提携し、データセンターを宇宙に打ち上げ」について、開発者コミュニティで注目が集まっています。",
+      "category": "Science"
+    },
+    {
+      "rank": 7,
+      "id": 50736864,
+      "title_en": "After a year of tinkering, my factory is finally running smoothly",
+      "url": "https://twitter.com/Steve_Yegge/status/2127977854944288923",
+      "hn_url": "https://news.ycombinator.com/item?id=50736864",
+      "score": 75,
+      "comment_count": 132,
+      "posted_at": "2026-12-02T21:52:43+00:00",
+      "comments": [
+        {
+          "id": 50739510,
+          "author": "kohukohunui",
+          "text": ">A lot of needs-me beads are things that need my hands on the keyboard: run this command, create that account, rotate this credential, create this health check, register it over there, on and ON. It never ends. You're the IT/DevOps team for your agents.\nThis is a really poor use of human input, these should all just be IaC, then its just another prod deploy, however you decide to gate that.\nIf you're using services and vendors that don't support IaC well (Github apps I'm looking at you), wrap them in code or stop using them. Otherwise yes you'll drown in  \"now go to this page and press these buttons\".\n>I'm operating in the future\nSteve I love your evangelism and writing, but this is falling into the common trap of feeling like because you're doing a lot of agentic work and it's fast and new that you're way ahead of the curve.\nEveryone has access to these same models. You don't need to build massive bespoke factories to work at this pace when solo, though I'm sure it's fun and interesting. I'm just a dev getting stuff done in the modern world, not some sort of revolutionary, and I juggle about 7 Ultra plans using just Claude Desktop and a ticketing system, which can basically be any"
+        },
+        {
+          "id": 50737761,
+          "author": "jumploops",
+          "text": "My takeaway, from when Gas Town was first posted, was that Steve was underutilizing the model's capabilities and over-indexing on splitting tasks into tickets (beads).\nThis worked well for many years (e.g. agile) when software was expensive in terms of both time and salary.\nThe models, even ~11 months ago when Gas Town was released, were already much more capable of handling large features, refactors, etc.\nA lot of work on the factory seems to be spent solving problems that the factory setup creates.\nI tried the dozen+ agent thing, but found I was running into the same issues of mental exhaustion sizing everything and merging it appropriately, while maintaining a level of polish I found acceptable.\nSteve says:\n> \"What's new, what I've realized this week, half-dead from exhaustion, is that when all other constraints disappear, the only constraint remaining is human attention.\"\nIt's possible to hit this with a handful of agents taking on large blocks of work.\nI now use 3-5 agents (though many of them are calling subagents).\nMost managers work best with less than 10 direct ICs, it seems we're hitting the same limit with agents?"
+        },
+        {
+          "id": 50739574,
+          "author": "pianopatrick",
+          "text": "An interesting statistic would be how many tokens per day you can deal with before you get overwhelmed.\nThen you could calculate what kind of hardware you would need to generate the tokens you need locally."
+        },
+        {
+          "id": 50739053,
+          "author": "ericmcer",
+          "text": "isn't this like a massive indictment of AI?\nA smart and capable engineering spends 100s of thousands (millions) on AI credits to solo build a video game over a few years.\nThe outcome should be way more impressive right? Shouldn't we see a game that is being developed at a superhuman pace, with features and bug fixes coming out as fast as they can be thought of?\nWhy is he bragging about the how instead of the what?"
+        },
+        {
+          "id": 50737088,
+          "author": "ahyattdev",
+          "text": "The game has between 5 and 10 active players as of now. Not sure how long factory #6 has been operational but it does not appear to be moving the needle."
+        },
+        {
+          "id": 50739456,
+          "author": "viraptor",
+          "text": "> A lot of needs-me beads are things that need my hands on the keyboard: run this command, create that account, rotate this credential, create this health check, register it over there, on and ON. It never ends. You're the IT/DevOps team for your agents.\nGiven other things I'd be scared to automate the same way he does, I wonder why he left these as manual. A lot of these tasks can be done by agents, or with IaC, at least PR'ed for review and applying. Or systems can be architected for automatic credentials/delegation.\nI'd really like to hear that part of the story if there's something there."
+        },
+        {
+          "id": 50737821,
+          "author": "xnx",
+          "text": "Everyone can spend their time as they please, but meta coding is not my interest.\n\"Give me six hours to chop down a tree and I will spend the first year sharpening the axe.\""
+        },
+        {
+          "id": 50737078,
+          "author": "RobotToaster",
+          "text": "I miss twitter being limited to 140 characters."
+        }
+      ],
+      "title_ja": "1年間の試行錯誤を経て、ようやく工場がスムーズに稼働するようになりました。",
+      "summary_ja": "ディスカッションのハイライト： >「私が必要」ビーズの多くは、私がキーボードに向かわなければならないことです。このコマンドを実行する、このアカウントを作成する、この認証情報をローテーションする、このヘルスチェックを作成する、これを登録するなどです。/ Gas Townが最初に投稿されたときの私の感想は、Steveさんがモデルの機能を十分に活用しておらず、タスクをチケット（ビーズ）に分割することに過度に重点を置いているということでした。\nこれはうまくいきました / 興味深い統計は、1日に何個のトークンを",
+      "editor_note": "「1年間の試行錯誤を経て、ようやく工場がスムーズに稼働するようになりました。」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 8,
+      "id": 50733552,
+      "title_en": "Amber Eye: a Slay the Spire engine approaching top-level play",
+      "url": "https://8e9f.github.io/amber_eye/",
+      "hn_url": "https://news.ycombinator.com/item?id=50733552",
+      "score": 182,
+      "comment_count": 87,
+      "posted_at": "2026-12-02T18:38:35+00:00",
+      "comments": [
+        {
+          "id": 50734633,
+          "author": "b450",
+          "text": "A lot to take in here. One interesting random observation: The model rates Searing Blow as the worst card. The key with Searing Blow is that each upgrade gives it a larger marginal improvement than the last one. So the best strategy is generally to path towards upgrades and put them all on Searing Blow, avoiding too many dangerous elite encounters while scaling it up, and ending up with a card that can kill nearly everything short of the heart in 1 or 2 hits. Without maxing it out, Searing Blow might soak up several precious upgrades and still remain a mediocre attack (it notoriously needs _4_ upgrades to be better than Carnage+). I reckon that the winning strategy around Searing Blow is a small, steeply-sloped optimum, so a neural network is very unlikely to find it by working up a gradient. Rather, it seems to have converged on a reliably forceable strategy (exhaust, which _is_ Ironclad's most reliably good archetype) which more or less linearly gets stronger the more you invest in it. As I recall, the player with the best Watcher win streak (at least for some time) basically did this by forcing the red-blue strategy and refusing to draft anything unrelated to it."
+        },
+        {
+          "id": 50739474,
+          "author": "Buttons840",
+          "text": "I tried to do the same years ago, but had a setup playing games in real-time. It would play through 40 games or so, and then do a round of reinforcement learning on the data (I tried SAC and PPO, and creative alterations).\nMy bot could block and attack with basic cards, and regularly beat the act 1 boss, but never got better than that.\nI realized I needed more games and more data, but wasn't interested enough to further mod the game for more speed.\nMy take away was that any game could be solved with PPO if only you can generate enough data to train on."
+        },
+        {
+          "id": 50734353,
+          "author": "0cf8612b2e1e",
+          "text": "the model aims to learn to play “ideal Spire”, an abstract version of the game where random outcomes are drawn truly at random, instead of from a seeded RNG. This is the version that players generally agree is more interesting (optimally solving “real Spire” would involve reverse engineering the seed)\nIs this different from how the real game works? I thought cards games had some thumbs on the scale: instead of truly random, you might get a random sort of N items, which gets shuffled  after you have seen all entries. So, randomized, but you can only every encounter so much good/bad luck.\nEdit: reading a little further, there are indeed some weaknesses in the standard gameplay randomness, so this version is slightly different."
+        },
+        {
+          "id": 50734318,
+          "author": "yfontana",
+          "text": "Super interesting read! I only played STS a little bit years ago, so the discussion of various choices went over my head. But it's quite interesting that, as far as I understand, the engine's main strength is its macro strategy, and it is strong enough at it to compensate for weaknesses in the micro. Intuitively it seems like the micro should be easier to learn (as at least some of the consequences are more direct: you lose more HP).\nI also find it pleasantly surprising that this could be trained on a single GPU in a reasonable amount of time. I don't think the exact GPU is ever mentioned though. I'm guessing it's a typical gaming GPU like a 5080, rather than something like an H100?"
+        },
+        {
+          "id": 50734256,
+          "author": "wincy",
+          "text": "Slay the Spire and Slay the Spire 2 are such cool games because the .NET code is just sitting there. I play the early access beta branch of StS2 and have over 400 hours played and wanted it on the go, it took Codex Astra about one hour to get a rough port then 1.5 hours of me QA testing to get it totally playable on iPhone Duo"
+        },
+        {
+          "id": 50739255,
+          "author": "kinnth",
+          "text": "what a great read. I'm a 2000h spire player, not actually got lvl20 on ironclad i did it with defect. The level of options you go to was super interesting and its very inspring to help me consider training my own AI to play \"problems\".\nDid you learn a lot about packaging something like this for real world problems or is it always about fixing the specific issues on the game itself as the complexity even of the closed system is high."
+        },
+        {
+          "id": 50739155,
+          "author": "dcl",
+          "text": "Absolutely awesome. Lots of important things here for those interesting in applying RL to new games/domains."
+        },
+        {
+          "id": 50734069,
+          "author": "Routine8502",
+          "text": "Extremely cool! Is there any way we can run this ourselves?"
+        }
+      ],
+      "title_ja": "Amber Eye：トップレベルのプレイに近づくSlay the Spireエンジン",
+      "summary_ja": "ディスカッションのハイライト： ここには多くの情報があります/数年前に同じことをしようとしましたが、リアルタイムでゲームをプレイする環境でした/このモデルは、「理想的なSpire」、つまりランダムな結果がシードされたRNGからではなく、真にランダムに抽選されるゲームの抽象的なバージョンをプレイすることを学習することを目的としています。",
+      "editor_note": "「Amber Eye：トップレベルのプレイに近づくSlay the Spireエンジン」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 9,
+      "id": 50733624,
+      "title_en": "Zig gets improved float parser/formatter",
+      "url": "https://codeberg.org/ziglang/zig/pulls/37793",
+      "hn_url": "https://news.ycombinator.com/item?id=50733624",
+      "score": 168,
+      "comment_count": 37,
+      "posted_at": "2026-12-02T18:42:21+00:00",
+      "comments": [
+        {
+          "id": 50735113,
+          "author": "mitchellh",
+          "text": "Based on Russ Cox's work. I take every opportunity I get to implore people who care about computer science and/or software engineering to read everything Russ Cox writes anywhere and everywhere, but starting on his blog is good:\nhttps://research.swtch.com/"
+        },
+        {
+          "id": 50734509,
+          "author": "mi_lk",
+          "text": "Call software development dead however you want. It just peaces my mind knowing there’re still people hand-crafting serious software engineering"
+        },
+        {
+          "id": 50734884,
+          "author": "karlmcguire",
+          "text": "Russ Cox inspired me 10+ years ago to get into programming (and Go). I'm glad he's still making breakthroughs. If you haven't already, check out his tour of the Acme editor:\nhttps://www.youtube.com/watch?v=dP1xVpMPn8M"
+        },
+        {
+          "id": 50734797,
+          "author": "paaloeye",
+          "text": "https://research.swtch.com/fp\nis a must read."
+        },
+        {
+          "id": 50734837,
+          "author": "OneManHorde",
+          "text": "Crazy-better in particular for 128-bit floats! Nice.\nThe commentary on the change is nice as well; some good improvements being deferred to a later moment, as they introduce API changes, etc."
+        },
+        {
+          "id": 50737981,
+          "author": "zokier",
+          "text": "> I've also compared to a zig implementation of zmij which is generally considered the fastest formatting implementation and found it to be generally about the same speed.\nThis seems somewhat unexpected. Most benchmarks I've seen put zmij significantly faster than uscale, so does this imply that the zig port of zmij is sufficiently slower to put them on more equal footing? Or did the author find additional speedups for uscale?\nI do fully agree with the author on speed not being everything and adaptability etc can definitely be valid reasons to prefer this."
+        },
+        {
+          "id": 50735365,
+          "author": "cromka",
+          "text": "Honest question: given the popularity of Rust with AI projects and how things have turned upside down in general, isn’t Zig doomed at this point?"
+        }
+      ],
+      "title_ja": "Zigに改良された浮動小数点パーサー/フォーマッターが追加",
+      "summary_ja": "ディスカッションのハイライト：Russ Cox氏の仕事に基づく/ソフトウェア開発はもう終わりだと好きなように言ってください/Russ Cox氏が10年以上前にプログラミング（とGo）を始めるきっかけを与えてくれた",
+      "editor_note": "「Zigに改良された浮動小数点パーサー/フォーマッターが追加」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 10,
+      "id": 50735572,
+      "title_en": "Anthropic and OpenAI should release their secret internal models",
+      "url": "https://www.dwarkesh.com/p/no-internal-external-gap",
+      "hn_url": "https://news.ycombinator.com/item?id=50735572",
+      "score": 537,
+      "comment_count": 353,
+      "posted_at": "2026-12-02T20:28:54+00:00",
+      "comments": [
+        {
+          "id": 50736510,
+          "author": "itkovian_",
+          "text": "“So you should really think of these companies as RSI companies that happen to be serving users on the way. And there will come a time when the benefits of serving users are no longer necessary to continue doing RSI.”\nIncredibly well phrased. Of all the risks about AI I think this is most underdiscussed - massive power asymmetry between model builders and the rest of society. The dynamics here have heavy heavy feedback loops- by the time it’s a clear problem it’s far too late to prevent."
+        },
+        {
+          "id": 50736476,
+          "author": "modeless",
+          "text": "Though I probably wouldn't vote for strong regulation of this, I do strongly agree that public release of our most capable models is extremely important. We probably shouldn't be developing models that we don't believe could be released safely. The industry has failed at this repeatedly, withholding models that were not dangerous enough to warrant it, and generally overstating risks and harms constantly, to the point where it is actively detrimental to both progress and safety.\n\"Public release\" should be inclusive of safeguards, meaning that e.g. releasing Fable doesn't count as releasing Mythos. And there are other games labs could play to limit a \"public\" release like low quota limits, extortionate pricing, etc. That's partially why I don't think regulation to try to force this would be a good idea; it would likely be circumvented and/or have unintended consequences. But the labs should definitely pursue prompt public releases of their most capable models and we should apply pressure if they don't."
+        },
+        {
+          "id": 50736274,
+          "author": "rhdunn",
+          "text": "I'd rather that they release the details of the architecture, like what the companies releasing Open Weight models do, and what happened with the original \"Attention is All You Need\" paper from Google. That way others can learn from it and build on top of it.\nIt would also help when comparing/evaluating models."
+        },
+        {
+          "id": 50738872,
+          "author": "credit_guy",
+          "text": "I think this is by far Dwarkesh's best episode. I suspect he knows this.\nI'll add something to his observations. He mentions that the process of releasing a model is costly, it involves \"schlep\", and the labs have all the reasons to not go through this if they don't have to. One can also add a released model involves liability as well (imagine a model being used by North Korea to steal a few billion from some company).\nBut, if we legally force the labs to go through this, they can automate this process. In the end, this automation should be easy-peasy compared to full RSI, and they would build some similar automation anyway.\nMy point is that while Dwarkesh's proposal would impose some costs on the labs, the \"schlep\" involved in doing a release is likely going to be quite negligible."
+        },
+        {
+          "id": 50739076,
+          "author": "lsunderman",
+          "text": "Strongly agree that this is a good idea, but it doesn't seem to go far enough. Dwarkesh argues that, along with the \"waiting periods\" that Dario Amodei recently advocated [1], requiring public deployment of a model before using it for research would be enough to prevent a winner-takes-all scenario, and to make AI labs more like utilities than all-powerful conglomerates.\nIs this really true? Reports of the gross margins of Anthropic's API platform are as high as 80-90%. So Anthropic buys its own models at an 80-90% discount. Even if its latest models were publicly available, few if any other company could afford to use them to the extent Anthropic can. And the same is true of OpenAI, Google, etc.\nEven putting RSI and AI research aside, I fail to see how these interventions alone can prevent the \"everything company\" scenario that Dwarkesh fears. If these AI models do become as economically important as he projects, how does this overwhelming cost advantage\nnot\nturn into an overwhelming market in advantage in nearly any industry?\n[1]\nhttps://darioamodei.com/post/we-must-pace-the-frontier-part-..."
+        },
+        {
+          "id": 50739529,
+          "author": "smath",
+          "text": "> \"Labs should be utilities, not everything companies built on superintelligences no one else has access to\"\nBang on, imo. I think this requires very careful and swift anti-trust legislation."
+        },
+        {
+          "id": 50737086,
+          "author": "Imnimo",
+          "text": "I feel that these proposals are always very unclear what exactly constitutes RSI. Are we talking about banning letting internal models run autonomously to build new models without human supervision, or are we talking about banning any human working on capabilities from interacting with the internal models even for mundane coding assistance? Or something in between?\nDario's proposal says, \"a frontier AI model with significantly greater capabilities cannot be used to enhance the capabilities of future frontier AI models\". But this is very vague. Is he proposing siloing all capabilities researchers away from access to the new model?"
+        },
+        {
+          "id": 50737114,
+          "author": "dojomouse",
+          "text": "This seems inconsistent. Dwarkesh agrees that frontier labs should not use new models to develop new AI for 90 days, but also argues that they should make the models available to the public immediately.\nSo the labs can’t use them to train new AI for 90 days… but anyone else can (limited only to the extent that the lab guardrails are effective)??\nEdit: reading more carefully it seems his argument is essentially that to the extent the guardrails might not be effective that’s even more reason not to use it for AI improvement… but the definition of “new models” and “90 days” then seems unclear. Maybe it’s that no model should be used for ai development until 90 days after it’s made publicly available, having passed all relevant safety and control checks for public availability. That seems more reasonable."
+        }
+      ],
+      "title_ja": "AnthropicとOpenAIは、秘密の内部モデルを公開すべきである",
+      "summary_ja": "議論のハイライト：「ですから、これらの企業を、たまたまユーザーにサービスを提供しているRSI企業だと考えるべきです / 私はおそらくこれに対する厳格な規制には賛成しないでしょうが、最も高性能なモデルを公開することが極めて重要であることには強く同意します / 私は、企業がOpen Weightモデルを公開する際のように、アーキテクチャの詳細を公開してくれることを望みます。また、元の『Attenti』に何が起こったのかも知りたいです」",
+      "editor_note": "「AnthropicとOpenAIは、秘密の内部モデルを公開すべきである」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 11,
+      "id": 50716606,
+      "title_en": "Ask HN: Who is hiring? (December 2026)",
+      "url": "https://news.ycombinator.com/item?id=50716606",
+      "hn_url": "https://news.ycombinator.com/item?id=50716606",
+      "score": 170,
+      "comment_count": 205,
+      "posted_at": "2026-12-01T16:01:40+00:00",
+      "comments": [
+        {
+          "id": 50739298,
+          "author": "qrush",
+          "text": "Tutor Intelligence | Multiple Roles | Boston - Watertown, MA | ONSITE | Full-time\nI'm hiring for Platform team here at Tutor, where we're building and deploying robots for real use in factories and facilities today! This video does a pretty great job of pitching the company and where we're headed:\nhttps://x.com/joshgruenstein/status/2117286162146746434?s=20\nWe're looking for a more generalist platform engineer as well as a networking/connectivity focused engineer:\nhttps://tutorintelligence.com/jobs/8038158d-8875-4dbd-a2b1-d...\nhttps://tutorintelligence.com/jobs/905cb2ee-9e54-4cb1-91c5-c...\nOther roles are open too:\nhttps://tutorintelligence.com/careers#open-roles\nQuestions? Email me: qrush@tutorintelligence.com"
+        },
+        {
+          "id": 50738834,
+          "author": "Gcam",
+          "text": "Artificial Analysis |\nhttps://artificialanalysis.ai\n| Full Stack Engineer, ML Engineer, Member of Technical Staff | Onsite in San Francisco or Melbourne, Australia | Competitive Salary + Equity\nArtificial Analysis is an independent AI benchmarking and insights provider. Our benchmarks help engineers and companies understand AI and make informed decisions on AI technologies. Strong analytical skills and interest in AI is required.\nWe are hiring for multiple roles:\n1. Full Stack Engineer: Full Stack Engineer to support our benchmarking of AI and with communicating these benchmarks to our users. Proficiency in Typescript & Python required. Familiarity with LLM APIs preferred.\nTech stack: Javascript/Typescript, Node.js, React/Next.js, Python.\n2. ML Engineer: ML Engineer to support our benchmarking and evaluation of AI software stack. You will design and run benchmarks and evaluations of different AI models.\n3. Member of Technical Staff - Language models, robotics, speech, media generation. Focus of the role is AI research (focus on benchmarks).\n4. Forward deployed engineer (FDE) - Language models, speech, media generation\nApply here:\nhttps://jobs.ashbyhq.com/artificialanalysis"
+        },
+        {
+          "id": 50739384,
+          "author": "xenops",
+          "text": "XENOPS | Senior & Junior Developer (AI + Physical Manufacturing) | Seattle, WA, USA | ONSITE | Full-time\nDo you want to build Factorio IRL?\nXENOPS Manufacturing Technologies, Inc. is helping raise manufacturing's share of GDP regionally, globally, and galactically (yes, really) by helping manufacturers build better factories FASTER. Our flagship product, XENØ, is a full-stack IDE for entire physical factories that closes the gaps between AEC, OT, and IT. Kind of like \"Cursor for factories\" (but that's\nvastly\nsimplifying it).\nWe are a small, pre-seed stage, venture-funded company with combined decades of manufacturing and construction experience (multiple startups, SpaceX, multi-$billion municipal/commercial construction projects) hellbent on making the experience from site selection to commissioning, retasking, evolving, and even sunsetting/decommissioning factories way smoother and faster.\nThese are full-stack positions. The company is extremely fast-moving and hard-working with expectations of deep ownership, wide responsibility, and broad possibilities. Travel to customer factory sites is common and required.\nIdeal candidates: are comfortable with AI-native software development,"
+        },
+        {
+          "id": 50739101,
+          "author": "ananthakumaran",
+          "text": "Scripbox | Software Engineer (Backend) | Bangalore, India | ONSITE | Full-time\nScripbox (\nhttps://scripbox.com\n) is a digital wealth management company based in India.\nWe are a small engineering team looking for a backend developer with 3–6 years of experience. We primarily use Elixir, with some of our older systems written in Ruby. Experience with either language is good to have, but not a requirement. We value strong engineering fundamentals over experience with a specific language or framework.\nBeing a small team, we expect engineers to take end-to-end ownership of what they build. We are looking for someone with strong backend engineering skills and a breadth of knowledge beyond application development, including an understanding of CI/CD, monitoring and running systems in production.\nJob details and application:\nhttps://scripbox.darwinbox.in/ms/candidatev2/main/careers/jo..."
+        },
+        {
+          "id": 50733378,
+          "author": "dang",
+          "text": "Hi all: sorry this didn't hit the frontpage on the usual day (yesterday). Looking into fixing that for the future. In the meantime we can have it on the frontpage today."
+        },
+        {
+          "id": 50717821,
+          "author": "sumble_steve",
+          "text": "Sumble | Multiple Roles | Remote (US)| Full-time\nSumble is a company from the founders of Kaggle. We are hiring full-stack engineers, AI/ML engineers, growth/marketing, sales, and design. You can view our open roles and apply here:\nhttps://sumble-inc.workable.com\n- We are building a knowledge graph from web data with a first focus on data for go-to-market teams.\n- We use web data to identify things like org structure, tech stack, and key projects (e.g., GenAI initiatives, cloud migrations).\n- Our product already has strong product-market fit, growing revenue, and happy customers — and we’re accelerating fast.\n- Our long-term vision is to become the world's best data vendor. Try the product at sumble.com.\n- We are a team of 45 with experience at companies such as Google, Meta, Stack Overflow, Rippling, Snowflake, Confluent and Kaggle.\n- We've raised $38.5MM from Coatue, Canaan, Square Peg Capital"
+        },
+        {
+          "id": 50718487,
+          "author": "lulitether",
+          "text": "Tether / Holepunch – Senior Node.js Software Engineer – 100% Remote Worldwide\nTether is looking for a Senior Node.js Software Engineer to join the Holepunch team and help build and maintain its P2P technology stack.\nWhat you'll do:\nDevelop and maintain core P2P infrastructure.\nContribute to an ecosystem of 1,500+ public npm modules.\nBuild scalable, modular Node.js applications.\nOptimize distributed systems and network performance.\nRequirements:\nStrong production experience with Node.js.\nExperience with modular architectures and npm packages.\nSolid testing and debugging skills.\nKnowledge or interest in P2P and distributed systems.\nNice to have: C/C++, networking protocols, and open-source contributions.\nApply:\nhttps://careers.tether.io/o/senior-nodejs-software-engineer-..."
+        },
+        {
+          "id": 50716993,
+          "author": "paulfitz",
+          "text": "Grist Labs | Software Engineer | Full-time | NYC OR REMOTE | $100k-$120k + equity |\nhttps://getgrist.com\nWe're looking for a friendly, capable software engineer to work on our open-source relational spreadsheet. To apply, there's a puzzle:\nhttps://github.com/gristlabs/frame-order\nThe heart of the software you'll be working with:\nhttps://github.com/gristlabs/grist-core/\nMore about the job and company:\nhttps://www.getgrist.com/job-software-engineer/\nTypeScript, Node.js, Python, SQL. No visa sponsorship."
+        }
+      ],
+      "title_ja": "HNに質問：採用中の企業は？（2026年12月）",
+      "summary_ja": "ディスカッションのハイライト：Tutor Intelligence | 複数の職務 | マサチューセッツ州ボストン - ウォータータウン | オフィス勤務 | フルタイム\nTutorのプラットフォームチームで採用を行っています。ここでは、実際の使用を目的としたロボットの開発と導入を行っています / Artificial Analysis |\nhttps://artificialanalysis.ai\n| フルスタックエンジニア、MLエンジニア、テクニカルスタッフ | 米国サンフランシスコまたはオーストラリアのメルボルンでオンサイト勤務 | 競争力のある給与 / XENOPS | シニアおよびジュニアデベロッパー（AI + 物理的製造）",
+      "editor_note": "「HNに質問：採用中の企業は？（2026年12月）」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 12,
+      "id": 50733083,
+      "title_en": "Laravel Go",
+      "url": "https://github.com/laravel/go",
+      "hn_url": "https://news.ycombinator.com/item?id=50733083",
+      "score": 151,
+      "comment_count": 124,
+      "posted_at": "2026-12-02T18:16:11+00:00",
+      "comments": [
+        {
+          "id": 50733354,
+          "author": "jerf",
+          "text": "And also supposedly in Rust too?\nhttps://github.com/laravel/rust-framework\nI don't get this. Frameworks generally end up tied to their implementation language because they should be taking maximum advantage of whatever the language provides. You can non-idiomatically port a framework out of its home language and retain similarity as is possible, while still possibly losing some things that just can't be ported, or you can idiomatically port the framework in to the new language and get something that is harmonious with the new language but has significant deviations from the original.\nOr you can split the difference and get the worst of both worlds.\nIt's not like you can take something that implements some particular authorization technique and cross that module between languages.\nAnd the gap between PHP to either of Rust or Go is enormous, meaning the gap between the two choices I outline above is also going to be quite substantial."
+        },
+        {
+          "id": 50733434,
+          "author": "leetrout",
+          "text": "The community has generally complained (rather heavily) against frameworks. I've said for a decade we really need DjanGO ... Buffalo was an attempt... echo is great (and really needs to replace gin, it's much better docs).\nAll of that to say if you've never used Laravel for \"easy\" apps you have no idea how productive you can be. Blade is a _fantastic_ templating language and support for partials paired with HTMX is painless. I would have liked to see them use templ...\nI'm optimistic to see how this shakes out and will give it a spin on my next project."
+        },
+        {
+          "id": 50733241,
+          "author": "giancarlostoro",
+          "text": "This is really interesting, and makes a lot of sense to me. I always saw Go as a very viable option to create web apps in a similar capacity to PHP itself. From day 1 you could build a web app out of the box, no nonsense. PHP always made it very straightforward to build web apps and Go has always done the same.\nThis being from the creator of Laravel makes it very interesting too."
+        },
+        {
+          "id": 50734434,
+          "author": "samtechie",
+          "text": "I am not a fan of frameworks in Go. Unlike other languages, Go has a comprehensive net/http package. I don't see a compelling reason to carry the cruft of a framework. Its considerably easier to understand the code in my opinion and you don't have to fight the framework,for reasonably complicated projects because your code is the framework."
+        },
+        {
+          "id": 50735359,
+          "author": "0xblinq",
+          "text": "I’m pretty sure Laravel Typescript is coming next.\nIt’s the obvious missing one, given languages popularity and available devs.\nI also remember I heard Taylor say (I think it was in a podcast) a few years ago that if he had to reimplement Laravel in any language it would be Ts/js."
+        },
+        {
+          "id": 50734295,
+          "author": "kqgnkqgn",
+          "text": "Really interesting, will be curious to see how this plays out.  Kudos to the Laravel folks for trying something new and exciting - I haven't heard of major cross-language frameworks like this.\nI can see how this might be triggering to PHP folks and Golang folks too, given the typical stance that large batteries included frameworks aren't a good fit for go.  But not sure I agree with that - I definitely notice a lot of repeated patterns building small personal web services in Go, and that makes me still gravitate back towards Django.  (Admittedly this is probably less of a concern building large tools)."
+        },
+        {
+          "id": 50733610,
+          "author": "ahmedfromtunis",
+          "text": "I would love to see a port of Django to rust or go or, heck, even php. Not that I'm going to abandon python, but the level of care taken in building of Django makes it the perfect jumping point for any of these flavors/rebuilds."
+        },
+        {
+          "id": 50734196,
+          "author": "dofm",
+          "text": "Would be nice to see a version of AI SDK in the total package before it leaves beta; the Laravel AI SDK is really quite well-architected."
+        }
+      ],
+      "title_ja": "Laravel Go",
+      "summary_ja": "ディスカッションのハイライト：そして、おそらくRustでも？\nhttps://github.com/laravel/rust-framework\nよくわかりません / コミュニティは一般的に（かなり強く）フレームワークに不満を抱いています / これは非常に興味深く、私には非常に理にかなっています",
+      "editor_note": "「Laravel Go」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 13,
+      "id": 50735795,
+      "title_en": "Show HN: Open-source guitar practice studio with stem extraction and NAM rigs",
+      "url": "https://guitarist.tools",
+      "hn_url": "https://news.ycombinator.com/item?id=50735795",
+      "score": 76,
+      "comment_count": 28,
+      "posted_at": "2026-12-02T20:40:38+00:00",
+      "comments": [
+        {
+          "id": 50739079,
+          "author": "HerbMcM",
+          "text": "A good standalone looks like.\nAlso reminds me of Feedback (formerly Slopsmith) which started as an implementation of Rocksmith 2014, since the live service Rocksmith version was missing bits and pieces.\nhttps://github.com/got-feedback"
+        },
+        {
+          "id": 50737430,
+          "author": "jonesy827",
+          "text": "I saw this on HN a week or two ago -- I wonder if you could add automatic TAB generation somehow. Might be tough with multi-guitar songs. Been meaning to test it for a while.\nhttps://kobi.music/research/dettato\nYour project looks awesome, I'll be trying it out soon!"
+        },
+        {
+          "id": 50738453,
+          "author": "p11p",
+          "text": "Brother, this is an awesome project!!  I will definitely try it out and leave some feedback on Github. Since you're answering questions here, do you mind commenting on how long you've been working on this?  I'm wondering the amount of time / effort to build a personal app of this quality these days (presumably you are using some AI tools to put things together?)."
+        },
+        {
+          "id": 50738496,
+          "author": "ingvay7",
+          "text": "Love this and wish I had this tool years ago! Im not pitch perfect so always reach for some online site for tuning to open C,G etc - would be great to add into this. Looking forward to trying this."
+        },
+        {
+          "id": 50739398,
+          "author": "excalibur",
+          "text": "Super cool! Does this work with your existing plugins? Gotta have my Diezel! \\m/"
+        },
+        {
+          "id": 50737513,
+          "author": "bix6",
+          "text": "I’m confused by the exercises. CAGED shapes I was expecting shapes but it’s a scale. Maybe this is too advanced for me or I’m not understanding.\nIs this tool worthwhile for intermediate players or experts only?"
+        },
+        {
+          "id": 50737030,
+          "author": "fl4regun",
+          "text": "I'm not a guitarist but I feel like this could be handy for transcribing in general regardless of instrument."
+        },
+        {
+          "id": 50737427,
+          "author": "tomaytotomato",
+          "text": "Cool, will this work with a Focusrite audio interface?"
+        }
+      ],
+      "title_ja": "Show HN：ステム抽出とNAMリグを備えたオープンソースのギター練習スタジオ",
+      "summary_ja": "ディスカッションのハイライト：優れたスタンドアロンのイメージ。\nまた、ライブサービス版のRocksmithがmiだったため、Rocksmith 2014の実装として始まったFeedback（旧Slopsmith）を思い出します。1～2週間前にHNでこれを見たのですが、何らかの方法で自動TAB生成を追加できるかどうか気になります。これは素晴らしいプロジェクトですね！！  ぜひ試してみて、Githubにフィードバックを残したいと思います。",
+      "editor_note": "「Show HN：ステム抽出とNAMリグを備えたオープンソースのギター練習スタジオ」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 14,
+      "id": 50733215,
+      "title_en": "AI adoption is an org design problem",
+      "url": "https://cottageindustry.ai/p/ai-adoption-is-an-org-design-problem",
+      "hn_url": "https://news.ycombinator.com/item?id=50733215",
+      "score": 123,
+      "comment_count": 97,
+      "posted_at": "2026-12-02T18:22:32+00:00",
+      "comments": [
+        {
+          "id": 50737013,
+          "author": "_pdp_",
+          "text": "I genuinely think some people won't want to work this way, and others will find it hard. Even if you put the ethics of AI aside, directing agents is a job it won't suit everyone.\nManaging 50 or more agents at once can be overwhelming. Even if the agents do all the work, someone still has to give them direction and intent. That's a small fraction of the total work, but at scale it can still be more than most people deal with today.\nI used to think the idea of netrunners in cyberpunk was far-fetched. IMHO, it feels a lot less far-fetched today."
+        },
+        {
+          "id": 50736754,
+          "author": "gridspy",
+          "text": "Perhaps the engineers resisting AI adaptation have a good point, beyond protecting their own jobs?\nI believe translating requirements into specs and doing code review is no faster or easier than just coding myself.\nJust because Agents make terrible products quickly does not mean they make good products faster. Especially when Engineers only use AI to help (review, research), but not to replace engineers."
+        },
+        {
+          "id": 50736666,
+          "author": "mikece",
+          "text": "The case against mandates is convincing but has squat to do with AI per se; it leaves open what leadership should do when it believes something valuable is going undiscovered. The pilot-and-share approach is reasonable: seed a few early-adopter teams, protect their time to experiment, and reward outcomes over usage. But what do you do with \"employees haven't found the benefit yet\" or those who say \"we tried it and it doesn't help\" -- do you merely encourage them some more?  Cramming it down isn't a recipe for positive outcomes.\nAI is red herring here: the problem is people management and leadership.  Rather than blame those who don't see the AI light, maybe the leadership is what needs to change."
+        },
+        {
+          "id": 50735363,
+          "author": "shermantanktop",
+          "text": "> The simplified origin story of AWS, the first public cloud, is that it grew out of Amazon’s own internal infrastructure struggles supporting the rapidly growing and high-agency product teams, eventually releasing services like S3 and EC2 to the public.\nThat story has been thoroughly debunked."
+        },
+        {
+          "id": 50734382,
+          "author": "doitLP",
+          "text": "Yes I think we’re all seeing this.\nRight now the only thing keeping me in my current position is organizational and process inertia. Big reorgs are coming, unless we want a smaller more agile competitor without all the cruft catches up and surpasses us. The problem is we can hardly start to figure out best practices before the next model release comes out and moves the goalposts again."
+        },
+        {
+          "id": 50735956,
+          "author": "conrs",
+          "text": "Great post! I encourage you to look into \"Necessary but not Sufficient\" by Eliyahu Goldratt. It has a simple framework:\n- New technology must diminish a limitation.\n- Limitations typically have rules and processes surrounding them.\n- To get the benefit of the new technology, you must also change the rules and processes."
+        },
+        {
+          "id": 50735562,
+          "author": "hk1337",
+          "text": "Probably a big thing is don't make them only use AI for building what you want them to build. Give them tools and let them build things they think would be useful for the company. Let them try out what works, what doesn't work, how they can improve it to make it work better."
+        },
+        {
+          "id": 50734899,
+          "author": "fishtoaster",
+          "text": "I think I might be an outlier in that at the company I work for, a top-down mandate\ndid\nwork.\nWe were all kinda dipping our toes into ai development, but our CEO repeatedly shoved us face-first over the lines: from tab-completion to agent-driven development to no hand-written code; from code review to intent review to nothing; from local agents to cloud agents; from individual session management to building a system of automations to take care of a lot of day-to-day work.\nIt certainly helps that we are a small company (low double-digits).  It also helps that the CEO himself is willing and able to do a lot of the platform work to support a lot of these changes.  It\nreally\nhelps that we have a pretty curious team that's been interested in, if uncomfortable with, each of these changes.  But even with that, we had to lose a few teammates along the way."
+        }
+      ],
+      "title_ja": "AIの導入は組織設計の問題である",
+      "summary_ja": "ディスカッションハイライト：このように働きたくない人もいれば、難しいと思う人もいると思います/AI適応に抵抗するエンジニアには、自分の仕事を守る以外にも良いポイントがあるのではないでしょうか？\n要件を仕様に変換し、コードレビューを行うことは、それほど速くはないと思います / 義務化に反対する主張は説得力がありますが、AI自体とはまったく関係ありません。何か価値があると経営陣が信じる場合に、経営陣が何をすべきかは未解決のままです。",
+      "editor_note": "「AIの導入は組織設計の問題である」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 15,
+      "id": 50700017,
+      "title_en": "JOP – Java Optimized Processor",
+      "url": "https://www.jopdesign.com/",
+      "hn_url": "https://news.ycombinator.com/item?id=50700017",
+      "score": 20,
+      "comment_count": 5,
+      "posted_at": "2026-11-30T14:05:21+00:00",
+      "comments": [
+        {
+          "id": 50738873,
+          "author": "mzajc",
+          "text": "It's a very different project, but this reminded me that Jazelle[0] actually made it to some consumer hardware. It's always funny seeing this on an old Raspberry Pi's cpuinfo:\nFeatures: half thumb fastmult vfp edsp java tls\nI believe \"thumb\" refers to ThumbEE, Jazelle's successor, but it's a little easier to miss than the flag called \"java\".\n[0]:\nhttps://en.wikipedia.org/wiki/Jazelle\n, also mentioned in passing on\nhttps://www.jopdesign.com/perf.jsp"
+        },
+        {
+          "id": 50709003,
+          "author": "exabrial",
+          "text": "I believe Azul Systems actually ended up creating such a thing IRL back in the day."
+        }
+      ],
+      "title_ja": "JOP – Java最適化プロセッサ",
+      "summary_ja": "ディスカッションのハイライト：これは非常に異なるプロジェクトですが、Jazelle[0]が実際にいくつかのコンシューマーハードウェアを作ったことを思い出しました。Azul Systemsが実際に当時そのようなものを現実世界で作り上げたと思います。",
+      "editor_note": "「JOP – Java最適化プロセッサ」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 16,
+      "id": 50731512,
+      "title_en": "B.C. home suspected of hosting North Korean 'laptop farm' raided by RCMP",
+      "url": "https://www.cbc.ca/news/canada/north-korea-remote-workers-home-raid-9.7432396",
+      "hn_url": "https://news.ycombinator.com/item?id=50731512",
+      "score": 144,
+      "comment_count": 151,
+      "posted_at": "2026-12-02T16:35:22+00:00",
+      "comments": [
+        {
+          "id": 50731994,
+          "author": "peri-cl",
+          "text": ">\n\"The Surrey resident wrote that he had been hosting laptops in his home on behalf of a person he met on the freelance job platform Fiverr. \"They offered me 20 per cent for doing nothing, just sending crypto and some login stuff,\" the Surrey resident wrote.\"\nIn the near future, rogue AI will be hiring human hands the same way. Anything the DPRK can actuate in meatspace, an AI can too. They can easily find people who will take crypto and ask\nzero\nquestions."
+        },
+        {
+          "id": 50738729,
+          "author": "longgamma2",
+          "text": "Me: Pls don't be Surrey, pls don't be Surrey..d'oh!"
+        },
+        {
+          "id": 50731826,
+          "author": "neom",
+          "text": "CBC did a long form podcast on this last week, pretty interesting listen generally:\nhttps://www.youtube.com/watch?v=574vIUCXnbY\nThere is also this 3 minute tl;dr on some of their investigation, less interesting:\nhttps://www.youtube.com/watch?v=6fUlYaNsEU0"
+        },
+        {
+          "id": 50739274,
+          "author": "rhipitr",
+          "text": "Please tell me they were wearing the uniforms"
+        },
+        {
+          "id": 50732994,
+          "author": "forwardreply",
+          "text": "This is absurd.\n>\n\"State-affiliated IT workers from North Korea (Democratic People's Republic of Korea or DPRK) seeking employment are known to pose as legitimate freelancers based in other nations offering IT development services to a wide range of sectors,\" according to an RCMP warning from July 2025.\nThey\nare\nlegitimate freelancers! They have skills, they provide value, they work remote. There's no problem here."
+        },
+        {
+          "id": 50732046,
+          "author": "12_throw_away",
+          "text": "\"We actually just got a raise,\" the Surrey resident wrote regarding one of the jobs being worked from a laptop in his home.\n\"Says a lot = I am not scamming,\" he wrote.\nI don't know what \"Says a lot = I am not scamming\" means, but I know I'm going to think about it a lot. I assume there will also be some discussion of it during this, uh, charmingly naïve fellow's trial."
+        },
+        {
+          "id": 50737234,
+          "author": "wewewedxfgdf",
+          "text": "What was sci fi now just looks like grubby crime and spying."
+        },
+        {
+          "id": 50734930,
+          "author": "scoofy",
+          "text": "I honestly wonder how many of the folks in this thread posting the ragebait here are actual North Koreans."
+        }
+      ],
+      "title_ja": "ブリティッシュコロンビア州の住宅が北朝鮮の「ラップトップファーム」の拠点と疑われ、カナダ騎馬警察（RCMP）が家宅捜索",
+      "summary_ja": "ディスカッションのハイライト： >\n「サリー在住のこの男性は、フリーランスの仕事プラットフォーム「Fiverr」で知り合った人のために、自宅でノートパソコンをホストしていたと書いています／私：サリーじゃありませんように、サリーじゃありませんように…ああ！/ CBCは先週、これに関するロングフォームのポッドキャストを配信しました。全体的にかなり興味深い内容です。\nhttps://www.youtube.com/watch?v=574vIUCXnbY\nまた、彼らのいくつかの情報について、3分間の要約もあります。",
+      "editor_note": "「ブリティッシュコロンビア州の住宅が北朝鮮の「ラップトップファーム」の拠点と疑われ、カナダ騎馬警察（RCMP）が家宅捜索」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 17,
+      "id": 50732953,
+      "title_en": "Meta Announces IRL App",
+      "url": "https://irl.meta.com/",
+      "hn_url": "https://news.ycombinator.com/item?id=50732953",
+      "score": 102,
+      "comment_count": 100,
+      "posted_at": "2026-12-02T18:07:08+00:00",
+      "comments": [
+        {
+          "id": 50738915,
+          "author": "throwaway13337",
+          "text": "We desperately need some new ideas in people meeting strangers in a synchronous way without adversarial algorithmic mediation.\nWe tend to group either by geographic similarity or, increasingly separate, cultural similarity.\nIn the geographic, we have a graveyard. Meetup really died during covid. So did what was left of couchsurfing. And, though I haven't been on the market in a while, I don't think tinder is what it once was here.\nOnline, the closest thing we have now are communities meeting around parasocial centerpiece relationships via a discord channel or something - patreon members only kind of thing?\nThere's some extremely hard problems in the space that get to the core of hard problems in general human organization.\nWe seem to default to two modes -  'open for all', or tight knit but uninviting/discoverable. Neither of these solves the problem of the increasingly isolated world.\nMy thought on this problem is that there needs to be a third thing to look at. A job, a mission, a deep interest (not just hiking, drinking) - something people are passionate about and makes them weird together. Shared activities are the next level. And a way to be open but, through some sort of reve"
+        },
+        {
+          "id": 50735080,
+          "author": "mattmaroon",
+          "text": "I’ve been running large public events for 4 years.\nWhen I started, Facebook was great. You’d create an appealing event and boom, 10,000 likes. Sponsors start calling. Cost you nothing.\nNow, the same events get nothing unless they pay. And you can’t even really track your ROI because it’s nebulous. If I don’t pay for ads, I get no traffic at all, except once in a blue moon. If I do pay for ads, I get both what I pay for and the algorithm starts showing my event to people for free.\nIn any case, they figured out they had a source of revenue and now they’re extracting the Facebook tax from us. Which is fair but hurts."
+        },
+        {
+          "id": 50737213,
+          "author": "legohead",
+          "text": "This is by far the most common \"I have an app idea\" I have come across in my personal experience."
+        },
+        {
+          "id": 50734453,
+          "author": "avidruntime",
+          "text": "Not sure about HN, but I've watched X, Tiktok, and reddit become pretty forward with shuffling a generous amount of local based content into their for you pages over the last 2 years, I'm talking a move from like 5% to +50%. This is usage with accounts not advertising location or searching for local specific content. Interesting to see Meta take the angle of spinning it off into its own thing.\nMy immediate thought though is that I don't love any of my ideas on how this data could be collected/parsed/used by Meta, let alone the thought of Meta's in house ideas."
+        },
+        {
+          "id": 50739290,
+          "author": "laszlokorte",
+          "text": "Just a few weeks ago I started prototyping a similar concept focused not on scheduled events but on adhoc meeting people or joining other groups of people in the area. [1]\nMy goal was to keep it simple and privacy focused.\nAs others here have already pointed out a real life focused social app should actually push the users to spend as little time as possible USING the app.\nI am still trying to figure out whats the best way to kick start a small community in some local area to seed some initial activity.\n1:\nhttps://beearound.app/"
+        },
+        {
+          "id": 50734706,
+          "author": "herbst",
+          "text": "For anyone looking for something like this.\nI asked chatgpt to scan the internet daily for events I might like, optimized it a few days and now get really good suggestions every day.\nSomething I was really missing before and don't want to miss again in future"
+        },
+        {
+          "id": 50738341,
+          "author": "closingreunion",
+          "text": "Even if it is a good app, communities should fight tooth and nail to build and use free and locally controlled alternatives."
+        },
+        {
+          "id": 50734528,
+          "author": "poolnoodle",
+          "text": "Isn't this just the events feature from Facebook? I don't have a Facebook account anymore but I remember using something like this 10 years ago."
+        }
+      ],
+      "title_ja": "MetaがIRLアプリを発表",
+      "summary_ja": "ディスカッションのハイライト：私たちは、敵対的なアルゴリズムによる仲介なしに、人々がリアルタイムで見知らぬ人と出会うための新しいアイデアを切実に必要としています。\n私たちは地理的な類似性でグループ化する傾向があります。/私は4年間、大規模な公開イベントを運営してきました。\n私が始めた頃、Facebookは素晴らしいものでした / これは、私の個人的な経験で出会った「アプリのアイデアがあります」という中で、圧倒的に最も多いものです。",
+      "editor_note": "「MetaがIRLアプリを発表」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 18,
+      "id": 50732761,
+      "title_en": "Subminute CI",
+      "url": "https://engineering.moab.com/posts/subminute-ci/",
+      "hn_url": "https://news.ycombinator.com/item?id=50732761",
+      "score": 133,
+      "comment_count": 49,
+      "posted_at": "2026-12-02T17:54:06+00:00",
+      "comments": [
+        {
+          "id": 50733690,
+          "author": "brennerm",
+          "text": "Quick shameful plug because it fits the topic very well. I'm currently building pipescan, a tool to gather insight about your CI pipelines and visualize the data. The goal is to easily identify the jobs/step that yield the most potential for improvements.\nIt's currently in beta and only supports Github Actions, but I'm actively working on supporting other CI systems such as Gitlab CI, Jenkins, etc.\nHave a look at the demo and feel free to give a try with your repo.\nSite:\nhttps://pipescan.shipit.dev/\nDemo:\nhttps://pipescan.shipit.dev/demo"
+        },
+        {
+          "id": 50739188,
+          "author": "slimski",
+          "text": "Mobile has its own specifics. Especially iOS. Build and tests only run on macOS. Running tests also requires launching a simulator and uploading the build there. All of these take time.\nFor example, I have 2 small apps where I'm also trying to save money. So I use Xcode Cloud to run it. Just build takes about a minute. Then launching and running just unit tests take another 2. But if I add UI tests, it would be an extra 5-10 minutes."
+        },
+        {
+          "id": 50734424,
+          "author": "bobjordan",
+          "text": "My main project now has a pytest suite with over ~75,000 tests. I had to shut off the github actions and just rely on using a local 10+yr old workstation with an Intel Xeon E5-2696 v4 with 22 cores and 44 threads for our testing. Paying for a VM with similar compute is priced nuts right now while this system can be built for hundreds of dollars. This local test rig is constantly utilized and well worth the one-time investment."
+        },
+        {
+          "id": 50734921,
+          "author": "Kinrany",
+          "text": "I'm surprised they measure the median time. It would be a very bad CI setup if 60% of runs were taking one second and 40% were taking one hour."
+        },
+        {
+          "id": 50734247,
+          "author": "iveqy",
+          "text": "caching in a CI is terribly hard to do correct. Specially if you can't trust all code starting a CI run. It's really easy to end up with poisonous cache.\nApart from that managing hardware bugs is a pita. Your build manifest should be able to tell which hardware built what code, I bet most cache solutions can't share that information."
+        },
+        {
+          "id": 50735293,
+          "author": "jwilliams",
+          "text": "One other approach I’ll throw in the mix too: Using git trailers to avoid repeated work.\nhttps://jonathannen.com/abusing-git-trailers/"
+        },
+        {
+          "id": 50733406,
+          "author": "martin_drapeau",
+          "text": "Just did a similar thing for Laravel + Vue. CI runs on a dedicated AWS instance, builds assets and publishes them to CDN, runs smoke tests (headless browser) and then lets Laravel Forge deploy to web servers. Down to 5 minutes.\nI would love to bring that down further."
+        },
+        {
+          "id": 50733293,
+          "author": "joe-esquibel",
+          "text": "I've also been trying to squeeze the maximum amount of juice from my CI pipeline. It's typically the bottleneck in my agentic code factory. I don't think I did anything too novel just applied all the typical skips, smart loading of jobs, sharding, O(N) reduction, analyses of all the jobs to minimize time. It really helped.\nI built a little feed back loop, I measure my CI back log estimate and that dictates the rate at which new agents launch on the repo."
+        }
+      ],
+      "title_ja": "1分未満のCI",
+      "summary_ja": "ディスカッションのハイライト：トピックに非常に合っているため、恥ずかしながら手短に宣伝 / モバイルには独自の特性がある / 現在の私のメインプロジェクトには、75,000件以上のテストを含むpytestスイートがある",
+      "editor_note": "「1分未満のCI」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 19,
+      "id": 50733106,
+      "title_en": "Kagi Us-East4 Outage",
+      "url": "https://status.kagi.com/cmx6g51q90c2t1bp7gdhw9x95",
+      "hn_url": "https://news.ycombinator.com/item?id=50733106",
+      "score": 90,
+      "comment_count": 23,
+      "posted_at": "2026-12-02T18:17:12+00:00",
+      "comments": [
+        {
+          "id": 50733254,
+          "author": "charlesabarnes",
+          "text": "Man, this was extremely frustrating to figure out.   I thought it was my network for the longest time since search is my gateway to so many other sites"
+        },
+        {
+          "id": 50735207,
+          "author": "k0morebi",
+          "text": "n = 1, but I had only one search fail that upon refreshing worked"
+        },
+        {
+          "id": 50734174,
+          "author": "gonzalohm",
+          "text": "A bit of a side note, but has anyone noticed that the quality of the returned results has taken a nose dive?\nFor example, searching for something as simple as \"Yahoo finance\" doesn't return the main page for Yahoo finance, it returns an obscure Yahoo page pointing at articles written by Yahoo finance"
+        },
+        {
+          "id": 50736588,
+          "author": "pachouli-please",
+          "text": "Thankfully I was hungover and asleep at reinvent while it was down. Ha."
+        }
+      ],
+      "title_ja": "Kagi US-East4のサービス停止",
+      "summary_ja": "ディスカッションのハイライト：これは、n=1を理解するのが非常に困難でした。しかし、検索に失敗したのは1回だけで、更新するとうまくいきました。少し話が逸れますが、検索結果の質が急激に低下していることに気づいた人はいますか？\nたとえば、「Yahooファイナンス」のような簡単なキーワードで検索しても、",
+      "editor_note": "「Kagi US-East4のサービス停止」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 20,
+      "id": 50733838,
+      "title_en": "Truss: A programming language optimized for agent-written software",
+      "url": "https://github.com/finiteloop/truss",
+      "hn_url": "https://news.ycombinator.com/item?id=50733838",
+      "score": 98,
+      "comment_count": 73,
+      "posted_at": "2026-12-02T18:51:35+00:00",
+      "comments": [
+        {
+          "id": 50736073,
+          "author": "thesecretsquad",
+          "text": "I'm not half as smart as most of the people on HN and I don't know much about formal verification, so maybe this is a dumb question....\nMy understanding of this is: You write a \"contract\" that defines the specification for some functionality, including inputs, outputs, preconditions, post-conditions, etc. and the contract can be formally verified by some proof checker that says it's logically consistent. Then you build the implementation and the implementation can be proven to abide by the contract (or not).\nBut somebody has to write the contract (either a person or AI). If the contact specifies behavior that is logically consistent as far as a proof checker is concerned, but the behavior is defined incorrectly, you could have a situation where \"you built the thing right\", but \"you didn't build the right thing\".\nSo someone still needs to make sure the contracts are specifying the correct behavior. Once you know you have, then I suppose the formal verification is good because everybody (people and AI) know that it guarantees its behavior.\nMy question then is: Assuming everything I just said isn't nonsense, aren't we still in the same place as before? Someone needs to know how to spe"
+        },
+        {
+          "id": 50734227,
+          "author": "grahamlee",
+          "text": "Difficulty: no existing model is trained on Truss. They have been trained on examples of design by contract in other languages (Ada, Eiffel, Java etc) and would do a better job with those and with contract-enforcement rules. Or even with grammar-constrained output and those languages.\nSource: I also tried writing an agent-optimized language (for concision and adaptability, not correctness), then I measured."
+        },
+        {
+          "id": 50735642,
+          "author": "alexanderabakah",
+          "text": "Great idea, but I believe AI you can't make an ML model efficient just through prompts. You must train the model with the language and vast samples of code written in that language. Even with python which is ubiquitous, something models struggle with optimization or smart algorithms it hasn't seen during training.\nI guess the best way will be to improve on existing languages by adding the contracts and verification methods on top of them."
+        },
+        {
+          "id": 50735130,
+          "author": "sureglymop",
+          "text": "Maybe I am finally getting old but I remember `truss` as a sort of `strace` alternative."
+        },
+        {
+          "id": 50735406,
+          "author": "abeppu",
+          "text": "Proofs about program correctness are great but I don't think this even really attempts to argue why a new language is needed or what this does better than other systems in the space. The only other language mentioned in this project page is Rust as \"a small step\", but doesn't mention F*, Dafny, Idris, Verus, CakeML etc. I think  basically all of these have some greater burdens for authors which previously made them realistic for only some projects, but now that we can have agents deal with those headaches, maybe they should expect to see broader use."
+        },
+        {
+          "id": 50736207,
+          "author": "wavemode",
+          "text": "How does this differ from just plain Lean?"
+        },
+        {
+          "id": 50737121,
+          "author": "npalli",
+          "text": "Declaring the contract, provider etc. in quasi-Rust? No thanks. I think there should be better ways to do that."
+        },
+        {
+          "id": 50736442,
+          "author": "irdc",
+          "text": "Considering LLM performance tends to depend on how well a particular language was represented in its training set[0], is this even going to work?\n0.\nhttps://esolang-bench.vercel.app/"
+        }
+      ],
+      "title_ja": "Truss：エージェントが作成したソフトウェア向けに最適化されたプログラミング言語",
+      "summary_ja": "ディスカッションのハイライト：私はHNのほとんどの人ほど賢くはなく、形式検証についてもあまり知りません。ですから、これは愚かな質問なのかもしれません....\n私の理解では、次のようになります。あなたは「co / 難易度：既存のモデルはTrussでトレーニングされていない / 素晴らしいアイデアですが、プロンプトだけで機械学習モデルを効率的にすることはできないと思います」と書きます。",
+      "editor_note": "「Truss：エージェントが作成したソフトウェア向けに最適化されたプログラミング言語」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 21,
+      "id": 50730306,
+      "title_en": "Show HN: Pryzmera – Fast PDF viewer, over 1200x faster rendering than Acrobat",
+      "url": "https://pryzmera.com/",
+      "hn_url": "https://news.ycombinator.com/item?id=50730306",
+      "score": 112,
+      "comment_count": 46,
+      "posted_at": "2026-12-02T15:27:15+00:00",
+      "comments": [
+        {
+          "id": 50739352,
+          "author": "kphorn",
+          "text": "I love that you built this and wish you luck. I do CAD and hardware engineering and am no stranger to big PDFs. As a benchmark, I have been using PDF XChange editor as it has a few great features that I rely on.\n- Fast - I was albe to load the stress test in about 15 seconds and can zoom. I looked and task manager doesnt report GPU usage but does show about 2-3% CPU on a 16c23t AMD Zen5 cpu\n- Annotations - I can do engineering annotations on it - add text, call outs, clouds, etc. A critical feature set for practicing engineers. Civil and landscaping especially have high need for annotations AND large pdfs.\n- Text editing/modifications - that's also built in so it's a nice addition.\n- There's plenty of competition: NitroPDF, PDF Xchange and others are probably your primary competition. Adobe is the gorilla but I avoid Adobe at all costs unless there's specifically a DRM'd PDF that requires acrobat with a plugin.\nI would certainly be interested in the GPU acceleration and getting more out of that."
+        },
+        {
+          "id": 50735592,
+          "author": "fnordsensei",
+          "text": "I think this is great. A good example of classic hacker culture: you (or someone nearby) had a problem, and you wrote a solution. Kudos!"
+        },
+        {
+          "id": 50734626,
+          "author": "maxloh",
+          "text": "What do you use for conformance and regression testing? How much of a real-world PDF test suite can it render accurately?\nFor a PDF viewer, fidelity matters much more than rendering speed. Imagine using it to open CAD PDFs as you suggested, only to realize a few months later that sections of some files silently failed to render, by which point the ship has sailed.\nRelying on a renderer maintained by a single person or even a small team carries significant risks. There are too many things that can go wrong.\nFor example, pdf.js (which powers Firefox) uses a test suite with 1,579 files and growing:\nhttps://github.com/mozilla/pdf.js/tree/master/test/pdfs"
+        },
+        {
+          "id": 50739294,
+          "author": "emmilevesque",
+          "text": "1200x faster PDF rendering than Acrobat is a compelling reason to switch - nice work"
+        },
+        {
+          "id": 50739493,
+          "author": "ohmyYY",
+          "text": "This looks really cool brother. Best of luck!"
+        },
+        {
+          "id": 50736626,
+          "author": "angry_octet",
+          "text": "I stopped caring about fast pdf viewing some time ago. Now I only care about secure parsing and rendering. Signing and signature verification with something other than Acrobat would also be great."
+        },
+        {
+          "id": 50736333,
+          "author": "herf",
+          "text": "The kerning (or inter-character spacing) looks a little rough compared to most viewers - is there more you could do to improve this?"
+        },
+        {
+          "id": 50737744,
+          "author": "rootlocus",
+          "text": "What language did you settle on and why?"
+        }
+      ],
+      "title_ja": "HNで紹介：Pryzmera – Acrobatよりも1200倍以上高速なレンダリングを実現する高速PDFビューア",
+      "summary_ja": "ディスカッションのハイライト：これを構築してくださったことに感謝し、幸運をお祈りします/これは素晴らしいと思います/コンフォーマンステストとリグレッションテストには何を使用していますか？実際のPDFテストスイートのうち、どれくらいを正確にレンダリングできますか？\nPDFビューワーにとって、忠実度はレンダリングよりもはるかに重要です。",
+      "editor_note": "「HNで紹介：Pryzmera – Acrobatよりも1200倍以上高速なレンダリングを実現する高速PDFビューア」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 22,
+      "id": 50729675,
+      "title_en": "GameMaker adopts Godot's AI policy, hoping to establish consistency",
+      "url": "https://gamemaker.io/en/blog/gamemaker-ai-contributions",
+      "hn_url": "https://news.ycombinator.com/item?id=50729675",
+      "score": 204,
+      "comment_count": 209,
+      "posted_at": "2026-12-02T14:48:05+00:00",
+      "comments": [
+        {
+          "id": 50730853,
+          "author": "zackmorris",
+          "text": "When I was growing up back in the 1980s and 90s, there was a general perception that Photoshop art wasn't real art. The undo menu invalidated a lifetime of practice because anyone could just try again until they got it right.\nWhere my elders scoffed at what people were doing with computers, my generation Gen X ran with them and manifested the modern world.\nI feel a strong instinct to pass the torch to the next generation because in just 1 year, AI invalidated my lifetime of practice. Now knowledge, experience, even wisdom about technology is generally perceived as having a far diminished value. There's nothing really for me to add except anecdotes. All I can do is tell young people to press undo faster.\nSo I have to be honest, whatever rule people want to impose about the proper use of AI is probably incorrect. They just can't see beyond the limits of their own understanding.\nIf I could leave one tiny tidbit of value for young people today, it's this: we need you."
+        },
+        {
+          "id": 50730096,
+          "author": "natsu529",
+          "text": "Some engineers at my company bought expensive Macs and run AI agents while they sleep or spend time with family, cranking out PRs. Honestly their productivity hasn't really improved. Their own review and cognitive load is still the bottleneck, and it's rough on the reviewers too. Rules like these for how humans work with each other seem genuinely useful."
+        },
+        {
+          "id": 50738285,
+          "author": "mindwok",
+          "text": "I adore Godot as a project, and I think their AI policy is correct.\nThese large open source projects at the frontier of some domain (game creation in this case) are not just lumps of functionality. They also serve as a mechanism for consensus on\nhow\nsomething should be done. It's almost like inventing a new language, when someone wants something it creates open debate on what this new thing should even look like, what's the API shape, what are the classes called, etc. Then it gets put through the crucible of thousands of users who run up against it, and open issues/PRs of their own to refine the shape. The end result is much more than code, it's a distillation of how the problem should be tackled in a way that holds up against real world use at scale.\nNo solo developer cranking out vibe-coded stuff can do that. They both have their place, don't get me wrong, but large open source collaborative projects like this are serving a totally different function that advances the collective knowledge of the domain. Using AI for this is fine, but the battle that happens in the PR comments and issue descriptions is just as, if not more, important."
+        },
+        {
+          "id": 50730090,
+          "author": "Ciantic",
+          "text": "Godot and this policy says:\n> Do not use AI to generate substantial pieces of code\nAltough they give some 15 line limit.\nI've wondered which game engine goes to AI world first. I think Bevy has more AI friendly policy:\nhttps://bevy.org/learn/contribute/policies/ai/\nThey at least state that they \"tolerate careful human-driven AI\". Limitations in Bevy are related to communication like docs, issues, commit authors, commit messages etc.\nCode can be written by AI given that you follow other rules, that is how I understand it.\nEDIT: I referred to older Godot policy earlier, newer policy is more lenient."
+        },
+        {
+          "id": 50731323,
+          "author": "advis",
+          "text": "I think the issue is with AI generated code coming from relatively inexperienced devs. As someone who is inexperienced myself, I feel that when AI generates me some code, my understanding of the implications of that part of the codebase goes down.\nOr maybe I'm wrong about that. I actually enjoy not using AI, at least on personal projects."
+        },
+        {
+          "id": 50737632,
+          "author": "socalgal2",
+          "text": "> As above, we ask that you understand the code that you are contributing, if you do not have the technical knowledge to write it yourself and take responsibility for it, then please do not use AI to generate it and submit it back to us.\nStrong disagree. AI finds and fixes bugs all the time for me. I don’t know the code well enough to know the fix is correct or what the team that owns the code wants but I do know the AI found a real bug and a working fix of it.\nWant proof, see all the Ai generated bug reports for Firefox, Safari, Chrome that come with Ai generated fixes\nThose teams are not ignoring Ai generated contributions. They might use AI to evaluate if they should take it but they can’t ignore real bugs"
+        },
+        {
+          "id": 50731000,
+          "author": "chrikrah",
+          "text": "The 15 line limit seems like the weakest part of this. Line count isn't a good metric for anything. I think it's important that an author can explain the WHY of the change in detail, and the WHAT and HOW high level at least. That way we get the best of human and AI. How we measure that exactly not sure, but lines of code doesn't really do it justice."
+        },
+        {
+          "id": 50731045,
+          "author": "dymk",
+          "text": "Easy to ignore and impossible to enforce"
+        }
+      ],
+      "title_ja": "GameMakerがGodotのAIポリシーを採用、一貫性の確立を目指す",
+      "summary_ja": "ディスカッションのハイライト：私が1980年代から90年代にかけて成長していた頃は、Photoshopアートは本物のアートではないという一般的な認識がありました/私の会社のエンジニアの一部は高価なMacを購入し、睡眠中や家族と過ごす時間にAIエージェントを稼働させて、PRを大量に作成しています/私はGodotをプロジェクトとして高く評価しており、彼らのAIポリシーは正しいと思います。\nある分野（この場合はゲーム制作）の最先端にあるこれらの大規模なオープンソースプロジェクトは、単なる塊ではありません。",
+      "editor_note": "「GameMakerがGodotのAIポリシーを採用、一貫性の確立を目指す」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 23,
+      "id": 50716605,
+      "title_en": "Ask HN: Who wants to be hired? (December 2026)",
+      "url": "https://news.ycombinator.com/item?id=50716605",
+      "hn_url": "https://news.ycombinator.com/item?id=50716605",
+      "score": 83,
+      "comment_count": 455,
+      "posted_at": "2026-12-01T16:01:40+00:00",
+      "comments": [
+        {
+          "id": 50739568,
+          "author": "zoom6628",
+          "text": "Location: Hong Kong\nRemote: yes and hybrid\nWilling to relocate: to benefit of family I would consider\nTechnologies: c#, Go, Python, databases,SaaS, mesh, .... decades of stuff!\nResume:\nhttp://linkedin.com/in/mbl-taylor\nEmail: mbltaylor AT outlook DOT com\nKey domain\nExpertise: ERP, Electronic Invoicing(DBNA/Peppol etc), Country compliance (tax, reporting, payments, rules).\nRole expertise: product manager, architect, problem solver.\nDistance runner.\nVegetarian."
+        },
+        {
+          "id": 50739451,
+          "author": "giodamelio",
+          "text": "Location: Seattle, WA\nRemote: Yes, hybrid in Seattle works as well\nWilling to relocate: No\nTechnologies: I've been all over the place. Go, JS (and TS) and Python are probably my strongest languages, and I have recently been having a lot of fun with Elixir and Rust.\nI have also done smaller amounts of work in Java, Kotlin, Ruby + Rails and Clojure.\nResume: https://resume.giodamelio.com/\nEmail: gio@damelio.net\nI am a software engineer with 9 years of professional experience, though I have been programming since I was a kid. I am a huge proponent of Open Source (see my Github[1]). I am looking to join a smaller company, either as a FTE or on a contracting basis. [1]:\nhttps://github.com/giodamelio"
+        },
+        {
+          "id": 50737780,
+          "author": "robrenaud",
+          "text": "Location: San Francisco, CA\nRemote: prefer onsite\nWilling to relocate: NY, LA, SD, Philadelphia\nTechnologies: Python, PyTorch, Hugging Face (transformers/TRL), vLLM, GRPO-style RL post-training, C++\nRésumé/CV:\nhttps://rrenaud.github.io/resume/\nGitHub:\nhttps://github.com/rrenaud\nEmail: rrenaud@gmail.com\nFormer Google ML engineer. For the past year, I've been doing independent LLM research. I'm looking for a role where I get to work hands-on with LLMs: post-training, RL, evals, or applied work where model behavior actually matters.\nRecent work: calibration. I'm training LLMs to state a confidence alongside their answers, and to have that confidence mean something. In rlcr-exact (github.com/rrenaud/rlcr-exact), the confidence is a small discrete set of tokens. That means I can compute the expected Brier-style reward over all possible confidence values exactly, instead of sampling one and getting a noisy GRPO reward. The result is a lower-variance learning signal for calibration at no extra rollout cost. It dramatically improves over the status quo of sampling a single completion.  Better brier, auroc, more stable training, etc.\nOther interests: mixture-of-experts routing, pretraining "
+        },
+        {
+          "id": 50738978,
+          "author": "lbeckman314",
+          "text": "Location: Portland, OR\nRemote: Yes (US)\nWilling to relocate: Yes\nTechnologies: Go, Python, TypeScript, Java/Groovy, Rust, Bash, Kubernetes, Helm, Terraform, Docker, AWS, Azure, OpenStack, PostgreSQL, Elasticsearch, gRPC/Protobuf, GitHub Actions, Nextflow, GA4GH TES/DRS, HL7 FHIR\nRésumé/CV:\nhttps://github.com/lbeckman314/resume/releases/latest/downlo...\nEmail: lbeckman314@gmail.com\nWebsite:\nhttps://liambeckman.com/about\nGitHub:\nhttps://github.com/lbeckman314\nBackend and platform engineer with about 5 years building research software. Most recently at OHSU's Knight Cancer Institute (2022–2026), where I was lead developer of Funnel (\nhttps://github.com/calypr/funnel\n), a Go service that runs genomic workloads across Kubernetes, cloud, and HPC: ~40 TB processed in production and adopted by 10+ outside groups. I also built and ran the lab's Kubernetes platform on AWS, Azure, and OpenStack with Terraform and Helm, and kept its services at 99.9% uptime as primary on-call. B.S. in Computer Science and B.S. in Biology.\nLooking for backend, platform, infrastructure, or research-software roles, especially in science, health, or open source."
+        },
+        {
+          "id": 50739405,
+          "author": "natthan",
+          "text": "Location: Vancouver, British Columbia, Canada\nRemote: Ok\nWilling to relocate: Depends\nTechnologies: Unix etc.\nRésumé/CV: https://drive.google.com/file/d/1GGHFAlfiS-v7yt1IskiqWNwxG864v9ZU/view?usp=share_link\nEmail: See Résumé/CV\nNo AI, surveillance, marketing, or cryptocurrency."
+        },
+        {
+          "id": 50738833,
+          "author": "donaelwalter",
+          "text": "Location: Lyon, France (CET / UTC+1)\nRemote: Yes — remote-first, worldwide, async-friendly\nWilling to relocate: No\nTechnologies: TypeScript/JavaScript, React, Next.js, Astro, Node.js, Sanity CMS,\nStorybook, REST/GraphQL APIs, CI/CD, SEO & performance; Figma design systems,\n3D & motion for brand/web; AI-assisted coding workflows daily\nLooking for: Remote senior design engineer / product engineer roles (EU or\nworldwide), or freelance web & brand projects\nRésumé/CV:\nhttps://donaelwalter.com\n(portfolio + about) — PDF CV on request\nGitHub:\nhttps://github.com/Donawalt\nLinkedIn:\nhttps://www.linkedin.com/in/donaël-walter/\nEmail: contact@donaelwalter.com\nDonaël Walter — Design Engineer & Creative Developer\nI take products from brief to production: brand systems, UI design, and the\nfront-end code that ships them. 6 years experience, incl. Lead Creative\nDeveloper at agency Bihua (Awwwards Site of the Day). Currently freelance,\nopen to senior IC roles. Available Q1 2027."
+        },
+        {
+          "id": 50739269,
+          "author": "youtsangshih",
+          "text": "Location: Taipei, Taiwan (UTC+8)\nRemote: Yes, remote only. Flexible hours, can fully overlap with US time zones\nWilling to relocate: Yes\nTechnologies: Flutter, Dart, Node.js, TypeScript\nRésumé/CV:\nhttps://www.linkedin.com/in/rex-shih-24844a65\nEmail: rexshih [at] hotmail [dot] com\nFull-stack developer focused on mobile: Flutter apps with Node.js backends.\nPrincipal software architect at MoveFitRx, a US healthcare startup. I lead the architecture of its clinician-directed exercise therapy platform, now in clinic trials. Previously at Raging River, building features for Betway used by millions of users, and at Upgrade Consulting, shipping published Flutter apps.\nEasy to hire: independent contractor, W-8BEN, no EOR or payroll setup needed.\nLooking for a remote contract as a senior or founding engineer at a US startup, owning the product end to end: architecture, mobile, and backend."
+        },
+        {
+          "id": 50739190,
+          "author": "seto-kaiba",
+          "text": "Location: Cairo, Egypt (UTC+2, EU-aligned)\nRemote: Yes\nWilling to relocate: Yes\nTechnologies: Elixir/OTP, Phoenix, Commanded (CQRS/ES), Oban, C, C++, Haskell, Python, SQL, VHDL; PostgreSQL, TimescaleDB, Redis, RabbitMQ, Kafka, Docker, Kubernetes, CI/CD, Sentry, Git, Linux, FreeBSD; QEMU, flex/bison, Happy, ModelSim\nRésumé/CV:\nhttps://github.com/Kariiem/resume-utils/blob/main/resume-bac...\n(systems variant:\nhttps://github.com/Kariiem/resume-utils/blob/main/resume-sys...\n)\nEmail: kariem.taha2.7@gmail.com\nBackend engineer at sonnen (home batteries / virtual power plants). I build event-sourced Elixir services there: Commanded workflows, a shared RabbitMQ client library, fixes for supervisor shutdown races, and logging and observability. Before that I had two paid Google Summer of Code contracts: fault-tolerant parsing for GHC (plus 3 merged PRs to Happy) and 7 commits upstreamed to QEMU's FreeBSD user-mode emulator.\nI'm looking for backend, distributed-systems or systems-programming roles, and I'm happy outside Elixir. I can start immediately."
+        }
+      ],
+      "title_ja": "HNに質問：誰が採用されたいですか？（2026年12月）",
+      "summary_ja": "話し合いの要点：勤務地：香港\nリモート：可、ハイブリッドも可\n転勤の希望：家族のためであれば検討します\n技術：C#、Go、Python、データベース、SaaS、メッシュなど／勤務地：ワシントン州シアトル\nリモート：はい。シアトルでのハイブリッド勤務も可能です。\n転勤の希望：なし\n技術：さまざまな技術に携わってきました/勤務地：カリフォルニア州サンフランシスコ\nリモート：オフィス勤務を希望\n転勤希望：ニューヨーク、ロサンゼルス、サンディエゴ、フィラデルフィア\n技術：Python、PyTorch、Hugg",
+      "editor_note": "「HNに質問：誰が採用されたいですか？（2026年12月）」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 24,
+      "id": 50734745,
+      "title_en": "OpenSSH Post-Quantum Cryptography",
+      "url": "https://www.openssh.org/pq.html",
+      "hn_url": "https://news.ycombinator.com/item?id=50734745",
+      "score": 180,
+      "comment_count": 18,
+      "posted_at": "2026-12-02T19:42:32+00:00",
+      "comments": [
+        {
+          "id": 50737840,
+          "author": "djhworld",
+          "text": "The version of openSSH on macOS 27 is OpenSSH_10.5p1\nWhich lets you generate a \"mldsa44-ed25519\"  key (ssh-keygen -t mldsa44-ed25519) but I can't seem to get it to work with my servers running openSSH 10.6\nI installed openSSH (10.6) and regenerated my key using the same command and everything just worked\nso not really sure what's going on there, other than hoping Apple updates to 10.6 some day"
+        },
+        {
+          "id": 50737023,
+          "author": "wicket",
+          "text": "(2025)\nhttps://web.archive.org/web/20251101000000*/https://www.open..."
+        },
+        {
+          "id": 50736790,
+          "author": "dapperdrake",
+          "text": "Oldie but Goldie:\nhttps://blog.g3rt.nl/upgrade-your-ssh-keys.html"
+        },
+        {
+          "id": 50737499,
+          "author": "chasil",
+          "text": "I previously relied on Tinyssh to defend a legacy VAX/VMS system.\nI left NTRU Prime active there, but the active terminal emulators in our plant were Reflections and Rocket Bluezone, neither of which implemented NTRU Prime. Maybe they will get motivated.\nTinyssh doesn't implement any Kyber/Dilithium post-quantum, just DJB.\nhttps://tinyssh.org/"
+        },
+        {
+          "id": 50737595,
+          "author": "NetOpWibby",
+          "text": "When do we think quantum computers are gonna be a thing? macOS 30? When Apple's MX MAX chip releases?"
+        },
+        {
+          "id": 50738009,
+          "author": "comboy",
+          "text": "I have this wild idea that something popular got broken but they cannot tell what it is because it would be too likely somebody targeting some research on that before everything is patched. So we're suddenly focusing on post quantum with not much progress happening in quantum computing, eh?"
+        }
+      ],
+      "title_ja": "OpenSSHのポスト量子暗号化",
+      "summary_ja": "ディスカッションのハイライト：macOS 27のopenSSHのバージョンはOpenSSH_10.5p1です。\nこれにより、「mldsa44-ed25519」キー（ssh-keygen -t mldsa44-ed25519）を生成できますが、私のサーバーではうまく動作しないようです/（2025年）\nhttps://web.archive.org/web/20251101000000*/https://www.open... / 古いが価値のあるもの：\nhttps://blog.g3rt.nl/upgrade-your-ssh-keys.html",
+      "editor_note": "「OpenSSHのポスト量子暗号化」について、開発者コミュニティで注目が集まっています。",
+      "category": "Crypto"
+    },
+    {
+      "rank": 25,
+      "id": 50735630,
+      "title_en": "The Uberization of Software",
+      "url": "https://lsrx.net/blog/the-uberization-of-software",
+      "hn_url": "https://news.ycombinator.com/item?id=50735630",
+      "score": 40,
+      "comment_count": 30,
+      "posted_at": "2026-12-02T20:32:14+00:00",
+      "comments": [
+        {
+          "id": 50739413,
+          "author": "woodruffw",
+          "text": "> For the next seventy-five years, New York's population grew, Wall Street expanded, tourism boomed, and the cap barely budged.\nJust as an interesting point of fact: Manhattan had more people living in it in 1937 than 2026. Several hundred thousand more[1][2]. The city as a whole has more (by ~1.5 million) than it did in the 1930s and 1940s, but nobody is hailing a yellow cab in Queens or Brooklyn.\n[1]:\nhttps://www.nyc.gov/assets/planning/download/pdf/data-maps/n...\n[2]:\nhttps://worldpopulationreview.com/us-cities/new-york/manhatt..."
+        },
+        {
+          "id": 50739406,
+          "author": "robmoore121",
+          "text": "I thought this article was quite good and made some interesting connections. (And was not too long). Thanks for sharing."
+        },
+        {
+          "id": 50738563,
+          "author": "vibebingo",
+          "text": "Tenuous link between medallions and acquiring skill.\nInfact it is wrong because once software boomed and the unicorns showed up there is an entire industry of bootcamps to help people zero to hero into cushy jobs. Anyone I met who came into software late and self taught has been great at it so it is definitely not you have to do a CS degree etc. If a CS degree was required that might be slightly more medallionesque.\nSo there was no constraint to supply other than number of humans with sufficient and suitable cognitive makeup (but same for almost any other trade)\nAI changes alot though it lets people who may not have the apptitude for coding build software. Engineers must hope the demand for deeper work keeps up."
+        },
+        {
+          "id": 50737570,
+          "author": "cmenge",
+          "text": "1) Uber vs. Taxi is largely a commodity, and an argument can be made that Uber also offers a higher tier of service, especially Uber black / SUV etc. Software isn't that commoditized (yet). Taxi had one tier, Uber has around 5-10 depending on city, software has thousands.\n2) The article seems to imply that software developers' salaries will shrink, but it argues that from the medallion prices, then states that the medallions were absurdly expensive anyway and couldn't really be bought from the revenue. That's a contradiction. There's also no analogy for a $1.3m medallion for software development.\nI stopped reading after that."
+        },
+        {
+          "id": 50739135,
+          "author": "ares623",
+          "text": "I didn't read the slop but I agree with the headline's premise. But IMO everything \"IRL\" will be Uberized. We've already seen it with scheduling for nurses in America. We're seeing it with dynamic pricing across the globe.\nThere's this popular notion that robotics is the next big thing. I disagree. Uberization of humans is the next big thing. Why spend R&D to build robots when you can just dehumanize existing meat-machines that self-replicate and self-repair.\nI say this not because I support it. I absolutely fucking hate it. I say this to make it clear to others in this forum, that this is what your colleagues in this forum are working towards."
+        },
+        {
+          "id": 50737579,
+          "author": "BatchJob",
+          "text": "This went down the \"10,ooo monkeys typing Shakespeare\" rabbit hole.\n\"More software is being built...\", I guess that means a million more apps on the app store nobody except a malware junky would ever install?\nI doubt with all the pushback against data centers, pushback against the slop, and pushback against the tech industry that is growing that \"more software\", will be the answer to really much of anything.\nIf AI is the store of unlimited software, it already has zero value.\nSo go sell it I say!\nAlso the author picked the wrong example for Uber and Lyft.  The reason they got there wasnt due to \"coding skill\", it was because they were ready and willing to break every law in every city in the country...\nJust like LLM makers were willing to break all IP laws everywhere."
+        },
+        {
+          "id": 50737587,
+          "author": "altcognito",
+          "text": "tl;dr; code supply is outgrowing demand (or the ability to utilize it)"
+        }
+      ],
+      "title_ja": "ソフトウェアのウーバー化",
+      "summary_ja": "ディスカッションのハイライト： > その後75年間、ニューヨークの人口は増加し、ウォール街は拡大し、観光業は活況を呈しましたが、上限はほとんど変わりませんでした。\n興味深い事実として：マンハッタンには  / この記事はなかなかの出来で、いくつかの興味深い関連性を示していると思いました / メダリオンとスキルの習得との間の曖昧な関連性。\n実際にはこれは間違っています。なぜなら、ソフトウェアが急成長し、ユニコーン企業が現れたことで、ブートキャンプの業界全体が生まれたからです。",
+      "editor_note": "「ソフトウェアのウーバー化」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 26,
+      "id": 50701063,
+      "title_en": "Show HN: Toy controlled English to Golang code",
+      "url": "https://stated-lang.github.io/",
+      "hn_url": "https://news.ycombinator.com/item?id=50701063",
+      "score": 8,
+      "comment_count": 2,
+      "posted_at": "2026-11-30T15:30:55+00:00",
+      "comments": [
+        {
+          "id": 50701126,
+          "author": "artpar",
+          "text": "Main measurement I am using is that the \"words to describe\" should be lesser than the actual code (and obviously not literal callout of code which codex did try to cheat out). There is a parser and a parallel code generator."
+        }
+      ],
+      "title_ja": "Show HN：おもちゃで制御する英語からGolangコードへ",
+      "summary_ja": "ディスカッションのハイライト：私が使用している主な指標は、「説明するための単語」が実際のコードよりも少なくなければならないということです（もちろん、Codexが不正にしようとしたような、コードの文字通りの引用ではありません）。",
+      "editor_note": "「Show HN：おもちゃで制御する英語からGolangコードへ」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 27,
+      "id": 50731215,
+      "title_en": "Finding faster quantum algorithms with agents and formal verification",
+      "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+      "hn_url": "https://news.ycombinator.com/item?id=50731215",
+      "score": 103,
+      "comment_count": 20,
+      "posted_at": "2026-12-02T16:20:23+00:00",
+      "comments": [
+        {
+          "id": 50732945,
+          "author": "bananaflag",
+          "text": "Love quantum computing being used for what Feynman intended."
+        },
+        {
+          "id": 50733866,
+          "author": "jrflo",
+          "text": "How important will quantum computers be if we get to superintelligence on conventional computers before quantum computers are large and reliable enough? People always tout fusion and drug discovery as possible applications of quantum computing, but based on the trajectory of AI progress vs physical quantum computer progress, it seems like AI might just run away with it."
+        },
+        {
+          "id": 50732807,
+          "author": "SandeepCh369",
+          "text": "Gemini agents + formal verification with Lean is a powerful combo. 290x improvement on arcsin and almost 12x on fusion simulation is genuinely impressive. Excited to see this approach applied to more quantum algorithms."
+        },
+        {
+          "id": 50733350,
+          "author": "ozgrakkurt",
+          "text": "Take a shot every time they write \"could\", \"might\", \"maybe\".\nAs in, we might do something useful, but we didn't."
+        }
+      ],
+      "title_ja": "エージェントと形式検証を用いてより高速な量子アルゴリズムを発見する",
+      "summary_ja": "ディスカッションのハイライト：量子コンピューティングがファインマンの意図したとおりに使用されていることを喜ぶ。/ 量子コンピュータが十分に大規模で信頼性が高くなる前に、従来のコンピュータでスーパーインテリジェンスに到達した場合、量子コンピュータはどの程度重要になるでしょうか？人々は常にフュージョンAを宣伝しています。GeminiエージェントとLeanによる形式検証の組み合わせは強力です。",
+      "editor_note": "「エージェントと形式検証を用いてより高速な量子アルゴリズムを発見する」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 28,
+      "id": 50733695,
+      "title_en": "NPM crossed 1T monthly downloads in September",
+      "url": "https://jonchurch.com/npm-global-trend/",
+      "hn_url": "https://news.ycombinator.com/item?id=50733695",
+      "score": 63,
+      "comment_count": 41,
+      "posted_at": "2026-12-02T18:45:29+00:00",
+      "comments": [
+        {
+          "id": 50733696,
+          "author": "jonchurch_",
+          "text": "I threw this site together in April to track registry growth as most project’s download counts were surging. I wanted to know if it was a rising tide lifts all boats situation. At the time I thought wow eventually theyll cross 1 Trillion, and as of September, it happened.\nThe data is pulled from their official download counts API, which provides daily aggregate download counts for the whole registry"
+        },
+        {
+          "id": 50736972,
+          "author": "clement_b",
+          "text": "Yes, pretty clear something changed this year."
+        },
+        {
+          "id": 50735162,
+          "author": "k0morebi",
+          "text": "Not something to be celebrated to be sure"
+        },
+        {
+          "id": 50735856,
+          "author": "dzonga",
+          "text": "the good thing microsoft owns npm if it was just a some other odd company - they would've crippled by all this traffic that came in late."
+        },
+        {
+          "id": 50737823,
+          "author": "0cf8612b2e1e",
+          "text": "Is there such a thing as an open source plug and play package cache I can self host? Something that I could configure in under an hour that will mirror Python, Go, Docker, Debian, etc repos if one machine on my network makes an initial request? Or are the existing options so fiddly I would have to put in significant maintenance to keep it running?"
+        },
+        {
+          "id": 50735622,
+          "author": "tuckerpo",
+          "text": "I gotta wonder what % of these are CI botch jobs that re-pull NPM for every commit on every branch."
+        },
+        {
+          "id": 50734732,
+          "author": "GenerocUsername",
+          "text": "I mean this is mostly an artifact of how sloppy CI is. Imagine how much energy and resources are wasted reinstalling packages 3 times in a ci pipeline or MR review pipeline"
+        },
+        {
+          "id": 50736903,
+          "author": "_pdp_",
+          "text": "I keep saying this, but I do not think we can picture how much code we will write over the next decade.\nThe amount is staggering, and we have only had coding agents that were even somewhat useful for about 13 months."
+        }
+      ],
+      "title_ja": "NPMは9月に月間ダウンロード数が1兆回を突破",
+      "summary_ja": "ディスカッションのハイライト：ほとんどのプロジェクトのダウンロード数が急増していたため、レジストリの成長を追跡するために4月にこのサイトを立ち上げました/はい、今年何か変化があったことは明らかです。/ 確かに喜ぶべきことではありません。",
+      "editor_note": "「NPMは9月に月間ダウンロード数が1兆回を突破」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 29,
+      "id": 50701715,
+      "title_en": "Getting to Go: The Journey of Go's Garbage Collector (2018)",
+      "url": "https://go.dev/blog/ismmkeynote",
+      "hn_url": "https://news.ycombinator.com/item?id=50701715",
+      "score": 49,
+      "comment_count": 4,
+      "posted_at": "2026-11-30T16:14:14+00:00",
+      "comments": [
+        {
+          "id": 50735150,
+          "author": "pstuart",
+          "text": "There's been a fair amount of work since 2018 (the publish date of this article). A key one being the Green Tea GC --\nhttps://go.dev/blog/greenteagc\nPlenty of others as well, so it's not clear why this article now."
+        }
+      ],
+      "title_ja": "Goの旅：Goのガベージコレクターの旅（2018年）",
+      "summary_ja": "ディスカッションのハイライト：2018年（この記事の公開日）以降、かなりの量の作業が行われています。",
+      "editor_note": "「Goの旅：Goのガベージコレクターの旅（2018年）」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 30,
+      "id": 50739428,
+      "title_en": "Sanders Declares a National Emergency on AI",
+      "url": "https://www.sanders.senate.gov/press-releases/prepared-remarks-sanders-declares-a-national-emergency-on-ai/",
+      "hn_url": "https://news.ycombinator.com/item?id=50739428",
+      "score": 8,
+      "comment_count": 2,
+      "posted_at": "2026-12-03T01:34:12+00:00",
+      "comments": [
+        {
+          "id": 50739565,
+          "author": "thomasdziedzic",
+          "text": "Isn't the US only a couple of months ahead of China in terms of AI capability?\nThere is no mention of this pretty obvious hole in his argument."
+        }
+      ],
+      "title_ja": "サンダース議員、AIに関する国家非常事態を宣言",
+      "summary_ja": "ディスカッションのハイライト：AI能力の面で、米国は中国よりもわずか数か月しか先行していないのではないでしょうか？\n彼の議論におけるこのかなり明白な穴について、言及がありません。",
+      "editor_note": "「サンダース議員、AIに関する国家非常事態を宣言」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    }
+  ],
+  "metrics": {
+    "translate_requests": 30,
+    "translate_failures": 0,
+    "summarize_requests": 30,
+    "summaries_success": 30,
+    "slot": "12",
+    "started_at": "2026-12-03T10:53:19.012052+09:00",
+    "finished_at": "2026-12-03T10:54:55.208589+09:00",
+    "story_count": 30
+  }
+}
