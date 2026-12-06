@@ -1,0 +1,1419 @@
+{
+  "date": "2026-12-06T23:00:00+09:00",
+  "slot": "23",
+  "stories": [
+    {
+      "rank": 1,
+      "id": 50781297,
+      "title_en": "OpenSSH adds support for composite ML-DSA 87 / ECDSA p384",
+      "url": "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94",
+      "hn_url": "https://news.ycombinator.com/item?id=50781297",
+      "score": 209,
+      "comment_count": 40,
+      "posted_at": "2026-12-06T05:37:18+00:00",
+      "comments": [
+        {
+          "id": 50781756,
+          "author": "jchook",
+          "text": "There is a strong historical precedent for distrusting hastily foisted encryption technology. For example: SIMON, SPECK, and Dual_EC_DRBG."
+        },
+        {
+          "id": 50781543,
+          "author": "bitanarch",
+          "text": "For those who'd been using Yubikey for doing their SSH authentication - there's a related PQC Beta Program at Yubikey, which is also adding support for ML-DSA.\nhttps://www.yubico.com/pqc-beta-program/"
+        },
+        {
+          "id": 50781468,
+          "author": "imrehg",
+          "text": "While these changes are long time coming, welcome, and long term beneficial, what are the chances for booboos to happen when so many projects change so many things all at once? (I'd place it to a non-trivial probability)"
+        },
+        {
+          "id": 50781719,
+          "author": "dannyw",
+          "text": "Composite MLDSA87_P384 is excellent.\nMaybe we’ll eventually figure out why the NSA (and therefore NIST) was so strongly against hybrid/composite for so long; but for now, nobody can really complain."
+        },
+        {
+          "id": 50781509,
+          "author": "alexboehm",
+          "text": "Cool thing about these primatives is they're both supported in Apple's secure enclave, so we can use them with hardware exfiltration protection. It's only a few lines of swift, or wait until secretive support it in 4.1"
+        },
+        {
+          "id": 50782116,
+          "author": "perlgeek",
+          "text": "Did anybody else notice the low signal/noise ratio in this commit? Sooo many places that need touching.\nIs that usual for big C codebases?"
+        },
+        {
+          "id": 50782533,
+          "author": "Tepix",
+          "text": "This is very welcome ;-)\ndraft-ietf-lamps-pq-composite-kem defines id-MLKEM1024-ECDH-P521-SHA3-256 (label MLKEM1024-P521). We need an equivalent for SSH and TLS key exchange. Perhaps also using brainpoolP521r1 instead of nistp521."
+        },
+        {
+          "id": 50782877,
+          "author": "miraculixx",
+          "text": "\"we have identified a flaw, won't fix it though, won't tel you more either. Have fun!\""
+        }
+      ],
+      "title_ja": "OpenSSH は複合 ML-DSA 87 / ECDSA p384 のサポートを追加します",
+      "summary_ja": "ディスカッションのハイライト: 性急に押し付けられた暗号化テクノロジを信頼しないという強力な歴史的前例があります。/ SSH 認証を行うために Yubikey を使用していた人のために - Yubikey には関連する PQC ベータ プログラムがあり、ML-DSA のサポートも追加されています。\nhttps://www.yubico.c / これらの変化は長い間来ており、歓迎され、長期的には有益ですが、これほど多くのプロジェクトが一度に多くのものを変えると、ブーブーが起こる可能性は何でしょうか? （私'",
+      "editor_note": "「OpenSSH は複合 ML-DSA 87 / ECDSA p384 のサポートを追加します」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 2,
+      "id": 50781892,
+      "title_en": "Intel confirms Hyper-Threading flaw in several CPUs",
+      "url": "https://tldrdailynews.com/news/technology/technology/intel-confirms-unfixable-hyper-threading-flaw-in-alder-raptor-and-meteor-lake-cpus-blwieqih1m",
+      "hn_url": "https://news.ycombinator.com/item?id=50781892",
+      "score": 102,
+      "comment_count": 47,
+      "posted_at": "2026-12-06T07:53:47+00:00",
+      "comments": [
+        {
+          "id": 50782348,
+          "author": "lawrencejgd",
+          "text": "This is the original article\nhttps://www.techpowerup.com/355512/intel-confirms-hyper-thre..."
+        },
+        {
+          "id": 50782633,
+          "author": "jonsoft",
+          "text": "Intel errata links:\nhttps://edc.intel.com/content/www/us/en/design/ipla/software...\nhttps://edc.intel.com/content/www/us/en/design/products/plat...\nhttps://edc.intel.com/content/www/us/en/design/products/plat...\nhttps://edc.intel.com/content/www/us/en/design/products/plat..."
+        },
+        {
+          "id": 50782239,
+          "author": "CoastalCoder",
+          "text": "IIRC, Intel's onboarding video strongly emphasized the importance of candor about processor issues, using the FDIV debacle as a case study.\nThis seems at odds with that."
+        },
+        {
+          "id": 50782869,
+          "author": "DeepLogin",
+          "text": "actual source:\nhttps://edc.intel.com/output/DownloadPdfDocument?id=11862"
+        },
+        {
+          "id": 50782894,
+          "author": "pjmlp",
+          "text": "Based on my experience,  hyper threading was anyway a workaround until multicore became widely available, not sure how much it is still worthwhile, given the impact in shared units across the CPU.\nUsually having hyperthreads killing each other's cache entries, is much worse that splitting the work across multiple real cores, with a few synchronisation points."
+        },
+        {
+          "id": 50782612,
+          "author": "mgaunard",
+          "text": "Isn't it what hyperthreading does by definition? Delaying the thread that shares the same core.\nDo they mean they delay it even if suitable execution ports are actually available?"
+        },
+        {
+          "id": 50782939,
+          "author": "giraffe455",
+          "text": "HT was always a hack and it might have had a point in early mono-core or dual-core processors, but today it is not justified as we have plenty of actual cores to spare. We have more cores than the OS or the average program can take advantage of. These hacks only add complexity and security issues now."
+        },
+        {
+          "id": 50782415,
+          "author": "pamcake",
+          "text": "Mentioned affected series: Alder Lake (Gen12),  Raptor Lake (Gen13), Meteor Lake (Intel Core Ultra Gen1), select Core Ultra 200U processors (ARL080)."
+        }
+      ],
+      "title_ja": "Intel、複数の CPU にハイパースレッディングの欠陥があることを確認",
+      "summary_ja": "ディスカッションのハイライト: これが元の記事です\nhttps://www.techpowerup.com/355512/intel-confirms-hyper-thre... / Intel 正誤表のリンク:\nhttps://edc.intel.com/content/www/us/en/design/ipla/software...\nhttps://edc.intel.com/content/www/us/en/design/products/plat...\nhttps://edc.intel.com/content/ww / IIRC では、インテルのオンボーディング ビデオでは、FDIV の大失敗をケーススタディとして、プロセッサーの問題について率直に語ることの重要性を強く強調しました。\nこれはそれとは矛盾しているように思えます。",
+      "editor_note": "「Intel、複数の CPU にハイパースレッディングの欠陥があることを確認」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 3,
+      "id": 50780836,
+      "title_en": "MAI Transcribe 2.5: The new frontier of speech recognition",
+      "url": "https://microsoft.ai/news/mai-transcribe-2-5/",
+      "hn_url": "https://news.ycombinator.com/item?id=50780836",
+      "score": 254,
+      "comment_count": 74,
+      "posted_at": "2026-12-06T04:03:56+00:00",
+      "comments": [
+        {
+          "id": 50783039,
+          "author": "decide1000",
+          "text": "My stack uses local Voxtral for transcriptions which works very well for multilingual European conversations. I don't see a need to switch to a proprietary model."
+        },
+        {
+          "id": 50782307,
+          "author": "BatteryMountain",
+          "text": "At work I bought Amd box that transcribes all of our meetings & other voice commands for our agent framework without calling cloud services. Using whisper large as we need multi-lingual. It does about 15x realtime and its very accurate.\nWe will never call a cloud service to do transcription, so unless they allow me the same ease (Amd hardware + debian + whisper) to setup the pipeline, we will never swtich. Voice is on-prem only for us."
+        },
+        {
+          "id": 50781878,
+          "author": "dsign",
+          "text": "I'm suspicious of this benchmark. I speak very average \"European English\" which means all my phonemes are a little off, and that when I get them right at all. Many of my friends do the same, and yet we are perfectly understandable to each other. All the speech to text models I've tried so far do quite well in transcribing my phonetic divergence into written, sense-free chaos. That until I tried Voxtral 3 this year, which seems to get along fine with non-native speakers. Yet in this benchmark Voxtral scores so low...\n[*] Correction: after reading the benchmark methodology, they do say it's for native speakers only."
+        },
+        {
+          "id": 50781759,
+          "author": "kaon_2",
+          "text": "Anyone tested this on swiss German yet? Handling dialects is critical to our business case. Our software is used by mechanics all over the world, hardly any of them speaks their standard lingo.\nEdit: Just wanted to add that the mysterious version of whisper that Azure hosts does astoundingly well on dialects. I've downloaded many different versions of whisper locally and they all got clearly beaten by the Azure version. Their documentation says it's V1 but I can hardly believe it"
+        },
+        {
+          "id": 50781446,
+          "author": "mcallbosco",
+          "text": "I just tried it out on a set of short audio clips that gpt-4o-mini-transcribe had transcribed incorrectly and that were eventually transcribed manually. It correctly transcribed 78% of those clips (gpt-transcribe had 69% correct with the same clips). I'm pretty impressed by its performance, speed, and price, and I'll definitely be using it."
+        },
+        {
+          "id": 50781243,
+          "author": "Twirrim",
+          "text": "I've been using Whisper and the standard models for it for my local speech transcription needs because it's been pretty reliable.  Are there better open weight models folks would recommend?"
+        },
+        {
+          "id": 50782866,
+          "author": "Const-me",
+          "text": "Couple months ago, I have launched that software:\nhttps://vrmac-softver.com/speech2text\nWorks offline, no clouds necessary. I believe Windows version is good now; Linux version still has a few bugs and missing features.\nAbout WER numbers, when I was working on QA tools to measure them for my software, I discovered these numbers are quite unreliable. Natural languages offer many correct ways to express the same speech, and it’s hard to reliably normalize text at scale to compute these error rates."
+        },
+        {
+          "id": 50781191,
+          "author": "gregsadetsky",
+          "text": "I struggled to login to Azure cloud and was about to give up, but Claude pointed me to\nhttps://playground.microsoft.ai/\ninstead\nIt did require a Microsoft login but Transcribe 2.5 worked there. I was able to transcribe a 24 minute mp3 in about 20 seconds.\nThat's really incredible."
+        }
+      ],
+      "title_ja": "MAI Transcribe 2.5: 音声認識の新境地",
+      "summary_ja": "ディスカッションのハイライト: 私のスタックは文字起こしにローカル Voxtral を使用していますが、これはヨーロッパの多言語会話に非常にうまく機能します / 職場では、クラウド サービスを呼び出すことなく、エージェント フレームワークのすべての会議とその他の音声コマンドを文字起こしする Amd ボックスを購入しました / このベンチマークには疑問があります",
+      "editor_note": "「MAI Transcribe 2.5: 音声認識の新境地」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 4,
+      "id": 50775641,
+      "title_en": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "hn_url": "https://news.ycombinator.com/item?id=50775641",
+      "score": 1122,
+      "comment_count": 751,
+      "posted_at": "2026-12-05T17:22:31+00:00",
+      "comments": [
+        {
+          "id": 50775928,
+          "author": "ollin",
+          "text": "Related, the most promising hypothesis for what was discovered\nhttps://www.johndcook.com/blog/2026/12/05/dlp-attack/\n> At first there were vague posts saying “encryption is broken”, then “RSA and ECC are broken”, and now something more particular and more believable.\n> What I’m hearing now is speculation that a new algorithm reduces the security of an N-bit elliptic curve key from N/2 bits to N/3 bits, and that nothing has changed regarding RSA.\nPer Menezes\nhttps://www.linkedin.com/feed/update/urn:li:activity:7534562...\n> This guidance is consistent with the theory that AI has discovered a non-galactic n^{1/3} algorithm for computing discrete logarithms in elliptic curves over the integers modulo p. Here, n is the number of points on the curve and is roughly equal to the prime p. Computing logarithms in P-256 would require roughly 2^{85} operations, which is feasible, but barely so (and so is not an immediate and widespread threat)."
+        },
+        {
+          "id": 50776242,
+          "author": "bawolff",
+          "text": "I still think this secrecy cannot be justified.\nBoth companies independently found this. Presumably anybody with the same resources and the current public info could also find this.\nThe break is apparently not immediate or at least requires nation state level resources for the moment. It is not a script kiddie attack.\nI dont see any benefit to this secrecy. However for defenders to make good risk management choices, they need to know what they are dealing with. Especially in a world where half the AI hyped things are crying wolf, but the other half are very real issues."
+        },
+        {
+          "id": 50776089,
+          "author": "GrantMoyer",
+          "text": "These two adjacent sentences seem at odds:\n> As the Turing Award-winning cryptographer Shafi Goldwasser wrote this week, slowing legitimate research will not prevent adversaries from making similar discoveries. We have restricted access to these findings, tightened security around our most capable models, and are not publishing our methods or exact discovery timelines.\nI understand not releasing the findings if they've discovered an actual practical attack, or even if a practical attack is likely to be discovered as an extension of their findings. However they could at least give a timeline for responsible disclosure of the findings."
+        },
+        {
+          "id": 50776808,
+          "author": "bramhaag",
+          "text": "djb:\n> One interesting aspect of elliptic-curve security is that if you've broken, e.g., NIST K-163 or NIST P-192 or NIST P-224 or NIST P-256 then there's a well-known method that lets you prove this in a tweet for scientists to easily certify. You don't have to reveal the attack.\nhttps://mastodon.cr.yp.to/@djb/117729704272825559"
+        },
+        {
+          "id": 50778148,
+          "author": "istjohn",
+          "text": "Going forward, will the release of frontier models be delayed by years at each step change as we wait for governments and corporations to upgrade all the security measures the new models will render obsolete? If so, and if the frontier labs continue internal development, in a short time, the labs will eat the world economy, powered by intelligence explosions contained in the bowels of their datacenters like the fission of nuclear power plants. Claude will no longer be a chatbot we talk to, but a god who delivers a steady trickle of goods and technologies it deems safe for our human hands."
+        },
+        {
+          "id": 50777571,
+          "author": "romaaeterna",
+          "text": "The Anthropic model is apparently to spend a lot of money on security exploit and crypto exploit research, in hopes of justifying an AI freeze where the big AI companies stop competing with each on the public services and also keep all the result innovation of the best internal models for themselves."
+        },
+        {
+          "id": 50775965,
+          "author": "galadran",
+          "text": "> OpenAI and Anthropic are aggressively bringing forward the migration of our own systems from several years out to the first half of 2027 with critical systems finishing migration earlier.\nSimilar to Mozilla, Chrome, Cloudflare etc.\nWhen people starting heading for the emergency exit and leave their luggage behind, you don't need to know why to follow them.\nBut it should be a calm walk, not a panicked run. Unlike ripping out eMudhra, the PQC transition will not be completed overnight."
+        },
+        {
+          "id": 50776421,
+          "author": "stavarotti",
+          "text": "This announcement and every other speculative comment does not answer the questions “regular” users and administrators have. The NSA announcement does a much better job of communicating what people should do:\nhttps://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA..."
+        }
+      ],
+      "title_ja": "Anthropic と OpenAI による最近の暗号化の進歩に関する共同声明",
+      "summary_ja": "ディスカッションのハイライト: 関連する、発見されたものに対する最も有望な仮説\nhttps://www.johndcook.com/blog/2026/12/05/dlp-攻撃/\n> 最初は「暗号化が破られている」という漠然とした投稿がありました / 私は今でもこの秘密は正当化できないと思っています。\n両社が独自にこれを発見しました / これら 2 つの隣接する文は矛盾しているように見えます:\n> チューリング賞を受賞した暗号学者シャフィ・ゴールドワッサー氏が今週書いたように、正当な研究を遅らせても敵対者は阻止できない。",
+      "editor_note": "「Anthropic と OpenAI による最近の暗号化の進歩に関する共同声明」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 5,
+      "id": 50781605,
+      "title_en": "Minisign 2 Is Here",
+      "url": "https://00f.net/2026/12/04/minisign2/",
+      "hn_url": "https://news.ycombinator.com/item?id=50781605",
+      "score": 83,
+      "comment_count": 10,
+      "posted_at": "2026-12-06T06:49:14+00:00",
+      "comments": [
+        {
+          "id": 50782623,
+          "author": "networked",
+          "text": "This looks great. I wish Git natively supported Minisign.\nThere is git-signify (\nhttps://github.com/sug0/git-signify\n) and git-minisign (\nhttps://codeberg.org/SkyFox42/git-minisign\n), but it isn't the same. GitHub/GitLab/Gitea/Forejo/Tangled aren't going to support their signatures."
+        },
+        {
+          "id": 50782861,
+          "author": "Ninoks",
+          "text": "azure trusted signing helped a bit here. it's a monthly subscription instead of buying a cert from a CA, and no hardware token. still not free and the identity verification takes a while, but it's way less painful than the old way"
+        },
+        {
+          "id": 50782287,
+          "author": "Retr0id",
+          "text": "TIL of FAEST, it sounds very promising indeed. SLH-DSA is a great choice for now, though."
+        },
+        {
+          "id": 50782037,
+          "author": "willwade",
+          "text": "Every time I read anything about code signing I get excited someone has created a free way of creating authenticode certificates for windows. Some dreamt of flying cars for 2026. I dreamt of the crappy super expensive monopoly of code signing certificate providers to be dismantled. Signpath was so hopeful until they don’t sign your app unless it’s well known..\nAlas this software isn’t that but looks neat anyway!"
+        },
+        {
+          "id": 50781659,
+          "author": "aadieng100",
+          "text": "Picking SLH-DSA over ML-DSA makes total sense for release signing. Keeping public keys at 32 bytes means you can still drop a .pub key into a README or a Dockerfile without it turning into a giant base64 blob, which was half the reason people liked Minisign over PGP in the first place.\nHash-based assumptions are also the safest bet for long-lived release keys, and in a CI pipeline signing a few tarballs, the slower signing time doesn't really matter."
+        }
+      ],
+      "title_ja": "ミニサイン 2 が登場",
+      "summary_ja": "ディスカッションのハイライト: これは素晴らしいですね / Azure の信頼された署名がここで少し役立ちました / FAEST まで、それは確かに非常に有望そうです",
+      "editor_note": "「ミニサイン 2 が登場」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 6,
+      "id": 50728683,
+      "title_en": "Evidence for the Tomb of Alexander the Great at Alexandria's Shallalat Gardens",
+      "url": "https://www.academia.edu/182065274/The_Sema_of_Alexandria_Archaeological_Architectural_and_Topographical_Evidence_for_the_Monumental_Mausoleum_at_the_Shallalat_Gardens",
+      "hn_url": "https://news.ycombinator.com/item?id=50728683",
+      "score": 42,
+      "comment_count": 3,
+      "posted_at": "2026-12-02T13:18:58+00:00",
+      "comments": [
+        {
+          "id": 50782994,
+          "author": "vintagedave",
+          "text": "If true this is an extraordinary find - I gather it is one of the classic mysteries in archeology.\nFrom the abstract, it sounds like they examined plausible foundations of the tomb, underwater, but the structure is not intact? And it was an already-known structure just that this analysis is arguing the evidence is strong enough for a significant enough tomb that it may be Alexander's. I wonder how it could be proved - if excavation could ever find, say, his name."
+        },
+        {
+          "id": 50782808,
+          "author": "beloch",
+          "text": "Warning:\nacademia.edu is not a peer reviewed journal and is, in fact, a pretty scummy site that uses dark patterns.  Don't give them your money or your information.  That \"free pdf\" is anything but free.  I'd also encourage posters to use pretty much\nany\nother source."
+        }
+      ],
+      "title_ja": "アレクサンドリアのシャララット庭園にあるアレクサンダー大王の墓の証拠",
+      "summary_ja": "ディスカッションのハイライト: もし本当であれば、これは並外れた発見です。私はこれが考古学における古典的な謎の 1 つであると考えています。\n要約から見ると、彼らは墓のもっともらしい基礎を調査したようです / 警告:\nacademia.edu は査読ジャーナルではなく、実際にはダーク パターンを使用するかなり悪質なサイトです",
+      "editor_note": "「アレクサンドリアのシャララット庭園にあるアレクサンダー大王の墓の証拠」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 7,
+      "id": 50780204,
+      "title_en": "Gaia unveils two-billion-star map of our galaxy and beyond",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
+      "hn_url": "https://news.ycombinator.com/item?id=50780204",
+      "score": 193,
+      "comment_count": 73,
+      "posted_at": "2026-12-06T02:14:12+00:00",
+      "comments": [
+        {
+          "id": 50781216,
+          "author": "tristanj",
+          "text": "Included in this release is the discovery of Gaia BH21, the closest known black hole to Earth. It is 650 light-years away.\nhttps://www.techlicious.com/blog/closest-known-black-hole-ea..."
+        },
+        {
+          "id": 50781646,
+          "author": "tanepiper",
+          "text": "a bit later today on\nhttps://teskooano.space\nI'm launching a new version using the Gaia data for the starmap. It'll cover the initial 150 parsecs around Earth - it'll go to more data shortly after, but I want to launch with a smaller dataset to initially test (this still has over 1.4 million stars in the local bubble).\nIt was supposed to be live already, but I did find a bug in my own code related to merging with the ESA binary star table so it's rerunning just now"
+        },
+        {
+          "id": 50781111,
+          "author": "quaintdev",
+          "text": "Since we are part of galaxy how can they capture photo of entire galaxy? I am talking about the last photo."
+        },
+        {
+          "id": 50781964,
+          "author": "wiz21c",
+          "text": "I don't know anything about astronomy but I'm surprised that in such a huge database they have just found a few thousands exo planets. Is it because they didn't look much after them or is because there are fundamentally not many planets in the galaxy ?"
+        },
+        {
+          "id": 50782758,
+          "author": "bigbaguette",
+          "text": "That's all very nice but we still don't know where Raxxla is."
+        },
+        {
+          "id": 50781371,
+          "author": "NooneAtAll5",
+          "text": "> it contains more than 400 TB of new information\nis it theoretically possible to drive up with a trunk full of hard disks and ask for a copy?"
+        },
+        {
+          "id": 50780882,
+          "author": "Brajeshwar",
+          "text": "Logically, there has to be other lifeforms outside of Earth, somewhere."
+        }
+      ],
+      "title_ja": "ガイアが銀河系とその先の20億星の地図を公開",
+      "summary_ja": "ディスカッションのハイライト: このリリースには、地球に最も近い既知のブラックホールであるガイア BH21 の発見が含まれています / 今日の少し後\nhttps://teskooano.space\n星図に Gaia データを使用して新しいバージョンを起動しています / 私たちは銀河の一部なので、どうやって銀河全体の写真を撮ることができますか?最後の写真について話しています。",
+      "editor_note": "「ガイアが銀河系とその先の20億星の地図を公開」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 8,
+      "id": 50779419,
+      "title_en": "The bitter lesson for agent memory",
+      "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+      "hn_url": "https://news.ycombinator.com/item?id=50779419",
+      "score": 362,
+      "comment_count": 116,
+      "posted_at": "2026-12-06T00:06:28+00:00",
+      "comments": [
+        {
+          "id": 50782226,
+          "author": "vintermann",
+          "text": "I think there's a more general principle (or, more specific than the \"bitter lesson\"): Don't throw away information until you absolutely have to. This is a principle I've lived by in machine learning for many years\n* Don't binarize, sharpen or otherwise edit an image before feeding it to OCR. A good OCR system can more effectively do those transformations itself, if they're useful.\n* Don't feed the output of PCA into a machine learning system! Let the system decide what the dimensions are and which to throw away. Again, if it's any good, it can easily do the equivalent itself.\n* Don't aggregate what you feed into a machine learning system. It can learn far more from the prices than from the inflation rate. It can learn far more from the test answers than from the test score. And again, if it can't, it can very easily do the data-throwing away that you just did for it."
+        },
+        {
+          "id": 50782371,
+          "author": "gradienthiker",
+          "text": "Author of the essay here! Didn't expect it to cause such a stir, seems like it articulated what people were already latently feeling.\nA lot of complexity in memory design breaks down when you frame memory as information that reduces uncertainty in the future. Uncertainty in the future is reduced by updating a model's frozen representation of the world with information gained during waking experience, including the representation of the user and their preferences during interactions.\nIn principle, you can have a rule for the model to always consult the event log for any query and create a world model with in-context learning. Models are great at this! However, this is too wasteful and not practical. We proposed a workaround for this with the L0 (in context cache, 0 hop), L1 (index, 1 hop), L2 (event log) design. But like a few people in the comments noted, there's still something missing and too engineered about this (even after allowing for the model to do it in a closed loop).\nI've been experimenting more and found a promising direction with weight space programming during sleep to directly update model weights based on information gained during wake time. So it becomes, L0 (model"
+        },
+        {
+          "id": 50780303,
+          "author": "peterbell_nyc",
+          "text": "Naive memory systems suck. We almost never specify temporality or scope when we make statements and the agents end up generalizing incorrectly and start lawyering when we try to do things in the future that they believe conflict with previous statements\nReal learning requires a pipeline that classifies claims, an ontology for data and a pipeline - initially human in the loop to review approve or amend proposed facts and to identify and propose resolution to conflicts, that pipeline itself should learn from inputs by proposing geiridtics to improve future classifications and resolutions.\nFor non trivial systems I always need a vector representation for semantic similarity as part of the pipeline, entity resolution (was the bug fixed by Sam the CFO or Sam the developer) and an ontology and graph to traverse the atoms of data filtered by the properties and values on the edges"
+        },
+        {
+          "id": 50782156,
+          "author": "visarga",
+          "text": "I did something similar:\n- L0 - is the LLM context\n- L1 - a single markdown file acting as router to internals and goal description, gets updated at every task boundary and on retrospectives from L2\n- L2 - a log of all user messages in a project, this is cheap, hook based. The LLM only looks at it for retrospective analysis of user intent, how it changed over time, what was lost\nNo SQL. I have been rocking this since March over 100 projects. The cool thing is that a new agent in my project will quickly bootstrap reading L1 and forget nothing over time because of L2. But the role of retrospective analysis of L2 is not just to fix L1, it can also result in harness optimization - tools, skills, testing approaches. A self optimizing harness all around.\nI am baffled people never talk about the value of logging user messages, they are compact and high value. Did the user experience friction, complain repeatedly about something? Maybe the harness needs a fix. A retro can reveal it."
+        },
+        {
+          "id": 50779783,
+          "author": "mr_roboto",
+          "text": "I hope they figure out a highly effective way that scales.  I've found the built in method in Claude is a disaster.  I make the only memory a rule that there are no memories allowed.  When working on large projects I find it will add all sorts of memories for things it can just figure out JIT and I'll turn around it is injecting 50Kb worth of memories into each session.\nI've tried claude-mem and wasn't impressed with the results.  Perhaps those methods work for smaller projects but at scale it seems to be a lot of noise.  I've become a context purist, prefer absolutely minimal context injection, and would just rather have the agents go searching for what is needed on demand for now."
+        },
+        {
+          "id": 50779949,
+          "author": "wry_xy",
+          "text": "I've hated memories from day one, and always turn them off everywhere. I hate large context too, and strategically compact often. Context is a distraction more often than not. Keep the model focused on exactly what it needs. There's nothing quite like the magic of a fresh session with a precise prompt before the model starts losing brain cells."
+        },
+        {
+          "id": 50780338,
+          "author": "hellohello2",
+          "text": "Interesting. I had just setup an SQL database for my Claude transcripts yesterday since grepping was starting to get slow.\nI still feel like something key is missing. Ultimately, humans consolidate memories into new behavior. Even if it can learn by accumulating past examples in a DB, Claude still doesn't really self-improve on the tasks it performs, at least not as well as we do. We distill episodic memory into intuition; it's something more.\nUltimately I think this line of work will become very important in the next few years. I'm not really afraid of larger and larger models becoming better than us at everything, to be honest, but am a bit scared we might might still be missing something extremely obvious like this. Something that lets it self-improve on-the-fly through direct experience.\nBecause if its the case that say, Claude can improve drastically by just accumulating runs in an SQL database, what happens when we just concatenate everybody's database into a big one? Additional network parameters increase computational cost linearly, but search queries are sublinear..."
+        },
+        {
+          "id": 50782014,
+          "author": "danman114",
+          "text": "Hi guys! Just in time (aka 8 hours late) to plug this lil' piece of in-repo documentation structuring guideline for agents:\nhttps://github.com/DanielDornhardt/the-documentation-pyramid\nBasically, it's a hierarchical markdown pyramid with an index file the agents can use to traverse different levels of a software project. From the top / general to the specific\nL1: General / Goals / Abstract\nL2: Architecture and layout - what's what? And where?\nL3: Individual modules & cross-cutting concerns - kept up to date with each commit of the software\nL4: Guides, scripts, setup, how to run etc. Operations stuff.\nAnd a few glue instructions / how to bake it into your development workflow so the agents read the relevant parts before implementation + update the docs after changes have been done.\nRinse and repeat! :D\nHave a look and play with it, i'm very happy to use it in my projects, because it's both agent and human readable and a great middle ground of clarity & practicality!"
+        }
+      ],
+      "title_ja": "エージェントの記憶に対する苦い教訓",
+      "summary_ja": "ディスカッションのハイライト: より一般的な原則 (または、「苦い教訓」よりも具体的な) があると思います: 絶対に必要になるまで情報を捨てないでください / このエッセイの著者はこちらです!これほどの反響を呼ぶとは予想していなかったが、人々が潜在的に感じていたことを明確に表現したようだ。\nメモリ設計の多くの複雑さは問題を引き起こす / 単純なメモリ システムは最悪です",
+      "editor_note": "「エージェントの記憶に対する苦い教訓」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 9,
+      "id": 50722008,
+      "title_en": "Snakes can cartwheel, hilarious new slow-motion footage shows",
+      "url": "https://www.sciencefocus.com/news/snakes-cartwheel-footage",
+      "hn_url": "https://news.ycombinator.com/item?id=50722008",
+      "score": 146,
+      "comment_count": 31,
+      "posted_at": "2026-12-01T22:32:34+00:00",
+      "comments": [
+        {
+          "id": 50783021,
+          "author": "matthewsinclair",
+          "text": "There’s a joke in Australia that we tell to hapless tourists along the lines of “… and when you’re out in the bush, be very careful about dropbears and hoopsnakes”.\nDropbears being carnivorous koala bears that drop out of trees and land on you from above, and hoopsnakes being venomous snakes that grab their tails in their mouths and roll in packs when they attack.\nNot all tourists believe these stories, of course, but some do.\nI never expected the hoopsnake story to be real. And now I’m genuinely worried about dropbears …"
+        },
+        {
+          "id": 50724010,
+          "author": "anenefan",
+          "text": "The clip (which after saving was half min long) didn't load properly so I arrived at a longer video of the same, nearly 3 min, [1]    which does a few comparisons. Very impressive, I thought it was something slower I'd seen on a nature show but these guys are so much quicker.\nIn my parts there's a sub species of  Bandy-Bandy that puts on an impressive show of hoops when startled - sadly they're mostly  out at night and I missed much of its great performance (a whole lot of wtf is that first, having jumped a few feet to one side and then catching up with my skin) it put on when I nearly stepped on it in the dim moonlight.\n[1]\nhttps://www.youtube.com/watch?v=rYzaX4cp6_A\n[2]\nhttps://en.wikipedia.org/wiki/Bandy-bandy"
+        },
+        {
+          "id": 50781908,
+          "author": "helterskelter2",
+          "text": "This reminds me of fearsome critter tales I heard growing up, specifically, the hoop snake:\nhttps://en.wikipedia.org/wiki/Hoop_snake"
+        },
+        {
+          "id": 50782687,
+          "author": "thih9",
+          "text": "It's not cartwheel, the head never rotates, as the article also notes. In principle it's surprisingly close to walking, especially with alternating sides. But of course it's different and perhaps even closer to whipping."
+        },
+        {
+          "id": 50782449,
+          "author": "timbritt",
+          "text": "Hilarious? Was I the only one that imagined a snake cartwheeling straight at me at 12 feet per second?"
+        },
+        {
+          "id": 50782246,
+          "author": "spragl",
+          "text": "That is very fascinating.\nAnother site about this mentioned the flic-flac spider.\nhttps://www.youtube.com/watch?v=IJhTrPDUoxs\nThey give me a feeling of instinctual unease. You can scare children with this stuff :-)"
+        },
+        {
+          "id": 50782953,
+          "author": "tamimio",
+          "text": "That’s not hilarious, that’s a nightmare fuel. I also did notice the stable head before continuing the read, crazy how they learned that."
+        },
+        {
+          "id": 50782139,
+          "author": "apt-apt-apt-apt",
+          "text": "Snake: Up to 12.1 ft/sec\nAvg. dude sprint: 18–24 ft/sec\nUsain Bolt sprint: avg. 34 ft/sec, peak 41 ft/sec"
+        }
+      ],
+      "title_ja": "ヘビは側転することができ、陽気な新しいスローモーション映像ショー",
+      "summary_ja": "ディスカッションのハイライト: オーストラリアには、不運な観光客に言う「…そして、藪の中にいるときは、ドロップベアとフープヘビに十分注意してください」というジョークがあります。\nDropbears は / クリップ (保存後は 30 分の長さでした) が適切に読み込まれなかったので、同じ 3 分近くの長いビデオにたどり着きました。[1] いくつかの比較を行いました / これは、私が子供の頃に聞いた恐ろしい生き物の話を思い出させます、特にフープスネークです。\nhttps://en.wikipedia.org/wiki/フープ_スネーク",
+      "editor_note": "「ヘビは側転することができ、陽気な新しいスローモーション映像ショー」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 10,
+      "id": 50778976,
+      "title_en": "I gave Claude a $100 drone and some instructions",
+      "url": "https://oleksgorpynich.com/blog/claude-drone",
+      "hn_url": "https://news.ycombinator.com/item?id=50778976",
+      "score": 214,
+      "comment_count": 75,
+      "posted_at": "2026-12-05T23:13:03+00:00",
+      "comments": [
+        {
+          "id": 50780142,
+          "author": "defrost",
+          "text": "It's nice to see a 2026 take on decade old DARPA challenges.\nTiny drones flying low over the ground can scan rubble, enter buildings, and do many things that are hard to do.\n2020 was the SubT  Subterranean Challenge:\nhttps://www.jpl.nasa.gov/news/robots-autonomously-navigate-u...\nI don't exactly recall the earlier year of the above ground partially collapsed building challenge for quadcopters and tracked crawlers .. but 2016 (ish (or earlier?)) feels about the time we spent time locking onto and tracking high speed motorcycles and quad bikes across deserts (much easier, albeit with some defensive zigs and zags).\nAddendum: Nice work, Oleksandr!\nI did find some human pilot desert target tracking drone footage from 2018 that was similar to some earlier [redacted] fully autonomous light drone footage in the same part of the world -\nhttps://www.youtube.com/watch?v=oDI7GejJSjk"
+        },
+        {
+          "id": 50780420,
+          "author": "pj_mukh",
+          "text": "This was often times $100M startups [1]. And now you just patch a video stream to Claude. Fascinating times.\nP.S: I'm not saying they are strictly equivalent and obviously there is complicated hardware dev in the middle, but the models are clearly starting to eat away at\nvery complicated\n$100M autonomy stacks.\n[1]:\nhttps://www.tectonicdefense.com/skydio-raises-110m-at-4-4b-v..."
+        },
+        {
+          "id": 50780771,
+          "author": "plaidfuji",
+          "text": "I’ve submitted R&D proposals to do almost this exact experiment, but in an outdoor setting.\nBefore I saw that this was indoors, I was floored by the safety criteria of “don’t make moves that put you within 0.35m of another object”. Depth Anything V2 is lucky to be +/- 10m outdoors, especially as you fly higher off the ground.\nBut I think this control loop is actually quite realistic for real world applications. The commentary on the bitter lesson is very true. Even a year ago, it would have been necessary to use some kind of global scene reconstruction / SLAM model (things like MapAnything) to aid in navigation. Now the LLM/VLM behind Claude can probably reason well enough about the general surroundings just via the photo and text narrative history to get around well enough. I think specialized models will just continue to be more superfluous here."
+        },
+        {
+          "id": 50782518,
+          "author": "mft_",
+          "text": "The flip-side to The Bitter Lesson as it applies here is surely that in the short term (a length of time impossible to determine until afterwards) there may well be benefits in using a specialised (i.e non-general) model?\nI don’t want to underplay the pace of AI research, but:\n1) the control loop is multiple orders of magnitude slower than you would ideally want it to be\n2) the model is likely also multiple orders of magnitude away from something that could be run either on-device or near-device (which may be desirable in some situations or use cases)\nWhich is to say, it’s likely there are significant benefits to be had from a specialised approach for a long time to come."
+        },
+        {
+          "id": 50782482,
+          "author": "bambax",
+          "text": "This is so incredibly cool! As a drone enthusiast I get very excited by those kinds of things.\n>\nThen, perhaps you can do local inference either on the hub (in this case, my M3 Mac) or the drone itself. For larger drones, you can do inference on something like a Jetson.\nLocal inference on the hub wouldn't make the drone truly autonomous: it would expose the link as an easy point of attack, and would limit range. But inference on the drone would be fantastic.\nApparently, Nvidia Jetson power requirements vary from 5W (Nano) to... 130W (Thor). I wonder what could be done on the Nano?"
+        },
+        {
+          "id": 50780938,
+          "author": "shepherdjerred",
+          "text": "What I really want is a drone that can help me find a parking spot in Seattle"
+        },
+        {
+          "id": 50782524,
+          "author": "wald3n",
+          "text": "This with local inference or at least bedrock security - with a small fast model - is really insanely cool. Can’t wait for the open source harness and the new generation of autonomous personal flying robots."
+        },
+        {
+          "id": 50781500,
+          "author": "tehlike",
+          "text": "i wonder how jev vision would have performed."
+        }
+      ],
+      "title_ja": "クロードに100ドルのドローンといくつかの説明書を渡しました",
+      "summary_ja": "ディスカッションのハイライト: 2026 年に 10 年にわたる DARPA の課題に取り組むのを見るのは素晴らしいことです。\n地上を低空飛行する小型ドローンは、瓦礫をスキャンしたり、建物に進入したり、困難な多くのことを実行できます。\n2020 年 / これは、1 億ドルのスタートアップの何倍にもなりました [1] / 私は、ほぼこれとまったく同じ実験を行うための研究開発提案書を提出しましたが、屋外環境で行いました。\nここが屋内であることを知る前に、私は「物を作らないでください」という安全基準に圧倒されました。",
+      "editor_note": "「クロードに100ドルのドローンといくつかの説明書を渡しました」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 11,
+      "id": 50778049,
+      "title_en": "OpenBridge, a modern standard for industrial UIs",
+      "url": "https://www.openbridge.no",
+      "hn_url": "https://news.ycombinator.com/item?id=50778049",
+      "score": 335,
+      "comment_count": 70,
+      "posted_at": "2026-12-05T21:31:51+00:00",
+      "comments": [
+        {
+          "id": 50782801,
+          "author": "atombender",
+          "text": "I see a lot of armchair criticism in the comments, saying the UI is horrible, the colours are wrong, and so on. This is not a toy project by amateurs. It is a project led by the Ocean Industries Concept Lab at Oslo School of Architecture and Design (AHO), with funding by the Research Council of Norway, Lloyd’s Register Foundation, and the EU. According to the web site, it is \"developed in line with standards like IEC 62288, IMO guidelines, and DNV class notations\". They seem to be working with industry partners to ensure this is something that is actually viable in the maritime industry. Some of the photos may be a little sci-fi, and maybe not all of this is something the industry will accept, but the UI generally seems very grounded."
+        },
+        {
+          "id": 50781931,
+          "author": "frank00001",
+          "text": "I see people criticise the lack of contrast and things like grey on grey. Remember, ships operate in extremely dark conditions with lots of weather. You want the bridge to be almost completely dark to be able to see things outside. This is completely opposite to aviation where you can almost operate the plane without vision, and when you actually need to see you have large lights guiding you in to the runway.\nTwo completely different worlds. The “Norwegians” know what they are doing."
+        },
+        {
+          "id": 50778749,
+          "author": "poisonborz",
+          "text": "That was a rather horrid mobile experience. Menus opening on each other, background scrollable while a dropdown covers the screen... It'd be great if a kit like this would gain popularity, but this looks way too immature."
+        },
+        {
+          "id": 50781907,
+          "author": "mx7zysuj4xew",
+          "text": "This is horrible and is going to get people killed. All I see is a giant blur of white. There are no visual affordances or ways to distinguish between data and controls\nYou want to review ARINC 661 and similar standards and if you're smart you ignore any kind of visual trend since 2012"
+        },
+        {
+          "id": 50779710,
+          "author": "spankalee",
+          "text": "Cool, this is built with Lit!\nThis is the third big design system I've seen in the military/space/control space built with Lit after SpaceX's control room UI* and US Space Force's design system.\n*Dragon capsule UI was pre-Lit and used Polymer, but it might be upgraded by now"
+        },
+        {
+          "id": 50778450,
+          "author": "jeroenhd",
+          "text": "Very clean and practical. Software designers all over the industry can learn from this.\nAside from the clear iconography and well-designed spacing, I particularly like the well thought-out application of the four brightness levels (night, dark, light, bright). So many user interfaces end at \"light\" and \"dark\" and maybe throw in a badly designed \"AMOLED\" mode as well, but this is one of the first times I've seen UI that actually seems to adjust well."
+        },
+        {
+          "id": 50782393,
+          "author": "resurge",
+          "text": "Cool, I worked with this on a project at\nhttps://seam.no\nOne of the more fun projects I've worked on, visualizing live data of ship components."
+        },
+        {
+          "id": 50778617,
+          "author": "tempoponet",
+          "text": "Sorry if I've missed it, but are there any kitchen sink examples? I see figmas and storybooks, but not a real demo page."
+        }
+      ],
+      "title_ja": "OpenBridge、産業用 UI の最新標準",
+      "summary_ja": "ディスカッションのハイライト: コメントには、UI がひどい、色が間違っているなどの安楽椅子型の批判がたくさんあります / コントラストの欠如や、グレーとグレーのようなものを批判している人がいます / かなりひどいモバイル体験でした",
+      "editor_note": "「OpenBridge、産業用 UI の最新標準」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 12,
+      "id": 50776982,
+      "title_en": "The need for at least a third mobile OS option",
+      "url": "https://blog.ovalerio.net/archives/3359",
+      "hn_url": "https://news.ycombinator.com/item?id=50776982",
+      "score": 302,
+      "comment_count": 241,
+      "posted_at": "2026-12-05T19:30:07+00:00",
+      "comments": [
+        {
+          "id": 50782845,
+          "author": "yoavm",
+          "text": "Not a popular opinion I think, but I believe that what we're missing now is mainly regulation. Over the past few months I've gotten PostmarketOS to run on all sorts of unsupported device, just with a few hours of AI. Pretty much all the components are working. Getting Linux supported on a given device (assuming the bootloader is open, which can also be regulation thing) is pretty much a solved problem.\nCreating an eco-system of apps is also much easier now. What app are you missing? AI will create it for you before you can figure out exactly how you want it to look like. We used to say that apps are the missing part of a new mobile OS — I really think they aren't anymore. The % of software I use daily that I just vibe-coded myself is growing every week. It's where we're all going to.\nThe real issue is that some apps one cannot vibecode. I cannot do it for my bank app, I cannot do it for my digital identity government app, I cannot do it for the university schedule system. And that means I'll need to carry a second device. We need regulation that will force critical apps to adopt open standards so that we can implement them.\nLastly, we need to stop being anti-AI zealots. I don't thi"
+        },
+        {
+          "id": 50779730,
+          "author": "Kristopher1337",
+          "text": "We already have Linux based mobile operating systems. Phone manufacturers don't want to take the time to support them with their hardware so it becomes a hack job to either get them to run or a not great open hardware platform. The real challenge is that the people who would become early adopters are also the ones with highend hardware.\nRunning current linux based phone apps are fine. Getting App developers to make web apps would be better.\nWe have had mobile operating systems like Ubuntu Touch forever at this point. Not much has changed and it still has some interesting features to this day. Unless you can get the latest Snapdragon processors and modem chips with Linux mobile OS it will never go anywhere. Most people who want to pay an arm and leg for \"locked down\" phones nor cheap phones with less than capable hardware."
+        },
+        {
+          "id": 50781730,
+          "author": "ethin",
+          "text": "I sadly don't see this happening. Oh, one can make the OS, sure. But phones have proprietary baseboards and you need lots and lots of money to get access to the walled garden that is SS7 and DIAMETER (which is woefully insecure but that's probably never going to change no matter how many times the network gets compromised and is demonstrated to practically be completely open to anything). That said, I would love if someone somehow managed to pull this off."
+        },
+        {
+          "id": 50780314,
+          "author": "Danox",
+          "text": "You can have a third mobile OS option as long as you build the hardware with it at the same time. No hardware, no can do, parasitically grafting onto existing hardware of another company will not work…\nIn short, you have to be a vertical computer company. You have to design the OS and the hardware as one…"
+        },
+        {
+          "id": 50778160,
+          "author": "PaulKeeble",
+          "text": "Ultimately we need an open source linux based mobile phone OS with apps and a whole ecosystem of application downloads. The big barrier is hardware drivers and support, we need a manufacturer to enable this to happen. I still don't know how we get from where we are today to that reality but every bit of effort put into trying to hammer Google's OS into that shape is effort not spent towards the answer most of us want when we ended up reaching for lineageOS."
+        },
+        {
+          "id": 50782332,
+          "author": "ksec",
+          "text": "I really wish Apple isn't as greedy, and changed their model to maximise profits rather than customer experience. Google obviously never seems to care as much.\nSomewhat unfortunate, but the most likely third mobile OS option will be Harmoney OS / Oniro OS. Oniro being the Eclipse Foundation counterpart. It will be the one OS where important daily Apps get wide enough support in the future.\nOtherwise I would love to see webOS. 2026 we are finally having web technologies that is good enough. [1]. WASM is also maturing. This is two decade of work coming together of the original promise of HTML 5 when Steve Jobs launched iPhone 2G.\nThe third party hardware selection is here, from Foxconn to Mediatek. And they are not in any way low quality either. Setting up a whole third Mobile OS ecosystem will be a billion dollar burn rate decision, which was unthinkable just 5 - 10 years ago. We now have multiple trillion dollar companies, and Meta probably spent 10x more on VR than doing that. So it is not beyond realms of possibilities.\n[1]\nhttps://x.com/ridafkih/status/2122834693611819451"
+        },
+        {
+          "id": 50780124,
+          "author": "thefourthchime",
+          "text": "There is no way that a third operating system catches on.\nThe for a mobile operating system to be viable, it needs to have 80% of the apps that people want, and the developers simply won't waste their time for a platform that has no users.\nApp developers are already annoyed they have to write an android app. There is no way they’ll support some niche nerd os"
+        },
+        {
+          "id": 50780436,
+          "author": "vkaku",
+          "text": "This isn't about the runtime as much as it's about regulatory capture. There already exists JollaOS (Commodore Phone) and Harmony OS (All Huawei) and many Android distributions so there's already plenty players who have an option to do the right thing.\nOnce OEMs start moving away from Google Play, it is a matter of developer preference to start publishing to alternate app stores easily, and this is where better CI/CD and tooling should help, when releasing updates for hundreds of such alt stores.\nAlt distribution is indeed the point developers should start with, to make these other ecosystems start gaining traction."
+        }
+      ],
+      "title_ja": "少なくとも 3 番目のモバイル OS オプションが必要",
+      "summary_ja": "ディスカッションのハイライト: 一般的な意見ではないと思いますが、今私たちに欠けているのは主に規制だと思います / 私たちはすでに Linux ベースのモバイル オペレーティング システムを持っています / 残念ながら、これが起こるとは思えません",
+      "editor_note": "「少なくとも 3 番目のモバイル OS オプションが必要」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 13,
+      "id": 50780145,
+      "title_en": "Open Music Theory",
+      "url": "https://viva.pressbooks.pub/openmusictheory/",
+      "hn_url": "https://news.ycombinator.com/item?id=50780145",
+      "score": 179,
+      "comment_count": 30,
+      "posted_at": "2026-12-06T02:03:12+00:00",
+      "comments": [
+        {
+          "id": 50781439,
+          "author": "potato-peeler",
+          "text": "Issue I find with such resources is they take a bottom up approach,ie, they put the beginner to a new unknown concept immediately, which becomes hard to relate, for eg, he can’t know what is a clef or a ledger line in the song he listens to, no matter how much he reads if the book doesn’t tell me straight away, otherwise the beginner is just guessing. He doesn’t have someone to talk to in passive resources like this to confirm his guess.\nTo deconstruct a song, it requires the beginner to traverse the entire book, with the hope that eventually he might understand it 3 months or 6 months down the line.\nThat is asking too much from the beginner, because he doesn’t have any guarantee that will happen. He can only hope. Result - he loses interest, because even after months he can’t translate what he learnt into something relatable or usable.\nA top down approach, where beginner is introduced to a popular song and holds that as the reference, then the guide, book or teacher, breaks it down to its basic levels, explaining theory along the way - the entire process keeps the beginner interested and makes it easy to understand concept, since he can easily relate to it.\nSadly , books, followin"
+        },
+        {
+          "id": 50780310,
+          "author": "zabriel_goss",
+          "text": "I hold a couple of degrees in music. By skimming this, it seems like this just about covers, at a high level, what my first two years of theory courses did. A wonderful job putting this together with musical examples!\nWhich leads me to the obligatory: If you are interested in internalizing this, a resource like this is best paired with playing an instrument/writing music. Theory without application or context is not a full curriculum!"
+        },
+        {
+          "id": 50780602,
+          "author": "Ericson2314",
+          "text": "A little bummed out that version 2, unlike version one, appears to no longer have public version control.\nIMO music theory is also due for a major overhaul (nothing against this book in particular). It is like very primitive linguistics, and sometimes there is a little blurriness about what is a mathematical fact vs what is a cultural/psychological construct.\nAs someone very interested in different musics spanning 500 years and different hemispheres, it's very important to keep these things straight!"
+        },
+        {
+          "id": 50782126,
+          "author": "nicotejera",
+          "text": "I study jazz and have been building my own learning tool. Its free and has helped me quite a bit,\nhttps://muza.club\n. I add to it as I learn new concepts, hope it helps someone else!"
+        },
+        {
+          "id": 50780490,
+          "author": "odyssey7",
+          "text": "Nifty, I hadn’t previously heard of the\nVirginia Open Educational Resource (OER) Impact Award\n.\nThree of the authors are affiliated with the schools CNU, GMU, and JMU."
+        },
+        {
+          "id": 50780361,
+          "author": "Gualdrapo",
+          "text": "This is really incredible.\nThough I always end confused while \"translating\" english system notes (C, D, E, F, G, A and B) into fixed-do solfège (do, re, mi, fa, sol, la and si)."
+        },
+        {
+          "id": 50781118,
+          "author": "viccis",
+          "text": "One thing this is missing in jazz theory that is missing in many theory books like this I grew up with, and would have made understanding how chords are voiced and what lines to play, is the theory around altered dominants. Why lowering or raising the 9, 11, and 13 help to add tension and direction to chord movement. And how when you do it, you build helpful relationships between dominant chords that make for colorful substitutions (for example, a tritone substitution just being the same as a #11 flat13 version of the chord, etc.) without changing the harmonic function. So many theory books just throw chord scale theory at you and tell you to go woodshed it."
+        },
+        {
+          "id": 50781319,
+          "author": "999900000999",
+          "text": "I mostly play with music production software until it sounds good, but I’ll definitely try to understand this book.\nWould love suggestions for YouTube videos on the subject as well"
+        }
+      ],
+      "title_ja": "オープンな音楽理論",
+      "summary_ja": "ディスカッションのハイライト: このようなリソースで私が感じた問題は、ボトムアップのアプローチを採用していることです。つまり、初心者をすぐに新しい未知の概念にさらし、それが理解するのが難しくなります。たとえば、彼は知識がありません / 私は音楽の学位を数つ持っています / バージョン 2 は、バージョン 1 とは異なり、公開バージョン管理がなくなっているようで少しがっかりしました。\nIMO音楽理論も大規模な見直しが予定されている（これに反するものではない）",
+      "editor_note": "「オープンな音楽理論」について、開発者コミュニティで注目が集まっています。",
+      "category": "Culture"
+    },
+    {
+      "rank": 14,
+      "id": 50755200,
+      "title_en": "Stanford Lecture: Dr. Don Knuth – Claude and the Art of Computer Programming",
+      "url": "https://www.youtube.com/watch?v=-1AajkwngqM",
+      "hn_url": "https://news.ycombinator.com/item?id=50755200",
+      "score": 83,
+      "comment_count": 12,
+      "posted_at": "2026-12-04T01:36:36+00:00",
+      "comments": [
+        {
+          "id": 50757269,
+          "author": "erwincoumans",
+          "text": "I was there, it was a lot of fun, and he obviously had fun doing the presentation. He shared a lot of private email conversations (printed out), including email addresses and real home addresses, they may want to blur those?\nUp until last week he still manually checked each error, even though hundreds of them came in through Claude. He keeps track of all his actions so carefully!\nHe doesn't use Claude for programming himself, to make sure he doesn't loose his capability (he answered that question from the audience)\nHere my the 10 seconds short intro of his talk:\nhttps://youtube.com/shorts/Z4bzYLQTMEA?feature=share"
+        },
+        {
+          "id": 50778312,
+          "author": "kneekoo",
+          "text": "https://online.stanford.edu/donald-e-knuth-lectures\n\"Note: Thank you for joining us for the December 3, 2026 lecture. It will be uploaded to this page after editing.\""
+        },
+        {
+          "id": 50755549,
+          "author": "morphle",
+          "text": "The YouTube video started the first minute after I was forced to sign into my Google account, then turned off because it was switched to a private video while it played.\nHe starts to talk about Claude…\nShannon of course."
+        },
+        {
+          "id": 50769795,
+          "author": "purpleidea",
+          "text": "Why is the video private? Anyone have a link. Not sure why they even ask you to sign-up to view the stream. Kind of stupid to gate keep that way."
+        },
+        {
+          "id": 50756454,
+          "author": "catholiccs",
+          "text": "privated as of writing this comment... how long does it usually take to be posted publicly?"
+        },
+        {
+          "id": 50755201,
+          "author": "froh",
+          "text": "> The 30th annual Christmas lecture\nThursday, December 3, 2026\nNVIDIA Auditorium or Livestream\n5:00 PM PST\n> Significant advances in “artificial intelligence” during recent months have produced new tools that were unthinkable five years ago and unreliable a year ago. But now they are becoming amazingly helpful.\n> Dr. Knuth will try to explain the current status, based on his own experiences as he continue to create new copy for The Art of Computer Programming and to revise the existing volumes of that series of books.\n> Furthermore, if time permits, Dr. Knuth will explain the cryptic entry “Pun resisted, 62, 470.” in the index to Volume 4A."
+        },
+        {
+          "id": 50782350,
+          "author": "snvzz",
+          "text": "It got privated. Anyone yt-dlp'd on time?\nThis absolutely deserves archiving."
+        },
+        {
+          "id": 50782344,
+          "author": "jdw64",
+          "text": "I excitedly clicked the video, only to see it had been switched to private..."
+        }
+      ],
+      "title_ja": "スタンフォード講義: ドン・クヌース博士 – クロードとコンピュータープログラミングの技術",
+      "summary_ja": "ディスカッションのハイライト: 私も参加しましたが、とても楽しかったです。彼も明らかにプレゼンテーションを楽しんでいました / https://online.stanford.edu/donald-e-knuth-lectures\n「注: 2026 年 12 月 3 日の講義にご参加いただきありがとうございます / Google アカウントへのサインインを強制された直後に YouTube ビデオが開始されましたが、再生中に非公開ビデオに切り替わったためオフになりました。\n彼は始めます",
+      "editor_note": "「スタンフォード講義: ドン・クヌース博士 – クロードとコンピュータープログラミングの技術」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 15,
+      "id": 50779630,
+      "title_en": "Linux 7.3 on a stock 4 MB Macintosh Plus",
+      "url": "https://github.com/ActionRetro/nugget-linux",
+      "hn_url": "https://news.ycombinator.com/item?id=50779630",
+      "score": 140,
+      "comment_count": 38,
+      "posted_at": "2026-12-06T00:37:45+00:00",
+      "comments": [
+        {
+          "id": 50779988,
+          "author": "AmazingEveryDay",
+          "text": "Various previous postages feature a vid\nhttps://news.ycombinator.com/item?id=50729323\nand interesting enough comments\nhttps://news.ycombinator.com/item?id=50711312\nI'd forgotten how olde the 68000 actually is (1979), seemed spiffy enough on the Amiga 500."
+        },
+        {
+          "id": 50780255,
+          "author": "wasabinator",
+          "text": "Love ActionRetro channel to bits, but find it hard to get excited about X runs on Y initiatives when they are all vibes."
+        },
+        {
+          "id": 50782121,
+          "author": "relistan",
+          "text": "I really enjoy these things. AI is letting people do a fun hack that wouldn’t have been feasible before. Is it useful? In many cases, no, but it is a kind of creative expression that we are getting to see now: people with a crazy, fun idea that could never have been built before, finally building it. And enjoying that."
+        },
+        {
+          "id": 50780103,
+          "author": "pugworthy",
+          "text": "Seeing this makes me wonder if Linux could run on my original Mac 128 (with homebrew 512k upgrade).  How small can one go with a Linux build?"
+        },
+        {
+          "id": 50780286,
+          "author": "1over137",
+          "text": "Anything else modern run on this hardware too? Maybe NetBSD?"
+        },
+        {
+          "id": 50780571,
+          "author": "jamesjhare",
+          "text": "i have a mac plus sitting in my garage but how would i ever get shit on a floppy to try to run this"
+        },
+        {
+          "id": 50781313,
+          "author": "Alien1Being",
+          "text": "Would be more interesting to hear from the LLM that did the work.\nWhy would I want to hear from the guy who just wrote a prompt ?"
+        }
+      ],
+      "title_ja": "純正 4 MB Macintosh Plus 上の Linux 7.3",
+      "summary_ja": "ディスカッションのハイライト: 過去のさまざまな郵便物にビデオが掲載されています\nhttps://news.ycombinator.com/item?id=50729323\nそして十分に興味深いコメント\nhttps://news.ycombinator.com/item?id=50711312\nho / Love ActionRetro チャンネルのことはすっかり忘れていましたが、Y イニシアチブでの X の実行に興奮するのは難しいと思います。 / 私はこれらのことを本当に楽しんでいます",
+      "editor_note": "「純正 4 MB Macintosh Plus 上の Linux 7.3」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 16,
+      "id": 50774578,
+      "title_en": "Mistral Vibe: The coding agent for chonky codebases",
+      "url": "https://mistral.ai/products/vibe/",
+      "hn_url": "https://news.ycombinator.com/item?id=50774578",
+      "score": 429,
+      "comment_count": 146,
+      "posted_at": "2026-12-05T15:38:36+00:00",
+      "comments": [
+        {
+          "id": 50775703,
+          "author": "Joeri",
+          "text": "I’ve been trying it as an alternative to claude for the past week or so.\nFor chat it was basically the same. Apparently I don’t do anything in chat that needs opus level intelligence. Deep research was the only place where I saw a difference, with mistral being faster and claude more thorough.\nFor coding I used the vibe extension in vs code and gave it identical tasks to claude code. Mistral has their own model, as well as glm and deepseek, all hosted on their servers in europe. They all performed roughly the same and obviously are not on the same level as opus. For some tasks that was fine, but for most tasks I saw a quality difference.\nThe vibe harness itself is pretty bare, it does the basics but not much more than that. It has a sort of auto mode (“smart approve”) but it didn’t work well because it was constantly asking permission for clearly safe tool calls. I was also missing a plan mode, but that’s maybe a me thing because I know you can just ask for a plan in a regular mode. It didn’t seem to do much with subagents, where I’ve gotten used to claude spinning up half a dozen for bigger tasks, and that made tasks in Vibe sometimes take a long time. I also used it as a reviewer"
+        },
+        {
+          "id": 50776371,
+          "author": "kaffekaka",
+          "text": "I use Mistral at home, for anti-US reasons basically. It is good enough, you rarely need the top notch model for bog-standard development.\nI have noticed some glitches with Mistral Large 4 but that was just after launch. The feeling of not having any dependence on OpenAI or Anthropic is very, very nice.\nBut I pay API prices and use opencode, so it gets more expensive than the claude max subscription of course, if i would do lots of work."
+        },
+        {
+          "id": 50775472,
+          "author": "baoooooooooooo",
+          "text": "Is this a harness rebrand? I have to be honest, I’m properly awake and sober and yet cannot for the life of me figure out what this page is about. I got kinda excited seeing the headline but then… why so oblique?\nThe closest thing to clarifying is the FAQ at the bottom, “What happened to Le Chat?”:\n“ Le Chat is now Vibe. All your conversations, settings, and plans carry over.”"
+        },
+        {
+          "id": 50776338,
+          "author": "Ninoks",
+          "text": "I've been using mistral a lot, it's really not that far behind famous labs, and if you're in europe it actually makes a lot of sense to use it imo."
+        },
+        {
+          "id": 50777059,
+          "author": "dethos",
+          "text": "On a personal level, when I feel the need to use AI I essentially use Mistral and Deepseek Flash 4.1. The combination of these 2 is more than good enough for most of my use cases.\nI haven't used their harness yet, since pi works great.\nThey might not be even close to the other frontier models, but I probably don't need those anyway."
+        },
+        {
+          "id": 50776644,
+          "author": "hmokiguess",
+          "text": "Everyone's coding agent / harness now looks the same. Who's innovating at this space lately? Would love to checkout different approaches, especially in UX."
+        },
+        {
+          "id": 50775700,
+          "author": "mvid",
+          "text": "Mistral recently cut off the ability to use 3rd party harnesses, this is probably related"
+        },
+        {
+          "id": 50781519,
+          "author": "dieulot",
+          "text": "They are offering a free month to European users:\nhttps://x.com/MistralAI/status/2124905610386780451"
+        }
+      ],
+      "title_ja": "Mistral Vibe: 分厚いコードベースのコーディング エージェント",
+      "summary_ja": "ディスカッションのハイライト: ここ 1 週間ほど、クロードの代替としてこれを試してきました。\nチャットの場合も基本的に同じでした / 私は家でミストラルを使っていますが、基本的に反米国的な理由からです / これはハーネスのリブランドですか?正直に言うと、私はちゃんと起きていて素面でも、このページが何について書かれているのか一生理解できません。",
+      "editor_note": "「Mistral Vibe: 分厚いコードベースのコーディング エージェント」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 17,
+      "id": 50781441,
+      "title_en": "WordPress Plugin WP Rocket CVE-2026-125812: Exploits in the Wild, Dissected",
+      "url": "https://noc.org/articles/wp-rocket-vulnerability-exploit-cve-2026-125812",
+      "hn_url": "https://news.ycombinator.com/item?id=50781441",
+      "score": 20,
+      "comment_count": 8,
+      "posted_at": "2026-12-06T06:12:48+00:00",
+      "comments": [
+        {
+          "id": 50782245,
+          "author": "sigmoid10",
+          "text": ">The advisories say what to update and which folders to check, but not what an attack request looks like or what it leaves behind.\nI feel like even this is going to stop. Everyone with internet access and a few bucks to spare can point an abliterated high end cyber model (which are now even hosted across several APIs) to rediscover the attack."
+        },
+        {
+          "id": 50782166,
+          "author": "sire-vc",
+          "text": "No way to prevent this, says only platform where this regularly happens."
+        }
+      ],
+      "title_ja": "WordPress プラグイン WP Rocket CVE-2026-125812: 実地でのエクスプロイト、分析",
+      "summary_ja": "ディスカッションのハイライト: > アドバイザリーには、何を更新するか、どのフォルダーをチェックするかについて記載されていますが、攻撃リクエストがどのようなものであるか、攻撃リクエストが何を残すかについては記載されていません。\nこれでも止まりそうな気がします / これを防ぐ方法はありません、これが定期的に発生するプラットフォームのみと述べています。",
+      "editor_note": "「WordPress プラグイン WP Rocket CVE-2026-125812: 実地でのエクスプロイト、分析」について、開発者コミュニティで注目が集まっています。",
+      "category": "Security"
+    },
+    {
+      "rank": 18,
+      "id": 50765632,
+      "title_en": "The Busy Beaver Frontier (2020) [pdf]",
+      "url": "https://www.scottaaronson.com/papers/bb.pdf",
+      "hn_url": "https://news.ycombinator.com/item?id=50765632",
+      "score": 4,
+      "comment_count": 0,
+      "posted_at": "2026-12-04T19:27:47+00:00",
+      "comments": [],
+      "title_ja": "忙しいビーバーフロンティア (2020) [pdf]",
+      "summary_ja": "コメント要約は現在利用できません。HNのスレッドを直接ご覧ください。",
+      "editor_note": "「忙しいビーバーフロンティア (2020) [pdf]」について、開発者コミュニティで注目が集まっています。",
+      "category": "Science"
+    },
+    {
+      "rank": 19,
+      "id": 50727227,
+      "title_en": "Two-Photon Mesoscope",
+      "url": "https://github.com/benkrasnow/Two_photon_mesoscope",
+      "hn_url": "https://news.ycombinator.com/item?id=50727227",
+      "score": 65,
+      "comment_count": 9,
+      "posted_at": "2026-12-02T10:05:16+00:00",
+      "comments": [
+        {
+          "id": 50781119,
+          "author": "fhn",
+          "text": "Associated video, \"Easily understand two-photon microscopy with this unique \"mesoscope\"\"\nhttps://www.youtube.com/watch?v=wWyB3UKfO0c"
+        },
+        {
+          "id": 50781499,
+          "author": "adrianN",
+          "text": "It’s amazing that you can just buy femtosecond lasers and they fit on a normal lab table."
+        },
+        {
+          "id": 50782110,
+          "author": "UltraSane",
+          "text": "His channel\nhttps://www.youtube.com/@AppliedScience\nis one of the best on YouTube."
+        },
+        {
+          "id": 50782088,
+          "author": "2snarky4karma",
+          "text": "> This controls the instrument over Web Serial. It needs Chrome or Edge\nFirefox supports web serial now."
+        }
+      ],
+      "title_ja": "二光子メゾスコープ",
+      "summary_ja": "ディスカッションのハイライト: 関連ビデオ「このユニークな「メゾスコープ」で二光子顕微鏡を簡単に理解する」\nhttps://www.youtube.com/watch?v=wWyB3UKfO0c / フェムト秒レーザーを購入するだけで、通常の実験台に収まるというのは驚くべきことです。 / 彼のチャンネル\nhttps://www.youtube.com/@AppliedScience\nYouTube で最高の 1 つです。",
+      "editor_note": "「二光子メゾスコープ」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 20,
+      "id": 50775795,
+      "title_en": "Yes, P-256 is probably cooked",
+      "url": "https://www.int08h.com/post/how-cooked-are-your-keys/",
+      "hn_url": "https://news.ycombinator.com/item?id=50775795",
+      "score": 338,
+      "comment_count": 180,
+      "posted_at": "2026-12-05T17:37:21+00:00",
+      "comments": [
+        {
+          "id": 50781344,
+          "author": "WhyNotHugo",
+          "text": "Fun fact: eSIM registration is done via HTTPS, with a dedicated root CA hardcoded into every single eUICC chips.\nThat CA (used for the entire eSIM registration infrastructure worldwide) uses ECC P-256."
+        },
+        {
+          "id": 50777262,
+          "author": "dragontamer",
+          "text": "If P-384 is still safe and if NSA still recommends RSA 2k for legacy applications, this is a \"little b\" break.\nEDIT: the most surprising thing about this, that made me feel like the whole thing was fake, was that RSA 2k is sorta fine but ECC 256-bit was killed off. What kind of new math would kill ECC 256 but not RSA 2048?\nBut the evidence really is pointing more and more towards an Elliptical Curve specific little-b break. Highly unexpected but everyone's reactions matches to this evidence."
+        },
+        {
+          "id": 50777932,
+          "author": "TheBlight",
+          "text": "My bet is on this scenario:\nThere's a theoretical attack floating around that gives a best-case weakening of ECC on the order of e.g. 1/3 the security strength but requires theoretically possible but yet-to-be discovered intermediate optimization(s) to be practical.\nLabs self-estimate they could figure out those intermediate steps in e.g. 6mo-1yr given current progress in related fields. NSA takes this estimate seriously but also with a grain of salt.\nI think this scenario would potentially neatly explain all of the seemingly vague and sometimes conflicting communications we're seeing from labs, NSA, theoreticians, and industry CEOs etc."
+        },
+        {
+          "id": 50777590,
+          "author": "SkyPuncher",
+          "text": "In my opinion, regardless of what's actually broken, there's an outcome that most people should be worried about: encrypted data captured today can now be plausibly decrypted at some point in the foreseeable future.\nSpecifically, any secret that you relied on encryption to keep safe (think an API key or username/password being sent over HTTPS) is effectively plain text once this breaks. So, it's just a matter of swapping to a better encryption and saying \"I'm good\". It's also a matter of assessing data that had exposure to broken encryption schemas.\nIn other words, that key/password you never rotate probably needs rotation."
+        },
+        {
+          "id": 50777441,
+          "author": "peatmoss",
+          "text": "With all the crypto news this week I'm beginning to regret buying a new Yubikey Bio."
+        },
+        {
+          "id": 50777174,
+          "author": "charlieyu1",
+          "text": "Maybe we should never rely on 128-bit security anyway. 2^128 always feels dangerously close to be breakable"
+        },
+        {
+          "id": 50780800,
+          "author": "ibobev",
+          "text": "Isn't even an O(2^(n/3)) algorithm impractical for breaking ECC-256 in a reasonable amount of time, even on the most powerful supercomputers? Maybe not the age of the Universe like O(2^(n/2)), but still thousands of years. Or is the claim about an O(2^(n/4)) algorithm?"
+        },
+        {
+          "id": 50779354,
+          "author": "sedatk",
+          "text": "> Added a PQ-derived preshared key to WireGuard.\nWhat does a \"PQ-derived PSK\" mean? Isn't it just random bytes, and CSPRNGs are already quantum-resistant. What's that about?"
+        }
+      ],
+      "title_ja": "はい、P-256はおそらく調理済みです",
+      "summary_ja": "ディスカッションのハイライト: 興味深い事実: eSIM の登録は、すべての単一 eUICC チップにハードコーディングされた専用のルート CA を使用して、HTTPS 経由で行われます。\nその CA (eSIM 登録インフラストラクチャの世界全体で使用されている / P-384 がまだ安全であり、NSA が依然としてレガシー アプリケーションに RSA 2k を推奨している場合、これは「リトル b」ブレイクです。\n編集: これについて最も驚くべきことは、次のように感じました。/ 私の賭けはこのシナリオにあります:\n理論上の攻撃が存在しており、これにより、最良の場合の ECC の弱化が可能になります。",
+      "editor_note": "「はい、P-256はおそらく調理済みです」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 21,
+      "id": 50717499,
+      "title_en": "Unlimited SVG Works: Projection of Visual Worlds into SVG-Anything",
+      "url": "https://github.com/baidu/Unlimited-SVG/",
+      "hn_url": "https://news.ycombinator.com/item?id=50717499",
+      "score": 87,
+      "comment_count": 5,
+      "posted_at": "2026-12-01T16:59:41+00:00",
+      "comments": [
+        {
+          "id": 50782827,
+          "author": "SillyUsername",
+          "text": "For a more traditional way of doing this with a genetic algorithm instead (not AI written project)\nhttps://github.com/KodeMunkie/shapesnap\nFull disclosure, that's my repo, forked and improved on an abandoned original."
+        },
+        {
+          "id": 50782474,
+          "author": "done_lurking",
+          "text": "\"Unlimited SVG Works\" seems like an homage to the Fate series."
+        },
+        {
+          "id": 50781353,
+          "author": "slymax",
+          "text": "discussion from 3 days ago:\nhttps://news.ycombinator.com/item?id=50725676"
+        },
+        {
+          "id": 50782751,
+          "author": "lkm0",
+          "text": "Quick non-cherrypicked comparison to dampen your enthusiasm:\nhttps://dxdt.ch/files/media/misc/unlimited_svg/"
+        },
+        {
+          "id": 50782675,
+          "author": "jansan",
+          "text": "People want layered SVGs, if possible with a proper scene graph, but the results of this model are often a bit too different from the original to be actually useful. The model does not simply layer the paths, but gives its own interpretation of the original image, which sometimes can look comical. I tested it with various images, and it is probably best with flat art.\nYou can try it at\nhttps://unlimited-svg.github.io/demo/\nHowever, the animated fish example on\nhttps://unlimited-svg.github.io/\nis absolutely gorgeous."
+        }
+      ],
+      "title_ja": "無制限の SVG 作品: ビジュアル世界を SVG に投影 - 何でも",
+      "summary_ja": "ディスカッションのハイライト: 代わりに遺伝的アルゴリズムを使用してこれを行う、より伝統的な方法について (AI が作成したプロジェクトではありません)\nhttps://github.com/KodeMunkie/shapesnap\n完全に開示すると、これは私のレポであり、フォークされました / 「Unlimited SVG Works」は Fate シリーズへのオマージュのようです。 / 3 日前のディスカッション:\nhttps://news.ycombinator.com/item?id=50725676",
+      "editor_note": "「無制限の SVG 作品: ビジュアル世界を SVG に投影 - 何でも」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 22,
+      "id": 50780294,
+      "title_en": "Plato's Key-a rotation and a global scale let an LLM use other's representations",
+      "url": "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key",
+      "hn_url": "https://news.ycombinator.com/item?id=50780294",
+      "score": 75,
+      "comment_count": 18,
+      "posted_at": "2026-12-06T02:30:00+00:00",
+      "comments": [
+        {
+          "id": 50782050,
+          "author": "roenxi",
+          "text": "> We hypothesize that this convergence is driving toward a shared statistical model of reality, akin to Plato's concept of an ideal reality.\nI'm sure this is explored in the linked archive paper, but interestingly this would be a consequence of an objective reality existing. Might be a bit philosophical, but we've never had a strong consensus on what objective reality is (see also: religion). Or, to put it another way, the primacy of empiricism is by no means certain.\nFrom this perspective, the rather mundane point that LLMs seem to be converging on a reality is extremely interesting. There is something objective, we can model it and that model seems remarkably like a human intelligence."
+        },
+        {
+          "id": 50782517,
+          "author": "whatever1",
+          "text": "There is finite written text and finite data brokers & labeling firms."
+        },
+        {
+          "id": 50781639,
+          "author": "SubiculumCode",
+          "text": "I find this pretty fascinating as a cognitive psychology researcher."
+        },
+        {
+          "id": 50781874,
+          "author": "librasteve",
+          "text": "There is increasingly a body of work that illustrates how LLM transformer (well RP) architectures independently create platonic world models. It appears that these neural networks have innate compression that extracts simple models preferentially. And my guess is that symmetry - under rotation, translation, etc - is the underlying structure that they (we?) reflect. Result: platonic solids and math are emergent in the LLM neural space (like the gas laws are emergent from Boltzmann kinetics)."
+        },
+        {
+          "id": 50782412,
+          "author": "euroderf",
+          "text": "If AI takes off into RSI, what is the jumpoff point ? And what do we want the jumpoff point to be ? Do we trust these damned things ? No.\nI'd like to think that rather than a corpus of existing cultural biases, someone is training an LLM exclusively on philosophy, ethics, morality, and some measure of religion. Then test it to see if it exhibits the same kinds of obnoxious behavior (codename: \"anti-social\") as current models do."
+        },
+        {
+          "id": 50780969,
+          "author": "josh-wrale",
+          "text": "Hybrid open models that back into hardware optimized architectures should follow from this."
+        },
+        {
+          "id": 50781278,
+          "author": "classified",
+          "text": "All the CIA's attempts at mind control from decades back finally start working for LLMs."
+        }
+      ],
+      "title_ja": "プラトンの鍵 - 回転とグローバル スケールにより、LLM は他の表現を使用できるようになります",
+      "summary_ja": "議論のハイライト: > 私たちは、この収束が、プラトンの理想現実の概念に似た、現実の共有統計モデルに向かって進んでいると仮説を立てます。\nこれについてはリンク先で詳しく説明されていると思います/有限の書かれたテキストと有限のデータブローカーとラベル付け会社があります。 / 認知心理学の研究者として、これは非常に興味深いと思います。",
+      "editor_note": "「プラトンの鍵 - 回転とグローバル スケールにより、LLM は他の表現を使用できるようになります」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 23,
+      "id": 50776787,
+      "title_en": "DKIM was introduced at a unlucky time; or, happy 20 years of CVE-2008-0166",
+      "url": "https://dreamstation.systems/personal/dkimdebian.html",
+      "hn_url": "https://news.ycombinator.com/item?id=50776787",
+      "score": 216,
+      "comment_count": 37,
+      "posted_at": "2026-12-05T19:12:56+00:00",
+      "comments": [
+        {
+          "id": 50777554,
+          "author": "hannob",
+          "text": "Author of badkeys here. I pointed this out in 2024:\n\"Why are people using keys with a vulnerability from 2008 in 2024?\nI can only speculate, but it may have to do with timing. The Debian OpenSSL bug was introduced in 2006. It was discovered and fixed in 2008. The DKIM specification was published as RFC 4871 in 2007.\"\nhttps://16years.secvuln.info/\nAnd yes, can confirm that there's still (even after my 2024 disclosures) a significant number of affected hosts. My latest scans:\nhttps://monitor.badkeys.info/dkim/2026-08-11-dkim-badkeys.ht..."
+        },
+        {
+          "id": 50777539,
+          "author": "AntiRush",
+          "text": "Hanno Böck (the developer of badkeys mentioned in the post) did a great talk about this vulnerability a couple of years ago:\nhttps://berlin2024.mini.debconf.org/talks/17-breaking-dkim-a..."
+        },
+        {
+          "id": 50777398,
+          "author": "pavinjoseph",
+          "text": "Good bit of history as this happened before I joined the email hosting profession in 2015.\nI remember designing a new mail hosting system in 2019, the concern was with some DNS hosting providers, mostly the free ones from legacy registrars not being able to accept TXT values over 255 charcters. A compromise was made to stick to 1024 bit DKIM keys.\nFinally made the change to 2048 bit keys this year!"
+        },
+        {
+          "id": 50777799,
+          "author": "fc417fc802",
+          "text": "> 18 private keys published in DNS\nHow does that even happen?"
+        },
+        {
+          "id": 50779462,
+          "author": "dwheeler",
+          "text": "A simple solution would be to simply ignore DKIM if it's a bad key. Update the spec to match."
+        },
+        {
+          "id": 50781091,
+          "author": "phendrenad2",
+          "text": "> the change was seemingly, unclearly OKed by an OpenSSL maintainer in a way that people still argue about\nBehind every great disaster is an engineer who couldn't communicate effectively (see the Space Shuttle Challenger)."
+        },
+        {
+          "id": 50780163,
+          "author": "Iris86901",
+          "text": "For anyone running their own mail, rotation is less painful than it sounds because DKIM supports multiple selectors. Publish a new key under a new selector, switch the signer to it, and leave the old TXT record up for a few weeks so mail still in flight keeps verifying, then remove it. The Debian bug only affects keys generated in the 2006-2008 window, so the real question is whether yours was ever rotated since then. Also worth checking the key size while you're in there, 1024-bit RSA is still common and 2048 is the usual recommendation. Ed25519 DKIM exists (RFC 8463) but I believe verifier support is patchy, so most people dual-sign or just stay on RSA. That last part is from memory, not something I've tested recently."
+        },
+        {
+          "id": 50777752,
+          "author": "basilikum",
+          "text": "The real takeway for me is that there are more RSA-768 keys than RSA > 2048 or anything ECC."
+        }
+      ],
+      "title_ja": "DKIM は不運な時期に導入されました。または、CVE-2008-0166 の 20 周年おめでとうございます",
+      "summary_ja": "ディスカッションのハイライト: badkey の作成者はこちら / Hanno Böck (投稿で言及されている badkey の開発者) は、数年前にこの脆弱性について素晴らしい講演を行いました。\nhttps://berlin2024.mini.debconf.org/talks/17-breaking-d / これは私が 2015 年にメール ホスティングの職業に就く前の出来事なので、歴史のかなりの部分です。\n2019 年に新しいメール ホスティング システムを設計したことを覚えています。懸念は一部の DNS ホストにありました",
+      "editor_note": "「DKIM は不運な時期に導入されました。または、CVE-2008-0166 の 20 周年おめでとうございます」について、開発者コミュニティで注目が集まっています。",
+      "category": "Security"
+    },
+    {
+      "rank": 24,
+      "id": 50743840,
+      "title_en": "Handling dates and times in SQL queries with PostgreSQL",
+      "url": "https://www.mon-code.net/post/186/handling-dates-and-times-in-sql-queries-with-postgresql",
+      "hn_url": "https://news.ycombinator.com/item?id=50743840",
+      "score": 5,
+      "comment_count": 3,
+      "posted_at": "2026-12-03T10:59:21+00:00",
+      "comments": [
+        {
+          "id": 50783040,
+          "author": "flossly",
+          "text": "Lame article tbh.\nIt's better to use `timestampz` everywhere; the author seems to know but then uses `timestamp`...\nMost of the functions showcased one will not need as one will do that in the app-layer or even in the frontend code."
+        },
+        {
+          "id": 50783020,
+          "author": "traceroute66",
+          "text": "Interesting site, but its missing some of the more advanced things you can do in Postgres like `EXCLUDE USING gist` to prevent overlapping schedules."
+        },
+        {
+          "id": 50744064,
+          "author": "ruslanty",
+          "text": "For reports by local date, I’d convert both local midnights to timestamptz separately, then filter with ts >= start AND ts < end. If you take the first midnight and just add 24 hours, you can miss an hour or pull in an hour from the next day when the clocks change"
+        }
+      ],
+      "title_ja": "PostgreSQL を使用した SQL クエリでの日付と時刻の処理",
+      "summary_ja": "ディスカッションのハイライト: つまらない記事です。\nどこでも「timestampz」を使用することをお勧めします。作者は知っているようですが、「timestamp」を使用しています...\n紹介されている機能のほとんどは、実際に必要になるものなので必要ありません / 興味深いサイトですが、スケジュールの重複を防ぐための「EXCLUDE USING gist」など、Postgres で実行できるより高度な機能の一部が欠けています。 / 現地の日付によるレポートの場合、両方の現地の午前 0 時を個別にタイムスタンプに変換し、ts >= start AND ts < end でフィルタリングします。",
+      "editor_note": "「PostgreSQL を使用した SQL クエリでの日付と時刻の処理」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 25,
+      "id": 50777765,
+      "title_en": "Cryptography rumors are getting more specific",
+      "url": "https://www.johndcook.com/blog/2026/12/05/dlp-attack/",
+      "hn_url": "https://news.ycombinator.com/item?id=50777765",
+      "score": 211,
+      "comment_count": 140,
+      "posted_at": "2026-12-05T20:59:58+00:00",
+      "comments": [
+        {
+          "id": 50779685,
+          "author": "echoangle",
+          "text": "Can some explain why we use key sizes sized right at the limit of what’s considered safe and don’t go full overkill? Why not just use a 1024 bit key and be done with it? How much does encryption and decryption speed depend on key size?\nAlso, the elliptic curve part is only used to negotiate a symmetric key once per session, right? So even if increasing the key size slows down the process significantly, this would not slow down every packet sent on the internet, only those used to start new connections, right?"
+        },
+        {
+          "id": 50779052,
+          "author": "dang",
+          "text": "Related ongoing thread:\nJoint statement from Anthropic and OpenAI on recent advances in cryptography\n-\nhttps://news.ycombinator.com/item?id=50775641\n- Dec 2026 (587 comments)"
+        },
+        {
+          "id": 50778534,
+          "author": "cottonseed",
+          "text": "> Bitcoin security researcher Justin Drake said in a post “If you hold less than $10M in assets, no action is currently required. Sit tight, and do not fall for scams. Small wallets are safe.”\nIf large wallets are not safe, small ones aren't either."
+        },
+        {
+          "id": 50779667,
+          "author": "dundarious",
+          "text": "Reading the chain of related posts and references, I see something incredibly important from a couple weeks ago that I had missed:\nhttps://www.anthropic.com/research/ecdsa-curve-origins\nThis seems to absolve NSA of any funny business in the creation of the ECDSA curves, which was a rational fear based on documented nefarious behavior. Glad to hear it, I was wondering why that was not being discussed."
+        },
+        {
+          "id": 50780221,
+          "author": "dathinab",
+          "text": "my personal guess is 256bit key ECC (security level 128bit) is reduced to around ~80bit (not 85bit!) but this might come with some higher cost. Like needing some higher pre-compute, a gigantic state handling or similar leading to it not being very practical outside of some very high cost state actor attacks\nbut with the potential that improvements can be found\nhence why they called it \"not an immediate threat to the public\"\n=> it might become a threat to the public\n=> it's already a threat for \"the non public\" (idk. NSA/US Military), even if hopefully a small risk"
+        },
+        {
+          "id": 50778768,
+          "author": "int32_64",
+          "text": "Lets say bitcoin keys are down to 85 bits, would doing a 20 of 20 multisig get you up to over 89 bits? Would a viable hotfix be to just uncap the multisig key limit?\nWhat if there was something like a staggered multisig transaction, where some of the keys sign, are allowed to pay tx fees, wait a number of blocks, and then sign the rest in another transaction completing the full transaction. Then the tx would be secured by the hash rate of the network which an adversary couldn't forge.\nIt seems like there's some interesting quick fixes BTC could do before a full migration to massive post-quantum crypto signatures. Proof of stake networks would have bigger problems."
+        },
+        {
+          "id": 50781774,
+          "author": "xinayder",
+          "text": "If this can be an algorithm NSA has known for years, is it out in public? Or the whole ordeal is that AI found something the NSA tried to keep a secret?"
+        },
+        {
+          "id": 50778346,
+          "author": "_ache_",
+          "text": "Why is this blog post named \"dlp-attack\"?\nIs it an attack on every discrete logarithm problem or just on elliptic curve?"
+        }
+      ],
+      "title_ja": "暗号に関する噂はより具体的になってきている",
+      "summary_ja": "ディスカッションのハイライト: 安全と考えられる限界に合わせた適切なサイズの鍵サイズを使用し、過剰にならない理由を説明できる人はいるでしょうか? 1024 ビット キーを使用してそれで済むのはなぜでしょうか?いくら d / 関連進行中のスレッド:\nAnthropic と OpenAI による最近の暗号化の進歩に関する共同声明\n-\nhttps://news.ycombinator.com/item?id=50775641\n- 2026 年 12 月 (コメント 587 件) / > ビットコインのセキュリティ研究者ジャスティン・ドレイク氏は、投稿の中で「保有資産が 1,000 万ドル未満であれば、現時点では何もする必要はありません」と述べています。",
+      "editor_note": "「暗号に関する噂はより具体的になってきている」について、開発者コミュニティで注目が集まっています。",
+      "category": "Crypto"
+    },
+    {
+      "rank": 26,
+      "id": 50761662,
+      "title_en": "Owls in Towels",
+      "url": "https://owlsintowels.org/",
+      "hn_url": "https://news.ycombinator.com/item?id=50761662",
+      "score": 500,
+      "comment_count": 49,
+      "posted_at": "2026-12-04T14:55:21+00:00",
+      "comments": [
+        {
+          "id": 50780327,
+          "author": "aizk",
+          "text": "There's real beauty in a website that is\nexactly\nwhat it says it is."
+        },
+        {
+          "id": 50780679,
+          "author": "qchris",
+          "text": "This popped up in another HN thread a couple years ago (I held onto the link to send to friends when they're having a bad day).\n[1]\nhttps://news.ycombinator.com/item?id=44101349"
+        },
+        {
+          "id": 50780480,
+          "author": "jetbalsa",
+          "text": "ROTATE YOUR OWL\nhttps://www.youtube.com/watch?v=9hBpF_Zj4OA&"
+        },
+        {
+          "id": 50780481,
+          "author": "jameslk",
+          "text": "Seeing a snowy owl wrapped in a towel is extra funny to me. I'm expecting it to say \"O rly?\" ... the old internet of animal memes has forever burned the association into my mind"
+        },
+        {
+          "id": 50780126,
+          "author": "StickyRibbs",
+          "text": "This reminds me of the good old days of the early internet."
+        },
+        {
+          "id": 50780123,
+          "author": "robrain",
+          "text": "Thank you! You know what we need at the end of weeks like that last one."
+        },
+        {
+          "id": 50782698,
+          "author": "palla89",
+          "text": "This is the internet we fell in love with!"
+        },
+        {
+          "id": 50780466,
+          "author": "goose-",
+          "text": "Delightful. Owl rights reserved is a nice touch :)"
+        }
+      ],
+      "title_ja": "タオルの中のフクロウ",
+      "summary_ja": "ディスカッションのハイライト: ウェブサイトには本当の美しさがあります。\nまさに\nそれはそれが言うことです。 / これは数年前に別の HN スレッドに現れました (私はリンクを保持して、友人が嫌な日を過ごしているときに送信しました)。\n[1]\nhttps://news.ycombinator.com/item?id=44101349 / フクロウを回転させましょう\nhttps://www.youtube.com/watch?v=9hBpF_Zj4OA&",
+      "editor_note": "「タオルの中のフクロウ」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 27,
+      "id": 50782250,
+      "title_en": "Delete the Paper, Beat the Authors: Introducing FrontierCS 2 (Benchmark)",
+      "url": "https://bair.berkeley.edu/blog/2026/12/03/fcs2/",
+      "hn_url": "https://news.ycombinator.com/item?id=50782250",
+      "score": 5,
+      "comment_count": 1,
+      "posted_at": "2026-12-06T09:03:28+00:00",
+      "comments": [],
+      "title_ja": "論文を削除して著者に勝つ: FrontierCS 2 の紹介 (ベンチマーク)",
+      "summary_ja": "コメント要約は現在利用できません。HNのスレッドを直接ご覧ください。",
+      "editor_note": "「論文を削除して著者に勝つ: FrontierCS 2 の紹介 (ベンチマーク)」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 28,
+      "id": 50762542,
+      "title_en": "They should be dead: how snow insects survive freezing temps",
+      "url": "https://www.quantamagazine.org/they-should-be-dead-how-snow-insects-survive-freezing-temps-20261204/",
+      "hn_url": "https://news.ycombinator.com/item?id=50762542",
+      "score": 25,
+      "comment_count": 4,
+      "posted_at": "2026-12-04T15:57:15+00:00",
+      "comments": [
+        {
+          "id": 50782490,
+          "author": "eventualcomp",
+          "text": "> Snow flies aren’t particularly ice-tolerant: They freeze at around minus 8 degrees. In fact, snow flies are so averse to ice that if one of their legs freezes, they will self-amputate it to prevent ice crystals from spreading to the rest of their bodies.\nWow. I mean, it makes sense, but wow.\nHonestly I wonder, if aliens ever came to Earth, and they too had their own variant of pop-sci, what human thing that we think is normal, would they fixate on, as something extreme but makes total sense for improving survival. The widespread ingestion of unknown substances that stress the liver to remedy ourselves maybe?"
+        },
+        {
+          "id": 50781707,
+          "author": "EdwardDiego",
+          "text": "We have two species of wētā ) basically giant crickets) that live in alpine regions of New Zealand. One, Hemideina maori, is the largest freezing tolerant insect, and it seems to use trehalose and proline to accomplish this."
+        }
+      ],
+      "title_ja": "死んでいるはず：雪の昆虫はどうやって氷点下の気温を生き延びるのか",
+      "summary_ja": "ディスカッションのハイライト: > ユキバエは特に氷に強いわけではありません: マイナス 8 度くらいで凍ります / ニュージーランドの高山地域に生息する 2 種類のウェター (基本的には巨大なコオロギ) がいます",
+      "editor_note": "「死んでいるはず：雪の昆虫はどうやって氷点下の気温を生き延びるのか」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 29,
+      "id": 50777858,
+      "title_en": "Science fiction for people who hate science fiction",
+      "url": "https://classicsofsciencefiction.com/2026/12/05/science-fiction-for-people-who-hate-science-fiction/",
+      "hn_url": "https://news.ycombinator.com/item?id=50777858",
+      "score": 122,
+      "comment_count": 196,
+      "posted_at": "2026-12-05T21:10:19+00:00",
+      "comments": [
+        {
+          "id": 50778807,
+          "author": "paulluuk",
+          "text": "I love sci-fi and I've read a ton of it. There's a few titles I like that are generally well thought of - The Culture series, The Expanse series, the Ender's Game series, anything by Andy Weir, the Dune series. But honestly, I love reading \"bad\" sci-fi the most. I've read all of Craig Alanson, Matt Dinniman, Dennis E. Taylor, etc.\nBut I'm 37 now, and what I dislike the most about scifi and fantast lately, is all of the teen protagonists, the highschool-level drama and romances, etc.\nWhen I read Dune, I was a teenager myself so that was fine. Same for Ender's Game and fantasy titles like Harry Potter.\nBut now when I read Red Rising, The Name of the Wind, The Lies of Locke Lamora, The Will of the Many, and practically all of litRPG, I just can't stand the fact that it's all jist teenagers and we're supposed to nod along that there are all realistic depictions of teenagers. Is that all just because publishers push for Young Adult titles? Is this how women feel when 90% of sc-fi or fantasy book is about a male protagonist?"
+        },
+        {
+          "id": 50778104,
+          "author": "bawolff",
+          "text": "I disagree, some of the most meaningful science fiction is very out there. SF at its best cast today's societal problems in a foreign context to say something about the present.\nFor example is ursula le guin's left hand of darkness any less relatable because it is about aliens on a distant planet?\nI do think scifi sometimes has a problem of being action fluff with space lasers. But some of the most meaningful scifi i've read have been very distant from ordinary humans on earth in the near present."
+        },
+        {
+          "id": 50779690,
+          "author": "ghshephard",
+          "text": "In the same space as \"Flowers for Algernon\" - \"Never Let Me Go\" by Kazuo Ishiguro has blown away every non-science fiction reader I've recommended it to.  (If you haven't read it - or seen the movie - do your utmost to avoid spoilers - so much better that way)\nMuch like Flowers for Algernon - you can read 99% of it without even being aware that it is science/speculative fiction.\nSlightly (very, very slightly) more \"Science Fiction\" can be found in Connie Willis's books - with the least effort to wrap your heads around the \"SF\" part probably being in the Doomsday Book.   But all of her books are approachable by any half-ways literate reader."
+        },
+        {
+          "id": 50778943,
+          "author": "emigre",
+          "text": "I would recommend Stanisław Lem to somebody that is not interested in sci-fi. The Cyberiad or The Star Diaries for example. I think they have a universal appeal."
+        },
+        {
+          "id": 50779935,
+          "author": "pcblues",
+          "text": "People who used to read sci-fi for the ideas would forgive a lot of bad writing if the ideas were good.\nYou know who you are. PKD is a good example. Amazing ideas, rubbish writing.\nI propose that many people who hate Sci-fi can't stand bad writing.\nI think it's a problem with an often exclusivity of science with good fiction writing.\nHaving said that, Parable of the Sower (Butler) and The Sparrow (Russell) are excellently written books I consider sci-fi. The Sparrow is jaw-dropping."
+        },
+        {
+          "id": 50778154,
+          "author": "eliasdorneles",
+          "text": "Flowers of Algernon: I read this book earlier this year and loved it so much.\nI felt many emotions reading it... it's a deeply human work. Highly recommended for everyone who values intelligence!\nVery interesting format as well."
+        },
+        {
+          "id": 50778982,
+          "author": "darkwi11ow",
+          "text": "I was fascinated by this story as a child, I found it in an old family archive\nselection of Kvant magazine publications --\nhttps://en.wikipedia.org/wiki/Kvant_(magazine)\n, it was printed there translated into russian during some\nPerestroika thaw times. Unfortunately, the archive had only issues covering about the first\nhalf of story, breaking just at a time when Charlie had peak intelligence, but Algernon did not become sick yet. So, for many years I was unaware about the conclusion, and had only finished it much later. It's a good story, but\nit doesn't stay on my own pedestal of peak SF like Philip K. Dick or Robert Sheckley.\nI think Philip K. Dick could especially impress OP author in that how often his stories stay\nclose to the \"common ground\" reality, but at any given point they can become drastically different from it."
+        },
+        {
+          "id": 50780501,
+          "author": "mherdeg",
+          "text": "Happy to see \"Bears Discover Fire\" recommended here. I loved how it waves together a prosaic little story about uplifting bears with some deep thoughts on what happens to us when we grow old. Terry Bisson was a treasure.\nAlong the same lines Ursula Le Guin's last published story, \"Firelight\", gave me a lot of deep feelings. The protagonist is Ged from her Earthsea novels and the story is dense with references to her books and stories but what's really going on is our protagonist musing on being comfortable and well cared for in a familiar home, knowing your body has stopped to work so well, thinking about your place at the end of a long journey, and accepting that things are slowing down.\n\"\"\"\nAnd of course by the time he knew enough he knew what a waste of time all that anger was. That wasn’t the door to his freedom. The words were: the words Raki taught him, one at a time, miserly, grudging, doling them out, hard-earned and few and far between. The name of the water that rose up from the earth as a spring when you spoke its name along with one other word. The name of the hawk and the otter and the acorn. The name of the wind.\nOh the joy, the pride of knowing the name of the wind! "
+        }
+      ],
+      "title_ja": "SFが嫌いな人のためのSF",
+      "summary_ja": "ディスカッションのハイライト: 私は SF が大好きで、たくさん読んできました / 私は同意しませんが、最も意味のある SF のいくつかは非常に世に出ています / 「アルジャーノンに花束を」と同じ領域 - カズオ・イシグロの「わたしを離さないで」は、私がこれを勧めたすべての非 SF 読者を驚かせました",
+      "editor_note": "「SFが嫌いな人のためのSF」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 30,
+      "id": 50744404,
+      "title_en": "Does a worm have thoughts? A conversation with biologist Michael Levin",
+      "url": "https://new.life.com/stories-details/michael-levin-consciousness",
+      "hn_url": "https://news.ycombinator.com/item?id=50744404",
+      "score": 40,
+      "comment_count": 6,
+      "posted_at": "2026-12-03T12:02:53+00:00",
+      "comments": [
+        {
+          "id": 50781292,
+          "author": "visarga",
+          "text": "I think even a cell, and obviously a tadpole or a human do one thing - they cam make distinctions. This is how they interpret inputs, by distinguishing features or abstractions or patterns in them. And the second thing they do is serialize action, because the body can only commit to one direction or action at a time, and in causal order, can't drink coffee before brewing it.\nA semantic space of distinctions (inputs, internal state) and a semantic time of action (actions, behavior). The distinctions are learned from past data. No platonisms, everything costs, execution is expensive, inheritance has its costs too, collaboration too.\nIf you want to use AI to get into the state space of a worm I would just film them in their natural state, train a model to generate back that data, and also use humans to attach a few semantic labels, maybe a few 100s of descriptions paired with inputs. Then we got a latent space model of the worm state and a way to verbalize it."
+        },
+        {
+          "id": 50781924,
+          "author": "thesneakykoala",
+          "text": "Very interesting to read these two back to back.\nPlato's Key-a rotation and a global scale let an LLM use other's representations |\nhttps://news.ycombinator.com/item?id=50780294\nI must confess that I've been considering the idea that as LLMs advance we could learn that their increasing level of accuracy in describing complicated aspects of reality could be related to an underlying structure (the platonic ideal for lack of any better or rationally validated phrase). Idk, it seems to me if you keep giving them more granular data and they keep getting more advanced then they could \"learn\" fundamental facts about reality simply by seeing their representation imprinted across such a large amount of training data. This type of cognition would simply be impossible for a human mind, but it's simple for a math problem.\nSince we are talking about crazy ideas, here's my concern since gpt 4, which was partially validated by gpt 4o... If you're a materialist then you have to concede that whatever's going on with persuasion has to do with some pattern of electrical activations in the brain or elsewhere. We are training llms on the full corpus of our language, the medium of persuasion. If the mat"
+        },
+        {
+          "id": 50781718,
+          "author": "staticshock",
+          "text": "Michael Levin has become one of my favorite people after I heard him on Lex Friedman. This is excellent:\nhttps://www.youtube.com/watch?v=Qp0rCU49lMs"
+        },
+        {
+          "id": 50781872,
+          "author": "lioeters",
+          "text": "And striving to be Man,\nthe worm Mounts through\nall the spires of form.\nRalph Waldo Emerson"
+        },
+        {
+          "id": 50782928,
+          "author": "PopePompus",
+          "text": "Opening this article makes one core of my computer's CPU go 100% CPU bound, indefinitely, both in Firefox and Chrome. The archive.ph copy of the article doesn't.  What could life.com be doing that is so spectacularly wasteful?"
+        }
+      ],
+      "title_ja": "虫にも思考はあるのでしょうか？生物学者マイケル・レビンとの会話",
+      "summary_ja": "ディスカッションのハイライト: 細胞ですら、そして明らかにオタマジャクシや人間でも、やることは 1 つあると思います。区別できるのです。/ この 2 つを続けて読むのは非常に興味深いです。\nプラトンの鍵 - 回転とグローバル スケールにより、LLM は他の表現を使用できるようになります。\nhttps://news.ycombinator.com/item?id=50780294\n私/マイケル・レヴィンは、レックス・フリードマンで彼の話を聞いて以来、私のお気に入りの人の一人になりました",
+      "editor_note": "「虫にも思考はあるのでしょうか？生物学者マイケル・レビンとの会話」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    }
+  ],
+  "metrics": {
+    "translate_requests": 30,
+    "translate_failures": 0,
+    "summarize_requests": 30,
+    "summaries_success": 28,
+    "slot": "23",
+    "started_at": "2026-12-06T20:37:56.782488+09:00",
+    "finished_at": "2026-12-06T20:39:22.460304+09:00",
+    "story_count": 30
+  }
+}
