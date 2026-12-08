@@ -1,0 +1,1460 @@
+{
+  "date": "2026-12-08T23:00:00+09:00",
+  "slot": "23",
+  "stories": [
+    {
+      "rank": 1,
+      "id": 50803268,
+      "title_en": "Allstate CEO: widespread tech outage was 'necessary' and done 'intentionally'",
+      "url": "https://techcrunch.com/2026/12/07/allstate-ceo-says-widespread-tech-outage-was-necessary-and-done-intentionally/",
+      "hn_url": "https://news.ycombinator.com/item?id=50803268",
+      "score": 211,
+      "comment_count": 98,
+      "posted_at": "2026-12-08T01:43:08+00:00",
+      "comments": [
+        {
+          "id": 50803895,
+          "author": "kphorn",
+          "text": "The statement only reinforces my plausible belief that these are directed or coordinated downtime events to patch critical vulnerabilities identified by/with NSA and frontier labs.\n- No notice downtime\n- Smooth recovery\n- NSA making public statements on security, encryption, and the like\n- Knowledge limited to a very small number of individuals inside the co."
+        },
+        {
+          "id": 50803924,
+          "author": "landonxjames",
+          "text": "Prudential's site was down for nearly a week recently. I suspected they had some kind of undisclosed hacking incident and had to take it down to patch everything. This sounds like a similar issue."
+        },
+        {
+          "id": 50803595,
+          "author": "altcognito",
+          "text": "It's an interesting thought experiment, not sure if I would actually go through with it, but with the assumption that you don't have access to your computers, being able to\nstill\ndo business, even on a shorter basis is pretty valuable. I hope that's what this was."
+        },
+        {
+          "id": 50804953,
+          "author": "balls187",
+          "text": "This happened right before I had to make an adjustment to my auto policy. Even the CSR's could not make changes over the phone."
+        },
+        {
+          "id": 50803587,
+          "author": "MiroslavPokorny",
+          "text": "Seems strange no other country had the same downtimes."
+        },
+        {
+          "id": 50804599,
+          "author": "corvad",
+          "text": "Huh first time I have seen the \"turn it off\" after a hack work."
+        },
+        {
+          "id": 50804549,
+          "author": "esFran",
+          "text": "Debian patched it in kernel 121-1 on 7 december.\nThis is a very good team!!"
+        },
+        {
+          "id": 50804731,
+          "author": "flufluflufluffy",
+          "text": "every time I see “Allstate” my brain reads “Allsafe”"
+        }
+      ],
+      "title_ja": "オールステートのCEO：広範な技術的障害は「必要」であり、「意図的」に行われた",
+      "summary_ja": "議論の要点：この発言は、NSAやFrontier Labsによって、またはそれらと協力して特定された重大な脆弱性を修正するために、ダウンタイムが意図的に引き起こされているか、あるいは調整されているという私の妥当な見方をさらに裏付けるものです。/プルデンシャルのサイトは最近、約1週間ダウンしていました/興味深い思考実験ですが、実際に実行するかどうかはわかりません。しかし、ご自身のコンピュータにアクセスできないという前提で、\nそれでも\nd",
+      "editor_note": "「オールステートのCEO：広範な技術的障害は「必要」であり、「意図的」に行われた」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 2,
+      "id": 50800677,
+      "title_en": "Unprivileged users can hijack TCP ports on Linux kernels since 4.11",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/07/3",
+      "hn_url": "https://news.ycombinator.com/item?id=50800677",
+      "score": 556,
+      "comment_count": 127,
+      "posted_at": "2026-12-07T21:06:26+00:00",
+      "comments": [
+        {
+          "id": 50801814,
+          "author": "Bender",
+          "text": "I could see this being an issue on a shared system like a bastion or jump box.  I updated my kernel to the fixed one not even realizing the bug existed.  The changelog regarding this is very terse. [1]  I do not foresee this affecting most people as an initial attack vector but I could see it being a problem for a handful of people once someone has a shell.  Auditd should be able to catch someone playing this game.  Maybe something like:\nvi /etc/audit/rules.d/cve-2026-143532.rules\n# SO_REUSEPORT setsockopt by unpriv users\n-a always,exit -F arch=b64 -S setsockopt -F a1=1 -F a2=15 -F uid>=1000 -F auid>=1000 -k cve_2026_143532_reuseport\n-a always,exit -F arch=b32 -S setsockopt -F a1=1 -F a2=15 -F uid>=1000 -F auid>=1000 -k cve_2026_143532_reuseport\n# step 1\n-a always,exit -F arch=b64 -S setsockopt -F a1=41 -F a2=26 -F uid>=1000 -F auid>=1000 -k cve_2026_143532_v6only\n-a always,exit -F arch=b32 -S setsockopt -F a1=41 -F a2=26 -F uid>=1000 -F auid>=1000 -k cve_2026_143532_v6only\n# the bind\n-a always,exit -F arch=b64 -S bind -F success=1 -F uid>=1000 -F auid>=1000 -k cve_2026_143532_bind\n-a always,exit -F arch=b32 -S bind -F success=1 -F uid>=1000 -F auid>=1000 -k cve_2026_143532_bind\nau"
+        },
+        {
+          "id": 50800921,
+          "author": "x86a",
+          "text": "Author's writeup:\nhttps://agus.red/writeups/tcp-port-hijack/"
+        },
+        {
+          "id": 50802115,
+          "author": "josephcsible",
+          "text": "This one doesn't seem\nthat\nbad, since you're not vulnerable if the legitimate service supports IPv6, and you're not vulnerable if there's any reasons the attacker couldn't bind to the port besides it already being in use, in particular, the privilege check for ports < 1024."
+        },
+        {
+          "id": 50803636,
+          "author": "5G_activated",
+          "text": "SELinux can label network ports and enforce policy on them, perhaps that could have mitigated the effect of this bug?"
+        },
+        {
+          "id": 50802511,
+          "author": "gumbo",
+          "text": "Based on the code, it seems that the reverse also works. If victim is listening on IPv6 only at [::]:port, the attacker can seed with AF_INET 0.0.0.0:port and then bind dual stack [::]:port to exploit this."
+        },
+        {
+          "id": 50804234,
+          "author": "frostbyte64",
+          "text": "Never understood why do we even have SO_REUSEPORT in the first place? What are the ideal use cases?"
+        },
+        {
+          "id": 50801427,
+          "author": "pelzatessa",
+          "text": "seems that the ports < 1024 are not vulnerable to that?\n$ python3 test.py # port changed to 21\nreturns:\n\"port 21 is a privileged port, which this does not reach\""
+        },
+        {
+          "id": 50801469,
+          "author": "orliesaurus",
+          "text": "so an honest mistake with a huge sideeffect??\n> Impact\n------\nAn unprivileged user, process, or sandboxed app can hijack a port in use\nby another process and get all of its traffic. No special configuration\nis needed to be vulnerable. Ports using TCP and listening on 0.0.0.0 are\naffected."
+        }
+      ],
+      "title_ja": "権限のないユーザーは、Linuxカーネル4.11以降でTCPポートを乗っ取ることができます",
+      "summary_ja": "ディスカッションのハイライト：これは、踏み台サーバーやジャンプボックスのような共有システムで問題になりそうです/作成者の記事：\nhttps://agus.red/writeups/tcp-port-hijack/ / これはそれほど\nそれほど\n正当なサービスがIPv6をサポートしている場合は脆弱性がないため、また攻撃者がバインドできない理由がある場合も脆弱性がないため、それほど悪質ではないようです。",
+      "editor_note": "「権限のないユーザーは、Linuxカーネル4.11以降でTCPポートを乗っ取ることができます」について、開発者コミュニティで注目が集まっています。",
+      "category": "Security"
+    },
+    {
+      "rank": 3,
+      "id": 50798828,
+      "title_en": "Thank You HN: Six Years of Mathematics",
+      "url": "https://news.ycombinator.com/item?id=50798828",
+      "hn_url": "https://news.ycombinator.com/item?id=50798828",
+      "score": 880,
+      "comment_count": 95,
+      "posted_at": "2026-12-07T18:46:09+00:00",
+      "comments": [
+        {
+          "id": 50804495,
+          "author": "sriram_malhar",
+          "text": "Congratulations on a terrific accomplishment. I have been following your blog for a while and have been much impressed with your math expositions. Now I know the reason behind the rigour!\nI have spoken of this before (on HN), that I started a PhD in computer science at the age of 42, with no formal grounding in CS. It was tough, tough, tough, but it is a gift that keeps on giving. But after 40+ years of daily code doodling (mostly for pleasure), I am hanging up my hat; AI has simply killed that joy.\nBut since I needed something hard for my brain to chew on and also a replacement subject from doodling,\nI've decided (at the age of 62) to learn all the math to understand the general theory of relativity. I'm starting at the physics undergrad level of math (Mary Boas's book) and solving every single exercise with pen and paper. Such fun!"
+        },
+        {
+          "id": 50800299,
+          "author": "ChicagoBoy11",
+          "text": "That's incredible, congratulations!\nIn terms of this being a rewarding hobby -- I listened to someone give a talk a while back about losing their multi-million dollar business, and falling in financial ruin. I forget the details, but the gist of his story had a lot to do with things happening that were beyond his control. One of the things he did after was pursue an advanced degree in physics, and one of his stated reasons was that he knew that his own knowledge is something that no one would be able to take away from him. It kinda stuck with me, and I suspect as we further delve into this AI world, more and more people will see the value in learning for learning's sake. Congrats, again!"
+        },
+        {
+          "id": 50799686,
+          "author": "EliRivers",
+          "text": "Good for you.\nI just this weekend took a language exam, and as I was sitting there in the exam hall, I thought to myself \"At least it's not like those brutal three hour long maths exams.\"\nI recall thinking even then, and that was about ten years ago for my last one, how draining a three hour maths exam was and how physically demanding it was to pay attention and keep thinking all the way through. Definitely a younger person's game (there is a strong link between physical fitness and success in the historically brutal Cambridge maths tripos exams). How were they for you?"
+        },
+        {
+          "id": 50803764,
+          "author": "iwassayinbourns",
+          "text": "That’s really great, congratulations! I gave up on my dream of completing a Masters in Math years ago after I sort of did one for a year by auditing classes at a UK university (with their permission). Going into it I was just excited to learn some new things, coming out of it I really realised how much it wasn’t for me. Glad I didn’t actually enrol and have to pay for it.\nOn the other hand, I started an undergraduate degree in nutrition and food science a year ago, also distance through OU(A) and absolutely love it! Thankfully the examination structure is, well, not exams. Many written assessments, which I actually enjoy completing because it really cements the learnings."
+        },
+        {
+          "id": 50805203,
+          "author": "mickeyp",
+          "text": "Congratulations, susam. I've been reading your blog off and on for years. Very inspirational."
+        },
+        {
+          "id": 50800350,
+          "author": "jvvw",
+          "text": "Congratulations! It's a really long haul doing an OU degree. As a former OU tutor, it's really interesting hearing stories like these - you get to know your students for one brief part of their degree, and you never know whether they finish it or what they made of the whole experience!"
+        },
+        {
+          "id": 50800484,
+          "author": "jmcdowell",
+          "text": "Incredibly inspiring post, one regret I've had was never taking Maths to A-Level in the UK, now in my 30s and reading your post it feels like it's something to be explored!"
+        },
+        {
+          "id": 50804848,
+          "author": "normcu",
+          "text": "Huge congratulations! Its really great to see this. While AI takes away much of the joy of writing routine code. going back to pen and paper math just for the sake of mental exercise feels like an antidote."
+        }
+      ],
+      "title_ja": "HNに感謝：数学の6年間",
+      "summary_ja": "ディスカッションのハイライト：素晴らしい功績を達成されたことに、おめでとうございます／それは素晴らしいですね。おめでとうございます！\nこれがやりがいのある趣味であるという点で考えると -- 少し前に、ある人が何百万ドルものビジネスを失ったことについて講演するのを聞きました。そして / よかったです。\nちょうどこの週末に語学試験を受けたのですが、試験会場に座っていたとき、「少なくとも、あの過酷な3時間にわたる数学の試験みたいじゃない」と自分に言い聞かせました。",
+      "editor_note": "「HNに感謝：数学の6年間」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 4,
+      "id": 50803168,
+      "title_en": "Finding a zero-day RCE in Zoom's custom video codec",
+      "url": "https://mrbruh.com/zoom/",
+      "hn_url": "https://news.ycombinator.com/item?id=50803168",
+      "score": 150,
+      "comment_count": 21,
+      "posted_at": "2026-12-08T01:32:55+00:00",
+      "comments": [
+        {
+          "id": 50804974,
+          "author": "albert_e",
+          "text": "User1 who is NOT an admin attended a zoom call on my PC once.\nIt turns out Zoom installed a scheduled task that runs every hour to check for updates.\nRuns even when User1 is not logged in.\nThe PC was kept spartan and free from any extra software otherwise.\nUser 2 (a separate login) had to use the PC for a online proctored exam.\nGot kicked out in middle of the exam because an unauthorized program was found running by the testing software.\nTook a lot of hunting and AI assistance to track the culprit down and disable it -- the steps were not something even regular Windows users would know where to check or how to disable.\nAbsolute lack of any care or respect to users."
+        },
+        {
+          "id": 50804771,
+          "author": "lofaszvanitt",
+          "text": "Why people do these remarks?\n\"Yes I have ADHD, Yes this severely burnt me out for several weeks afterwards\""
+        },
+        {
+          "id": 50804759,
+          "author": "hizlikovboy27",
+          "text": "The classic Zoom security approach... Some of us keep using it simply because customers or suppliers insist on sending zoom links. Thats why it either runs on an isolated virtual machine or opens only in a restricted browser."
+        },
+        {
+          "id": 50804197,
+          "author": "circularfoyers",
+          "text": "> At a minimum, I hope that this knowledge will empower you to make the choice on if you wish to continue to use software that has deliberately unpatched vulnerabilities live in it.\nFeels like at this point it's a given, considering their extensive history[1].\n[1]\nhttps://en.wikipedia.org/wiki/Zoom_(software)#Security"
+        },
+        {
+          "id": 50804690,
+          "author": "zzq1015",
+          "text": "Back to endless CVEs, RCEs and software bugs...\nSomeone please use AI to find stuff in FFmpeg, will absolutely be a goldmine.\nPeople will typically not expect some A/V software to have security bugs, but yes, every software can have RCE (including hex editors). Even text editors can have RCE if their UTF-8/whatever char encoding logic is f*cked (I mean, even Notepad can have problems with Markdown)"
+        },
+        {
+          "id": 50804462,
+          "author": "doctorpangloss",
+          "text": "don't worry friendly white hat hacker, i uninstalled this shit software and canceled my expensive sub already"
+        },
+        {
+          "id": 50804819,
+          "author": "koct9i",
+          "text": "Somebody please vibecode alternative client. Shouldn't be hard."
+        }
+      ],
+      "title_ja": "ZoomのカスタムビデオコーデックにおけるゼロデイRCEの発見",
+      "summary_ja": "ディスカッションのハイライト：管理者ではないユーザー1が、一度だけ私のPCでZoomの通話に参加しました。\nどうやらZoomは、アップデートを確認するために毎時間実行されるスケジュールされたタスクをインストールしたようです。\nユーザー1がログインしていないときでも実行されます / なぜこのような発言をするのでしょうか？\n「はい、私はADHDです。はい、このせいでその後数週間ひどく燃え尽きてしまいました」/典型的なZoomのセキュリティ対策ですね。",
+      "editor_note": "「ZoomのカスタムビデオコーデックにおけるゼロデイRCEの発見」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 5,
+      "id": 50797973,
+      "title_en": "Ask HN: Is learning a waste of time?",
+      "url": "https://news.ycombinator.com/item?id=50797973",
+      "hn_url": "https://news.ycombinator.com/item?id=50797973",
+      "score": 583,
+      "comment_count": 504,
+      "posted_at": "2026-12-07T17:37:36+00:00",
+      "comments": [
+        {
+          "id": 50802174,
+          "author": "david_shaw",
+          "text": "Learning for its own sake might actually be the most valuable thing you could\npossibly be doing\nin a time when it's so easy to simply skip it.\nI've been meaning to write a short essay on this for a while, but I haven't prioritized the effort. Since AI can greatly reduce the volume of critical thought required of you in a typical workday, I believe that scholarly hobbies have truly never been more important.\nSix years ago, I could go to work, solve hard problems, then come home and veg out to a movie or video game or something for the evening. A day like that was, in many ways, balanced.\nBut for people who go to work and ask Claude to build things for them, or to analyze data sets, or to derive conclusions -- well, yes, they're still clearly thinking, but they're probably doing a lot less deep problem-solving and analysis than they used to. If they go from talking to Claude to scrolling reels when they get home, I think there's a very real risk of critical thought atrophy.\nSo, yes, learn how to build an app. Study math. Read literary classics. Understand architecture, or gardening, or whatever strikes your fancy.\nJust don't expect to beat the AI at all these things. You should do it"
+        },
+        {
+          "id": 50800133,
+          "author": "anigbrowl",
+          "text": "No, of course not. But marketing an app is about what it can do for the person using it and how much smoother it is than alternatives, not the personal journey of the person who made it. Some people do get interested in that stuff because they're fans of what you make, but I have never installed a piece of software because I was moved by the personal story of its creator.\nYou're not applying for the job of software supplier; let the software speak for itself. You also mentioned the vibe-coded version thrown back at you by a rude person being extremely broken. In my view the distinguishing feature of software going forward is whether it's really polished - has the design be tested from every conceivable angle, is the code and installer tidy, tiny, and resource-efficient, did you polish every little detail of the thing. That's the stuff driveby critics don't have the patience or aptitude for. In my view the fashion in recent years of 'build it in public, fail early, fail often, take your users on a journey with you' is over. People wanted a vicarious sense of participation in something cool that they didn't have the personal skills for. Now almost everyone has technology that will he"
+        },
+        {
+          "id": 50800977,
+          "author": "randrews",
+          "text": "> If someone like me is looking to build skills that they hope will be marketable in the future, what are we supposed to focus on now? How are we supposed to know what won't just be made obsolete by a smarter computer?\nI've never regretted learning how something works, to the most foundational level I can. It's not directly marketable. I can't / don't put \"I know how to write a linker\" on my resume. It just helps me solve problems better in general to know how things work.\nUltimately, \"solving peoples' problems\" is my job, being able to write code is a tool I use to do that job, and if that's not the best tool any more then I'll do the job a different way."
+        },
+        {
+          "id": 50802505,
+          "author": "archeantus",
+          "text": "I was talking with my kids about this last night. This is what I shared:\n1. Your job is to fully and radically embrace the fact that AI is here to stay and it will continue to get amazingly powerful.\n2. With that knowledge, you need to accept that you don’t need to stuff your brain with random knowledge like the old days. Rather, you need to get really good at problem-solving (with AI) on the fly. Embrace being a nimble generalist who is so AI-pilled that they can literally do anything, across any domain.\n3. Focus on developing an awesome personality (soft skills). In a world where computers are taking over everything we used to define ourselves by, set yourself apart by having a fun and contagious and exciting personality. It will set you apart.\nI also explained that maybe 5% of current adults know and accept this reality, and that for many years to come they’ll be competing with people stuck in the stone age. Lean in on that disparity and make the most of it!"
+        },
+        {
+          "id": 50805167,
+          "author": "pflenker",
+          "text": "I am leading tech teams and the guidance I give when it comes to learning (and approving learning budget) is: do what interests you, I would even approve knitting lessons. Because my thinking is that learning is like applying a whetstone to your brain. It’s not the whetstone that matters, it’s the fact that it sharpens the tools.\nYes, sometimes you do learn things which are directly applicable to your job, and that’s a very welcome addition, but the main point for me is always the sharpening aspect.\nSo don’t look primarily at the direct  outcome of the learning, look at how it improves your ability to reason about problems.\nSide note - I never had to approve knitting lessons. The most outrageous thing I approved was a rust course for a Frontend developer."
+        },
+        {
+          "id": 50801689,
+          "author": "andai",
+          "text": "Well, I spent the last three years working on a game. A few weeks ago I tested one of Google's new models for vibe coding, and it made a much better game than mine in about five minutes.\nI needed to sit down after that.\nThe real question to ask yourself is why are you learning in the first place.\nIf it's for enjoyment then, no progress can take that away from you. Learning to ride horses is still fun after the invention of the car.\nIf you care more about the result than the process... Well you must also remember that one of the results of the process is\nyou.\nThe deliverable is you!\nhttps://nekolucifer.substack.com/p/the-deliverable-is-you-pr...\nI also heard this described this as, \"the work works on you more than you work on it.\"\nEventually, the work is done, but you get to keep yourself.\nI do wish I had started vibe coding earlier though. It's much more fun than what I was doing before :)"
+        },
+        {
+          "id": 50798465,
+          "author": "digitalsushi",
+          "text": "> it got under my skin.\nThis is really a post about ego and self. Which is fine, we're all mostly there every single day with you. But you're not asking 'why keep learning', you're asking, 'why learn something I got outperformed in, by the one measurable quality of quickness'.\nWhen our identity becomes unraveled by someone else using the same tools, we're too close to our work."
+        },
+        {
+          "id": 50800942,
+          "author": "DeepOntology",
+          "text": "AI will never be able to one-shot apps in a single go, because an application is a description of your preferences, spread out over time, integrated into a design.\nWe are humans. We learn by using. If you're building an app, presumably you describe what you want --> AI builds something which approximates what you're trying to describe --> you review what AI did --> you give feedback --> AI builds something which approximates what your feedback describes --> etc.\nIt doesn't make sense to take you out of the loop on this as long as tokens cost money, because you will have to check the progress at some point, and correcting incorrect progress earlier saves you time and money.\nJust keep investing in your taste, your understanding of the world, and most importantly connecting with people and understanding what they want and need. The point of technology is to create things that help people in their daily lives, not to extract value from them. It sounds like your time tracker app helped you in your life --> success! There's no amount of AI which could do that better."
+        }
+      ],
+      "title_ja": "HNに質問：学習は時間の無駄ですか？",
+      "summary_ja": "ディスカッションのハイライト：学習自体が目的であることは、おそらくあなたが\n最も価値のあることかもしれません。\n簡単に飛ばしてしまうことができる時代に。\n短いエッセイを書こうと思っていたんです / いいえ、もちろん違います / > 私のような人が、将来求められるであろうスキルを身につけようとしている場合、今何を重視すべきでしょうか？単なる流行で終わらないものを、どうやって見分ければいいのでしょうか？",
+      "editor_note": "「HNに質問：学習は時間の無駄ですか？」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 6,
+      "id": 50803387,
+      "title_en": "Neural Deformable Optimizer: a learned iterative solver for cloth simulation",
+      "url": "https://zhoujingyu.com/nedo/",
+      "hn_url": "https://news.ycombinator.com/item?id=50803387",
+      "score": 84,
+      "comment_count": 10,
+      "posted_at": "2026-12-08T02:03:23+00:00",
+      "comments": [
+        {
+          "id": 50804238,
+          "author": "WhitneyLand",
+          "text": "For over 20 years whenever you saw a cloth simulation, it meant someone wrote down the physics and coded up a solver. Then ML started creeping in, and now it’s possible that no physics is involved at all.\n“Learned” in the title here might suggest that’s what’s happening here, but the idea is it’s a hybrid that uses a model only to update the constraints.\nWhy still have solvers except for training data? The models can still have accuracy and performance issues and sometimes aren’t the best solution. Time will tell if one wins out decisively.\nOne of the authors goes way back on this stuff, did work that influenced their original PhysX engine."
+        },
+        {
+          "id": 50804852,
+          "author": "jeffreygoesto",
+          "text": "Guess these are \"Large Steps in Cloth Simulation [0]\"...\n[0]\nhttps://publications.ri.cmu.edu/large-steps-in-cloth-simulat..."
+        },
+        {
+          "id": 50804878,
+          "author": "coss",
+          "text": "So could I take a run animation, bake the cloth sim, and then just use that sim with the animation at runtime -- basically like an animation for the cloth."
+        },
+        {
+          "id": 50804808,
+          "author": "dostick",
+          "text": "Do I understand correctly - it requires pre-training on the 3D scene before it can be run in real-time?"
+        },
+        {
+          "id": 50804696,
+          "author": "Stevvo",
+          "text": "A bit mind blowing that it generalizes to smashing glass."
+        },
+        {
+          "id": 50803828,
+          "author": "lacoolj",
+          "text": "The name of this whole thing confuses me. Why is \"cloth\" or \"fabric\" or ... anything else relevant not in the title?"
+        }
+      ],
+      "title_ja": "ニューラル変形オプティマイザー：布のシミュレーションのための学習型反復ソルバー",
+      "summary_ja": "ディスカッションのハイライト：20年以上もの間、布のシミュレーションを見るたびに、誰かが物理法則を書き出してソルバーをコーディングしたということでした／これらは「布シミュレーションにおける大きな進歩 [0]」だと思います...\n[0]\nhttps://publications.ri.cmu.edu/large-steps-in-cloth-simulat... / つまり、走るアニメーションを取得して布のシミュレーションをベイクし、実行時にそのシミュレーションをアニメーションと一緒に使用できるということですね。基本的に布のアニメーションのようなものです。",
+      "editor_note": "「ニューラル変形オプティマイザー：布のシミュレーションのための学習型反復ソルバー」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 7,
+      "id": 50805124,
+      "title_en": "Zeit AI (YC S24) is hiring a product engineer (London)",
+      "url": "https://jobs.ashbyhq.com/zeit-ai/92c655b7-3369-4a8d-8bff-07c53beda593",
+      "hn_url": "https://news.ycombinator.com/item?id=50805124",
+      "score": 1,
+      "comment_count": 0,
+      "posted_at": "2026-12-08T07:00:38+00:00",
+      "comments": [],
+      "title_ja": "Zeit AI（YC S24）がプロダクトエンジニア（ロンドン）を募集しています",
+      "summary_ja": "コメント要約は現在利用できません。HNのスレッドを直接ご覧ください。",
+      "editor_note": "「Zeit AI（YC S24）がプロダクトエンジニア（ロンドン）を募集しています」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 8,
+      "id": 50800830,
+      "title_en": "21-year-old Linux kernel flaw enables firewall bypass via crafted IPv6 packets",
+      "url": "https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/",
+      "hn_url": "https://news.ycombinator.com/item?id=50800830",
+      "score": 237,
+      "comment_count": 74,
+      "posted_at": "2026-12-07T21:20:41+00:00",
+      "comments": [
+        {
+          "id": 50803735,
+          "author": "landgenoot",
+          "text": "So basically any router that runs an outdated kernel (all of them?) has their management interface exposed over ipv6?\nI think it's safe to assume that any device is compromised at this point."
+        },
+        {
+          "id": 50804074,
+          "author": "captainkrtek",
+          "text": "IP fragments continue to be a source of eternal bugs in networking. I used to work on an embedded network device and frequently v4 and v6 fragments were causes of packets-of-death and other various bugs.. so tricky to handle"
+        },
+        {
+          "id": 50800912,
+          "author": "CaliforniaKarl",
+          "text": "Was also covered 3 days ago in\nhttps://news.ycombinator.com/item?id=50762116"
+        },
+        {
+          "id": 50801404,
+          "author": "sleepy_keita",
+          "text": "I thought IPv6 didn't support fragmentation, but I see that it only supports fragmentation at the sending host, not routers. I think we should just get rid of fragmentation across the board. Wonder what the justification was for keeping fragmentation at the sending host was."
+        },
+        {
+          "id": 50801277,
+          "author": "viraptor",
+          "text": "> fragment reassembly code in Netfilter’s connection tracking\nFragmentation really seems to have been a mistake. It feels like almost every firewall bypass is related to fragmentation..."
+        },
+        {
+          "id": 50801572,
+          "author": "cyberax",
+          "text": "And that's exactly why extension headers are blocked in most firewalls by default, making them entirely useless in the Internet at large."
+        },
+        {
+          "id": 50804387,
+          "author": "k0morebi",
+          "text": "Discovered because of AI or because someone actually started using ipv6? (Joke)"
+        },
+        {
+          "id": 50801170,
+          "author": "cowlevel",
+          "text": "TLDR: a bug in iptables conntrack lets it see a different packet to what the kernel sees, so you might be able to abuse this to slip packets through.\nSince it's in conntrack and doesn't affect the IP header itself, one thinks you'd have to impersonate a different connection on the same host. Like maybe you connect to my port 443, and then I sneak in a new connection to your port 445 by making the firewall think it's part of that existing connection you made to me.\nI'm sure someone will come out of the woodwork to say ipv6 is a sin. I've got ipv6 at home and it's awesome - my computer just has an address, that packets can be sent to."
+        }
+      ],
+      "title_ja": "21年前から存在するLinuxカーネルの脆弱性により、不正なIPv6パケットを介してファイアウォールを回避することが可能に",
+      "summary_ja": "ディスカッションのハイライト：つまり、基本的に古いカーネルを実行しているルーター（すべて？）は、IPv6経由で管理インターフェースが公開されているということでしょうか？\nどのデバイスも  で侵害されていると仮定しても問題ないと思います／IPフラグメントは引き続き、ネットワークにおける永遠のバグの原因となっています／3日前にも\nhttps://news.ycombinator.com/item?id=50762116",
+      "editor_note": "「21年前から存在するLinuxカーネルの脆弱性により、不正なIPv6パケットを介してファイアウォールを回避することが可能に」について、開発者コミュニティで注目が集まっています。",
+      "category": "Security"
+    },
+    {
+      "rank": 9,
+      "id": 50797510,
+      "title_en": "They are vibecoding in the field",
+      "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
+      "hn_url": "https://news.ycombinator.com/item?id=50797510",
+      "score": 526,
+      "comment_count": 293,
+      "posted_at": "2026-12-07T17:00:54+00:00",
+      "comments": [
+        {
+          "id": 50800620,
+          "author": "giobox",
+          "text": "Seeing this a lot with internal tools churn at several software co's i'm familiar with. If your internal software tool causes enough friction, someone somewhere, engineer or not, will vibe-code their way past your rough edges.\nI've seen this go both ways now, with management edicts banning vibecoded tool to preserve the internal politics/power of the current tool. I've also seen more dynamic teams embrace and extend support by making their APIs easier to consume for a wider audience of tool makers and just accept the new reality.\nGiven these vibe-coded tools are sometimes forged by necessity, they are often signposting the tooling you should have been making in the first place. How much friction is \"enough\" to cause someone to try and vibecode a solution is falling all the time as the AI tools get better too."
+        },
+        {
+          "id": 50800945,
+          "author": "TrackerFF",
+          "text": "Part of my work is to assist developing countries with maritime surveillance tools, for them to combat illegal, unreported, and unregulated fishing (IUU), and various other crimes (human trafficking, smuggling, etc.).\nSome of these countries are micro nations with barely any resources, and most are located in high-traffic areas like the central America, Caribbean, coasts of Africa, some places in Asia. The program that employs me is well-funded, and some of the things we do is to develop surveillance tools / platforms they can use, as well as provide them with data. To put it in perspective, some of these were so underdeveloped and underfunded that they had no effective way to monitor their own exclusive economic zones. Shoestring budget where they'd use free marine traffic accounts for monitoring, and google sheets or pen and paper for analysis.\nFor the past year we've seen a small explosion in AI use among these partners, where they're now able to also develop their own tools using AI. They still use the platform we've developed, but with the data we supply them, they're also able to build working tools that solve actual problems."
+        },
+        {
+          "id": 50798897,
+          "author": "dvdhsu",
+          "text": "This is super cool! To share a story too: I work at Retool (I guess you could say a vibe coding platform for enterprises).\nAnd the other day, I saw a Stripe payment come in from the US Navy. What in the world was the US Navy doing with my small, dinky startup? Well, I reached out, and found out it was the Army Corp of Engineers who had a problem. Apparently they were dredging the ports across the US (\nhttps://www.sam.usace.army.mil/Missions/Civil-Works/Navigati...\n), and during dredges, they are required to file reports when they run into populations of sea turtles. These reports are all done by paper, the Navy hates doing them, and they suspect it doesn't go anywhere (you have a huge stack of paper at the end, you give them to somebody, and you hope somebody does something about it). The non-engineer (well, at least they weren't a software engineer), decided to replace this whole system with a vibe coded mobile app that does simple CRUD data entry into a database, which is much more robust, but also way easier for somebody to use (mobile app, uses your GPS to get latlong, upload photos, etc.). And now they have all turtle dredging data in a database automatically (instead of peopl"
+        },
+        {
+          "id": 50798184,
+          "author": "dlisboa",
+          "text": "There is a huge amount of pent up creativity that was never unleashed as people didn't have the capacity to express it. Most people just never managed to learn to draw, write music, engineer, code, they just simply never had the luxury of time or money for it.\nNow people can do a version of that which is good enough for their lives and communities.\nThis is why I'm not as down on AI anymore as some other developers."
+        },
+        {
+          "id": 50798097,
+          "author": "joshstrange",
+          "text": "> My second takeaway is that being the system of record with a good API is also probably more important than ever\nThis 100%.\nI think the best way to survive the AI onslaught is to make it easy for people to layer software on top of your existing software. Having an API/MCP is now mandatory for many tools (they might not know it yet, but it is)."
+        },
+        {
+          "id": 50804018,
+          "author": "marcus_holmes",
+          "text": "I saw this back in the 90's when VB and Access first came out.\nBusiness departments would create their own systems to manage their work, because trying to get the IT department to change the AS400 was weeks of planning and then months of development. Slapping together an Access form was an afternoon.\nThen, of course, the junior who had slapped together the form would leave, and the form would need changing, urgently, because it was now business-critical software for that department and they couldn't go back to the old way. So IT would have to spend unplanned support hours working out what the spaghetti mess of VB code was doing and what it should be doing.\nI think we'll see the same thing going on this time around, but bigger. Luckily we also have better tools this time around :)"
+        },
+        {
+          "id": 50799937,
+          "author": "DanTheManPR",
+          "text": "There is a missing middle in software: specialty software that would be very useful for a niche use case, but where there is not quite enough justification for the funding required to hire a programmer to make it. Vibecoding is finally making that possible. For someone like me, who doesn't program, it's been very useful to make small simple tools to help me at work."
+        },
+        {
+          "id": 50800479,
+          "author": "samrus",
+          "text": "I have a hypothesis that AI wont replace devs by writing code better than them, it'll replace deva by just changing the paradigm to people not needing custom software at all. Where the AI just does the processing itself, or if its too tedious then write a simple disposable app to do it on the spot. Its the kind of thing where ATMs didnt replace bank tellers, but iphones did"
+        }
+      ],
+      "title_ja": "彼らは現場でバイブコーディングを行っています",
+      "summary_ja": "ディスカッションのハイライト：私がよく知っているいくつかのソフトウェア会社で、社内ツールの入れ替わりに伴ってこのようなことがよく見られます / 私の仕事の一部は、発展途上国が違法・無報告・無規制の漁業（IUU）やその他のさまざまな犯罪と闘うために、海上監視ツールを提供することです / これはとても素晴らしいことです！私も話を共有させてください。私はRetoolで働いています（企業向けのVibeコーディングプラットフォームと言えるでしょうか）。\n先日、Stripeの",
+      "editor_note": "「彼らは現場でバイブコーディングを行っています」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 10,
+      "id": 50796504,
+      "title_en": "Ask HN: Is AI \"Skill\" Irrelevant?",
+      "url": "https://news.ycombinator.com/item?id=50796504",
+      "hn_url": "https://news.ycombinator.com/item?id=50796504",
+      "score": 295,
+      "comment_count": 267,
+      "posted_at": "2026-12-07T15:39:06+00:00",
+      "comments": [
+        {
+          "id": 50800717,
+          "author": "cbfrench",
+          "text": "I might be a good candidate to answer this question: I am entirely outside of tech (I’m an Anglican priest), but over the past ten days, I’ve been using AI to build an online version of the Missal that we use in our liturgy. (For those who are interested, we use the Anglican Missal, which is an English translation of the Roman Rite circa 1940s, so it’s extremely niche, and there are few good resources available for it, hence the project.)\nOn its surface, the project ought to be fairly straightforward: the liturgy consists of a series of discrete text blocks that are disposed according to a system of rules governing their arrangement and interaction.\nI have next-to-no technical competence in JS coding or web design/architecture, so I’m useless there. However, the project has also required knowledge of how the liturgy works, how rubrical authorities are weighed against one another, and how various options should be presented to the user in a way that is not overwhemling, so I have that experience to bring to the table. In this case, of course, my domain knowledge of the liturgy has far outweighed my minimal technical knowledge of how to implement the project. Could someone who didn’t"
+        },
+        {
+          "id": 50805245,
+          "author": "dexterlagan",
+          "text": "Your moat isn't AI 'skill'. It's domain knowledge. Whichever sector and niche you are in, whatever knowledge you have accumulated on that small portion of complexity, that's your value. If you don't have any, start building it today by learning everything you can on whichever niche you're interested in. Acquiring domain knowledge is still, and will always be the most valuable thing you can do in your life - AI or no AI. Building taste is what will differentiate you from the competition."
+        },
+        {
+          "id": 50800108,
+          "author": "jakevoytko",
+          "text": "A lot of AI skill is just using it enough to know what's possible. Each generation of models rewards more ambition.\nExample: I won a hackathon at work recently with a very UX-heavy app prototype, presented with a 3-minute video. I don't know anything about UX, or app development, or video editing, but I had an idea that needed to leverage all three.\nI knew how to do deep research, build tools to help me sort through the research, generate a bunch of assets and prototypes in parallel, build tools that helped me wade through the prototoypes and generated assets, build the app flow and QA the project, and worked with Claude and Codex to build a scripted prototype explainer video with a voiceover of mine. I literally never could have done this in the Olden Days. Even if I had an app developer and an artist we never could have made enough visual assets in the time allotted.\nIt's also illustrative that it doesn't save you time. I worked\nharder\nthat week than I normally work! I was working in evenings, grinding through screens and flows and the presentation and getting it as good as I could get in a week. But I also did something that I never could have done before, and I was proud of the"
+        },
+        {
+          "id": 50802018,
+          "author": "spyckie2",
+          "text": "The bitter lesson applies to AI skill as well...\nAll the skills you develop to squeeze out performance from the current frontier models become obsolete when the frontier advances. Either, through your training data, the next model assumes your performance gains into its own through RL, or its intelligence grows to the point where it finds a better way to get results beyond your method.\nIts hard to know what skills are truly enduring because the bitter lesson is so bitter right now, its truly continually breaking our understanding of what is valuable and what is possible."
+        },
+        {
+          "id": 50805158,
+          "author": "iagooar",
+          "text": "My CPO keeps saying, that using AI is a matter of mindset.\nAnd for a while I wouldn't consider it seriously. Also I still don't really know what he means. But there is something intruiging about people using AI. Some seem to be so much more skillful than others, yet it is actually unclear, what makes the difference, really.\nMindset could be read as in problem-solving abilities, \"grit\", \"letting go\".\nBut maybe it could just be starting with a better first prompt and having better judgement.\nI don't know."
+        },
+        {
+          "id": 50800663,
+          "author": "discodancer",
+          "text": "In my company, the CFO was working on an accounting / finance application with claude for 9 months, while I was working on the WMS. He started using claude to purely create PowerBI workflows, then he realized that it's easier to just use it to make custom charts with raw SQL and from there he kind of started adding a collection of useful tools and more and more migrating functionality from our SaaS wms/accounting system that we are replacing.\nHis worked without much supervision since we're a small team and nobody used his tools, but we grew and the time came to deploy this, add some security and integrate it with other systems properly, and I can tell you that it's _far_ from production ready. The actual business logic is impeccable - there's 10x more tests than lines of code, each accounting procedure was tested on years of previous calculations and so on, but the architecture was nonexistent. Features that needed 2-3 database tables had 30. Stuff was encrypted and the key was kept in the same location as the ciphertext. I found comments of the sort '...restart gunicorn after 500 requests to reclaim leaked memory ...'.\nHe is an extremely competent CFO - this setup worked for him a"
+        },
+        {
+          "id": 50804916,
+          "author": "earthdeity",
+          "text": "In my opinion, it's like this:\nAI user skill, in which I'll include software solutions, can improve throughput, but not really output quality.\nAI \"skills\", as in custom instruction, can improve output quality. In my experience even a minimal effort to outline what you value can, for example, get an agent to do much better code review.\nDomain skill is important, but at an eye level. If you have no eye for design (guilty), you'll allow plausible but ultimately lame design through. If you have no eye for code, no eye for DB, etc etc, the results are the same. The gap between \"looks right\" and \"is right\" is still a persistent problem with AI outputs. The gap is getting smaller all the time though. Taste still matters, for now."
+        },
+        {
+          "id": 50801693,
+          "author": "naet",
+          "text": "I think having some fluency in AI specific workflows matters some, but there are diminishing returns.  As AI tools get better it matters less and less, since the AI can more directly pick up the same workflows itself.\nI know one coworker who only uses AI through the basic online chat.  He can for the most part use ChatGPT (or equivalent) to do different things, paste in relevant context and manually save the output, and has some decent success with it.  I think they would have a bit more success if they used something like Claude code which can more directly access certain things, run a terminal command, etc.  But that gap is narrowing.  Soon I think even the online ChatGPT portal will be able to work in basically the same way in a pretty seamless manner, accessing whatever it needs to directly, remembering context, running commands when needed etc.\nI had a coworker who was a very early adopter of AI agents, and spent a lot of time working on them more or less from scratch using his own LLM API calls and such.  But nowadays I can just tell Claude Code to spin up some agents for a task and it does a decent job, without me needing to worry about all the details.  Soon it will probabl"
+        }
+      ],
+      "title_ja": "HNに質問：AIの「スキル」は無関係ですか？",
+      "summary_ja": "ディスカッションのハイライト：この質問に答えるのに適した候補者かもしれません。私はテクノロジーとはまったく無縁の人間（英国国教会の牧師）ですが、過去10日間、AIを使ってオンライン版を作成してきました / あなたの強みはAI「スキル」ではありません / AIスキルの大半は、何が可能かを把握するのに十分な程度にAIを使用することに過ぎません",
+      "editor_note": "「HNに質問：AIの「スキル」は無関係ですか？」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 11,
+      "id": 50799662,
+      "title_en": "Cohere Transcribe 2: Open-Weight Speech Recognition",
+      "url": "https://cohere.com/blog/transcribe-2",
+      "hn_url": "https://news.ycombinator.com/item?id=50799662",
+      "score": 337,
+      "comment_count": 101,
+      "posted_at": "2026-12-07T19:49:54+00:00",
+      "comments": [
+        {
+          "id": 50801003,
+          "author": "boomskats",
+          "text": "I use cohere transcribe all day, every day, for everything. I use it with my little hyprvoice fork, with my obsidian plugin, with my agent harness and on my android phone. I run it on my laptop, my strix halo box, and my gaming pc via my tailnet. It is baffling how accurate it is, and how accurate it stays when I (what has been described by friends as) mutter techno-gibberish at it under my breath at triple speed in a way that most humans wouldn't be able to track.\nFor over a decade I obsessed over split keyboard ergonomics and switches and keycap feel. Now, I have one of those 2 quid BLE selfie stick shutter buttons that I remap via keyd to use as a niri toggle for hyprvoice, and that's how I do 90% of my typing.\nI tried other models that scored better, but kept coming back to 03-2026 because I found it the most predictable and reliable. If this new nano really outperforms 03-2026 at 4x the size I will be so impressed.\nWill report back."
+        },
+        {
+          "id": 50800331,
+          "author": "nxtfari",
+          "text": "Automated speech transcription is a use case of mine, and so for those stress-testing these only so much as using them for dictation, I unfortunately have to say they’re all benchmaxxed similarly to how a new Minimax or Stepfun model drops and you’re like wow the scores are amazing — and they are - and then in practice they hallucinate catastrophically and still get beaten by gpt-oss - or in this use case, Whisper v3 - from like four years ago.\nWith Whisper you can at least tell when it’s gone off the rails, it starts repeating stock phrases, that’s catchable. The recent Nemotron Transcribe for example will just hallucinate a fully detailed grammatically correct transcript that has nothing to do with the audio. Like I mean: pipe in a video of two speakers talking about poetry, get out a full transcript of a vlog of a lady visiting Disneyland. Insanity.\nI will test this model against my personal benchmarks but I don’t have high hopes unfortunately."
+        },
+        {
+          "id": 50803318,
+          "author": "driverdan",
+          "text": "I have a scanner setup on an SDR to listen to the local police and fire departments with transcription using whisper large v3. I benchmarked this model using my small, manually labeled subset of recordings. WER is about 2x that of whisper large v3, which isn't particularly good (10%) but the best I've tried.\nI wish someone would include radio recordings in their training data. It's a popular use case that's very useful. If any company training ASR models wants some recordings I can share ~50GB but they'll need to be labeled. There's a ton of other recordings online too."
+        },
+        {
+          "id": 50800863,
+          "author": "GodelNumbering",
+          "text": "I have my own local app (like everyone else) on Macbook. Just added the support for nono and it worked surprisingly well.\nFor context, I have been using Parakeet ultra so far, tried Parakeet v3 and Fluid Speech Pro but both are soundly beaten by Parakeet ultra, the latter was particularly unimpressive.\nThis one seems like an improvement over Parakeet. I have used it only for about 10 mins though. For one, it gets C++ correctly as \"C plus plus\" while Parakeet always annoyingly wrote it \"C<unk>\". Likewise, it can correctly write \"Gödel\" while the other two would either skip the ö or use o.\nQuick perf benchmarks on my Macbook Air\nModel                       3.6-second clip    37.6-second clip\n━━━━━━━━━━━━━━━━━━━━━━━━━━  ━━━━━━━━━━━━━━━━━  ━━━━━━━━━━━━━━━━━━\nFluid Speech Pro                      54 ms              169 ms\n──────────────────────────  ─────────────────  ──────────────────\nParakeet Ultra                        56 ms              179 ms\n──────────────────────────  ─────────────────  ──────────────────\nCohere Transcribe 2 Nano              76 ms              647 ms"
+        },
+        {
+          "id": 50800397,
+          "author": "ShameWow",
+          "text": "I have several paying customers for ASR that rely on low latency and high domain recognition.\nThis model is doing very poorly on my internal benchmark compared to whisper v3 stock."
+        },
+        {
+          "id": 50801528,
+          "author": "Reubend",
+          "text": "I just posted yesterday about how despite MAI Transcribe 2.5 being cheap and apparently very good, I couldn't get excited about it because it wasn't open weight. And now this comes along, with fantastic accuracy of its own. What a great time to be alive!"
+        },
+        {
+          "id": 50800450,
+          "author": "chaosprint",
+          "text": "Apache 2.0 license, yes. I am bit surprised it even beats scribe V3 which was just published:\nhttps://elevenlabs.io/blog/scribe-v3\nIf that's true, then this must be the best open weight ASR.\nIs there any good open weight TTS that can beat elevenlabs?"
+        },
+        {
+          "id": 50802688,
+          "author": "ventedmouse",
+          "text": "A really cool use case for these local transcription models is using them to edit videos by giving a transcript with timestamps to Claude or Codex. You'd be surprised at how good these models can edit videos once you give them that context. I'm curious to see how this one fares. I'm currently using Gwen + another model for this task since you need both the timestamps and a semi-accurate transcription of what words were said, alongside filler words like \"ums\" or \"like,\" such that the model can edit it."
+        }
+      ],
+      "title_ja": "Cohere Transcribe 2：オープンウェイト音声認識",
+      "summary_ja": "ディスカッションのハイライト：私は毎日一日中、あらゆることにCohere Transcribeを使用しています／自動音声文字起こしは私のユースケースであり、文字起こしを口述筆記に使う程度にしかストレステストを行っていない方々には、残念ながらそれらはすべてベンチマークであると言わざるを得ません／私はWhisper Large v3を使用した文字起こしで、地元の警察や消防署の通信を聞くためにSDRにスキャナーをセットアップしています",
+      "editor_note": "「Cohere Transcribe 2：オープンウェイト音声認識」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 12,
+      "id": 50776954,
+      "title_en": "From a 2000 Motorola T900 pager to an ESP32 Meshtastic node",
+      "url": "https://est900.com/writeup",
+      "hn_url": "https://news.ycombinator.com/item?id=50776954",
+      "score": 21,
+      "comment_count": 1,
+      "posted_at": "2026-12-05T19:27:44+00:00",
+      "comments": [
+        {
+          "id": 50805062,
+          "author": "wolvoleo",
+          "text": "What a beautiful build! I don't think I can get a talkabout here though, I have never seen these in Europe.\nBut well done. I think the new green LCD looks way better than the original with EL backlight too. Whereas EL's are usually better looking.\nPS: For someone who wants something similar off the shelf there's this:\nhttps://wiki.lilygo.cc/products/t-lora-series/t-lora-pager/\n. It's got a colour screen too (though personally I'd prefer the readability of a decent contrasty b/w but ok)\nAnd there's a version that looks like a blackberry too with a trackball:\nhttps://wiki.lilygo.cc/products/t-deck-series/t-deck-plus/"
+        }
+      ],
+      "title_ja": "2000年製のMotorola T900ポケットベルからESP32 Meshtasticノードへ",
+      "summary_ja": "ディスカッションのハイライト：なんて美しい作品でしょう！でも、ここで話題になるとは思えません。ヨーロッパでこれを見たことがないんです。\nでも、よくできました。",
+      "editor_note": "「2000年製のMotorola T900ポケットベルからESP32 Meshtasticノードへ」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 13,
+      "id": 50797321,
+      "title_en": "Small acts of kindness matter more than you think (2023)",
+      "url": "https://www.vox.com/even-better/23670005/small-acts-kindness-matter-liking-gap",
+      "hn_url": "https://news.ycombinator.com/item?id=50797321",
+      "score": 343,
+      "comment_count": 204,
+      "posted_at": "2026-12-07T16:44:34+00:00",
+      "comments": [
+        {
+          "id": 50798872,
+          "author": "chasd00",
+          "text": "In the morning i walk up to a coffee shop and on my way I pass a house where I know an elderly man lives. He gets the paper and when i see it I pick it up and walk up 4 or 5 steps to his porch and put it on a planter so he can reach it without bending down. To me, having a technical personality and likely on the spectrum somewhere, it was just an obvious issue with an easy fix so i do it. One morning, I was applying the fix and he came outside. The poor guy was almost overcome with emotion thanking me and how much it meant for him to not have to get down and up the steps for the paper every day. Seemingly trivial things can have a huge impact on people."
+        },
+        {
+          "id": 50803949,
+          "author": "yepiagree",
+          "text": "I was second in line for the self serve terminal at a US Post Office.\nThe fellow using it was retirement age, the same as myself.  He spent five to ten minutes tapping away at the on screen keyboard, weighing packages, entering destinations, answering the questions.  I think he had three or four items to send.\nTime to pay for it.  He reached back for his wallet and discovered his pocket was empty.  His shoulders slumped, defeated.  All that time spent for nothing!\nI stepped forward with my credit card before the transaction could time out - let me pay.  He agreed, somewhat amazed.  The machine dispensed mailing labels.\nWe stepped out of the line, and I wrote my home address on a scrap of paper.  During that process we discovered we had both worked for the same local tech company before retirement.  It is a small world.\nA few days later I received a check in the mail for the full amount."
+        },
+        {
+          "id": 50798748,
+          "author": "telesilla",
+          "text": "For the first time in years I sent out greeting cards to my friends. It took me an entire Saturday afternoon and more in postage than the cards cost but oh what a great feeling of connection I got, friends completely unexpecting physical mail, some who really needed a good boost. I'm going to work really hard on this habit.\nThe reason I did this was because we had a hard thing happen not long ago and my friends were there for us. I decided I only wanted to draw them in closer still, as we age we're all we have."
+        },
+        {
+          "id": 50804955,
+          "author": "dan_grec",
+          "text": "I was walking down the main street of the town I live in and I saw a parking officer about to write a parking ticket. I asked if I could feed the meter. And he just nodded and stepped back.\nI followed him down the street and at each expired meter he would look at me with raised eyebrows, I would feed the meter and we would walk on."
+        },
+        {
+          "id": 50800757,
+          "author": "HnUser12",
+          "text": "On my first trip to the states, random elderly couple paid for my coffee because my international card did not work, they didn’t even ask me, they just paid since they were at another till and the cashier told me. I think that was my favourite moment for the entire trip and to an extent even changed me."
+        },
+        {
+          "id": 50798074,
+          "author": "pmg101",
+          "text": "https://archive.is/Y71iB\nMy small act of kindness for today."
+        },
+        {
+          "id": 50797991,
+          "author": "jmathai",
+          "text": "<rant>I really dislike the Admiral ad blocker removal UX. <\\rant>\nSmall acts of kindness have become quite rare. Our family is experimenting with one idea of kindness. Each time we dine out together, we pay for someone else’s meal, anonymously, that is also dining in. It’s a variant of paying for the person behind you in line … and mostly a larger bill.\nIt’s such little sacrifice. If we can afford to dine out, surely we can afford to pay for someone else. If we can’t, we can dine out half as much in order to do so.\nI needed to relearn kindness through action. And I hope my kids are learning it through observation.\nI know I feel like our world needs it.\nEdit: I’m shocked people would find this insulting or an invasion of privacy. Curious to understand that more!"
+        },
+        {
+          "id": 50798155,
+          "author": "DABeaver",
+          "text": "Thanks for posting this. I have been working on overcoming my own negativity bias for years. It's a process because it is conditioned into us from day one. The key for me has been just being 'aware' of it and guarding against it. It works silently in the background of our lives if we are not. Great post and I hope you have a great day!"
+        }
+      ],
+      "title_ja": "小さな親切が、あなたが思う以上に大切です（2023年）",
+      "summary_ja": "ディスカッションのハイライト：朝、私はコーヒーショップまで歩いて行き、その途中で、お年寄りの男性が住んでいるのを知っている家を通り過ぎます／私は米国の郵便局のセルフサービス端末の列で2番目でした。\nその端末を使っていた男性は、私と同じ定年退職を迎える年齢でした／何年もぶりに、友人にグリーティングカードを送りました。",
+      "editor_note": "「小さな親切が、あなたが思う以上に大切です（2023年）」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 14,
+      "id": 50799160,
+      "title_en": "Show HN: I found a dead Microsoft URL on a $3 shirt and registered it",
+      "url": "https://defyallchallenges.com/",
+      "hn_url": "https://news.ycombinator.com/item?id=50799160",
+      "score": 294,
+      "comment_count": 68,
+      "posted_at": "2026-12-07T19:11:24+00:00",
+      "comments": [
+        {
+          "id": 50802492,
+          "author": "varun_ch",
+          "text": "I normally don't like it when websites take over scrolling, but this website does it so well. I think it's because it respects the momentum scrolling/still has text scrolling normally so it's not as jarring. I wish every website did it like this."
+        },
+        {
+          "id": 50802857,
+          "author": "mv4",
+          "text": "I decided to check another old Microsoft domain from when they were aggressively making fun of Google [0][1]. Turns out they still own it.\n[0]\nhttp://scroogled.com/\nredirects to microsoft.com\n[1]\nhttps://news.microsoft.com/source/2013/02/07/dont-get-scroog..."
+        },
+        {
+          "id": 50801199,
+          "author": "pavel_lishin",
+          "text": "The style reminds me of a weird, psychedelic old Playstation game called Jumping Flash! I used to play it for a long time at Target while my parents were shopping. I had no idea what the hell was going on in the game then, and I certainly don't now."
+        },
+        {
+          "id": 50803669,
+          "author": "privacyishuman",
+          "text": "To the creator of this website. Good job, as others said, it's really nice.\nOne thing I would fix for Android Chromium users: tapping stuff, like the plane, as suggested by the site, flashes the whole screen with a blue highlight. It's the default behavior, but you can fix it by adding `html { -webkit-tap-highlight-color: transparent; }` to your CSS.\nI don't think it affects any other browsers or platforms."
+        },
+        {
+          "id": 50804918,
+          "author": "niobe",
+          "text": "I just wanted to say good luck, and DEVELOPERS! DEVELOPERS! DEVELOPERS!"
+        },
+        {
+          "id": 50802131,
+          "author": "dieselgate",
+          "text": "> I'm a pre-2010 tech T-shirt nerd\nThat's quite a niche. cool website I like the scrolling action and curious how it's implemented"
+        },
+        {
+          "id": 50803797,
+          "author": "bradly",
+          "text": "I'm a domain name junkie and constantly looking up domain names from shows, movies, and books. A few recent additions were domain names of the command-and-control servers embedded in some of the stuxnet worms. This is much more creative than mine, though, which just run honeypots. Great job!"
+        },
+        {
+          "id": 50802483,
+          "author": "hackernud3s",
+          "text": "I like that the website defied the challenge of not being a website anymore. I find that vaguely inspiring."
+        }
+      ],
+      "title_ja": "Show HN：3ドルのTシャツに記載されていたMicrosoftのURLがすでに使われていなかったので、登録しました",
+      "summary_ja": "ディスカッションのハイライト：通常、ウェブサイトがスクロールを制御するのは好きではありませんが、このウェブサイトはとてもうまくやっています/マイクロソフトがGoogleを攻撃的にからかっていた頃の、別の古いマイクロソフトのドメインをチェックしてみることにしました[0][1]/このスタイルは、Jumping Flashという奇妙なサイケデリックな古いプレイステーションのゲームを思い出させます！昔、両親がターゲットで買い物をしている間、長いことこのゲームをプレイしていました。",
+      "editor_note": "「Show HN：3ドルのTシャツに記載されていたMicrosoftのURLがすでに使われていなかったので、登録しました」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 15,
+      "id": 50793983,
+      "title_en": "Critical Vulnerability Chain in TeamViewer Clients",
+      "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
+      "hn_url": "https://news.ycombinator.com/item?id=50793983",
+      "score": 547,
+      "comment_count": 148,
+      "posted_at": "2026-12-07T11:35:17+00:00",
+      "comments": [
+        {
+          "id": 50793988,
+          "author": "gaybees",
+          "text": "A 10.0 CVSS vulnerability chain in TeamViewer clients could allow an attacker to execute code over a network. There is no indication that it has been exploited. Fixed versions are available for all supported platforms. They're strongly urging all users to update immediately."
+        },
+        {
+          "id": 50794652,
+          "author": "202508042147",
+          "text": "I always use and advise others to use the browser version. Not just of TeamViewer, but also Google Meet, Microsoft Teams etc. I know, this is not 100% bullet proof, but it's still better than installing these apps."
+        },
+        {
+          "id": 50794269,
+          "author": "v4rp1ng",
+          "text": "> As an additional precaution, TeamViewer has implemented a server-side protection measure. Devices running an affected version will only accept connections from partners that have successfully connected to them before. New connections to these devices will only be possible once they have been updated. This measure does not replace the security update."
+        },
+        {
+          "id": 50794885,
+          "author": "bariumbitmap",
+          "text": "I wish that remote access software like TeamViewer offered a way to install a client-only app, essentially \"I can provide support but nobody can access my machine\". This is standard in SSH[0] (ssh-client vs sshd / ssh-server) but as far as I can tell not available for commercial remote desktop software like TeamViewer.\n[0]\nhttps://unix.stackexchange.com/questions/652089/ssh-client-s..."
+        },
+        {
+          "id": 50794322,
+          "author": "pavlov",
+          "text": "I was expecting TeamViewer stock price to take a hit, but it's up 1.45% in the Frankfurt exchange. I guess all bad news is already priced in (or European markets are just clueless - maybe a bit of both)."
+        },
+        {
+          "id": 50795773,
+          "author": "elyosemite",
+          "text": "I abandoned that software many years ago. The risk that you take is so high in front of features that is offers."
+        },
+        {
+          "id": 50794644,
+          "author": "tensegrist",
+          "text": "> To reduce the risk of exploitation, we are withholding technical details for now. We will publish them in an update to this bulletin once our users have had the opportunity to update.\nstrange how much less this matters these days given it's trivial to tell $agent to diff across the update to find out how the rce works"
+        },
+        {
+          "id": 50795734,
+          "author": "SirFatty",
+          "text": "Not the first time TeamViewer has been compromised.  I abandoned that software years ago, it's not worth the risk."
+        }
+      ],
+      "title_ja": "TeamViewerクライアントにおける重大な脆弱性チェーン",
+      "summary_ja": "ディスカッションのハイライト： TeamViewerクライアントのCVSSスコア10.0の脆弱性チェーンにより、攻撃者がネットワーク経由でコードを実行できる可能性がある／私は常にブラウザ版を使用しており、他の人にもブラウザ版を使用するよう勧めている／>追加の予防措置として、TeamViewerはサーバー側の保護措置を導入した",
+      "editor_note": "「TeamViewerクライアントにおける重大な脆弱性チェーン」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 16,
+      "id": 50802361,
+      "title_en": "The life and times of \"Colorless green ideas sleep furiously\"",
+      "url": "https://thereader.mitpress.mit.edu/the-life-and-times-of-colorless-green-ideas-sleep-furiously/",
+      "hn_url": "https://news.ycombinator.com/item?id=50802361",
+      "score": 25,
+      "comment_count": 17,
+      "posted_at": "2026-12-07T23:50:44+00:00",
+      "comments": [
+        {
+          "id": 50805234,
+          "author": "xp84",
+          "text": "I like it, the fact that each word has one apparent contradiction with the word(s) preceding:\n\"Colorless green\"\n\"green ideas\"\n\"ideas sleep\"\n\"sleep furiously\"\nAny sentence can be nonsense, but it does take some work to come up with one with that degree of contradiction.\nI'll put forward: \"Hot ice ponders deafening JPEGs\""
+        },
+        {
+          "id": 50804914,
+          "author": "krrrh",
+          "text": "Chomsky is correct that the sentence itself wasn’t really worthy of being lionized in and of itself, and the point could have been made with any number (logically nearly infinite) of syntactically correct but semantically questionable sentences that no human had ever uttered previously.\nThe reason it became a shibboleth is that the field had been for decades ensorcelled by an overwhelming Kuhnish adherence to Bloomfield and his insistence that behaviourism was the only reasonable approach to studying language. The contradictions and limitations of an inadequate theory must have been felt by everyone in the field. It was commonly believed in linguistics that syntax and semantics were subjects that would not be scientifically studied for hundreds of years.   Chomsky provided a pithy phrase that could be waved like flag, heralding an overdue revolution in the field. It helped that it was immediately graspable by non-linguists. Behaviourists who ruled psychology or education departments could be refuted with an inarguable, “I refute it thusly” move.\nThe giddiness of upturning the tables also resulted in Chomsky quickly being attacked as the new orthodoxy by the jacobins he had minted.\n"
+        },
+        {
+          "id": 50804440,
+          "author": "PlunderBunny",
+          "text": "I wonder if - in 1955 - the word 'green' also had the meaning 'to be a novice at something'. If it did, then I wonder why Chomsky didn't pick a colour like red or brown, which - as far as I am aware - don't have secondary meanings."
+        },
+        {
+          "id": 50804721,
+          "author": "galaxyLogic",
+          "text": "I wonder why didn't Chomsky simply go with:\n'Twas brillig, and the slithy toves\nDid gyre and gimble in the wabe:\nAll mimsy were the borogoves,\nAnd the mome raths outgrabe."
+        },
+        {
+          "id": 50804229,
+          "author": "kian",
+          "text": "\"Seeds beneath the earth\nunsprouted, undernourished.\nColorless green ideas sleep furiously\"\nJust because a linguist and 60 years of follow-through lack the creativity to see the meaning doesn't mean that a quite sensible one can't be ascribed..."
+        }
+      ],
+      "title_ja": "「無色の緑のアイデアが激しく眠る」の生い立ちと時代背景",
+      "summary_ja": "ディスカッションのハイライト：私は、各単語がその前の単語（複数可）と明らかに矛盾しているという事実が好きです。\n「無色の緑」\n「緑のアイデア」\n「アイデアが眠る」\n「激しく眠る」\nどの文でも「no」を含むことはない / チョムスキーの指摘は正しい。この文自体がそれ自体で称賛されるに値するものではなく、この主張はどの文でも（論理的にはほぼ無限に）行うことができた / 1955年当時、「green」という単語にもそのような意味があったのかどうか疑問に思う。",
+      "editor_note": "「「無色の緑のアイデアが激しく眠る」の生い立ちと時代背景」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 17,
+      "id": 50802424,
+      "title_en": "Beyond the Theorem Economy",
+      "url": "https://davidbessis.substack.com/p/beyond-the-theorem-economy",
+      "hn_url": "https://news.ycombinator.com/item?id=50802424",
+      "score": 84,
+      "comment_count": 22,
+      "posted_at": "2026-12-07T23:56:19+00:00",
+      "comments": [
+        {
+          "id": 50621444,
+          "author": "jlev1",
+          "text": "Previous writing by David Bessis includes his article “The fall of the theorem economy” (\nhttps://davidbessis.substack.com/p/the-fall-of-the-theorem-e...\n) which was widely shared in mathematical circles.\nIn this time of upheaval in mathematics (speaking as a mathematician myself) I find Bessis one of the few people who doesn’t embellish and isn’t histrionic (in either the pro- or anti-AI directions), but who actually articulates very well what many mathematicians think and value, and why, without shying away from the hard questions we face as a profession. He’s a very good writer too."
+        },
+        {
+          "id": 50805088,
+          "author": "RandomLensman",
+          "text": "Why couldn't there be a lot more math powered by AI but directed by humans?"
+        },
+        {
+          "id": 50803478,
+          "author": "boznz",
+          "text": "The guys who can turn this math from theory into new science, and then into new technologies will be the eventual winners"
+        },
+        {
+          "id": 50802816,
+          "author": "AnotherGoodName",
+          "text": "The article touches on this but a related thought;\nWhat if they start doing this more and more with other fields? As AI advances and become good enough to do more and more and the big labs effectively take ownership of the field like they are doing for mathematics, do we all have to work for one of the big labs?"
+        },
+        {
+          "id": 50802605,
+          "author": "j2kun",
+          "text": "> In uncertain times, intellectual sincerity might be the most valuable guide: “What do I really want to do? What do I find genuinely interesting? Where do I see myself creating long-term value?”\nI think this is the most important part. If you care about something, then you will do it with the tools you have access to, and you will use the tools that help, and you will find the community of like-minded people.\nThe real question is how to afford your life in an increasingly expensive world, when such things are de-valued."
+        },
+        {
+          "id": 50803306,
+          "author": "CalChris",
+          "text": "> The “vegan math” model: mathematicians getting paid to prove theorems “the old way.”\nI would have called this\nmeat math\n."
+        },
+        {
+          "id": 50802593,
+          "author": "bayarearefugee",
+          "text": "Good summary of the state of things, and some possible looks toward the future (though, of course, nobody actually knows what that future is going to look like).\nNone of this is limited only to mathematics.\nEvery cognitive field is going to have their own version of this sort of widespread existential crisis where seemingly overnight the world will have shifted undeniably under the feet of its practitioners.\nAnd we are, societally, so very very unprepared for the next couple of years of existential crisis causing asteroid strikes."
+        }
+      ],
+      "title_ja": "定理経済を超えて",
+      "summary_ja": "ディスカッションのハイライト：デビッド・ベッシ氏のこれまでの著作には、記事「定理経済の崩壊」（\nhttps://davidbessis.substack.com/p/the-fall-of-the-theorem-e...\n) この論文は広く共有されました / なぜ、AIを活用しながらも人間が主導する数学がもっと多く存在できないのでしょうか？/ この数学を理論から新しい科学に、そして新しいテクノロジーに変えることができる人たちが、最終的な勝者となるでしょう。",
+      "editor_note": "「定理経済を超えて」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 18,
+      "id": 50780079,
+      "title_en": "First footage of an anglerfish sucking prey into its toothed maw",
+      "url": "https://www.cbc.ca/lite/story/9.7447059",
+      "hn_url": "https://news.ycombinator.com/item?id=50780079",
+      "score": 84,
+      "comment_count": 21,
+      "posted_at": "2026-12-06T01:50:05+00:00",
+      "comments": [
+        {
+          "id": 50802748,
+          "author": "blue_sauce_bean",
+          "text": "The footage video[1] is relatively boring to watch.\nIf I'm reading the underlying academic report[2] correctly, this anglerfish was caught at depth around 500m (about 50 atmospheres), brought to the surface at 1 atm and kept in a tank on board for this video to be taken.\nI expected an anglerfish be deformed by pressure changes, like Mr Blobby[3]. It turns out that \"blobfish\" are found closer to 1000m down. Maybe the extra 500m makes a huge difference to body structure.\n[1]\nhttps://www.cbc.ca/player/play/video/9.7446798\n[2]\nhttps://link.springer.com/article/10.1007/s12526-026-01734-1\n[3]\nhttps://en.wikipedia.org/wiki/Mr_Blobby_(fish)"
+        },
+        {
+          "id": 50804302,
+          "author": "jakzurr",
+          "text": "OK, yeah it was kinda weird having them hold the (clearly dead) \"prey fish\" in tweezers, but the anglerfish didn't seem to mind, and indeed seemed pretty hungry.\nThe vid quality was better than I expected, and thankfully short. Black background, so apparently they used minimal lighting. And wow, lots of teeth. I found it interesting."
+        },
+        {
+          "id": 50802708,
+          "author": "navtoj",
+          "text": "Off-topic but never knew CBC had a \"/lite/\" version of the site; wish more sites had a built-in \"reader mode\" look."
+        },
+        {
+          "id": 50803912,
+          "author": "someothherguyy",
+          "text": "video:\nhttps://www.youtube.com/watch?v=zxTLZR80Ntk"
+        },
+        {
+          "id": 50805211,
+          "author": "AngryData",
+          "text": "Maybe im misremembering but I feel like I saw an anglerfish eating another fish like 10+ years ago, and it didn't involve a pair of tweezers."
+        },
+        {
+          "id": 50803051,
+          "author": "j4k0bfr",
+          "text": "Despite the suspicious technique name, this is very cool!"
+        }
+      ],
+      "title_ja": "アンコウが歯のある口で獲物を吸い込む様子を捉えた最初の映像",
+      "summary_ja": "ディスカッションのハイライト：この映像[1]は、見ていて比較的退屈です。\n元になった学術報告書[2]を正しく読んでいるなら、このアンコウは水深約500m（約50気圧）で捕獲されました／まあ、確かに（明らかに死んでいる）「獲物の魚」をピンセットで持たせるのは少し変でしたが、アンコウは気にしている様子はなく、むしろかなりお腹が空いているようでした。\n動画の画質は... / 話題から逸れますが、CBCにサイトの「/lite/」バージョンがあるとは知りませんでした。",
+      "editor_note": "「アンコウが歯のある口で獲物を吸い込む様子を捉えた最初の映像」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 19,
+      "id": 50803342,
+      "title_en": "Show HN: Postbird – Lightweight Postgres GUI for Mac, Linux and Windows",
+      "url": "https://postbirdapp.com/",
+      "hn_url": "https://news.ycombinator.com/item?id=50803342",
+      "score": 49,
+      "comment_count": 12,
+      "posted_at": "2026-12-08T01:55:52+00:00",
+      "comments": [
+        {
+          "id": 50805246,
+          "author": "zero-g",
+          "text": "At first, I was using DataGrip with all other Jetbrains tools, and loved it. Then I moved to VSCode for writing code, but kept DataGrip just for the database stuff.\nThen, wanting a single vscode-based experience, I found DBCode as a perfect replacement for DataGrip, which made it possible to finally cancel my Jetbrains subscription.\nNow, that I don’t really write code by hand anymore, I still keep VSCode open only because of DBCode.\nI wanted to simplify my stack even further, trying to find a good alternative to DBCode, but the biggest obstacle was that none of the Beekeeper, Postico, TablePlus, etc. allowed navigating database rows and cells with arrows and easily editing values as if I’m in a spreadsheet.\nThere is a chance I won’t even need to use a standalone database client anymore very soon, because Claude writes and executes sql for me, but I still yearn this feeling of control, and so far only DBCode gives it to me. But anyway looking for good alternatives."
+        },
+        {
+          "id": 50805070,
+          "author": "linzi0u0",
+          "text": "been stuck with dbeaver on windows since most small postgres clients are mac-only (postico etc). glad this actually has a windows build, gonna give it a try."
+        },
+        {
+          "id": 50804746,
+          "author": "8by3",
+          "text": "No affiliation but some time ago when I was looking at options I ended up on TablePlus, probably because it supports multiple backends.\nEdit. Hadn't opened it in ages and it said my license had expired, although they don't mention any time period. Seems it auto updated itself out of a supported version which is a little sneaky. So had to downgrade. Though you can use it for free with some limitations. Bit of a a dark pattern."
+        },
+        {
+          "id": 50805001,
+          "author": "shippack_app",
+          "text": "One-time pricing like Postico makes a lot of sense for DB GUIs, though having a basic free tier is usually what gets people to try it on a throwaway local DB first."
+        },
+        {
+          "id": 50805202,
+          "author": "rvz",
+          "text": "Why this over TablePro [0], TablePlus [1], Beekeeperstudio [2]?\n[0]\nhttps://github.com/TableProApp/TablePro\n[1]\nhttps://tableplus.com/\n[2]\nhttps://www.beekeeperstudio.io/"
+        },
+        {
+          "id": 50803653,
+          "author": "jmisavage",
+          "text": "Looking forward to giving this a spin tomorrow on a couple of work-related PostgreSQL databases.\nHow would you compare it with Beekeeper Studio? I've been using Beekeeper for a while and generally like it, but the lightweight footprint here is pretty appealing."
+        },
+        {
+          "id": 50803733,
+          "author": "aguacaterojo",
+          "text": "Highly recommend Postico 2 if you're on Mac."
+        },
+        {
+          "id": 50804109,
+          "author": "rowsync",
+          "text": "Does it read column comments? Does it accept a pasted connection string in the forms hosting consoles hand out (JDBC, libpq key=value)?"
+        }
+      ],
+      "title_ja": "Show HN：Postbird – Mac、Linux、Windows用の軽量Postgres GUI",
+      "summary_ja": "ディスカッションのハイライト：最初は、他のすべてのJetbrainsツールと一緒にDataGripを使用していて、気に入っていました/ほとんどの小規模なPostgresクライアントがMac専用（Posticoなど）であるため、WindowsではDBeaverしか使えませんでした/特にこだわりはありませんが、しばらく前に選択肢を探していたときにTablePlusにたどり着きました。おそらく、複数のバックエンドをサポートしているからだと思います。\n編集",
+      "editor_note": "「Show HN：Postbird – Mac、Linux、Windows用の軽量Postgres GUI」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 20,
+      "id": 50771767,
+      "title_en": "What kind of facilities does the Internet Archive have and how is it operated?",
+      "url": "https://gigazine.net/gsc_news/en/20260119-web-inside-internet-archives/",
+      "hn_url": "https://news.ycombinator.com/item?id=50771767",
+      "score": 7,
+      "comment_count": 2,
+      "posted_at": "2026-12-05T09:26:13+00:00",
+      "comments": [
+        {
+          "id": 50805209,
+          "author": "8by3",
+          "text": "Somewhat ironically I think the rise of LLM's will help people move back to on-prem. I've been running my own racks for over a year now and any of the things that were once hard about doing sys-admin, are easy with agents.\nThen with the privacy concerns of giving all your data to a handful of companies, more people, especially larger orgs will want their LLM's and their infra in house."
+        },
+        {
+          "id": 50771864,
+          "author": "FrankyHollywood",
+          "text": "Every manager I know wants to 'move to the cloud', nice to read that running on prem can be a good thing :)"
+        }
+      ],
+      "title_ja": "インターネットアーカイブにはどのような施設があり、どのように運営されていますか？",
+      "summary_ja": "ディスカッションのハイライト：皮肉なことに、LLMの台頭により、人々がオンプレミスに戻るようになると思います。私の知るすべてのマネージャーが「クラウドに移行したい」と言っています。オンプレミスでの運用が有益であるという記事を読んでうれしく思います :)",
+      "editor_note": "「インターネットアーカイブにはどのような施設があり、どのように運営されていますか？」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 21,
+      "id": 50802686,
+      "title_en": "Building a theorem prover in pure TypeScript Types and proving Riemann with it",
+      "url": "https://github.com/FrickHazard/typescript-riemann-hypothesis",
+      "hn_url": "https://news.ycombinator.com/item?id=50802686",
+      "score": 68,
+      "comment_count": 24,
+      "posted_at": "2026-12-08T00:30:19+00:00",
+      "comments": [
+        {
+          "id": 50803609,
+          "author": "flowerlad",
+          "text": "Did TypeScript's designers intend for its type system to be Turing complete, or did they just keep adding features until it got out of hand?"
+        },
+        {
+          "id": 50803614,
+          "author": "internetter",
+          "text": "How was the correctness of the TS kernel verified?"
+        },
+        {
+          "id": 50803405,
+          "author": "bearcatty",
+          "text": "1.5 GB of .ts inflating to 16 GB of tsc -b projects just to cache .d.ts files before tsc OOMs is hilarious. patching tsc's recursion limits to run a CIC kernel in types is next level cursed."
+        }
+      ],
+      "title_ja": "純粋なTypeScriptの型で定理証明系を構築し、それを使ってリーマン予想を証明する",
+      "summary_ja": "ディスカッションのハイライト：TypeScriptの設計者は、その型システムをチューリング完全にすることを意図していたのでしょうか、それとも手に負えなくなるまで機能を次々と追加していったのでしょうか？/ TSカーネルの正しさはどのように検証されましたか？/ 1.5 GBの.tsが、tsc OOMが発生する前に.d.tsファイルをキャッシュするためだけに、16 GBのtsc -bプロジェクトに膨れ上がるのは笑える。",
+      "editor_note": "「純粋なTypeScriptの型で定理証明系を構築し、それを使ってリーマン予想を証明する」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 22,
+      "id": 50802312,
+      "title_en": "Let's Make a Theremin",
+      "url": "https://blog.coredump.cx/p/lets-make-a-theremin",
+      "hn_url": "https://news.ycombinator.com/item?id=50802312",
+      "score": 34,
+      "comment_count": 9,
+      "posted_at": "2026-12-07T23:45:13+00:00",
+      "comments": [
+        {
+          "id": 50804503,
+          "author": "bambax",
+          "text": "I made a \"fakemin\" a couple of years ago with two cheap HC-SR04 and an Arduino; it outputs MIDI CC that can mainly be used to control filters (instead of playing notes).\nThe French artist Mezerg uses a true Theremin in much the same way:\nhttps://www.youtube.com/watch?v=vJ3nO7zGHvU"
+        },
+        {
+          "id": 50805156,
+          "author": "contingencies",
+          "text": "Considered a fakemin a few times recently but not musical enough to bother. We have a few real string instruments in my house: including\nveena\n(possibly Burmese; mid 20th century),\nerhu\n(Shanghai; snake-skin; mid 20th century), and\nguzheng\n(modern Chinese).\nIf I did execute such a thing, I'd probably go completely overboard and patch multiple IMUs to different limb sections with an on board synth and some processing power such that gestures could start and stop tracks, begin and complete loops, schedule transitions, select instruments, etc. while degrees of freedom relatively plus absolutely (versus magnetic north, versus gravity) could also be significant. This would be a 'slave to the music' suit worthy of those dancing troupes you see in India.\nCue fond memories of having a good dance with an elephant through Kanniyakumari with a transient hermaphrodite troupe. Ahh, India: great bastion of humility. Won't get away with that again."
+        },
+        {
+          "id": 50804432,
+          "author": "analog8374",
+          "text": "Do any therimins do chords? Maybe that would be a double theremin. Or more. Chords would be nice."
+        },
+        {
+          "id": 50803632,
+          "author": "br0ceph",
+          "text": "i thought theremin uses 2 radio oscillators and a mixing circuit to extract a sawtooth wave. afaik it doesnt xor , but these could be different means to an end. lag circuit to smooth a triggered pulse train is interesting solution for extracting the difference\ntheres a diagram on the wikipedia page."
+        },
+        {
+          "id": 50804349,
+          "author": "vlasky",
+          "text": "I built a Theremin from an electronic kit just over a decade ago. It gave me a good excuse to keep my soldering skills fresh.\nHaving played with the assembled theremin for an hour, I quickly concluded that playing the theremin is one of the least useful ways a human can spend their time.\nIn terms of reward for effort, it's even worse than playing the violin.\nTo get the desired pitch, you need to keep your hand steady in mid air and hold it a precise distance from the pitch antenna. If you're not precise and consistent enough, your playing will be out of tune. If you listen to theremin performances on YouTube, you will notice that thereminists often cheat by playing with vibrato.\nEven if you become a theremin virtuoso, the timbre of the instrument will eventually grate on people's nerves. When making music, theremins are best used as a spice rather than an ingredient.\nI ended up giving it away with a strict no return policy and a warning that I would take \"no responsibility for potential loss of social and business opportunities due to the deliberate/accidental use/misuse of this instrument\"."
+        }
+      ],
+      "title_ja": "テルミンを作ろう",
+      "summary_ja": "ディスカッションのハイライト：数年前に、2つの安価なHC-SR04とArduinoを使って「フェイクミン」を作りました。これはMIDI CCを出力し、主にフィルターを制御するために使用できます（音を鳴らす代わりに）。\nフランス語 / 最近、何度かフェイクミンを検討しましたが、音楽的でないのでやめました / テルミンでコードを弾けるものはありますか？それはダブル・テルミンになるかもしれません。",
+      "editor_note": "「テルミンを作ろう」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 23,
+      "id": 50793627,
+      "title_en": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut",
+      "url": "https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/",
+      "hn_url": "https://news.ycombinator.com/item?id=50793627",
+      "score": 539,
+      "comment_count": 175,
+      "posted_at": "2026-12-07T10:46:20+00:00",
+      "comments": [
+        {
+          "id": 50794313,
+          "author": "weinzierl",
+          "text": "I live in Munich, about 100 km from the Alps and I do a lot of LoRaWAN  (yes LoRaWAN, no mesh stuff) with The Things Network (TTN) here.\nThe gist of LoRaWAN and TTN is that every device and every sensor shouts into the void and any odd TTN gateway that hears it, picks the message up and forwards it.\nYou could think that in a densely populated area like Munich there would be enough gateways to pick up every message but regularly I see messages that only reached me over gateways in the middle of the Alps.\nMy take away is:\n1. TTN gatways in Alpine huts seem to be pretty common\n2. Never underestimate the effect of clear line of sight and Fresnel Zone"
+        },
+        {
+          "id": 50794195,
+          "author": "lnenad",
+          "text": "I have a problem, I have a very strong need\nto need\nto use LoRA for something. I don't see me needing it any time soon unfortunately, but it seems like such a cool technology and I want to work with it. The problem is since I have no reason to it will end up sitting unused near my desk, along with other stuff I didn't use after a day of tinkering."
+        },
+        {
+          "id": 50797767,
+          "author": "lifter3101",
+          "text": "If there’s a direct line of sight from a town down the mountain, wouldn’t cellular signal potentially get through as well?\nI remember hiking in a very remote area 10 years ago, before 5g was widespread. After hours without service, you climbed up a hill that overlooked a valley. No civilization in sight. And yet, a perfect 5-bar service enough to do video calls.\nI don’t fully understand how it works, maybe it was just a perfect combination of parameters that are otherwise unlikely to align."
+        },
+        {
+          "id": 50797740,
+          "author": "dansitu",
+          "text": "My favorite company in this area is Lacuna Space, who have a constellation of satellites that can communicate with LoRA nodes while still being ultra low power:\nhttps://lacuna-space.com/\nI've played with their dev kit and it's mind blowing to be able to send data from anywhere on the planet for a few hundred bucks a year."
+        },
+        {
+          "id": 50795679,
+          "author": "swed420",
+          "text": "Cool project.\n> Combined with an ESP32-C3 Super Mini and a small OLED display, it gives me a system that can communicate over several kilometers and send data to an MQTT broker for use in a dashboard.\nI was saddened to learn through experience that those cheap OLED displays have a finite lifespan, and thus aren't well suited for always-on use cases.\nIt's a shame since they're otherwise so handy."
+        },
+        {
+          "id": 50794932,
+          "author": "Vivek-KY",
+          "text": "A hut with no internet plus a LoRa link for sensors is the dream lol. It is the rare case where low bandwidth is a feature, not a bug you have to apologize for."
+        },
+        {
+          "id": 50794091,
+          "author": "killingtime74",
+          "text": "LoRa and Meshtastic are both interesting technologies, but be prepared that the data rate is very, very slow."
+        },
+        {
+          "id": 50796709,
+          "author": "_whiteCaps_",
+          "text": "If you're looking for cheap hardware, Bobcat Miner nodes are often available for cheap since they're not profitable any more as Helium nodes. There's replacement images that give you Meshtastic, etc."
+        }
+      ],
+      "title_ja": "インターネットがなくても問題なし：オフグリッドのアルプス山小屋にLoRaを導入",
+      "summary_ja": "ディスカッションのハイライト：私はアルプスから約100 km離れたミュンヘンに住んでおり、ここでThe Things Network（TTN）を使って多くのLoRaWAN（はい、LoRaWANです。メッシュではありません）に取り組んでいます。\nLoRaWANとTTNの要点は、すべてのd / 私には問題があり、非常に強いニーズがあることです。\n必要である\nLoRAを何かに使用する必要がある／町から山を下る方向に直接視線が通る場合、携帯電話の電波も通る可能性はないでしょうか？\n非常に辺鄙な地域でハイキングをしたことを覚えています1",
+      "editor_note": "「インターネットがなくても問題なし：オフグリッドのアルプス山小屋にLoRaを導入」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 24,
+      "id": 50779738,
+      "title_en": "OpenRouter has GPT-4 and GPT-3.5 endpoints but they go to GPT-4.1 mini/4o",
+      "url": "https://bsky.app/profile/emollick.bsky.social/post/3n3wtotp3ps2d",
+      "hn_url": "https://news.ycombinator.com/item?id=50779738",
+      "score": 131,
+      "comment_count": 62,
+      "posted_at": "2026-12-06T00:55:53+00:00",
+      "comments": [
+        {
+          "id": 50805079,
+          "author": "Too",
+          "text": "Why would anyone reproduce research on a closed, obsolete model? It was always known to be a black box rng that the provider could alter at any moment. It's like going to a restaurant and expecting them to exactly reproduce, not only yesterday's dish, but a dish they took of the menu a year ago.\nFrontier models are great for many things, but if you want reproducibility you should be using open weights."
+        },
+        {
+          "id": 50780175,
+          "author": "mikepan",
+          "text": "I always wondered if there is a market for hosting old LLMs on OpenRouter for researchers. Like the 405B llama 3.1 dense model."
+        },
+        {
+          "id": 50802203,
+          "author": "n4bz0r",
+          "text": "Took me good 5 minutes and reading to the bottom of the comments to realize that this isn't about network routers at all :')"
+        },
+        {
+          "id": 50801084,
+          "author": "usernomdeguerre",
+          "text": "OpenRouter has a real problem if they can't be trusted to vet any of their providers on even the most basic aspects of the service (what model are you providing).\nThis and the mass canary-token story[0] just tell me that they're not a trustworthy middleman and it unfortunately creates a stronger case for walled-garden providers (if you're bound to cloud inference).\n[0]\nhttps://www.dragos.com/blog/ai-supply-chain-security-canary-..."
+        },
+        {
+          "id": 50803413,
+          "author": "transcriptase",
+          "text": "Wait so all the mild-to-moderately mentally ill individuals who mourned the loss of their sycophantic “you’re absolutely right!” digital significant other could have still been using 4o this whole time?"
+        },
+        {
+          "id": 50802600,
+          "author": "TYPE_FASTER",
+          "text": "Ask the model what it is. It will probably tell you. Whether that request goes through pre and post filtering… shrug"
+        },
+        {
+          "id": 50801664,
+          "author": "aleqs",
+          "text": "I still don't get why anyone would use OpenRouter...unless you like latency and need to get rid of extra money for some reason..."
+        }
+      ],
+      "title_ja": "OpenRouterにはGPT-4とGPT-3.5のエンドポイントがありますが、GPT-4.1 mini/4oに移行します。",
+      "summary_ja": "ディスカッションのハイライト：なぜ誰かが閉鎖的で時代遅れのモデルで研究を再現するのでしょうか？プロバイダーがいつでも変更できるブラックボックスのRNGであることは常に知られていました / 研究者のためにOpenRouterで古いLLMをホストする市場があるのかどうか、いつも疑問に思っていました / 5分ほどかけてコメントを最後まで読み、これがネットワークルーターに関するものではないことに気づきました :')",
+      "editor_note": "「OpenRouterにはGPT-4とGPT-3.5のエンドポイントがありますが、GPT-4.1 mini/4oに移行します。」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 25,
+      "id": 50802246,
+      "title_en": "Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code",
+      "url": "https://getfrostbyte.dev/?via=hn",
+      "hn_url": "https://news.ycombinator.com/item?id=50802246",
+      "score": 26,
+      "comment_count": 22,
+      "posted_at": "2026-12-07T23:38:36+00:00",
+      "comments": [
+        {
+          "id": 50805026,
+          "author": "LittleShaman",
+          "text": "I'm not a SWE so I don't need this. But seeing some of the more unserious comments I wanted to say: the design looks polished and inspires confidence more than lots of lazily vibe-coded projects around, and it's nice you're putting yourself out like this at a younger age. Best of luck."
+        },
+        {
+          "id": 50804278,
+          "author": "MattDamonSpace",
+          "text": "Best of luck. Everyone’s saying “roll your own” but we have no idea what 3/4/5 yrs out looks like, who knows?"
+        },
+        {
+          "id": 50804987,
+          "author": "bflesch",
+          "text": "The tabs with the demo content on your landing page look really nice, and they are performant. Well done."
+        },
+        {
+          "id": 50804926,
+          "author": "opem",
+          "text": "it might be an alternative to jira, monday.com or anything in that domain but not linear"
+        },
+        {
+          "id": 50804138,
+          "author": "dolebirchwood",
+          "text": "Cool ad. But we can all just build our own now."
+        },
+        {
+          "id": 50804289,
+          "author": "danpalmer",
+          "text": "\"getfrostbyte\" I'm not sure I want frostbite...\nMinor feedback though...\n- Can this work with Antigravity? Does it work within the harness subscriptions or API pricing only?\n- Can the website not be pitch black? The eye strain puts me off.\n- The product has a feedback portal as a core feature, why is the portal for Frostbyte itself not on the website?\n- \"I'm 22\", \"building it solo\", \"Priority support, contact us for pricing\" – I think you've got to fake it till you make it a bit more, well done on shipping something, that's awesome, but the support/pricing imply a level of reliability, safety, uptime, data integrity, etc, that are hard to provide with one person. Be careful! Wish you all the best though."
+        },
+        {
+          "id": 50805174,
+          "author": "bronlund",
+          "text": "So you have vibe-coded an alternative to Linear and Trello with less features and a higher price. Good luck with that :D"
+        }
+      ],
+      "title_ja": "Show HN：Frostbyte – あなたとClaude Codeのための軽量なLinearの代替ツール",
+      "summary_ja": "ディスカッションのハイライト：私はSWEではないので、これは必要ありません / 頑張ってください / ランディングページのデモコンテンツのタブはとても見栄えがよく、パフォーマンスも優れています",
+      "editor_note": "「Show HN：Frostbyte – あなたとClaude Codeのための軽量なLinearの代替ツール」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 26,
+      "id": 50762214,
+      "title_en": "Dehydrated tardigrades may be able to survive a millennium on Mars",
+      "url": "https://www.psu.edu/news/research/story/dehydrated-water-bears-may-be-able-survive-millennium-mars",
+      "hn_url": "https://news.ycombinator.com/item?id=50762214",
+      "score": 84,
+      "comment_count": 25,
+      "posted_at": "2026-12-04T15:33:24+00:00",
+      "comments": [
+        {
+          "id": 50803554,
+          "author": "devy",
+          "text": "This reminds me of \"3 Body Problem Episode 2\" - Inside the virtual reality game, characters dry out into flat, rolled-up husks to survive extreme heat during a Chaotic Era. When a supposed Stable Era arrives, people toss the dried-out husks into water to bring them back to life[1].\nThis clip [2] shows Jin watching the rehydration and sudden shift into a Chaotic Era in that Episode.\n[1]\nhttps://www.netflix.com/tudum/articles/3-body-problem-episod...\n[2]\nhttps://www.youtube.com/watch?v=VLwCpPZ6y2w"
+        },
+        {
+          "id": 50801421,
+          "author": "hatthew",
+          "text": "I have often heard it mentioned that tardigrades can survive extreme conditions, but only recently found that they generally can do this only while in a \"dead\" state where they get \"resurrected\" later by external forces such as immersion in water. A very extreme form of hibernation. I like that this headline clarifies that they have to be dehydrated to survive that long on mars."
+        },
+        {
+          "id": 50802564,
+          "author": "pawelduda",
+          "text": "It's like dehydrating people in Three Body Problem (the VR game)"
+        },
+        {
+          "id": 50801575,
+          "author": "ortusdux",
+          "text": "I think it's fair to say that there is life on the moon -\nhttps://www.bbc.com/news/newsbeat-49265125"
+        },
+        {
+          "id": 50803338,
+          "author": "ungreased0675",
+          "text": "What is the next step of this type of research?"
+        },
+        {
+          "id": 50801659,
+          "author": "BurningFrog",
+          "text": "Since Earth and Mars occasionally exchange rocks, there must be some Earthly microorganisms on Mars.\nVery likely in dead or dormant states, but if any ended up underground in liquid water temperatures, the whole planet under the surface layer could be full of them.\nIs there a prediction market for this?"
+        },
+        {
+          "id": 50801500,
+          "author": "screamingpigeon",
+          "text": "Perhaps this is what the Trisolarans descended from."
+        }
+      ],
+      "title_ja": "乾燥したクマムシは、火星で1000年間生き延びることができるかもしれません。",
+      "summary_ja": "ディスカッションのハイライト：これは「三体」第2話のことを思い出させます。仮想現実ゲームの中で、登場人物たちはカオス時代における極度の暑さを生き延びるために、平らで丸まった殻のような状態になります／クマムシが極限の環境下でも生き延びることができるとよく聞きますが、最近になって初めて、彼らが一般的に生き延びることができるのは「死んだ」状態にあるときだけだと知りました／「三体」（VRゲーム）で人々が脱水状態になるようなものです。",
+      "editor_note": "「乾燥したクマムシは、火星で1000年間生き延びることができるかもしれません。」について、開発者コミュニティで注目が集まっています。",
+      "category": "Science"
+    },
+    {
+      "rank": 27,
+      "id": 50776206,
+      "title_en": "The enduring appeal of the puzzle game",
+      "url": "https://thebaffler.com/latest/blockheads-dolan",
+      "hn_url": "https://news.ycombinator.com/item?id=50776206",
+      "score": 13,
+      "comment_count": 2,
+      "posted_at": "2026-12-05T18:17:29+00:00",
+      "comments": [
+        {
+          "id": 50805077,
+          "author": "lifthrasiir",
+          "text": "The title of this article is\nBlockheads\n, not\nthe enduring appeal of the puzzle game\nas it was (originally) submitted. I couldn't find any evidence that the article was originally titled so or contains any similar passage."
+        },
+        {
+          "id": 50805080,
+          "author": "yzydserd",
+          "text": "See also “Order Of The Sinking Star Publisher Comments On Jonathan Blow's Controversial Politics”\nhttps://www.thegamer.com/jonathan-blow-controversial-politic...\n> \"In recent years, it has become increasingly clear that Jon’s beliefs/priorities and mine are not aligned,\" says Alan Hazelden, developer of two of the games that Order of the Sinking Star was built from. \"He’s adversarial to people talking about privilege and representation, is dismissive of diversity efforts, has dabbled in covid trutherism, and is pro-MAGA\nBlockheads."
+        }
+      ],
+      "title_ja": "パズルゲームの変わらない魅力",
+      "summary_ja": "ディスカッションのハイライト：この記事のタイトルは\nブロックヘッド\nであり、\nパズルゲームの変わらぬ魅力\n（当初）提出されたままのタイトルです/「『Order Of The Sinking Star』のパブリッシャーがジョナサン・ブロー氏の物議を醸す政治的発言についてコメント」もご参照ください\nhttps://www.thegamer.com/jonathan-blow-controversial-politic...\n> 「近年、",
+      "editor_note": "「パズルゲームの変わらない魅力」について、開発者コミュニティで注目が集まっています。",
+      "category": "Culture"
+    },
+    {
+      "rank": 28,
+      "id": 50794287,
+      "title_en": "Tesla and SpaceX end talks over merger",
+      "url": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2",
+      "hn_url": "https://news.ycombinator.com/item?id=50794287",
+      "score": 342,
+      "comment_count": 568,
+      "posted_at": "2026-12-07T12:12:10+00:00",
+      "comments": [
+        {
+          "id": 50795407,
+          "author": "test1235",
+          "text": "https://unwall.app/www.ft.com/content/28e30186-b30d-43b6-bb0..."
+        },
+        {
+          "id": 50794977,
+          "author": "kphorn",
+          "text": "There are several reasons I can think of.\n-Tesla operates in china. Spacex doesn’t and cannot.\n-Spacex shareholders not wanting to take the massive dilution of Elons pay package\n-Tesla stock is very expensive right now on forward P/E\nAnd most importantly, after the disaster of Nvidia board management, the SpaceX and Tesla boards do not want to be accused of being rubber stamps for a unpredictable CEO"
+        },
+        {
+          "id": 50795128,
+          "author": "notfried",
+          "text": "It was already a tough sell, but they must have been planning on the board rubber-stamping it and many of the shareholders cheering on it. But the past few weeks brought into the forefront the issues of China, ultimate founder control, zero-independence boards, AI revenue growth headwinds, potential datacenter build-out slowdown, such that any rough plans they had made going into this must have been rendered useless."
+        },
+        {
+          "id": 50794374,
+          "author": "A_D_E_P_T",
+          "text": ">\nShares in Tesla slumped 9 per cent in pre-market trading while SpaceX stock gained 1.4 per cent.\nSo presumably the market thinks that the merger would be good for Tesla and bad for SpaceX?  This seems weird, as SpaceX(SI)'s valuation is hugely inflated on account of Grok -- which has never quite kept up with the top-tier labs in the US or China -- and compute that they sell to third parties, which is an increasingly shaky business model."
+        },
+        {
+          "id": 50800591,
+          "author": "tgma",
+          "text": "I still believe this will happen. However, acquisition talks themselves boosted TSLA stock price, which made an additional premium untenable.  Given Elon's relative ownership interest in the two companies, it is beneficial for him to acquire TSLA at a suppressed stock price.\nThis move, i.e. calling it off publicly, will take TSLA down so it can be acquired at a more reasonable price, likely in line with last price of ~420 plus or minus, INCLUDING the premium."
+        },
+        {
+          "id": 50798680,
+          "author": "Animats",
+          "text": "Good. Space-X is doing well and is important. Tesla seems to be giving up on cars and their robots don't seem to do much."
+        },
+        {
+          "id": 50795464,
+          "author": "ActionHank",
+          "text": "This always read as an exit for Elon. He wouldn't be able to get maximum value out from 2 places at once, but he could get some out at merger time and again after.\nI wonder what changed."
+        },
+        {
+          "id": 50798806,
+          "author": "vishalontheline",
+          "text": "Who are the people that do the negotiating on behalf of both companies - the company execs, boards and M&A lawyers?"
+        }
+      ],
+      "title_ja": "テスラとスペースXが合併交渉を終了",
+      "summary_ja": "ディスカッションのハイライト：https://unwall.app/www.ft.com/content/28e30186-b30d-43b6-bb0... / 私が思いつく理由はいくつかあります。\n- テスラは中国で事業を展開しています / すでに販売は困難でしたが、取締役会が形式的に承認し、多くの株主が歓迎してくれることを期待していたに違いありません。",
+      "editor_note": "「テスラとスペースXが合併交渉を終了」について、開発者コミュニティで注目が集まっています。",
+      "category": "Science"
+    },
+    {
+      "rank": 29,
+      "id": 50767286,
+      "title_en": "Real Tracks Are Becoming Too Expensive for Racing Games",
+      "url": "https://www.thedrive.com/news/real-tracks-are-becoming-too-expensive-for-racing-games",
+      "hn_url": "https://news.ycombinator.com/item?id=50767286",
+      "score": 50,
+      "comment_count": 46,
+      "posted_at": "2026-12-04T21:40:33+00:00",
+      "comments": [
+        {
+          "id": 50804912,
+          "author": "drnick1",
+          "text": "The more I think about it, the more I am convinced that \"property\" should be limited to physical objects. One should not be able to copyright ideas and designs, including the appearance of a track or car. Note that this does not preclude selling software as a service. While the game (code and game assets) would not be protected, the developer could still charge for something under his control such as online play on official servers."
+        },
+        {
+          "id": 50804954,
+          "author": "duckduckman",
+          "text": "As a kid I loved playing F1 games and racing especially on Circuit Gilles-Villeneuve (Montreal) and other iconic tracks (Silverstone, Monza, Spa, ..). As an adult I’ve not bought a single F1 game, but I’ve been traveling to Montreal from Europe to see the GP five times already and are planning to go there next year as well.\nFrom where I live there are no direct flights to Montreal and only reasonable itinerary is with 2 stops. It’s pain in the ass to travel there and I don’t think I would have ever made the trip for the first time without being obsessed to the track itself as a kid.\nI’ve never understood the shortsightness of the people who run the companies, especially the ones that do not have a realistic opportunity to pivot elsewhere. If people stop attending races or people become disinterested in motorsports, what else can a dedicated motorsport venue realistically make money from?"
+        },
+        {
+          "id": 50804237,
+          "author": "ungreased0675",
+          "text": "I can understand why the name,  logos, and branding of a track have to be covered by copyright. But the track itself? How would anyone have a leg to stand on if it’s just the track layout and dimensions that are copied? How is that even licensable?"
+        },
+        {
+          "id": 50804162,
+          "author": "NegativeLatency",
+          "text": "If you don’t use the name and use public satellite imagery or something why do you have to license the place?"
+        },
+        {
+          "id": 50804652,
+          "author": "defrost",
+          "text": "Which games have the best versions of the\nIsle of Man TT Mountain Course\nand the\nMount Panorama Circuit\n(including the\nMetal Grate\nin Sulman Park)?"
+        },
+        {
+          "id": 50805261,
+          "author": "mschuster91",
+          "text": "Not surprising. The race tracks know how much money free-to-play racing games can milk out of whales and everyone not willing to partake in lootboxes, booster packs and season passes gets left behind."
+        },
+        {
+          "id": 50804885,
+          "author": "beloch",
+          "text": "This is an interesting story, but I don't think gamers should really pay much heed to it.  It does seem a bit like an attempt to negotiate via\npress.\nGame prices and race ticket prices are both carefully set according to what the market will bear.  If either game developers or racetrack owners manage to lower their costs, they're unlikely to pass that on.  If a developer pays more in licensing, they might be motivated to cut back on other development costs, but those are typically already cut to the bone.  If a racetrack owner gets a little extra licensing revenue, do you honestly think they'd plaster fewer online gambling ads on every available surface?\nPerhaps gaming is now big enough that developers can pressure venue owners to accept lower fees in exchange for exposure.  e.g. If the owner of Track X is exceptionally greedy and game developers can't afford his licensing fees, venue X will find itself excluded from games on a wholesale basis, while tracks that compete with them for events will make it in.  Are video games big enough to tip the scales in terms of which events go to which venues?  Possibly.\nAll that being said though, if gamers feel really strongly about this, they"
+        },
+        {
+          "id": 50804152,
+          "author": "fedpost",
+          "text": "Games need to stop compulsively licensing everything. They do it voluntarily far too often.\nIt's an artistic work, grow up and stand your ground against everyone rent seeking."
+        }
+      ],
+      "title_ja": "実際のサーキットがレースゲームにとって高価になりすぎている",
+      "summary_ja": "ディスカッションのハイライト：考えれば考えるほど、「財産」は有形物に限定されるべきだと確信します／子どもの頃、F1ゲームでレースをするのが大好きでした。特にジル・ヴィルヌーヴ・サーキット（モントリオール）やその他の象徴的なサーキット（シルバーストーン、モンツァ、スパなど）でのレースが好きでした／サーキットの名前、ロゴ、ブランディングが著作権の対象となる理由が理解できます",
+      "editor_note": "「実際のサーキットがレースゲームにとって高価になりすぎている」について、開発者コミュニティで注目が集まっています。",
+      "category": "Culture"
+    },
+    {
+      "rank": 30,
+      "id": 50797440,
+      "title_en": "GitHub needs collective moderation primitives",
+      "url": "https://blog.yossarian.net/2026/12/07/github-needs-collective-moderation-primitives",
+      "hn_url": "https://news.ycombinator.com/item?id=50797440",
+      "score": 202,
+      "comment_count": 110,
+      "posted_at": "2026-12-07T16:54:26+00:00",
+      "comments": [
+        {
+          "id": 50798080,
+          "author": "deckar01",
+          "text": "> If anyone at GitHub is out there. Look at the stats for how many different projects on average that a user PRs a day (that they aren’t a maintainer of). My analysis of a recent day using gharchive showed 99% 1, 1% 2, 0.1% 3. There are so few people PRing 5+ repos I was able to review them manually. They are all bots/scripts. Please rate limit unregistered bots.\nhttps://news.ycombinator.com/item?id=47269450"
+        },
+        {
+          "id": 50797833,
+          "author": "themaxdavitt",
+          "text": "I have had Claude offer to open up PRs on my behalf multiple times to upstream changes from a local fork. Presumably some of this spam is just well-intentioned developers accepting similar offers, not thinking about the effect they’re having on the OSS ecosystem."
+        },
+        {
+          "id": 50798730,
+          "author": "wavemode",
+          "text": "Many projects at this point just don't accept unsolicited pull requests. For example the Lean project has a bot auto-close new PRs unless you're approved. You would only get approved by opening an issue and having a discussion with the maintainers about what you want to change and why.\nIf the issue is not really an issue you just close it. If it truly is an issue, and you discuss and agree in advance on the proposed approach on how to solve it, the subsequent PR becomes much easier to review since now you have a mental model for the code changes and their rationale."
+        },
+        {
+          "id": 50799314,
+          "author": "nixpulvis",
+          "text": "Collective moderation would require codified community standards in order to not punish people in one part of the community for rules only valid in another. This is going to be a mess, and care needs to be given to avoid well-intentioned developers from being punished.\nWe need to steer people in the right way as we all are still learning the evolving norms."
+        },
+        {
+          "id": 50798491,
+          "author": "nerdypepper",
+          "text": "tangled has got the vouch network, with very similar ideas [0].\nindividuals vouch/denounce for trusted accounts, thereby forming a \"blocklist\" or \"trustlist\" for themselves. when viewing an untrusted account, the UI tells you if anybody on your trustlist has vouched/denounced them, forming an N+1 network of trusted discovery.\n[0]:\nhttps://blog.tangled.org/vouching/"
+        },
+        {
+          "id": 50800079,
+          "author": "dualvariable",
+          "text": "> However, because I know that the only human involved is playing telephone through an LLM, I don’t see any reason to do one or two rounds of iteration on something that I can just do locally (with my own LLM, as needed).\nThere's a real problem here.\nIf we're all doing LLM-assisted coding then the value for the human comes in the back-and-forth with the LLM, reading the plan, adjusting the plan, hitting issues and trying different ideas, etc.  That is now how authors maintain some connection with their own codebase.\nFor a PR thrown over the wall, as the contributor disappears into the ether, so does that information about what choices were made and (most importantly) why.\nThe end result of this, I think, is that PRs will wind up needing to get turned off on open source projects.  Maintainers will need to be the ones generating the code.  Then the maintenance burden will shift to issue triage."
+        },
+        {
+          "id": 50799986,
+          "author": "altairprime",
+          "text": "GitHub needs to provide the moderation primitive `is_accountable`, indicating whether an account has beenn positively bound by a legally-accountable entity. Without that primitive, all of the collectives wished for fail for the same reasons that community moderation fails: the horde outweighs the willingness of people to pay for moderation of the content they consume. The theory that sharing mod data will help only functions partially, just as we have seen with antispam efforts for decades, and only reactively per single instance rather than terminating the source’s ability to send more. (It also weakens the resistance to flagswarm efforts to destroy points of view they dislike, as those flags can originate from unaccountable sockpuppets; HN can relate.)"
+        },
+        {
+          "id": 50799544,
+          "author": "etatester",
+          "text": "I don't see any solution to a social problem. Even if you implement an allowlist, you still get junk \"assign this to me\" comments and other \"plans\" to open PRs.\nIf you also block all comments except to insiders, then regular users also won't be able to report bugs and open feature requests.\nWhat GitHub can do is to slow down new users globally and slow them down further if their PRs are rejected. Sadly this still won't block those first few PRs per repo."
+        }
+      ],
+      "title_ja": "GitHubには集団モデレーションの基本機能が必要",
+      "summary_ja": "ディスカッションのハイライト： > GitHubの誰かがいる場合/ローカルフォークからのアップストリーム変更のために、Claudeが私に代わってプルリクエストを開くことを複数回提案してきた/現時点では、多くのプロジェクトが自発的なプルリクエストを受け入れていない",
+      "editor_note": "「GitHubには集団モデレーションの基本機能が必要」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    }
+  ],
+  "metrics": {
+    "translate_requests": 30,
+    "translate_failures": 0,
+    "summarize_requests": 30,
+    "summaries_success": 29,
+    "slot": "23",
+    "started_at": "2026-12-08T16:24:37.973935+09:00",
+    "finished_at": "2026-12-08T16:26:23.210708+09:00",
+    "story_count": 30
+  }
+}
