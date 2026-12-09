@@ -1,0 +1,1494 @@
+{
+  "date": "2026-12-09T12:00:00+09:00",
+  "slot": "12",
+  "stories": [
+    {
+      "rank": 1,
+      "id": 50818064,
+      "title_en": "Anneal – Formal verification for Rust programs in Lean 4",
+      "url": "https://github.com/google/anneal",
+      "hn_url": "https://news.ycombinator.com/item?id=50818064",
+      "score": 171,
+      "comment_count": 55,
+      "posted_at": "2026-12-09T03:30:24+00:00",
+      "comments": [
+        {
+          "id": 50818670,
+          "author": "brandonpelfrey",
+          "text": "I've been exploring recently game decompilation not by byte matching (which is extremely difficult), but instead LLMs write programs which have provably equivalent return values, calls, and memory/IO side effects. LLMs seem to be much more efficient in this space at producing matches. My procedure is to transform assembly instructions into \"C code\" which is ugly and matches one-to-one with the original assembly, which can be done automatically. Then there is a loop of edit, prove equivalence with the original assembly, etc. as long as you want to produce nicer more readable code.\nI'm curious to see if all the new work in formal methods can accelerate my approach."
+        },
+        {
+          "id": 50818184,
+          "author": "gr_norm",
+          "text": "I've been trying out Aeneas (\nhttps://github.com/AeneasVerif/aeneas\n), another Rust verification framework for Lean (and other proof assistants). Can anyone compare it to this project?"
+        },
+        {
+          "id": 50818647,
+          "author": "brandonpelfrey",
+          "text": "I'm sure I'm wrong, because I'm not an expert here but... Why would you verify Rust programs in Lean if there are already formal verification systems specifically made for programming languages (I'm thinking Bitwuzla for instance). My understanding is that Lean is really oriented at mathematics and doesn't have constructs for specifying programming semantics or for efficiently proving programming behaviors. I would have assumed a specialized formalism would be more efficient and a better fit."
+        },
+        {
+          "id": 50818459,
+          "author": "antimora",
+          "text": "Nice!\nWith agent-generated code needing stronger verification, I recently put together a relational model finder and SQL schema verifier in pure Rust (started as a port of Alloy). It's here if you're interested:\nhttps://github.com/rustborg/elinvar"
+        },
+        {
+          "id": 50818233,
+          "author": "joshlf_",
+          "text": "Hi, Anneal dev here! Thanks for all the love! This was earlier than we were planning on the grand reveal, but I guess the internet moves on its own schedule :)"
+        },
+        {
+          "id": 50818086,
+          "author": "Retro_Dev",
+          "text": "If we have formal verification for Rust programs (in Lean 4), could we also formalize a less-safe language like C? Like, what is the purpose of Rust if by using Lean 4 formal verification, we could also verify code in C? Rust is great, but so much more software is written in C - and it compiles so much faster."
+        },
+        {
+          "id": 50818510,
+          "author": "tiffanyh",
+          "text": "How similar in concept is this to:\nRust: external tools (Kani, Prusti, Verus), or\nAda/SPARK: built-in (GNATprove)"
+        },
+        {
+          "id": 50818208,
+          "author": "causalmodels",
+          "text": "I've been using this since it was a sub dir in the zero copy repo. It is really nice!"
+        }
+      ],
+      "title_ja": "Anneal – Lean 4におけるRustプログラムの形式検証",
+      "summary_ja": "ディスカッションのハイライト：最近、バイトマッチング（これは非常に難しい）ではなく、LLMが証明可能な同等の戻り値を持つプログラムを書くという方法でゲームの逆コンパイルを試みています。c / Aeneas（\nhttps://github.com/AeneasVerif/aeneas\n)Lean（およびその他の証明支援システム）用の別のRust検証フレームワークです/私はこの分野の専門家ではないので、間違っていると思いますが...",
+      "editor_note": "「Anneal – Lean 4におけるRustプログラムの形式検証」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 2,
+      "id": 50810966,
+      "title_en": "Nano Banana 3",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "hn_url": "https://news.ycombinator.com/item?id=50810966",
+      "score": 968,
+      "comment_count": 477,
+      "posted_at": "2026-12-08T17:03:55+00:00",
+      "comments": [
+        {
+          "id": 50811205,
+          "author": "scottlamb",
+          "text": "I asked it to generate a diagram of cars doing a zipper merge (on gemini.google.com, using Hydrogen, and as I clicked through something about Nano Banana 3, I assume it handed off the image generation to the new model). The diagram actually made sense! Previous models produced scenes of carnage with cars running into each other, spinning in a circle, steering into the ditch, sharing giant lanes, etc. Most recently I think I tried Hydrogen + Nano Banana 2.whatever and it produced something awful which it acknowledged proactively but was unable to fix.\nhttps://gist.github.com/scottlamb/69c5b19562966f28f980cb8b41...\nPrompt (unmodified from previous attempts):\nYou are a drivers' educator and expert on US road signage and traffic laws. Prepare a diagram of a \"zipper merge\". It should clearly show what drivers are expected to do, without distracting elements. Use an inviting one-panel webcomic style, for sharing on social media. Do not include a title or legend.\nFirst, draw two lanes representing a single direction of travel from the bottom to the top of the image (\nnot\nan entire two-way road), with a dotted white line dividing them. Make sure there's enough space for the several car-len"
+        },
+        {
+          "id": 50812110,
+          "author": "seizethecheese",
+          "text": "I'm curious how much of an improvement Nano Banana 3 is over 2.1 on straightforward image generation, so I built a throwaway app for HN to see images generated by each model head to head:\nhttps://hn-nano-banana-vote.vercel.app/\n.\nThe prompts are inspired by simonw's pelicans. I asked my agent to generate 30 random animals and action pairs. For example, \"an alpaca sewing a quilt\".\nOne thing I already noticed is that the new generation seems to have similar quirks as the previous generation. For example, both Nano Banana 3 and 2.1 generated 4 oranges for the prompt \"A cockatoo juggling three oranges\".\nI'll update this comment with results.\nEdit: 354 votes for v3, 238 for v2.1. That's a 60% win rate (95% confidence interval: 55.7 - 63.8%. This is getting a lot of votes! I'll keep this up so we can see which images v3 is the biggest improvement on.\nEDIT 2: I added another set of prompts randomly sourced from a midjourney prompt archive to see if the effects people noticed in comments below are just artifacts of pelican/bicycle style points.\nEdit 3: almost 5k votes now (wow!) and still holding at 60% win rate for v3. No real difference between midjourney and pelican-style images so far "
+        },
+        {
+          "id": 50811996,
+          "author": "ftj",
+          "text": "[disclaimer: Googler]\nI have to brag on a colleague's work with this model. @genevieve_h built a skill that combines generating transparent images with NB3 and parallax scrolling on the web to build absolutely insane websites that in my younger years as a FE developer would've taken MONTHS.\nCheck it out:\nhttps://x.com/genevieve__h/status/2130348417347948565"
+        },
+        {
+          "id": 50811215,
+          "author": "aizk",
+          "text": "As good as image gen is now (perhaps too good), I'm still quite fond of the AI --> python (in blender) / SVG / JS approach for generating images. You get a truly reproducible image / assets / code in an era where everything is just so generative."
+        },
+        {
+          "id": 50812346,
+          "author": "AM1010101",
+          "text": "Still fails my knot test. I tried it a few times -\nPrompt:\nCan you create an image of the most common sailing knots\nResult:\nhttps://imgur.com/a/DtnvHzj"
+        },
+        {
+          "id": 50811533,
+          "author": "beernet",
+          "text": "Pricing:\nNano Banana 3 costs exactly the same as Nano Banana 2.1 for image generation up to 4K. It is also approximately 75% cheaper than the older Nano Banana Pro.\nNano Banana API pricing (USD per image):\nResolution | Nano Banana Pro | Nano Banana 2.1 | Nano Banana 3\n-----------|-----------------|-----------------|--------------\n1K         | $0.134          | $0.0336         | $0.0336\n2K         | $0.134          | $0.0504         | $0.0504\n4K         | $0.240          | $0.1130         | $0.1130\n8K         | N/A             | N/A             | $0.3402\nNano Banana 3 costs the same as 2.1 up to 4K,\nwhile being ~75% cheaper than Pro at 1K."
+        },
+        {
+          "id": 50811304,
+          "author": "stone_bridge",
+          "text": "Really interesting how heavily they’re pushing how the user stays in creative control in the announcement video. It’s no surprise they’re trying to move past the vibe-graphic user base and onboard skeptics, though it’s interesting to see it in action. This came across especially on the ‘hey, you took a great shot but maybe the client wants a different angle’ scene. Generally how many of the tools aren’t just chat box oriented but closer to a more focused, traditional adobe illustrator effect workflow (e.g. model wrapping or layer split) is cool to see"
+        },
+        {
+          "id": 50811675,
+          "author": "jjcm",
+          "text": "Early samples for my use with linen, the image model based UI design tool I run:\nCeramics shop landing page:\nhttps://image.non.io/6d953dcf-c4bc-4148-83c6-9a78a2f12bdb.we...\nMobile kids habit tracker:\nhttps://image.non.io/3a307d57-542f-474b-ac7a-4c98467fad6c.we...\nMusic app:\nhttps://image.non.io/da43c445-9019-41bc-9383-ab1fdd7436a7.we...\nClimate conf in africa:\nhttps://image.non.io/fb528698-04fe-43d9-b643-51c889a5d874.we...\nFrom these early tests, it's looking better than gpt-image-2.6 for sure, and possibly better than gpt-image-2.5. The biggest difference though is how fast it is. Average latency for the samples I ran was around 15 seconds (average this month for gpt-image has been 39 seconds). Cost wise it's pretty much on par. One other thing worth noting is it doesn't have the \"fried\" look that gpt-image gets - flat colors are actually flat.\nThe only thing I'm not a fan of is the way they approach sizes: \"4k\" doesn't mean \"4k along its longest axis\" (ie how a monitor might specify resolution), instead 4k refers to 16 megapixels (ie 4096x4096 equivalent in pixels), which when you request an 1:8 aspect ratio image in 4k, it gives you a 1408x11264 output. I'd much rather they just"
+        }
+      ],
+      "title_ja": "ナノバナナ3",
+      "summary_ja": "ディスカッションのハイライト：私はGeminiに、ジッパーマージを行う車の図を生成するように依頼しました（gemini.google.comで、Hydrogenを使用し、Nano Banana 3に関する何かをクリックしたときに、Geminiが引き継いだのだと思います）。Nano Banana 3が単純な画像生成において、2.1と比べてどの程度改善されているのか興味があったので、HN用に使い捨てのアプリを作成し、各モデルが生成した画像を確認できるようにしました。t / [免責事項：Google社員]\n同僚の仕事について自慢しなければなりません。",
+      "editor_note": "「ナノバナナ3」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 3,
+      "id": 50778583,
+      "title_en": "Windows Subsystem for macOS",
+      "url": "https://github.com/mxhm11cr/WSM",
+      "hn_url": "https://news.ycombinator.com/item?id=50778583",
+      "score": 34,
+      "comment_count": 11,
+      "posted_at": "2026-12-05T22:28:39+00:00",
+      "comments": [
+        {
+          "id": 50819035,
+          "author": "keyle",
+          "text": "That reminds me of Crossover and whatever was that thing that let you run windows app on macOS, Parallel? One of them didn't require to boot Windows.\nBut the other way around. Everything that is old is new again if you hold it upside down?"
+        },
+        {
+          "id": 50818938,
+          "author": "flashgordon",
+          "text": "Wait am I reading this correctly?   My memory of this struggle of running osx outside a mac was about 15 years ago trying to get a hackintosh setup (and oh how it would only work on 3 or 4 configs of hardware)!   Are we saying hackintoshes are now trivial with this?    What am I missing?"
+        },
+        {
+          "id": 50818980,
+          "author": "pettijohn",
+          "text": "This can run xcode and iOS simulator on x64 Windows?? How? I'll test this out first thing in the morning."
+        },
+        {
+          "id": 50818924,
+          "author": "justindate",
+          "text": "Isn't Wine available for macOS? I'm pretty sure even proton got ported to it."
+        }
+      ],
+      "title_ja": "macOS用Windowsサブシステム",
+      "summary_ja": "ディスカッションのハイライト：Crossoverを思い出します。macOSでWindowsアプリを実行できるあれは何でしたっけ？Parallelでしたっけ？そのうちの1つは、Windowsを起動する必要がありませんでした。\nでも、その逆です／ちょっと待ってください。私の読み方が間違っていますか？   Mac以外の環境でOSXを実行しようとした苦労を覚えています。それは約15年前のことでした。Hackintoshのセットアップを試みたのですが（そして、それはうまくいくはずだったのに／これはx64 WindowsでXcodeとiOSシミュレータを実行できるのでしょうか？？どうやって？試してみます。",
+      "editor_note": "「macOS用Windowsサブシステム」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 4,
+      "id": 50771154,
+      "title_en": "Chrome switched config signing from P-256 to hybrid post-quantum MLDSA and P-256",
+      "url": "https://twitter.com/paulmillr/status/2129049156719427881",
+      "hn_url": "https://news.ycombinator.com/item?id=50771154",
+      "score": 78,
+      "comment_count": 12,
+      "posted_at": "2026-12-05T07:26:42+00:00",
+      "comments": [
+        {
+          "id": 50818339,
+          "author": "hxtk",
+          "text": "Much more information in the XDA Developers link in the replies [1].\n1:\nhttps://www.xda-developers.com/google-rushed-replace-cryptog..."
+        },
+        {
+          "id": 50818379,
+          "author": "paulv",
+          "text": "The title of this could be better -- they made the change 11 days before the NSA statement came out."
+        },
+        {
+          "id": 50818543,
+          "author": "amluto",
+          "text": "If we want to talk about conspiracy theories, this one is bizarre.  Remember that there are three relevant recent AI-related results:\n1. The ETH refutation, which has muddied the waters, has no practical implications yet, and does not directly concern any particular cryptosystem.\n2. Anthropic’s paper “Galactic quasi-polynomial quantum algorithms for integral and module lattices”\n3. Whatever possible result has gotten everyone freaked out about ECC.\nOne of these is an actual disclosed algorithm that specifically targets certain cryptosystems, including, drumroll please, ML-DSA.\nNow that paper does not in any way mean that ML-DSA is less secure than P-256 under any threat model. But I find it very bizarre that Google is currently moving a system like this\nto\nML-DSA.\nThe whole world of public key encryption and key exchange is a mess right now, but signatures are not.  We have SLH-DSA, which is about as conservative as a cryptosystem can possible be, and its “s” variants are perfectly suited to Chrome’s use case.  It’s even a published FIPS standard!\nPSA: if you are picking a signature system for a use case that really matters, use SLH-DSA unless you have a compelling reason not to."
+        }
+      ],
+      "title_ja": "Chromeが構成署名をP-256からハイブリッドポスト量子MLDSAおよびP-256に切り替え",
+      "summary_ja": "ディスカッションのハイライト：返信[1]のXDA Developersのリンクに、さらに多くの情報があります。\n1：\nhttps://www.xda-developers.com/google-rushed-replace-cryptog... / このタイトルの付け方は改善の余地があります。彼らはNSAの声明が出る11日前に変更を行いました。/陰謀論について話すなら、これは奇妙なものです。",
+      "editor_note": "「Chromeが構成署名をP-256からハイブリッドポスト量子MLDSAおよびP-256に切り替え」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 5,
+      "id": 50813672,
+      "title_en": "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
+      "url": "https://web.eecs.umich.edu/~paulgrub/essay.html",
+      "hn_url": "https://news.ycombinator.com/item?id=50813672",
+      "score": 298,
+      "comment_count": 110,
+      "posted_at": "2026-12-08T19:57:30+00:00",
+      "comments": [
+        {
+          "id": 50817008,
+          "author": "daly",
+          "text": "The Non-Security of Secrecy\nBruce Schneier\nCommunications of the ACM\nOctober 2004\nConsiderable confusion exists between the different concepts of secrecy and security, which often causes bad security and surprising political arguments. Secrecy usually contributes only to a false sense of security."
+        },
+        {
+          "id": 50816123,
+          "author": "drnick1",
+          "text": "> Whether such restrictions are legally or practically feasible is a separate question.\nThey are not practically feasible, since anyone can rent or buy GPUs, and run an abliterated model and do crypto research. Open models only lag the best commercial models by months."
+        },
+        {
+          "id": 50818930,
+          "author": "aktuel",
+          "text": "Restricting LLM usage for anything that a human can legaly do is bad"
+        },
+        {
+          "id": 50816836,
+          "author": "s_u_d_o",
+          "text": "I think this is a temporary restriction, until the needed/critical encryption measures get applied by some institutions (banks, etc…).\nI believe frontier labs will reveal shocking news regarding encryption. Why the restrictions now? Most hackers are spending billions of tokens on current models, to see if they can algorithmically break a certain encryption, so they can exploit it. Will restrictions be lifted, eventually? Definitely, once they sort out a more robust encryption.\nMy concern? No robust encryption holds in singularity."
+        },
+        {
+          "id": 50818004,
+          "author": "segmondy",
+          "text": "restricting LLM usage for X research is bad."
+        },
+        {
+          "id": 50817517,
+          "author": "zxcvbn4038",
+          "text": "I’ve made it my goal for the year to install Deep Seek uncensured someplace and have it be usable. Why let Anthropic decide what I can and can’t discuss?"
+        },
+        {
+          "id": 50815187,
+          "author": "cgio",
+          "text": "The restrictions were there, at least since June. I prefer outright restrictions to sabotage to be honest. It opens up the competition at the level where it should be; rather than focusing on getting the next result out of an advanced model, the effort should be on getting the advanced model at home scale. I think it might take a few years but it will happen eventually."
+        },
+        {
+          "id": 50818414,
+          "author": "arnonejoe",
+          "text": "I'm not a cryptographic researcher but couldn't someone simply download deepseek on a local machine?"
+        }
+      ],
+      "title_ja": "Un cri de Cœur chiffré：暗号化研究におけるLLMの使用を制限することは良くない",
+      "summary_ja": "ディスカッションのハイライト：秘密主義の非安全性\nブルース・シュナイアー\nACMコミュニケーションズ\n2004年10月\n秘密性とセキュリティという異なる概念の間にはかなりの混乱があり、しばしば  / >そのような制限が法的または実質的に実行可能かどうかは別の問題です。\n誰でもGPUをレンタルまたは購入し、消去された/人間が合法的にできることに対してLLMの使用を制限することは、実際には実行不可能です。",
+      "editor_note": "「Un cri de Cœur chiffré：暗号化研究におけるLLMの使用を制限することは良くない」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 6,
+      "id": 50809071,
+      "title_en": "On Donald Knuth’s lecture “Claude and The Art of Computer Programming”",
+      "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+      "hn_url": "https://news.ycombinator.com/item?id=50809071",
+      "score": 792,
+      "comment_count": 541,
+      "posted_at": "2026-12-08T14:48:53+00:00",
+      "comments": [
+        {
+          "id": 50817539,
+          "author": "tejohnso",
+          "text": "I don't have much to say about the content of this piece but the writing struck me as extraordinarily skillful. I thought I might quickly skim the article but ended up reading every single word because not one seemed superfluous. I'm tempted to have a conversation with an LLM to try to figure out what makes the writing so pleasing, but I don't want to spoil it."
+        },
+        {
+          "id": 50815185,
+          "author": "w10-1",
+          "text": "> Don and his peers, acting as the corresponding secretaries for their bots\nHumbling, but more essential than ever.\nEven before AI it was clear that the higher you go, the less you \"do\"; instead as an expert or leader you're responsible for ensuring a whole bunch of other activities are actually aligned with the invariants, constraints, and goals of our collective projects.\nOur future after AI depends on whether individuals can continue to lead with integrity.\nI observed and interacted with Knuth at a small private party.  He was clear, focused, kind, and a bit impish, and I found myself trusting him as a good person, and aspiring to be like him."
+        },
+        {
+          "id": 50810384,
+          "author": "partialzero",
+          "text": "> This lecture will be held in Huang Engineering Center's NVIDIA Auditorium, not in the CS building\n\"History is irony on the move.\" - Emil M. Cioran"
+        },
+        {
+          "id": 50809857,
+          "author": "ilaksh",
+          "text": "Let's suppose we are near the end of human programming. (I know that not everyone thinks so, it's just a theoretical). Or go further and say we are close to the point where human intellectual effort of all kinds is overall not very relevant to progress.\nIs there going to be some ideal dial in of just the right level and type of AI that can help us solve most of our problems, but not wipe us out?\nI would personally take it if the best we could get was giant luxury People Zoos. But obviously we hope for better than that."
+        },
+        {
+          "id": 50818856,
+          "author": "abhgh",
+          "text": "I wanted to leave a comment on this post but accidentally left it on a different one.\n-----------\nI was there in person, and much to my delight, got him to sign my copy of \"Surreal Numbers\", and spoke to him about two of his fun articles I had encountered many years ago [1,2]. First some notes:\n1. In addition to Shannon and Monet, there was another Claude that was used as a humor-bait - I don't remember exactly but might have been Claude Bernard. I could be wrong and the recording isn't up yet.\n2. Reg. the exchange with Wolfram - I think I noticed the word \"optimystic\" in the mail and found that quite funny.\n3. I have been attending these for a while - either online or in person - and this was probably the lightest of his talks. For good reason - unlike the rest this didn't focus on a specific topic; this was about Knuth and his work adapting to LLMs and agentic systems.\nI partly agree with the article - there might have been a hint of chagrin (purely my interpretation - and in agreement with the blogpost) in how LLMs are appropriating an erstwhile purely/mostly human-territory. But it also seems to me that he is adapting very well. He seems to have set boundaries around how to use"
+        },
+        {
+          "id": 50809601,
+          "author": "squeedles",
+          "text": "Mention of Claude Monet makes me think of Knuth and TAOCP as one of the old masters watching the dawn of the Surrealists, the Dadaists, and other new styles.  I would hope that the best of them, looking on the new techniques, thought something like \"That isn't how I work, but there is still something interesting there\""
+        },
+        {
+          "id": 50809552,
+          "author": "throw0101c",
+          "text": "In case anyone missed the post, the video of his talk from a few days ago:\n*\nhttps://www.youtube.com/watch?v=-1AajkwngqM\n*\nhttps://news.ycombinator.com/item?id=50755200"
+        },
+        {
+          "id": 50818971,
+          "author": "pmkary",
+          "text": "I just kept thinking what maestro himself would think if he had read an article with his name and \"Near The End\" in the title? How aweful would it be to just give the world this amazing gift and read about others speculating about when you may---makes me feel horrible to write---pass away. While the article had good intentions, I think it was careless with this, and honestly I said to myself \"Who are you to call Knuth a footnote?\", the sheer arrogance of it made me angry. Knuth deserves a whole different level of respect."
+        }
+      ],
+      "title_ja": "ドナルド・クヌース氏の講演「クロードとコンピュータプログラミングの芸術」について",
+      "summary_ja": "ディスカッションのハイライト：この記事の内容について特に言うことはありませんが、文章が非常に巧みであると感じました / >ドン氏とその同僚は、ボットの対応秘書として活動しています\n謙虚さを感じるものの、これまで以上に不可欠なことです。\nAIが登場する前から、地位が高くなればなるほど、自分ができることは少なくなることは明らかでした。/ >この講演は、CS棟ではなく、フアン・エンジニアリングセンターのNVIDIAオーディトリアムで開催されます。\n「歴史とは、動き続ける皮肉である。」",
+      "editor_note": "「ドナルド・クヌース氏の講演「クロードとコンピュータプログラミングの芸術」について」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 7,
+      "id": 50813095,
+      "title_en": "Vega",
+      "url": "https://www.nianticspatial.com/blog/vega",
+      "hn_url": "https://news.ycombinator.com/item?id=50813095",
+      "score": 362,
+      "comment_count": 87,
+      "posted_at": "2026-12-08T19:19:10+00:00",
+      "comments": [
+        {
+          "id": 50814371,
+          "author": "AlphaWeaver",
+          "text": "Clicking \"Decline\" on the cookie banner was treated as a \"user gesture\" to start playing audio, which I don't appreciate. This means they registered a global click handler to try and play the ambient page audio as soon as possible.\nThere was already a mute/unmute button on the page - if the user wants to hear audio, they would click that."
+        },
+        {
+          "id": 50814045,
+          "author": "Tepix",
+          "text": "It's sad to think that all the players of their games unknowingly contributed to AI models that will be used for military purposes."
+        },
+        {
+          "id": 50814573,
+          "author": "modeless",
+          "text": "The entire city of San Francisco as one seamless 3D reconstruction is the coolest demo I think. If it could be continuously updated with street-level and overhead imagery integrated together, and they could figure out real time streaming/LoD so it could actually be rendered on clients, then it would be the turbocharged version of Google Earth I've always wanted."
+        },
+        {
+          "id": 50815302,
+          "author": "s_u_d_o",
+          "text": "I think this would very useful for indoors as well. Especially if we’re trying to train a robot on a specific house or specific factory and all this kind of stuff, the only thing that I actually think about most is how would a Vega treat real-time updates? In other words, let’s say an actual space changes with time. if we need to update that, how much time it takes to redo the mapping and can robots actually do the mapping themselves and update to a shared, let’s say repository or something like that? How do they handle the kind of updates needed whenever an actual environment changes?"
+        },
+        {
+          "id": 50817161,
+          "author": "nicokatzen",
+          "text": "I wonder how much Pokemon Go camera data was used for the training of these models..."
+        },
+        {
+          "id": 50817067,
+          "author": "cheschire",
+          "text": "Unrelated to the company but just the tech itself, I really hope that this is where video game development goes next for realistic world sims. Flight simulators or even GTA 7 would look fantastic like this.\nMaybe it doesn’t look great up close. Fine. Make it the LOD map beyond the first couple levels of detail. Make the background of every game stretch out for dozens of miles using splats."
+        },
+        {
+          "id": 50816534,
+          "author": "xXSLAYERXx",
+          "text": "I hope this doesn't kill the tiny-insert_world projects we've been seeing on HN. Something to be said for pixel art."
+        },
+        {
+          "id": 50813408,
+          "author": "FrustratedMonky",
+          "text": "Where are the Pokémon?\nWasn't this trained on Pokemon GO data?  They should at least have a demo showing some Pokemon."
+        }
+      ],
+      "title_ja": "ベガ (Vega)star name",
+      "summary_ja": "ディスカッションのハイライト：Cookieバナーの「拒否」をクリックすることが、オーディオの再生を開始するための「ユーザーの操作」として扱われたのは気に入らない／同社のゲームのプレイヤー全員が、軍事目的で使用されるAIモデルに無意識のうちに貢献したと思うと悲しい。/ サンフランシスコ市全体をシームレスな3Dモデルとして再現したデモは、私にとって最も素晴らしいものです。",
+      "editor_note": "「ベガ (Vega)star name」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 8,
+      "id": 50810899,
+      "title_en": "State of AI, 2026",
+      "url": "https://openrouter.ai/state-of-ai/2026",
+      "hn_url": "https://news.ycombinator.com/item?id=50810899",
+      "score": 399,
+      "comment_count": 139,
+      "posted_at": "2026-12-08T17:00:16+00:00",
+      "comments": [
+        {
+          "id": 50813561,
+          "author": "keeda",
+          "text": "Important context: OpenRouter is just a small window on the overall AI market. The entire market operates at a higher order of magnitude in terms of token volume. About 250T tokens / week on OpenRouter at peak according to TFA, vs 490T tokens /\nday\noverall, according to\nhttps://tokensperday.com/\nA majority of global traffic still flows through the Anthropic and OpenAI from what I can tell. Useful to keep in mind when extrapolating conclusions."
+        },
+        {
+          "id": 50811850,
+          "author": "ddxv",
+          "text": "\"57% of enterprises used more tokens in November than June, yet nearly a third saw spending fall\" This seems to be true across other sources as well that track the closed models on Anthropic and OpenAI (ie the Ramp AI index). The volume of tokens has gone up, but the volume of spend has stayed flat or gone down slightly.\nAlso related, the OpenRouter report highlights the switching of models is getting faster and faster. I've seen this in my own use on OpenRouter, with less and less attention paid by me to which model is chosen for a given task. Sometimes I have something \"important\" where I choose something I know works well, a lot of the time, I'm happy with whatever.\nThat being said, I am more suspicious of the various harnesses, skills etc\nI always wonder how much small tweaks in them \"double check your work\" or \"Use this MCP\" etc might wildly affect the tokens consumed and outputs, meanwhile, I do not review these and they might be heavily affecting me. Does anyone else think about that or has been more proactive in watching them?"
+        },
+        {
+          "id": 50814578,
+          "author": "athrowaway3z",
+          "text": "This is a large tangent, but I'm somewhat surprised I have never once heard one of the lab's models getting leaked.\nThey're supposedly still under 4TB so not exactly large, they're copied endlessly to fit on every GPU, and they would be in great demand.\nIs the security just that good? Or are we not hearing about it because its mostly nations and there is no 'public' dark market for them?"
+        },
+        {
+          "id": 50813032,
+          "author": "mk89",
+          "text": "Seems much but 3.1 quadrillion tokens are not\nthat\nmuch.\n\"Spread over a year, that corresponds to:\n8.2 trillion tokens per day.\n95 million tokens per second globally.\nRoughly 1,000 agentic requests per second, assuming around 86,200 tokens per request.\""
+        },
+        {
+          "id": 50813123,
+          "author": "irthomasthomas",
+          "text": "I can't get over how expensive openrouter is in default mode. On top of the 5.5% top-up fee, and the 5% token commission the biggest cost is cache breaking as it switches between providers. If you do use it, specify the provider and remember to set enable_fallbacks to false."
+        },
+        {
+          "id": 50812628,
+          "author": "jephs",
+          "text": "My goodness, next year we're on pace for models to write more language than humans have ever written in the entirety of human history."
+        },
+        {
+          "id": 50812633,
+          "author": "throwa356262",
+          "text": "Comparing open and closed models on Openrouter is not a good idea. Most people using closed models do that through the original provider not Openrouter.\nThat said, this report is full of interesting observations. For example the price of open tokens is dropping faster and their providers are improving inference and caching more rapidly compared to O/A/G.\nAlso, google is taking market share from anthropic at considerable speed."
+        },
+        {
+          "id": 50817800,
+          "author": "stanfordkid",
+          "text": "I think this is a biased subset of all AI traffic. I don't think we can make general claims about the overall market, usage, or demand by just sampling from OpenRouter data. It's just not a representative sample in the way the article positions itself."
+        }
+      ],
+      "title_ja": "2026年のAIの現状",
+      "summary_ja": "ディスカッションのハイライト：重要な背景情報：OpenRouterは、AI市場全体から見ればほんの一部にすぎません /「57%の企業が11月には6月よりも多くのトークンを使用しましたが、それでもほぼ3分の1の企業で支出が減少しました」これは、クローズドモデルを追跡している他の情報源でも同様のようです / これは大きな話の脇道ですが、ラボのモデルが漏洩したという話を一度も聞いたことがないことに、私は少し驚いています。\nまだ4TB未満のはずなので、正確ではありません。",
+      "editor_note": "「2026年のAIの現状」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 9,
+      "id": 50818260,
+      "title_en": "Daemonless.io: Over 160 native FreeBSD OCI containers",
+      "url": "https://daemonless.io/",
+      "hn_url": "https://news.ycombinator.com/item?id=50818260",
+      "score": 15,
+      "comment_count": 0,
+      "posted_at": "2026-12-09T04:05:02+00:00",
+      "comments": [],
+      "title_ja": "Daemonless.io：160を超えるネイティブFreeBSD OCIコンテナ",
+      "summary_ja": "コメント要約は現在利用できません。HNのスレッドを直接ご覧ください。",
+      "editor_note": "「Daemonless.io：160を超えるネイティブFreeBSD OCIコンテナ」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 10,
+      "id": 50782476,
+      "title_en": "Lapis Lazuli Found in Japan for First Time in Niigata",
+      "url": "https://japan-forward.com/lapis-lazuli-niigata-itoigawa-first-discovery/",
+      "hn_url": "https://news.ycombinator.com/item?id=50782476",
+      "score": 43,
+      "comment_count": 4,
+      "posted_at": "2026-12-06T09:43:25+00:00",
+      "comments": [
+        {
+          "id": 50818829,
+          "author": "muststopmyths",
+          "text": "Probably someone released an exotic pet rock into the wild when they got tired of taking care of it.\nGood thing the Japanese make excellent paper."
+        },
+        {
+          "id": 50819031,
+          "author": "2III7",
+          "text": "They can finally start enchanting like the rest of the world."
+        }
+      ],
+      "title_ja": "新潟県で初めてラピスラズリが発見される",
+      "summary_ja": "ディスカッションのハイライト：おそらく誰かが、世話をするのが飽きたので、エキゾチックなペットロックを野生に放したのでしょう。\n日本人が優れた紙を作ってくれるのはありがたいことです。/ 彼らはついに世界の他の人たちと同じように魔法をかけられるようになりました。",
+      "editor_note": "「新潟県で初めてラピスラズリが発見される」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 11,
+      "id": 50773150,
+      "title_en": "Why did big pharmaceutical companies abandon antibiotics?",
+      "url": "https://www.construction-physics.com/p/why-did-big-pharmaceutical-companies",
+      "hn_url": "https://news.ycombinator.com/item?id=50773150",
+      "score": 143,
+      "comment_count": 105,
+      "posted_at": "2026-12-05T13:10:58+00:00",
+      "comments": [
+        {
+          "id": 50818314,
+          "author": "alexey-salmin",
+          "text": "> “Miracle Cure,” a history of antibiotics, notes that following the discovery of streptomycin, “every pharmaceutical company on the planet began obsessively collecting dirt from as many exotic locations as possible…The method was replicated again and again, because it worked.” Altogether, of the 14 classes of natural antibiotic discovered between 1943 and 1960, 10 of them came from soil screening.\nI had no idea. Everyone knows the mold story but somehow not the dirt one which apparently is even more important. It's also quite amazing that it was bacteria that gave us so many anti-bacterial drugs.\n> Antibiotics that can target both types of bacteria are known as broad-spectrum antibiotics and are particularly prized. But these have proved much harder to discover, prompting some researchers to speculate that these broad-spectrum compounds are so useful to bacteria that if there were more to discover, we would have found them by now. From Kim Lewis, director of Northeastern University’s Antimicrobial Discovery Center:\n> \"Indeed, all of the later discovered compounds—macrolides, glycopeptides, and daptomycin—are narrow-spectrum and only act against Gram-positive species. Apparently, b"
+        },
+        {
+          "id": 50814808,
+          "author": "thenoblesunfish",
+          "text": "For a very human take on this issue, read \"Everything is Tuberculosis\"."
+        },
+        {
+          "id": 50818881,
+          "author": "whatever1",
+          "text": "Because even if you find today a great next next gen antibiotic, you should probably just lock it in a safe for later. No point in allowing bacteria to building resistance to it, while existing antibiotics still mostly work"
+        },
+        {
+          "id": 50814659,
+          "author": "trallnag",
+          "text": "Is it not feasible to raise the price of newly developed antibiotics?"
+        },
+        {
+          "id": 50814542,
+          "author": "k0morebi",
+          "text": "Long article for something I can summarize in one sentence: there's no money in it. At least not the kind of money that lets them make rare disease treatments or sketchy unproven cancer treatments with $100k+ pricetags.\nAnd while antimicrobial resistance is reaching dangerous levels, there are still enough powerful antibiotics that can be used. Novel antibiotics therefore mostly fill a niche of use for when cheaper, older agents fail. Most hospitals carefully restrict their use due to cost and for stewardship purposes. So even if you're not targeting ultra high margins, it's hard to make money."
+        },
+        {
+          "id": 50815410,
+          "author": "mft_",
+          "text": "Drug discovery is very difficult,\nmultiplied by\nthe regulatory hurdles make drug development very expensive\nmultiplied by\nantibiotics are typically used in short courses and new agents would be used sparingly when they were absolutely needed, meaning there’s little money to be made.\nAt this point, it’s close to something a company would only do for atypical reasons; like genuine altruism, or buffing the corporate image, or similar."
+        },
+        {
+          "id": 50817438,
+          "author": "prometheus1992",
+          "text": "IMO - vaccines bring much more financial predictability for these companies than antibiotics. vaccines are like subscriptions - you take it at a frequency; it is easy to measure the market size etc etc. antibiotics are only recommended when you get sick which is hard to model, predict and quantify."
+        },
+        {
+          "id": 50816883,
+          "author": "Peteragain",
+          "text": "A long article for very little content I'd agree. And poor history.Florey did the science on penicillin, and that was hard core science rather than serendipity. In moral philosophy in the 1980s in a leftie university we were told that aspirin was good for many, many things. It might be good for many other things but we'd never find out. Capitalists couldn't patent aspirin and so there was no research. This turns out to be problematic, but there does seem to be a parallel."
+        }
+      ],
+      "title_ja": "大手製薬会社が抗生物質を放棄した理由は？",
+      "summary_ja": "ディスカッションのハイライト： > 抗生物質の歴史を記した『奇跡の治療法』では、ストレプトマイシンの発見後、「地球上のすべての製薬会社が執拗に土壌から微生物を収集し始めた」と記されています。/ この問題に対する非常に人間的な見解については、『すべては結核である』をお読みください。/ なぜなら、たとえ今日、素晴らしい次世代の抗生物質を発見したとしても、おそらくそれを後々のために金庫にしまっておくべきだからです。",
+      "editor_note": "「大手製薬会社が抗生物質を放棄した理由は？」について、開発者コミュニティで注目が集まっています。",
+      "category": "Science"
+    },
+    {
+      "rank": 12,
+      "id": 50806994,
+      "title_en": "Local LLM development is here?",
+      "url": "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/",
+      "hn_url": "https://news.ycombinator.com/item?id=50806994",
+      "score": 325,
+      "comment_count": 309,
+      "posted_at": "2026-12-08T11:43:29+00:00",
+      "comments": [
+        {
+          "id": 50810460,
+          "author": "JamesLeonis",
+          "text": "I spent the last two years working with local models just to see where they were. I also used old hardware simply because it was sitting next to me [0]. For a long time it was a novelty [1].\nQwen3.X family of models earlier this year, particularly 35B and 27B at 4-bit quants, was the tipping point [2] where I could reliably generate decent code in niche languages on 10 year old hardware. The models with small active tokens also let me put more of the context on GPU memory.\nWhy do I do this? Because I am an old coot^W^W^W^W^W there is a tremendous amount of low-power computers on the edge with massive memory that is _Dark_. The Pixel 7 and 9 in my drawer have 8GB and 16GB of RAM respectively. I pulled 16GB of DDR3 ram out of my local dump's electronic recycling, along with a couple of Optiplex workstations. Individually it's nothing special, but it starts adding up real quick. Low power systems like these are perfect for smaller long running agents.\nEDIT: I haven't had time, but I will be experimenting with\nhttps://magnitude.dev/\nto see if their claims about running Qwen Flash and Deepseek Flash on local hardware are true.\n[0]:\nhttps://news.ycombinator.com/item?id=49934876\n[1]:\nhttp"
+        },
+        {
+          "id": 50807306,
+          "author": "jascha_eng",
+          "text": "Whenever I tried working with local models they were nowhere near the capability of frontier models and honestly my employer doesn't care if I spend a few hundred bucks a month extra.\nThe reasoning is pretty simple imo if a model makes a mistake and even if I catch that mistake before it hits prod that costs me extra time to fix and my hourly pay is still way way way higher than any token costs.\nIt simply doesn't economically make sense to make your devs use a subpar model just for them to just spend extra hours validating and fixing stuff that would not be necessary if they just used fable.\nSmaller models are great for automation but for development work it's completely pointless imo. Unless you're extremely budget constraint and rather pay in time than money.\nSo imo if you are an engineer, just use fable (or neon or astra or whichever frontier model you prefer) anything else is a waste of your time and energy.\nAlso:\n> And this is where you say “Holy Shit-Balls, it means we could reduce token spend with 80%!” While this might not be crucial now, it will be when token prizes explode in everyone’s faces.\nThis wont happen. Anthropic already has healthy gross-margins with their curren"
+        },
+        {
+          "id": 50816221,
+          "author": "dofm",
+          "text": "Qwen 4 35B-A3B is fun — it's a bit gung-ho, maybe, it's very fast, prattles on a lot, and it has one absolutely serious failure mode people (including me) have encountered:\nhttps://www.reddit.com/r/LocalLLaMA/comments/1ydvapb/qwen435...\n(Both mitigations and the underlying issue appear to be commonplace)\nIt's a capable helper at the normal stuff — CSS, HTML, Makefiles, shell scripts, Python. I have found it less good at debugging based on user descriptions of a fault, and I have found it is inclined to go depth first on the first lines of your followup message when there is crucial clarity in the subsequent lines; you need to think about how you're going to talk to it, to get it to work most efficiently.\nQwen 3.8 27B is\njust plain good\n, if you ask me, but so is Muse Glimmer. The Qwen has been iterating on a Mac app with me; Muse Glimmer is\ngreat\nat Go and all sorts of turn-based iterative admin tasks like writing shell scripts and the like.\nIn all cases these things are better if you plan to be working\nwith\nthem, turn by turn, and not setting off some long context task and sitting back to play 2048 on that emulated Android phone website.\nIf working with the model, at the rubber-du"
+        },
+        {
+          "id": 50817376,
+          "author": "isityettime",
+          "text": "Until a couple days ago, it had been a year and a half since I really messed around with local LLMs. Then I gave Qwen4-35B-A3B a little test drive with a chat and some basic web search tools. The convo ran for 500k tokens without becoming incoherent, on a laptop that is by now 5 or 6 years old. The quality of the conversation and the research seemed more or less comparable to what I get out of frontier models at work and in my personal life for casual research and shopping tasks. I think current open-weight small models are above the quality floor for most of my use cases.\nBut while I'm lazy about web searches, I'm picky about code. Compared to coding or \"reasoning\", search and summarization is pretty close to the original purpose and fit for language models. I think LLMs excel there. I suspect that once I really try having one of these nice, new \"small\" models code for me, I'll be rewriting a lot of it. On the other hand, that's where I was with frontier models a year ago, and I found LLMs very useful for development then.\nI'm interested to hear from people who are fortunate enough to have overpowered computers at work, and are trying these alongside frontier models for their dail"
+        },
+        {
+          "id": 50815649,
+          "author": "jokoon",
+          "text": "Since open source models quickly catch up with proprietary ones, it should be easy to anticipate that big AI companies will probably not be very profitable in the long run.\nOf course they are at the forefront of the bleeding edge, but they leave a trail of cheap stuff which will be good enough for most developers who don't want to give money to big AI companies.\nI can even foresee that big software companies will just run their own data center for this stuff.\nBy the way, I don't really understand why open source model are often quickly catching up, I thought that those big companies would lock down any research they're doing, but apparently not? Or is that because the AI \"forefront bleeding edge\" does not contain any complicated research?"
+        },
+        {
+          "id": 50813525,
+          "author": "pmontra",
+          "text": "The author concludes with\n> The cost of the solution in GPT was 202 credits, and this translates to about $2. The Qwen4, running on my local machine, was of course “free” as in “please ignore my $6000 laptop”.\nFor some reason I never hit the limits of my 18 EUR Claude Pro plan and yet I am using it all the time to develop in auto mode. So let's say that I would have pay 3000 EUR or even 4000 for a new laptop if my one dies tomorrow. The extra money to 6k is still about 100 months of Claude. It's 8 years. Local LLMs still cost too much."
+        },
+        {
+          "id": 50807258,
+          "author": "corvettez0606",
+          "text": "Everyone is figuring our local is good. Maybe not as good as mega-corp, but good enough to get stuff done. As these companies struggle, prices will go up and hw will get cheaper again since the mega-corps can no longer buy everything. Then local will be even better and more common."
+        },
+        {
+          "id": 50818629,
+          "author": "sakopov",
+          "text": "It feels like local LLM models are behind frontier models by about 8 months or so. I'd wager that fairly soon we'll probably hit Opus 5 quality models running locally at which point switching to a local LLM and cutting subscriptions would be very defensible. Where does all this leave Anthropic in the long-term?"
+        }
+      ],
+      "title_ja": "ローカルLLMの開発がここに？",
+      "summary_ja": "ディスカッションのハイライト：私は過去2年間、最先端モデルがどこにあるのかを見るためだけにローカルモデルに取り組んできました / ローカルモデルに取り組もうとするたびに、最先端モデルの能力にはほど遠いものでした。正直なところ、私の雇用主は、私が月に数百ドルを費やしても気にしません / Qwen 4 35B-A3Bは楽しいです。少し無鉄砲かもしれませんが、非常に速く、おしゃべりが多く、そして1つの非常に深刻な欠陥があります。私を含む多くの人が経験しています。",
+      "editor_note": "「ローカルLLMの開発がここに？」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 13,
+      "id": 50808749,
+      "title_en": "Ask HN: I'm burned out",
+      "url": "https://news.ycombinator.com/item?id=50808749",
+      "hn_url": "https://news.ycombinator.com/item?id=50808749",
+      "score": 786,
+      "comment_count": 435,
+      "posted_at": "2026-12-08T14:25:02+00:00",
+      "comments": [
+        {
+          "id": 50811007,
+          "author": "retrac98",
+          "text": "I suffered with some pretty severe burnout about 6 years ago.\nWhat really helped me was learning to keep my work in a box. Not only in terms of hours spent on it, but also in terms of how much I let it form my identity.\nSomething I notice with a lot of developers, especially now their jobs are under threat from AI, is that their work and their ability to code are dangerously intertwined with how they see themselves as successful human beings. It means they just end up working harder and harder to an unhealthy degree just to maintain their self image.\nThe solution for me was to realize that work is only a small part of who I am, and building software products is just one of many skills I have. Once I was able to truly see myself as something separate from my work, keeping up with everything in my industry ceased to be part of feeling successful. By the way, mastering a skill completely unrelated to your work really helps with this switch.\nIt’d be obvious to anyone who hasn’t spoken to me in a decade that I’m much more dispassionate about work now, but I think that’s a good thing. I can show up reliably, perform consistently, remain objective and calm in conflict, and still feel good"
+        },
+        {
+          "id": 50817156,
+          "author": "maebert",
+          "text": "I struggled with burnout after my last company imploded, and couldn't work for a year. I did a lot of research into burnout and found that its actually... simpler than I thought.\nIn the simplest terms, burnout happens when you put more in than you get out over a prolonged period of time. The psychological cost of engaging with your world consistently exceeds the psychological nourishment you derive from it. [1]\nYou notice this equation has two sides: what you put in and what you get out.\nBurnout actually rarely happens because you simply work too much: it happens because the conversion from energy put in to psychological nourishment is broken.\nThe AI burnout that most people are feeling shows this: the amount of work we have to put in actually shrank in many cases. However the work became a lot less rewarding for many of us.\nPay attention to what part of work actually feel rewarding. For me, solving problems with other people is. Or for other people. For others, it might be spending more time on aspects we previously neglected - maybe design. Maybe writing copy. Things that are rewarding to you by themselves.\nDon't worry about your motivation and energy for now, simply pay attentio"
+        },
+        {
+          "id": 50818817,
+          "author": "fathermarz",
+          "text": "It’s been about 13 months since I lost my cushy corporate job and since then I have gone down a complete rabbit hole trying to bring products into existence. To the point where I almost lost my marriage because of how much time I was spending building. After I brought literally everything I have wanted to build into existence, I realized that it is not who I am. And most certainly will not bring me to the promised land that I thought would be waiting for me.\nWhat I have done within the last 6 weeks is put as much attention on cutting things out of my life as I did building them up. Choosing when to put down the work. Choosing to spend time with my family. Choosing to make boundaries for myself.\nI have found that since doing less, I feel gratitude more because there is more time, attention, care and appreciation in what is, versus what isn’t.\nIt’s very hard but boundaries has been important for me right now."
+        },
+        {
+          "id": 50812114,
+          "author": "choxi",
+          "text": "Burnout is a function of effort and reward, it's the result of putting in a lot of effort and getting little to no reward to the point where your body learns to stop expending the effort. In animal psychology it's called learned helplessness. They did studies on animals where they'd shock them every time they tried to leave a fenced area, and eventually the dogs stopped trying to leave even after the fence was removed.\nThe only solution is to reduce how much effort you put in or divert it to a task with a higher likelihood of reward. Your best bet is to take a long break or spend time on projects that you'd personally get value from since the reward is pretty much guaranteed.\nAlso, I feel your pain and this is a crazy time to live in and be working in this industry. I'm in the same boat but I'm coming off of like 6 months of burnout and not working so I have some refreshed energy to try again. I wish I could offer more  reassurance but all I can say is at least there are many of us in the same boat trying to figure out this brave new world."
+        },
+        {
+          "id": 50810769,
+          "author": "vintagedave",
+          "text": "I feel you. I'm not sure I'm one to give advice.\n>\nbut getting those ideas to people, to get any attention, get distribution, it feels like harder than ever before.\nTwo thoughts here.\nFirst, there's a saying among authors, 'write for yourself'. You write a book that you would want to read. If other people like it, or come across it, great. But your purpose in writing is for you, not them.\nSecond, try hyper-local. I have a small project with a friend. It's local contacts. We won't be sharing on HN or advertising or trying to get search results or grow into a giant startup-launch-investment SaaS: in other words,\nwe aren't trying to get attention\n. The world is saturated, it's too much. Instead, connected in person, through that local group of people who need something, we have an audience of people who want us to build something and they may buy it."
+        },
+        {
+          "id": 50814142,
+          "author": "AceJohnny2",
+          "text": "I don't have an answer for the author, but I want to share my recent journey.\nI burnt out hard earlier this year. A new boss was the catalyst for my breakdown, after being in the same team for over a decade through various roles. My partner says the signs were there and building up for a while, but from my perspective the final collapse was fairly sudden, over the course of a couple weeks.\nAfter taking 3 months of Disability Leave, I decided that I couldn't go back and continue functioning as I'd like, so I went back for a few weeks to wrap things up and quit. My decision to quit was greatly aided by significant savings from my many years of work. I can effectively afford to be unemployed for as long as I want.\nI am middle-aged, and have recently stumbled upon the concept of Autistic Burn-Out (ABO) [1], a recently (~2020) documented phenomenon that seems to happen around middle-age. I am not (yet?) diagnosed Autistic or on the spectrum, but I do have ADHD, and the symptoms of ABO match my experience (beware self-diagnosis yada yada...).\nCertainly the rapid rate of change of our programming field, and the increased (self) expectations in the new AI-augmented environment were a facto"
+        },
+        {
+          "id": 50811362,
+          "author": "ramijames",
+          "text": "I burnt out in 2023 and never really came back from it. I still make a lot of software, but I can't find steady work anymore. I blow every interview. I think they can sense my anxiety and in this market that's more than enough to sink my chances.\nI don't know what to tell you. I don't have much hope for the future anymore."
+        },
+        {
+          "id": 50810627,
+          "author": "mvcosta91",
+          "text": "Books, the gym, videogames, and long walks without screens.\nYou'll still be pretty overwhelmed on paid hours, but at least you won't be freaking out in your free time."
+        }
+      ],
+      "title_ja": "HNに質問：私は燃え尽きています",
+      "summary_ja": "ディスカッションのハイライト：私は約6年前にかなり深刻な燃え尽き症候群に苦しみました。\n本当に助けになったのは、仕事を仕事として切り離して考えることを学んだことです / 前の会社が崩壊した後、燃え尽き症候群に苦しみ、1年間働くことができませんでした / 快適な企業での仕事を失ってから約13か月が経ちましたが、それ以来、製品を世に出そうと試行錯誤を重ねています。",
+      "editor_note": "「HNに質問：私は燃え尽きています」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 14,
+      "id": 50814250,
+      "title_en": "Cloudflare CLI (cf) 1.0 is now generally available",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/",
+      "hn_url": "https://news.ycombinator.com/item?id=50814250",
+      "score": 138,
+      "comment_count": 45,
+      "posted_at": "2026-12-08T20:39:37+00:00",
+      "comments": [
+        {
+          "id": 50816592,
+          "author": "simonw",
+          "text": "Here's the PM for this confirming that it should be able to do\neverything\nthat you would normally sign into the Cloudflare dashboard for:\nhttps://x.com/MattieTK/status/2130400312867357184\nWhich means every single Cloudflare feature can now be configured by Claude Code et al."
+        },
+        {
+          "id": 50817761,
+          "author": "ChaseRensberger",
+          "text": "when I was at AWS reinvent last week I discovered that Cloudflare (and their booth) was kicked out last minute, presumably for too closely competing with AWS as of late.\nit'll be interesting to follow competition in the cloud space, seems more important now than ever."
+        },
+        {
+          "id": 50818553,
+          "author": "blakeashleyjr",
+          "text": "Does this wrap publically available APIs exclusively? Anything this could do I could do via the API if I wanted to?\nWhile I hope that is true, great work, regardless. I love CLIs!"
+        },
+        {
+          "id": 50818706,
+          "author": "luisrudge",
+          "text": "great for agents to debug stuff (very easy to create a read-only token for the CLI), but if you're looking for IaC (and much much more) for Cloudflare, you need to use\nhttps://alchemy.run"
+        },
+        {
+          "id": 50816780,
+          "author": "ctmlr",
+          "text": "Smart move, the CLI will never die! The tf module works well too, I really appreciate that. If I have to open a browser then I have to resist the urge to check HN :D"
+        },
+        {
+          "id": 50817432,
+          "author": "swingboy",
+          "text": "What are some use cases for this that you wouldn't want to just solidify via Terraform or other IaC? I guess read heavy agent workflows?"
+        },
+        {
+          "id": 50817513,
+          "author": "2001zhaozhao",
+          "text": "is TypeScript for typed config files common practice now? TBH it's kind of smart for agents. I was trying the same thing with Kotlin a while back but TypeScript would make more sense for agents. (Kotlin is prettier with its DSL syntax but that doesn't matter as much for agents)"
+        },
+        {
+          "id": 50817203,
+          "author": "vain",
+          "text": "Have been using claude and codex to just use their api, so I suppose it costs fewer tokens now."
+        }
+      ],
+      "title_ja": "Cloudflare CLI（cf）1.0が一般公開されました",
+      "summary_ja": "ディスカッションのハイライト：こちらがこのプロダクトマネージャーで、通常Cloudflareダッシュボードにサインインして行うすべてのことを\n通常Cloudflareダッシュボードにサインインして行うすべてのことを\n通常、Cloudflareダッシュボードにサインインして行うすべてのことを実行できるはずです。\nhttps://x.com/MattieTK/status/213040031286 / 先週のAWS re:Inventに参加した際、Cloudflare（およびそのブース）が直前になって追い出されたことを知りました。おそらく、最近AWSと競合しすぎていたことが原因と思われます。\nそれはiになります / これは公開されているAPIのみをラップするものですか？何か",
+      "editor_note": "「Cloudflare CLI（cf）1.0が一般公開されました」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 15,
+      "id": 50804628,
+      "title_en": "The New Autodidacts",
+      "url": "https://yalereview.org/article/charlie-tyson-new-autodidacts",
+      "hn_url": "https://news.ycombinator.com/item?id=50804628",
+      "score": 157,
+      "comment_count": 64,
+      "posted_at": "2026-12-08T05:33:10+00:00",
+      "comments": [
+        {
+          "id": 50814402,
+          "author": "radicalbyte",
+          "text": "Is anyone else having the problem that there's just too much to learn? I'm an autodidact, but I'm kind of obsessed with everything. I love learning. That used to be limited to paper books but ever since Wikipedia became a thing I find myself often spending hours reading about all sorts of things.\nIt was bad enough before, as I would get obsessed, learn a lot, then as soon as I had the intuition for something it become less interesting so I was off to the next thing. But there was always some kind of barrier there to limit it."
+        },
+        {
+          "id": 50814600,
+          "author": "staticshock",
+          "text": "> “I have frozen my eggs,” she announced from the piano bench. “What else can a woman do?” She glared at George. “Now play me a B-flat chord.” She blazed with a hauteur that I found thrilling.\nIncredible. I love people like this: those who would have been phenoms but were born at the wrong time, in the wrong place, or otherwise missing some random prerequisite, so the deck wasn't quite as stacked in their favor as it would be for some of the lotto winners out there. The world is teeming with them.\nEdit: to clarify, I was being genuine, not sarcastic. Humanity is a thing to behold."
+        },
+        {
+          "id": 50816840,
+          "author": "patrickscoleman",
+          "text": "If you all will forgive the self promotion, I'm trying to do my small part to make it easier to read the great books in their original language.\nhttps://app.alloglot.com/library\nThere's some AI written beginner content right now mixed in with the classics, but I'm finding (and hearing from folks) that the quality is still not good enough, either to be engaging or for learning (due to the awkward grammar/phrasing from the LLMs, particular beyond English). My hope was that people could start with these and graduate quickly to real texts, but I don't think it will work.\nI'm thinking next to get more beginner-friendly public domain content and also flesh out the library of classics and to completely retire the AI-written graded readers from the app. I feel like you can drop a motivated beginner into harder texts sooner with appropriate help, if they're sufficiently interested.\nI do feel like a lot more of us will turn to autodidactic learning, whether that's music, literature, math, philosophy, crafts, chess, etc. because it's fun and a good way to find and build community, as more and more work is automated. It's nice to learn when the pressure's off."
+        },
+        {
+          "id": 50815835,
+          "author": "lazyasciiart",
+          "text": "What’s the definition of an autodidact when there’s a complete continuum of teaching interactions available? Is the undergrad taking an entirely online course with no classmates an autodidact? The adult who signs up for live piano lessons? Is it supposed to mean someone who works without a teacher, but is allowed to use a textbook laid out by a teacher?"
+        },
+        {
+          "id": 50815679,
+          "author": "zabriel_goss",
+          "text": "This was one of those reads that put into words what's only been a feeling. Yes, there's so much access, and that's fantastic. And yet, I feel that there's ample humanity lost in how we learn outside of university.\nSad to hear of the asynchronous model, then, creeping into school. Perhaps this also creates access where otherwise it would have been. But what a facsimile of really communal learning, which can help lay the foundation for a true rite of passage in adulthood."
+        },
+        {
+          "id": 50814266,
+          "author": "CookiesForAI",
+          "text": "Love this but I see a big problem, people are using heavily ai assistants and skipping all the products / features that are valuable"
+        },
+        {
+          "id": 50815918,
+          "author": "s_u_d_o",
+          "text": "I believe in the modern AI age, autodidacts or self-learning is much more accessible and much easier to stick to. Instead of actually looking for someone to teach you that topic or watching tutorials or enrolling in a university or book, etc. You have a single source of truth, which is an AI model that could tailor specific programs for you, identify your weaknesses and actually help you educate yourself. It could give you sources, you could read them, you can ask about them. So being self-educated has never been easier than today, and I think this is one of the most impacting aspects of artificial intelligence and large language models. so me, for instance, i used to be that kind of person who couldn’t start an actual project without learning stuff, so I used to watch YouTube videos, enroll in bootcamps, and all this kind of stuff, I’m not referring to learning technical skills, but functional skills as well. nowadays, whenever I want to learn something, my first go-to source is an AI model. I inform the AI model what I know about a specific task or a specific subject, and I expand my knowledge on it as much as I want to, and I revisit my weak points and weak spots, and I keep on "
+        },
+        {
+          "id": 50816227,
+          "author": "diffxx",
+          "text": "Natasha sounds close to the opposite of what one should look for in a teacher, however romantic the portrayal in the op. What musical purpose does demeaning her students serve? Sadly, the music world, especially the classical music world, is filled with these types, insecure, arrogant and disgruntled, who both reenact and perpetuate their own traumas on their students.\nBased on the story the op writes, I believe the teacher failed him, not the other way around. It's honestly a sad and familiar story in the music world. Good advice I heard recently from a virtuoso Bach scholar: if your teacher makes you feel consistently badly about yourself and your playing, you must leave that teacher. Learning and playing music, for all its challenges, should be a joyful experience. Do not let a bad teacher ruin that for you."
+        }
+      ],
+      "title_ja": "新しい独学派",
+      "summary_ja": "ディスカッションのハイライト：学ぶことが多すぎて困っている人は他にいますか？私は独学ですが、あらゆることに夢中になっています / > 「私は卵子を凍結しました」と彼女はピアノの椅子から発表しました / 自己宣伝をお許しいただけるなら、名著を原文で読みやすくするために、私にできるささやかな貢献をしようとしています。\nhttps://app.alloglot.com/library\n木",
+      "editor_note": "「新しい独学派」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 16,
+      "id": 50810573,
+      "title_en": "Life has seven secrets but I can only remember one at a time",
+      "url": "https://www.experimental-history.com/p/life-has-seven-secrets-but-i-can",
+      "hn_url": "https://news.ycombinator.com/item?id=50810573",
+      "score": 244,
+      "comment_count": 90,
+      "posted_at": "2026-12-08T16:36:12+00:00",
+      "comments": [
+        {
+          "id": 50813356,
+          "author": "mikeleeorg",
+          "text": "I had a skydiving incident that I was fortunate to walk away from. Before that incident, I was terrified of public speaking. After that incident, I'm still terrified of public speaking - but I often think back to the incident and tell myself that all of this is a second chance. That I was able to save-scum my life. If I was playing hardcore mode right now, I'd be dead. But I was fortunate enough to have a checkpoint saved right before that sky diving event, and am living it right now.\nIt's an invented narrative, of course. But it's a narrative I've used often, in moments where I'm terrified - such as (and especially with) public speaking. It helps me to be grateful of this second chance and the privilege to even be addressing a group of people."
+        },
+        {
+          "id": 50812136,
+          "author": "jrm4",
+          "text": "This is a thing I think about a lot. Some practical things I've tried to adopt and remember.\nOne of the best things I did was start using the simplest app I can think of, on Android it's called Blitzmail, and it just emails myself.\nAs a therapist told me, generally your brain only makes permanent changes in two ways, repetition and trauma.\nThe former is important. Religion understands this, which is why it has you repeat the same prayers over and over.\nWhat I've tried to do is to remember to \"do\" this as well, and not be overly concerned with \"originality,\" especially to myself. When I drop myself a note, it might be the EXACT SAME NOTE I've dropped before and I try to recognize that as a GOOD THING.\n(hehe, just now, this was a good reminder. I just dropped myself the note \"Repetition is good, actually.\" So meta.)"
+        },
+        {
+          "id": 50814350,
+          "author": "btilly",
+          "text": "To me, the key point here is that we have these epiphanies, then forget them.\nSeveral years ago I realized that with spaced repetition, I didn't have to forget them. The key is not to use the repetition for flashcard learning. It is to use it for things like visualizations and meditation, to bring back these key moments and keep my resolve fresh.\nIs this enough to put my life straight? No, not by itself. But it has made a lot of things better. I highly recommend it."
+        },
+        {
+          "id": 50815683,
+          "author": "asdfman123",
+          "text": "If you're looking for a daily skill that will keep you in touch with life's truths, I have the answer for you: it's meditation. It's simple, download an app or subscribe to a guided meditation podcast, and practice 5-20 minutes of meditation daily. It will change your life. It doesn't have to be in conflict with your existing belief system.\nHowever, personally I'm bad at sticking to my meditation schedule. I don't always listen to my soul because I'm afraid of what it might tell me. I'm afraid it will hit me with an inconvenient, destabilizing truth.\nIn fact it just recently happened to me. I realized that my belief in treating animals with kindness conflicted with eating meat and became vegan for a week. I chickened out and have stopped meditating. (I'll go back soon.)\nListening to your soul can be extremely messy, uncomfortable work. You have to look at parts of yourself you wish weren't there. But the deeper I go the more I become convinced that the answer to everything is in there somewhere: who I need to be, how to find meaning, how I want to live in relation to others. I just have to keep searching."
+        },
+        {
+          "id": 50816265,
+          "author": "Kotlopou",
+          "text": "I think big conceptual changes can be lost, but stupid tricks accumulate.\nI managed to internalise one such stupid trick for doing anything I don't feel like doing, as long as it's a single action (like getting out of the shower, or trying a scary jump when bouldering, or bringing up a difficult topic with a friend): count down from 11. I've counted down from 3 etc. before and then chickened out, but 11 is weird enough that it was a blank slate when starting the habit, and it's also just remote enough that it's somehow easier to start counting than to just do the thing."
+        },
+        {
+          "id": 50814420,
+          "author": "coderintherye",
+          "text": ">“I wish I’d had the courage to live a life true to myself, not the life others expected of me.”\nPersonally, I find all the other things branch out from this one.\nIt's a difficult exercise to actually piece out what one's true intrinistic desires and determinations are independent of social conditioning, peer pressure, and status concerns.\nIf there is a secret to life, it's to live life at a pace congruent with present moment and most in tune with one's true self."
+        },
+        {
+          "id": 50814505,
+          "author": "igiveup",
+          "text": "I wish that I had enjoyed my life while I had it rather than trying to avoid regrets in my dying days."
+        },
+        {
+          "id": 50816024,
+          "author": "maclombardi",
+          "text": "Had the same question. Similar to what Trinity tells Neo in the Matrix.\nThis is my realization:\nhttps://www.immaculateconstellation.info"
+        }
+      ],
+      "title_ja": "人生には7つの秘密がありますが、一度に覚えられるのは1つだけです。",
+      "summary_ja": "ディスカッションのハイライト：私はスカイダイビングで事故に遭いましたが、幸運にも無事でした／これは私がよく考えることです／私にとってここで重要なのは、私たちはこのような悟りのような体験をしながらも、それを忘れてしまうということです。\n数年前、間隔を空けた反復学習を使えば、それらを忘れる必要がないことに気づきました。",
+      "editor_note": "「人生には7つの秘密がありますが、一度に覚えられるのは1つだけです。」について、開発者コミュニティで注目が集まっています。",
+      "category": "Culture"
+    },
+    {
+      "rank": 17,
+      "id": 50812260,
+      "title_en": "I am curious about the anti-AI motivations",
+      "url": "https://twitter.com/ID_AA_Carmack/status/2130364067005251907",
+      "hn_url": "https://news.ycombinator.com/item?id=50812260",
+      "score": 85,
+      "comment_count": 122,
+      "posted_at": "2026-12-08T18:25:27+00:00",
+      "comments": [
+        {
+          "id": 50818607,
+          "author": "gorgoiler",
+          "text": "Progress is building the connective nodes from one generation to the next.  These are designed with taste and skill because they need to support the structure of progress both forwards and backwards.  Each step is a careful refactoring, reduction, and then extension built on what we thought we wanted before, what we know we now needed, and what we therefore think we will need next.\nThat’s the trunk of the structure.  Of course on the sides are the leaf nodes: projects and hacks and one offs that aren’t there to progress the structure at all.  They get one thing done and that’s it.  Disposable, limited in lifespan, important now and forgettable later.\nWe know that AI can build the leaves.  That hotdog eating competition poster, or Home Assistant plugin, or email to your landlord — all perfectly workable solutions to problems you had yesterday, last week, and last month.\nIs AI successfully building the trunk?  We can’t possibly know because one measure of the trunk is that it’s still there and still in use after many years, and we just haven’t had many years of AI.  Could Claude come up with the CSS3 or HTML5 spec?  A classic reference book in a field of your choice?  That_Font_You_L"
+        },
+        {
+          "id": 50813223,
+          "author": "al_borland",
+          "text": "> New tools have always displaced or devalued existing skills, disadvantaging some people in the process. That is literally the price of progress, and it is, on net, a bargain! It can be hard to swallow when it impacts you or your friends, but it is foundational to the advancement of human civilization.\nI suppose at some point we have to ask what we're progressing towards, and if that is being done with intention or just because we can.\nAI has been useful in various areas, much like writing and the camera examples provided. I can also see that people don't want their craft to turn into low-value factory work, like we saw with the Luddites. This may be seen as the cost of progress, but are we progressing in the right direction? Cheaper textiles did improve quality of life, but the modern result of costs continuing to be driven down, played out over 200 years, are cheap disposable fast-fashion, which has its own issues when it comes to sustainability, waste, and working conditions.\nThere are often diminishing returns with technological progress, and in some cases the optimization can go so far that it creates a new set of problems.\nAs humans, what do we want to optimize for, progress"
+        },
+        {
+          "id": 50816777,
+          "author": "aidenn0",
+          "text": "Carmack seems to think that in professional areas, quality will tend to win out.\nThis is counter to my experience (at least for the medium-term results; when we stop improving the old way, the new way will eventually surpass it).\nA recent example is CGI displacing practical effects in films.  Once CGI got wildly cheaper than practical effects, it largely displaced them, but took a while to catch up in quality.  It's true that places that were more budget conscious adopted it sooner -- see all all the 90s TV shows using Lightwave -- but films adopted CGI (presumably for flexibility) even while the quality of the final product was visibly worse."
+        },
+        {
+          "id": 50818657,
+          "author": "6gvONxR4sf7o",
+          "text": "> New tools have always displaced or devalued existing skills, disadvantaging some people in the process. That is literally the price of progress, and it is, on net, a bargain! It can be hard to swallow when it impacts you or your friends, but it is foundational to the advancement of human civilization.\nIn the past, we've displaced certain skills and replaced them with other skills. The pace today feels like the replacement skills themselves are getting displaced by yet newer skills which will themselves be displaced in no time. Did it always feel this way? I think the pace is genuinely different this time.\nI'm fine with reskilling, but it feels shitty when I think about reskilling into something that's just going to get eaten next."
+        },
+        {
+          "id": 50817229,
+          "author": "adamredwoods",
+          "text": "I have yet to see anyone offer a good analogy to what AI is doing to our lives. Most are tailored to their own bias.\nMy hunch is that this has never happened before, where a non-organic entity arose that could supply, at the same level, thoughts and decisions for billions of organic life forms."
+        },
+        {
+          "id": 50818715,
+          "author": "bawolff",
+          "text": "I think people forget that humans always hate change even if it is a net positive in the long run. Especially if they feel threatened by it.\nIf you look in the past, people absolutely hated the new machines of the industrial revolution. We got things like the luddite movement, which was arguably stronger than the current anti AI movement (people may wax poetic in the comment section, but nobody is blowing up data centers).\nThere is even an argument that could be made that one of the reasons why america is such a super power now, is due to a lack of an entrenched artisan class back in the day to oppose the change of industrialization."
+        },
+        {
+          "id": 50818045,
+          "author": "nitwit005",
+          "text": "> You will always find cases of people using new tools and producing inferior work, or \"slop\", but there will remain crucibles where the absolute quality of the result is what matters, and better tools will raise the bar.\nI suppose, but you could still go from 90% of everything is crap, to 99.99% of everything is crap. That's a big change.\nPeople are seeing some real negative effects on services they actually use, because they're too full of AI generated content they're not interested in."
+        },
+        {
+          "id": 50816762,
+          "author": "fwlr",
+          "text": "Could a technological advancement ever be bad, John? Not in some narrow way that ultimately turns out to be good, like “bad for residents of Hiroshima in 1945, but ultimately good for clean power generation”. Rather, just bad in some broad overall way?\nIf a technological advancement  fundamentally can’t ever be “overall bad” in this way, then yeah, I don’t think you ever could understand anti-AI sentiment, no matter how genuinely you try - because they’d just be wrong about it, in exactly the way you sketch out, a kernel of sourness from being on the wrong side of a definitionally-worthwhile bargain buttressed by motivated reasoning and shielded by an inability to see the greater good.\nIf a technological advancement could be “overall bad”, though, I think it’s very easy to understand anti-AI sentiment: from their experiences with it, observations on how it’s being used, and their estimation of the moral character of the people building it and using it, they believe it is one of those “overall bad” technologies, maybe even The Big One of the category."
+        }
+      ],
+      "title_ja": "AI反対派の動機が気になります",
+      "summary_ja": "ディスカッションのハイライト：進歩とは、ある世代から次の世代へとつながるノードを構築することである / > 新しいツールは常に既存のスキルを置き換えたり、価値を下げたりし、その過程で一部の人々を不利な立場に追いやってきた / カーマック氏は、専門分野では品質が勝利する傾向があると考えるようだ。\nこれは私の経験に反しています（少なくとも中期的結果においては。私たちが",
+      "editor_note": "「AI反対派の動機が気になります」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 18,
+      "id": 50800730,
+      "title_en": "The War Thunder Forum Closure",
+      "url": "https://forum.warthunder.com/t/the-war-thunder-forum-closure/370315",
+      "hn_url": "https://news.ycombinator.com/item?id=50800730",
+      "score": 149,
+      "comment_count": 245,
+      "posted_at": "2026-12-07T21:11:10+00:00",
+      "comments": [
+        {
+          "id": 50807989,
+          "author": "Zak",
+          "text": "The post talks about moving to faster means of communication.\nSomething I think we're losing about the old internet is the slow parts. A forum designed for asynchronous communication rewards taking the time to research a reply, add links to sources, and be thoughtful about what goes in the post. Of course only a minority does that, but it's more in an asynchronous forum than in a synchronous chat.\nEven HN, where time acts as gravity has a bit of that speed bias."
+        },
+        {
+          "id": 50809337,
+          "author": "vova_hn2",
+          "text": "I don't really understand what's the point of shutting it down. Operating a forum is probably very cheap, compared to the rest of expenses of a large game dev company. Nothing prevents them from keeping the forum while also having \"faster methods of communication\" in parallel.\nMaybe, moderating a forum is expensive? Or has it\nbecame\nexpensive because of the overall increase of bot activity?\nBut then, this is exactly the task that LLMs are good for. Remove obvious spam, flag suspicions posts for manual review. Even a cheap and fast model can do it. Should drastically reduce human moderators' workload."
+        },
+        {
+          "id": 50810934,
+          "author": "iFred",
+          "text": "For a bit over a decade I've been running a weather forum for the Pacific Northwest. In that time, managing a forum forum was a low effort endeavor, but in the past couple years, the amount of time that goes into keeping things updated, running in the face of a scraper onslaught, and keeping things open enough for new weather nerds to stumble upon our community.\nI keep doing this because I love the challenge and spazzing out over a good weather event scratches an itch. However I can see the appeal though to outsource the infrastructure and management overhead to Discord, especially when you're saving a few dollars and a potential headache."
+        },
+        {
+          "id": 50808009,
+          "author": "bentt",
+          "text": "They don’t say why. That is odd. Deleting the archive feels like a legal move."
+        },
+        {
+          "id": 50810023,
+          "author": "oybng",
+          "text": "deleting a community forum for a new discord is deferral of responsibility and maintenance"
+        },
+        {
+          "id": 50811491,
+          "author": "Synaesthesia",
+          "text": "I remember they posted the manual of the T-90M and other Russian tanks, pretty cool honestly."
+        },
+        {
+          "id": 50807624,
+          "author": "netsharc",
+          "text": "Forums are a bit like \"Discord\" chats, lots of lines are just noise (\"Great!\", \"Thanks OP!\" \"Me too please!\"), but they're also used like blog engines, e.g. a top post with a guide:\nhttps://xdaforums.com/t/guide-rooting-your-pixel-9-pro-9-pro...\n, and follow-up posts that are sometimes the redundant thanks, or actual relevant questions and answers.\nSince we have LLM now, it'd be great to have one summarize all the important information from forums/chats and filter out the noise..."
+        },
+        {
+          "id": 50807703,
+          "author": "pr337h4m",
+          "text": "Moving to Discord isn't really \"shutting down\" in the sense implied by the title."
+        }
+      ],
+      "title_ja": "ウォーサンダーフォーラムの閉鎖",
+      "summary_ja": "ディスカッションのハイライト：この投稿では、より速い通信手段への移行について語られています。\n古いインターネットについて私たちが失いつつあると思うのは、ゆっくりとした部分です / 閉鎖する意味がよくわかりません / 10年以上前から、私は太平洋岸北西部に関する天気予報フォーラムを運営しています",
+      "editor_note": "「ウォーサンダーフォーラムの閉鎖」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 19,
+      "id": 50816784,
+      "title_en": "GameStop exits its entire Bitcoin position at below purchase price",
+      "url": "https://www.coindesk.com/business/2026/12/08/gamestop-exits-all-of-its-bitcoin-position-at-nearly-20-below-purchase-price",
+      "hn_url": "https://news.ycombinator.com/item?id=50816784",
+      "score": 219,
+      "comment_count": 124,
+      "posted_at": "2026-12-09T00:32:14+00:00",
+      "comments": [
+        {
+          "id": 50817069,
+          "author": "itake",
+          "text": "• +$328.7M in proceeds from selling Bitcoin\n• −$53.6M from the covered call strategy\n• +$53.2M in reported gains on digital assets\n• +$18.2M in premiums from selling covered calls\nGameStop recovered approximately $346.5M from its initial $500M investment, representing a loss of $153.5M (30.7%)."
+        },
+        {
+          "id": 50817808,
+          "author": "k0morebi",
+          "text": "I wouldn't bet on bitcoin, but I wouldn't bet against it either"
+        },
+        {
+          "id": 50816900,
+          "author": "foolswisdom",
+          "text": "It's not clear to me where this information is present on the page?"
+        },
+        {
+          "id": 50817663,
+          "author": "onemoresoop",
+          "text": "I really don't understand how this works. The price was very high less than a year ago, why didn't they sell it then?"
+        },
+        {
+          "id": 50818439,
+          "author": "segfaultbuserr",
+          "text": ">\nIt climbed to a record above $126,000 that October before falling to about $77,400 by Oct. 31, 2026, when GameStop had exited its holdings, marking a decline of roughly 28% from the price when the purchase was announced.\nJust before the 256-bit ECDSA cryptanalysis saga in December."
+        },
+        {
+          "id": 50816843,
+          "author": "RIMR",
+          "text": "This, plus the PR-blind bulk sale of rare memorabilia makes it seem like they are liquidating everything they can."
+        },
+        {
+          "id": 50816898,
+          "author": "staticshock",
+          "text": "If you think GameStop was sitting on some hilarious bitcoin losses, may I introduce you to Michael Saylor's Strategy, which is currently sitting on $20B in unrealized losses."
+        },
+        {
+          "id": 50817579,
+          "author": "distantsounds",
+          "text": "oh wow, it must suck selling something for far less than what you originally paid for. like a customer walking into a GameStop and selling their used games. what a humbling experience."
+        }
+      ],
+      "title_ja": "GameStopが購入価格を下回る価格でビットコインの全ポジションを売却",
+      "summary_ja": "ディスカッションのハイライト： • ビットコインの売却による収益が3億2,870万ドル増加\n• カバード・コール戦略による5,360万ドルの損失\n• デジタル資産の報告利益が5,320万ドル増加\n• カバードコールの売却によるプレミアムが1,820万ドル増加\n / 私はビットコインに賭けるつもりはありませんが、ビットコインに反対して賭けるつもりもありません / この情報がページのどこにあるのかがよくわかりません。",
+      "editor_note": "「GameStopが購入価格を下回る価格でビットコインの全ポジションを売却」について、開発者コミュニティで注目が集まっています。",
+      "category": "Crypto"
+    },
+    {
+      "rank": 20,
+      "id": 50814491,
+      "title_en": "After the Lead Detonation in Iowa",
+      "url": "https://www.science.org/content/blog-post/after-lead-detonation-iowa",
+      "hn_url": "https://news.ycombinator.com/item?id=50814491",
+      "score": 326,
+      "comment_count": 209,
+      "posted_at": "2026-12-08T20:58:32+00:00",
+      "comments": [
+        {
+          "id": 50816507,
+          "author": "kadonoishi",
+          "text": "9700 lbs of lead azide.\nLead azide is made up of 6 nitrogen atoms and 1 lead atom\nN is 14, Pb is 207\nFind the weight of lead in 9700lbs of lead azide\n9700lbs * fraction of weight that is lead rather than nitrogen\n9700 * 207 / (207 + 6 * 14)\n6900lbs lead\nIs that a lot? There used to be lead in gasoline.\nGoogling: \"what was the concentration of lead in leaded gasoline\"\n-> used to be about 2 to 3 grams per gallon\n-> \"Aviation Gasoline (Avgas): Specialized fuels like 100LL aviation gasoline still contain about 2.1 grams per U.S. gallon of tetraethyllead\"\nSo, though cars don't burn leaded gasoline anymore, US aviation still does. How does this lead azide explosion compare to the lead still released into the air by piston-engine airplanes?\nConvert units on the lead from lbs to grams:\nGoogling: \"6900 lbs in grams\"\n-> 3129787\nCall it 3,130,000 grams lead\nGallons of leaded aviation gasoline for that much lead, if 100LL aviation gasoline contains 2.1g/gal (not quite clear if that's the lead itself or the tetraethyllead),\n3,130,000 grams / 2.1 grams per gallon = 1,490,000 gal 100LL aviation gasoline\nGoogling: \"how much leaded aviation gasoline is used per day in the US\"\n-> \"About 410,000 to 4"
+        },
+        {
+          "id": 50816359,
+          "author": "atleastoptimal",
+          "text": "As bad as this detonation was, most people aren't aware of\n1. How many toxins and heavy metals are present in the environment already\n2. How much atmospheric dispersion dilutes the concentration of any substance\nAbout 4500 kilos of lead azide was detonated. However the background level of lead in soil is about 40 ppm (mg/kg), so in 10 square kilometers, the amount of lead in the soil about 1 meter deep is about 10 * 1000 * 1000* 1,200 kg/cubic meter *(40/1000000) = 480,000kg of lead. So the amount dispersed, if it is over only 10 square kilometers would only be about 1/100 the amount of lead already in the soil (and lead azide isn't 100% lead by weight, chemically is it about 71%)\nNow most of it won't penetrate to 1m deep, but much will be washed away in rivers, streams, lakes, and on average round down to a very small amount, with perhaps a few rare exceptions where the concentration is 10% higher (though those aberrations wouldn't last long as the dispersion occurs over time)."
+        },
+        {
+          "id": 50814788,
+          "author": "ryanschaefer",
+          "text": "Would be interesting for a follow-up study to be conducted to see how this event spread so readily in the zeitgeist.\nNot saying that some degree of skepticism was irrational, but some of the AI generated maps I saw people falling for depicted the plume would carry lead all the way to the Great Lakes or east coast…"
+        },
+        {
+          "id": 50814855,
+          "author": "y-curious",
+          "text": "I wish there was more coverage on those ballsy souls that:\n1. Gathered the lead azide\n2. Rigged it to explode\n3. Covered it after it was rigged to explode\nI don't think I would do that job for a million dollars, and I'm certain they were not paid close to that."
+        },
+        {
+          "id": 50814750,
+          "author": "tectonic",
+          "text": "> “A great deal of long-term negligence and stupidity got us into this situation, but the diligent work of a great many more competent and hard-working specialists - at great expense, of course - kept the results from being far worse.\nAs I’ve said before, we did not have to get to the point of having to detonate a huge store of lead azide. But once this situation developed, I think that yes, the detonation itself was in fact the only way out. I’m very glad that it was handled as well as it was. But let’s not do this again, shall we?”"
+        },
+        {
+          "id": 50816828,
+          "author": "AmazingEveryDay",
+          "text": "Lots of boosterism in the comments here but it's probably good to withhold judgment until all the fallout is known."
+        },
+        {
+          "id": 50815754,
+          "author": "lenerdenator",
+          "text": "As someone who goes bullseye shooting and just got his blood lead levels back a week ago, I really,\nreally\nwish we'd find a way to make lead-based primary explosives a niche application in munitions. Stuff that would only be used in extreme cold-weather or high-humidity operations, but would otherwise be replaced.\nSure, it's lead styphnate now instead of lead azide (which is what was stored up in Iowa) and that's at least safe enough for consumers to handle, but there have to be better compounds that don't contaminate\neverything\nwhen they detonate."
+        },
+        {
+          "id": 50815370,
+          "author": "mudil",
+          "text": "From the WSJ:\n\"Just 10 days after becoming White House chief of staff, Stephen Miller was staring down a life-or-death crisis: nearly 10,000 pounds of toxic lead explosives.\nBomb-making material at an Iowa munitions plant had crystallized and become unstable over decades. The plume from an accidental explosion, or a poorly managed one, the U.S. Army warned, could shower the Midwest with poisonous fallout.\nAboard Air Force One on the way back from a summit in China, Miller pressed pause on a planned detonation of the material. In Situation Room meetings over the next 48 hours, Miller presided over a governmentwide effort to make sure the explosives could be detonated safely, according to administration officials.\n“We’re going to make goddamn sure it’s the right decision,” Miller told the president, Energy Secretary Chris Wright recalled in an interview.\nSand barriers were built to block the spread of lead dust. Gel blocks were installed to limit particle dispersion. Foam barriers were erected to absorb thermal energy. The administration rescheduled the controlled demolition and a toxic plume never materialized. Miller had averted the first disaster of his tenure as chief of staff.“"
+        }
+      ],
+      "title_ja": "アイオワ州での鉛爆発の後",
+      "summary_ja": "ディスカッションのハイライト：9700ポンドのアジ化鉛。\nアジ化鉛は、窒素原子6個と鉛原子1個から構成されている。\nNは14、Pbは207\n9700ポンドのアジ化鉛に含まれる鉛の質量を求めます。\n9700ポンド * 重量tの割合 / この爆発がどれほどひどかったとしても、ほとんどの人はそのことを知りません。\n1 / この出来事がどのようにして時代精神の中でこれほど容易に広まったのかを調べるために、フォローアップ調査を実施することが興味深いでしょう。\nある程度の懐疑心が非合理的なものだったとは言いませんが、",
+      "editor_note": "「アイオワ州での鉛爆発の後」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 21,
+      "id": 50780499,
+      "title_en": "The Impossible Dance: Proving Saari's four-body conjecture after 56 years",
+      "url": "https://saariproject.web.illinois.edu/",
+      "hn_url": "https://news.ycombinator.com/item?id=50780499",
+      "score": 41,
+      "comment_count": 4,
+      "posted_at": "2026-12-06T03:08:48+00:00",
+      "comments": [
+        {
+          "id": 50780500,
+          "author": "ayanmitra",
+          "text": "We think we've cracked it.\nHere at the National Center for Supercomputing Applications, University of Illinois Urbana-Champaign, we believe we have solved one of the classic open problems of celestial mechanics: Saari's conjecture for four bodies, open for 56 years.\nThe question, posed by Donald Saari in 1970: if four stars keep exactly the same overall spread as they orbit one another, must they be turning together like a rigid carousel, or can they secretly change shape?\nWhy it matters: this question belongs to the n-body problem, the oldest open territory in mathematical physics, going back to Newton and to Poincaré's discovery of chaos. Chenciner and Montgomery's figure-eight orbit in 2000 reignited interest, and McCord, Moeckel, Diacu, Roberts and others each settled special cases. The three-body case alone took 35 years to prove. The four-body case has stood since 1970, and a proof attempt for the general case was withdrawn as recently as 2023.\nOur proof says gravity allows only the carousel, for every choice of masses.\nWe did not do it alone. Phuong Cao and I worked alongside frontier AI models: Anthropic Claude Fable 5.2, Google Antigravity Carbon and OpenAI Astra 6.2. They"
+        },
+        {
+          "id": 50818692,
+          "author": "bitwize",
+          "text": "I made a comment on StalkedIn to the effect of, it feels like Claude is standing outside the theatrical showing of math and shouting the ending at us."
+        }
+      ],
+      "title_ja": "不可能なダンス：56年を経てサアリの4体問題の予想を証明",
+      "summary_ja": "ディスカッションのハイライト：私たちは解明したと思います。\nイリノイ大学アーバナ・シャンペーン校の国立スーパーコンピューティング応用センターでは、古典的な未解決問題の1つを解決したと考えています。StalkedInで、まるでClaudeが数学の演劇上演の外に立って、結末を私たちに叫んでいるような気がするとコメントしました。",
+      "editor_note": "「不可能なダンス：56年を経てサアリの4体問題の予想を証明」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 22,
+      "id": 50807594,
+      "title_en": "Security Update Regarding HashiCorp CI Systems",
+      "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+      "hn_url": "https://news.ycombinator.com/item?id=50807594",
+      "score": 772,
+      "comment_count": 331,
+      "posted_at": "2026-12-08T12:57:15+00:00",
+      "comments": [
+        {
+          "id": 50808772,
+          "author": "allanmacgregor",
+          "text": "So this is starting to become a pretty consistent trend, almost every other day, maybe once or twice per week, we're hearing about a major hack, either on a large company, a bank, government organization. So is this gonna continue for the foreseeable future? For any of the cybersecurity experts on here, what are we looking at?"
+        },
+        {
+          "id": 50807801,
+          "author": "frostbyte64",
+          "text": "Reported yesterday:\nhttps://www.aikido.dev/blog/stolen-hashicorp-release-keys-us..."
+        },
+        {
+          "id": 50813285,
+          "author": "thegwg",
+          "text": "My company Gigasheet was also hit by the same attacker over Thanksgiving, we saw 3 of the same IOCs: domain euploading[.]com was used to create accounts and traffic came from 147[.]161[.]246[.]254 and 103[.]237[.]102[.]191.\nWe also had attacker logins created at these domains, so any Hashicorp folks here maybe you want to look for these too:\nnorthwind-traders[.]io\nexample[.]com\ni10320-lab[.]com\nacme-logistics[.]net\nI can share the other IPs we saw during incident response as well, just didn't want this comment to be too long, but feel free to message."
+        },
+        {
+          "id": 50808109,
+          "author": "joevandyk",
+          "text": "Say you are a small company with a standard webapp online on a k8s or similar cluster service.\nAny recommendations on playbooks or software that can be used to audit or help secure services?\nSeems like a nicely written set of skills that check and make recommendations could get you most of the way there?"
+        },
+        {
+          "id": 50807690,
+          "author": "jamietanna",
+          "text": "Previously:\n-\nhttps://news.ycombinator.com/item?id=50793412\n-\nhttps://news.ycombinator.com/item?id=50796275\n-\nhttps://news.ycombinator.com/item?id=50799081\n-\nhttps://news.ycombinator.com/item?id=50800918\n-\nhttps://news.ycombinator.com/item?id=50802140\n-\nhttps://news.ycombinator.com/item?id=50806961"
+        },
+        {
+          "id": 50807700,
+          "author": "jph",
+          "text": "HashiCorp has earned my great respect for many years because of their security and even more their top-quality technical disclosures when things go sideways. May they get this breach cleaned up quickly, then use it to educate everyone."
+        },
+        {
+          "id": 50808530,
+          "author": "colek42",
+          "text": "CI Pipelines are a security risk.  We need to move to a better pattern for running CI.  There is no reason it needs to be centralized next to all your secrets; we just need to make sure tests are run and have the correct output. You can do this with a policy and verifier.  Full disclosure: I maintain witness.dev, a graduated subproject of in-toto, and run pushgate.dev."
+        },
+        {
+          "id": 50814964,
+          "author": "reassess_blind",
+          "text": "Where are Cloudflare through all of these breaches? I’d expect more posts about how they’re identifying patterns with these AI-assisted attacks (this one being CICD wouldn’t apply as much) and mitigating similar attacks through the WAF?\nI feel like I haven’t heard much from Cloudflare in that regard lately."
+        }
+      ],
+      "title_ja": "HashiCorp CIシステムに関するセキュリティアップデート",
+      "summary_ja": "ディスカッションのハイライト：これはかなり一貫した傾向になりつつあります。ほぼ毎日、あるいは週に1～2回、大企業や銀行に対する大規模なハッキングのニュースが聞こえてきます。/昨日報道されたのは：\nhttps://www.aikido.dev/blog/stolen-hashicorp-release-keys-us... / 私の会社Gigasheetも感謝祭の時期に同じ攻撃者から攻撃を受けました。同じIOCが3つ見られました。ドメインeuploading[.]comがアカウントの作成に使用され、t",
+      "editor_note": "「HashiCorp CIシステムに関するセキュリティアップデート」について、開発者コミュニティで注目が集まっています。",
+      "category": "Security"
+    },
+    {
+      "rank": 23,
+      "id": 50745221,
+      "title_en": "Solving the 1B Concurrent Connections (C1B) Problem on My Laptop",
+      "url": "https://kyle.cascade.family/posts/solving-the-1-billion-concurrent-connections-c1b-problem-on-my-laptop/",
+      "hn_url": "https://news.ycombinator.com/item?id=50745221",
+      "score": 141,
+      "comment_count": 20,
+      "posted_at": "2026-12-03T13:21:09+00:00",
+      "comments": [
+        {
+          "id": 50812963,
+          "author": "superjared",
+          "text": "Love this. Back in 2010, we tackled \"C500K\" and much of our testing used VMs across several laptops. The blog post no longer exists, but there's discussion on HN:\nhttps://news.ycombinator.com/item?id=1740823"
+        },
+        {
+          "id": 50766497,
+          "author": "pjderouen",
+          "text": "This was an interesting article.\nI remember the days of when I first hosted and trying to crack the C1M on Gentoo back in 2008. I never succeeded, but it's great to see others taking a crack at the problem."
+        },
+        {
+          "id": 50811800,
+          "author": "gavinray",
+          "text": "If you enjoyed this post, another recent HN submission you might like:\n\"15M web servers on one VM – smoltcp, DPDK, AF_XDP\"\nhttps://news.ycombinator.com/item?id=50556533\nThe author took a different approach, re-implementing a tiny TCP stack to save memory, due to the massive size of\nstruct tcp_sock\nand only requiring a few of its fields"
+        },
+        {
+          "id": 50817939,
+          "author": "nneonneo",
+          "text": "Nice!\nOne question: the hash table key is 26 bits long, but that’s only enough for 64M buckets; how is this scaled to 1B connections? There’s no room in a bucket for chaining."
+        },
+        {
+          "id": 50811567,
+          "author": "tonymet",
+          "text": "I still walked away thinking that polling was preferred for this system.  His design and implementation for compressing sockets was very cool, though."
+        },
+        {
+          "id": 50816052,
+          "author": "kragen",
+          "text": "This headline makes me think of Poe's Law, but I imagine it is serious."
+        },
+        {
+          "id": 50815585,
+          "author": "LoganDark",
+          "text": "long polling can be kind of nice, if you have a natural way of implementing it. it has some drawbacks, but feels elegant in a lot of cases"
+        }
+      ],
+      "title_ja": "ノートパソコンにおける10億件の同時接続（C1B）の問題を解決する",
+      "summary_ja": "ディスカッションのハイライト：気に入った / 面白い記事だった。\n2008年に初めてホスティングを行い、GentooでC1Mを攻略しようとしていた頃を覚えています / この投稿が気に入ったなら、最近のHNの投稿で気に入るかもしれないものをもう1つご紹介します。\n「1つのVMに1,500万台のウェブサーバー – smoltcp、DPDK、AF_XDP」\nhttps://news.ycombinator.com/item?id=50556533\n投稿者",
+      "editor_note": "「ノートパソコンにおける10億件の同時接続（C1B）の問題を解決する」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 24,
+      "id": 50810882,
+      "title_en": "The EU is sneaking Chat Control through the backdoor",
+      "url": "https://www.thomasfazi.com/p/the-eu-is-sneaking-mass-surveillance",
+      "hn_url": "https://news.ycombinator.com/item?id=50810882",
+      "score": 758,
+      "comment_count": 294,
+      "posted_at": "2026-12-08T16:59:41+00:00",
+      "comments": [
+        {
+          "id": 50813783,
+          "author": "nickslaughter02",
+          "text": "Update from just minutes ago. Don't think for a minute that our fight against Chat Control is not working. Keep up the pressure, people. There will be 8th.\n>\nThe 7th trilogue on #chatcontrol 2.0 just ended without agreement. EP and Council still miles apart. All groups in the EP defended the red lines.\nhttps://eupolicy.social/@bendrath/117752327379656158"
+        },
+        {
+          "id": 50811643,
+          "author": "Hnrobert42",
+          "text": "Every few months, there is another HN post about Chat Control being introduced through yet another mechanism. Honest question, which side is winning?"
+        },
+        {
+          "id": 50811431,
+          "author": "headways",
+          "text": "> As the former MEP and digital rights campaigner Patrick Breyer summarised the project: “They are selling us security but delivering a total surveillance machine”. Indeed, in 2023 the Council’s own Legal Service analysis concluded that detection orders aimed at all users of a service would amount to indiscriminate surveillance.\n> This is precisely what the Parliament rejected in its 2023 mandate, which allows detection against specific subject only in the presence of a judicial order"
+        },
+        {
+          "id": 50813412,
+          "author": "jmward01",
+          "text": "This is a ratchet. Ratchets are fundamental flaws in social systems since they slowly push only in one direction building stress until they violently break."
+        },
+        {
+          "id": 50811594,
+          "author": "rdl",
+          "text": "The crazy thing is how they can keep trying over and over again."
+        },
+        {
+          "id": 50812434,
+          "author": "drnick1",
+          "text": "> End-to-end encrypted would still be excluded, but the leaked proposal doesn’t exclude client-side scanning\nThis seems to be a law without teeth. In practice, it would be trivial to bypass \"chat control\" by communicating over Signal or similar (E2EE with FOSS client). But it wouldn't be the first time politicians try to regulate something they don't understand in the slightest."
+        },
+        {
+          "id": 50813245,
+          "author": "NooneAtAll5",
+          "text": "how exactly does one remove bad politicians from EU governance?"
+        },
+        {
+          "id": 50811414,
+          "author": "PorciiVorbesc",
+          "text": "Normally, I don't like reducing comments to quotes of authors instead of my own thoughts, but this time they match perfectly and I have little else to add besides it that hasn't already been said here:\n“Of all tyrannies, a tyranny sincerely exercised for the good of its victims may be the most oppressive. It would be better to live under robber barons than under omnipotent moral busybodies. The robber baron's cruelty may sometimes sleep, his cupidity may at some point be satiated; but those who torment us for our own good will torment us without end for they do so with the approval of their own conscience. They may be more likely to go to Heaven yet at the same time likelier to make a Hell of earth. This very kindness stings with intolerable insult. To be \"cured\" against one's will and cured of states which we may not regard as disease is to be put on a level of those who have not yet reached the age of reason or those who never will; to be classed with infants, imbeciles, and domestic animals.”\n- CS Lewis\nOnly thing I can all to reinforce this, is at least when it  comes to robber barons, they are well visible that you can more easily focus on to target hoping for a change(Musk, T"
+        }
+      ],
+      "title_ja": "EUは裏口からチャットコントロールを忍び込ませようとしている",
+      "summary_ja": "ディスカッションのハイライト：数分前の最新情報/数か月ごとに、別のメカニズムを通じて導入されるチャットコントロールに関する別のHN投稿があります/ >元欧州議会議員でデジタル権利運動家のパトリック・ブレイヤー氏がこのプロジェクトを要約したように：「彼らは私たちに安全を売り込んでいるが、提供しているのは完全な監視マシンだ」",
+      "editor_note": "「EUは裏口からチャットコントロールを忍び込ませようとしている」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 25,
+      "id": 50811208,
+      "title_en": "Updates to our Usage Policy and cyber safeguards for cryptanalysis",
+      "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+      "hn_url": "https://news.ycombinator.com/item?id=50811208",
+      "score": 142,
+      "comment_count": 92,
+      "posted_at": "2026-12-08T17:19:39+00:00",
+      "comments": [
+        {
+          "id": 50813792,
+          "author": "int32_64",
+          "text": "Even the open Chinese models are crippling their ability to do this research as evidenced with MiniMax-M4.\nWe have stepped into an era where some AI capabilities are now almost totally nationalized for competitive security reasons."
+        },
+        {
+          "id": 50814746,
+          "author": "dang",
+          "text": "Related ongoing thread. Others?\nUn cri de Cœur chiffré: restricting LLM usage for cryptography research is bad\n-\nhttps://news.ycombinator.com/item?id=50813672"
+        },
+        {
+          "id": 50813005,
+          "author": "fireflysentinel",
+          "text": "I've tested a series of number theory & complexity topics (elliptic curve ranks, class groups, isogeny graphs, Fermat numbers, one-way functions…) and none of them are blocked by Opus 5.5"
+        },
+        {
+          "id": 50818666,
+          "author": "arjie",
+          "text": "They’re pretty good about blue team access to Mythos. I’ve been using it to protect my software. Quite nice. It’s useful to pair with a red team abliterated ai. Claude tends to over complicate solutions."
+        },
+        {
+          "id": 50814632,
+          "author": "baq",
+          "text": "‘I’ll concede your every point and still conclude what I was fed’"
+        },
+        {
+          "id": 50817906,
+          "author": "emtel",
+          "text": "I don’t know what people think they are supposed to do in this situation. If the undisclosed attack is remotely practical, it would be a huge disaster if it were rediscovered and publicly disclosed."
+        },
+        {
+          "id": 50818106,
+          "author": "freehorse",
+          "text": "Is it going to be applied similar to the \"bioweapon research\" guardrails, where anything broadly biology related was getting blocked? I was getting blocked for analysing neuroimaging and ecg data ffs. It would not surprise me at all if anybody working on eg algebraic geometry was randomly getting blocked."
+        },
+        {
+          "id": 50811260,
+          "author": "toomuchtodo",
+          "text": "What are the current optimal open models to be using and suited for this work?"
+        }
+      ],
+      "title_ja": "使用ポリシーと暗号解析に関するサイバーセキュリティ対策の更新",
+      "summary_ja": "ディスカッションのハイライト：MiniMax-M4が示すように、オープンな中国のモデルでさえ、この研究を行う能力を損なっています。\n私たちは、一部のAI機能がほぼ完全になった時代に突入しました / 関連する進行中のスレッド / 私は数理論と複雑性に関する一連のトピック（楕円曲線のランク、類群、イソジェニーグラフ、フェルマー数、一方向関数など）をテストしましたが、それらのどれもOによってブロックされていません。",
+      "editor_note": "「使用ポリシーと暗号解析に関するサイバーセキュリティ対策の更新」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 26,
+      "id": 50818230,
+      "title_en": "Building a networking switch ASIC chip",
+      "url": "https://essenceia.github.io/projects/expresso/",
+      "hn_url": "https://news.ycombinator.com/item?id=50818230",
+      "score": 4,
+      "comment_count": 0,
+      "posted_at": "2026-12-09T03:59:54+00:00",
+      "comments": [],
+      "title_ja": "ネットワークスイッチASICチップの構築",
+      "summary_ja": "コメント要約は現在利用できません。HNのスレッドを直接ご覧ください。",
+      "editor_note": "「ネットワークスイッチASICチップの構築」について、開発者コミュニティで注目が集まっています。",
+      "category": "Hardware"
+    },
+    {
+      "rank": 27,
+      "id": 50811152,
+      "title_en": "Frank Miller has died",
+      "url": "https://www.hollywoodreporter.com/movies/movie-news/frank-miller-dead-batman-dark-knight-returns-sin-city-1236771716/",
+      "hn_url": "https://news.ycombinator.com/item?id=50811152",
+      "score": 290,
+      "comment_count": 130,
+      "posted_at": "2026-12-08T17:15:28+00:00",
+      "comments": [
+        {
+          "id": 50811956,
+          "author": "devindotcom",
+          "text": "Complicated guy who lost the plot later on but undeniably one of the greatest. Year One and Dark Knight Returns totally redefined Batman and a lot of his other work (Ronin, Sin City, Daredevil) was groundbreaking as well.\nHe's one of those creators where if you read him for the first time you might find it familiar or even hackneyed - but he was the one who originated the tropes you detect. Hard to overstate his influence."
+        },
+        {
+          "id": 50812820,
+          "author": "beezlebroxxxxxx",
+          "text": "He'll have a complicated legacy. If I remember correctly, he witnessed 9/11 first-hand, and seemed to have an extremely intense reaction to it (a reaction that also occurred in millions during the Bush years, he was not an outlier) that led to alcoholism and frankly (no pun intended) quite extreme islamophobia and horrible behaviour. His alcoholism got worse through the 2010s, likely destroying his health in the process, but an intervention by some friends helped him kick the habit and he later expressed quite extreme regret for some of the things he said during the Bush years, and the infamous Holy Terror.\nHe was undeniably an artistic genius at his apogee, and the entire comics industry thinks the same thing; but he was also undeniably an asshole for a solid 1.5 decades, and the entire comics industry thinks the same thing. As far as I know, Alan Moore remained his friend till the end, despite their many clashes."
+        },
+        {
+          "id": 50813193,
+          "author": "bsenftner",
+          "text": "Frank Miller along with Alan Moore and Dave Gibbons are the reason we have gritty adult comics today, and the superhero did not fade away like Archie and Richie Rich as quaint and old fashioned.\nRIP, he was a major part of a change in our world."
+        },
+        {
+          "id": 50815973,
+          "author": "reenorap",
+          "text": "Frank Miller was one of the greatest influences in my life. I was a young teenager when Dark Knight Returns came on and it transformed the comic industry. He made Wolverine, Batman and Daredevil darker and more interesting and that made everyone else try to copy him.\nAlso, Daredevil 181 is the greatest comic in all of history. They didn't make comics that looked like a movie and he was the first one.\nThat said, his efforts in the last 20 years have been poor and I don't think he treated his fans very well during that time also. His signings were terrible, his sketches were borderline fraudulent and he seemed very unhappy.\nI heard almost all of the art from DKR was in dispute with Lynn Varley his ex-wife so we might see a ton of his artwork come across the auction houses for millions of dollars a piece."
+        },
+        {
+          "id": 50811668,
+          "author": "sp1nningaway",
+          "text": "I feel myself crumbling into dust as I remember seeing him at Comic-Con in 2006 and perceiving him as an ancient wizened luminary of comics. He was in his 40s. I'm not ready to be wizened!"
+        },
+        {
+          "id": 50815160,
+          "author": "glimshe",
+          "text": "\"Dark Knight Returns\" is still the best Graphic Novel I've ever read. I see something new every time I read it.\nI know there's a pretty faithful animated adaptation, but I've been waiting a movie for decades. I think no director has had the courage to do it.\nRIP Frank Miller, an integral part of my teenage years."
+        },
+        {
+          "id": 50812974,
+          "author": "danielodievich",
+          "text": "The man had significant artistic flair. I have his Batman, Ronin, Sin City, 300, and few others. Each is an amazing artistic achievement in the visuals, storytelling and cultural impact. But for sure a complicated person, like all talented artists tend to be."
+        },
+        {
+          "id": 50816646,
+          "author": "probably_wrong",
+          "text": "I'll take the opportunity to go against the prevailing online comics discourse (aka Reddit) and say that \"The Dark Knight Returns\" remains a masterpiece. I understand that people don't like the turn that comics took afterwards towards \"dark and gritty\", but that doesn't change the fact that TDKR itself is a masterpiece in storytelling.\nRIP to a legend.\nEdit:\nBecause someone else mentioned it - if you haven't read it, All-Star Batman is Miller being edgy on purpose and I loved it."
+        }
+      ],
+      "title_ja": "フランク・ミラーが亡くなりました",
+      "summary_ja": "議論のハイライト：複雑な人物で、後に筋道を失ったものの、間違いなく最も偉大な人物の一人である／彼は複雑な遺産を残すことになるだろう／フランク・ミラーは、アラン・ムーアやデイブ・ギボンズと共に、今日私たちがリアルで大人向けのコミックを読むことができる理由であり、スーパーヒーローはアーチーやリッチー・リッチのように古臭く、",
+      "editor_note": "「フランク・ミラーが亡くなりました」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 28,
+      "id": 50779353,
+      "title_en": "Repurposing dark fiber for high-resolution surveillance of urban wildlife (2025)",
+      "url": "https://www.nature.com/articles/s43247-025-02904-y",
+      "hn_url": "https://news.ycombinator.com/item?id=50779353",
+      "score": 100,
+      "comment_count": 20,
+      "posted_at": "2026-12-05T23:57:52+00:00",
+      "comments": [
+        {
+          "id": 50812277,
+          "author": "bob1029",
+          "text": "Texas currently uses sensing over fiber to determine if someone is about to break buried utilities:\nhttps://texas811.org/guardian/"
+        },
+        {
+          "id": 50811436,
+          "author": "Isamu",
+          "text": ">Wild rats crawling on the fiber induce vibrations that modulate the fiber’s Rayleigh scattering, enabling recovery of these vibrations with meter precision. Analysis of parameters from high-resolution DAS data—including stride frequency, traveled distances, and activity timing and durations—revealed spatiotemporal patterns characterizing otherwise cryptic rat behavior.\nVery interesting, I want to point out that “acoustic” in this context means the frequency range under study in a physical medium (optical fiber), induced by rats physically crawling, jumping etc on the fiber bundle. It is not claimed that “acoustic” signals eg somebody talking near a fiber bundle can be picked up reliably, there may not be sufficient energy to induce measurable effects in the bundle."
+        },
+        {
+          "id": 50810477,
+          "author": "hankbond",
+          "text": "Very creative,  this is the kind of stuff i love to see.  The scale of this may have been too big to lay out just for this test, but having had it already laid for a more economical purpose and piggybacking on it is really cool."
+        },
+        {
+          "id": 50813346,
+          "author": "fusslo",
+          "text": "am I supposed to know what 'dark fiber' is?\n\"unused dark fiber within an active telecommunication cable\"\nwhat does that mean? a fiber-optic cable not terminated? a fiber-optic cable terminated but unused?"
+        },
+        {
+          "id": 50809589,
+          "author": "mhb_eng",
+          "text": "There are quite a few very interesting applications of this technology approach in maritime tracking as well!"
+        },
+        {
+          "id": 50812887,
+          "author": "BlackRabbit1",
+          "text": "AFAIR they do similar things with underwater spare fibers for sea life."
+        },
+        {
+          "id": 50811057,
+          "author": "Hizonner",
+          "text": "Today I learned about yet another way to bug a room. Apparently it's been tested, too. With already-installed communication fiber in normal buildings.\nI'll be whimpering over here in a corner for a while."
+        },
+        {
+          "id": 50812630,
+          "author": "gla67890543",
+          "text": "I don't know if the real use case is for wildlife or humans. Everything starts with some kind of this virtue signaling bs."
+        }
+      ],
+      "title_ja": "都市部の野生生物を高解像度で監視するためにダークファイバーを転用（2025年）",
+      "summary_ja": "ディスカッションのハイライト：テキサス州では現在、光ファイバーを使用したセンシングにより、誰かが埋設されたユーティリティを破損しようとしているかどうかを判断しています。\nhttps://texas811.org/guardian/ / >光ファイバーの上を這う野生のネズミが振動を引き起こし、それが光ファイバーのレイリー散乱を変化させるため、これらの振動をメートル単位の精度で検出できます/非常に独創的で、まさに私が喜んで見たいと思うようなものです。",
+      "editor_note": "「都市部の野生生物を高解像度で監視するためにダークファイバーを転用（2025年）」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 29,
+      "id": 50765947,
+      "title_en": "The Long-Haul Legend of Mudflap Girl, the Busty Goddess of the Road (2021)",
+      "url": "https://melmagazine.com/en-us/story/mudflap-girl",
+      "hn_url": "https://news.ycombinator.com/item?id=50765947",
+      "score": 44,
+      "comment_count": 14,
+      "posted_at": "2026-12-04T19:53:50+00:00",
+      "comments": [
+        {
+          "id": 50818736,
+          "author": "shrubble",
+          "text": "I recall that the editorial cartoonist \"Horsey\" who covers social justice, etc. never shied away from portraying the female form, as in for example:\nhttps://apcbook.wordpress.com/contributors/david-horsey/#jp-..."
+        },
+        {
+          "id": 50817202,
+          "author": "dayofthedaleks",
+          "text": "Site appears to have been Hugged:\nhttps://web.archive.org/web/20260420193343/https://melmagazi..."
+        },
+        {
+          "id": 50817706,
+          "author": "nemomarx",
+          "text": "I'm interested in some history on this, and why it was so common and all, but...\n>Big naturals are more than just a body part. They’re an energy, a culture, a lens through which we consume and create the world around us.\nIs this like a joke article series? What's the tone here?"
+        },
+        {
+          "id": 50817535,
+          "author": "treetalker",
+          "text": "say what you will about the tenets of Mudflap Girl truckers, at least it's an ethos"
+        },
+        {
+          "id": 50818159,
+          "author": "userbinator",
+          "text": "Ctrl+F \"meme\", 0 results. Yet this is very much a meme."
+        },
+        {
+          "id": 50817833,
+          "author": "ungreased0675",
+          "text": "I laughed when I saw the writer lives in Brooklyn. Wonder if she’s ever been to a truck stop?"
+        }
+      ],
+      "title_ja": "マッドフラップ・ガール、胸の大きな街道の女神の長距離トラック運転手の伝説（2021年）",
+      "summary_ja": "ディスカッションのハイライト：社会的正義などをテーマとする社説漫画家の「Horsey」のことを覚えています／サイトは「ハグ」されたようです。\nhttps://web.archive.org/web/20260420193343/https://melmagazi... / この件に関する経緯や、なぜこれほど一般的だったのかなどについて知りたいのですが...\n>大きな天然の胸は単なる体の部位ではありません",
+      "editor_note": "「マッドフラップ・ガール、胸の大きな街道の女神の長距離トラック運転手の伝説（2021年）」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 30,
+      "id": 50811663,
+      "title_en": "Copilot Fusion",
+      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "hn_url": "https://news.ycombinator.com/item?id=50811663",
+      "score": 188,
+      "comment_count": 115,
+      "posted_at": "2026-12-08T17:50:55+00:00",
+      "comments": [
+        {
+          "id": 50813150,
+          "author": "bmk44",
+          "text": "At my job, the direction from our leadership recently became: \"Don't obsess about token usage and just \"set it and forget it\" to Copilot Fusion\"\nIt has been liberating to just focus on the work and not have to think about trying to save my employer a few bucks in tokens. No more fiddling around with models settings or feeling guilty that I accidentally left the selector set on Opus and racked up $5 in token cost for a task should have cost $0.75 with a cheaper model, etc. The more I use it, the better I'm getting at sizing my prompts/tasks in such a way that the orchestrator doesn't see them as \"complex\" and usually picks one of the medium models.\nFor my personal usage, a $20/mo Claude sub is a way better value than say, $20/mo in OpenRouter, or $10 Github copilot sub. No more obsessing about tokens or avoiding better models to save a couple bucks. Working with Opus saves so much time compared to using /grill-me + smaller models and usually gives better results."
+        },
+        {
+          "id": 50812321,
+          "author": "ZeroCool2u",
+          "text": "The feedback I've seen from friends that have tried fusion is that it's too opaque and too inconsistent in terms of which model it uses and causes a lot more errors. So far the only orchestrator I've had luck with is the simpler Gemini Neon -> Hydrogen mode in agy."
+        },
+        {
+          "id": 50814896,
+          "author": "netcraft",
+          "text": "I have thought a lot about model routers, and I personally dont feel like theres any way to make them work well. If the goal is cost savings, a subscription saves you way more than you ever can save at API pricing. If you choose a model at the start of a thread, theres no way you can _know_ the complexity and necessary capabilities of the task ahead, especially with coding use cases. And if you switch models in the middle of a task, youre busting cache and youre back to no way youre saving money. Not to mention the tool differences, context length differences impacting compaction, etc, that you cant easily abstract away.\nThe only router I might consider using would be confined to inside a provider's harness, i.e. claude code/codex, and even then only for choosing an appropriate subagent model.\nI dont deny theres a need and market for this, I would love to be wrong here, but if the point of AI is to pay for an outcome, I just dont see how they can work well"
+        },
+        {
+          "id": 50813668,
+          "author": "anttiharju",
+          "text": "I tried Copilot Fusion, it seemed lazy over plain GPT 6 Astra (wouldn't carry tasks to completion)."
+        },
+        {
+          "id": 50813769,
+          "author": "jstummbillig",
+          "text": "It's certainly starting to feel very silly that we are still mostly guessing the right model configuration for the job, so this is great. Probably still not enough of a pain point for me to switch to from another provider."
+        },
+        {
+          "id": 50814972,
+          "author": "LaurensBER",
+          "text": "> You pick an effort level (Standard, High, or Max). For every turn, Copilot Fusion decides which models to use, how they work together, and how hard each one should think.\nIf it switches models per turn, won't this approach basically eliminate the provider level cache?\nI'm sure that in practice it doesn't switch it every turn but it can still get expensive, fast. Thus the real world performance might be a lot lower."
+        },
+        {
+          "id": 50815333,
+          "author": "noodlesUK",
+          "text": "I think ever since the switch to usage-based billing rather than bundled usage copilot has been completely non cost-competitive with things like Claude or OpenAI subscriptions. If your organisation can't use a Claude team plan for some reason, then sure go and use copilot, but GitHub just isn't where it's at anymore."
+        },
+        {
+          "id": 50813112,
+          "author": "jbellis",
+          "text": "I have a lot more faith in a big model deciding the complexity of a task and routing it to an appropriate sub-agent, than I do a tiny router in front\nhttps://blog.slopcop.com/a-cheapskates-guide-to-coding-with-..."
+        }
+      ],
+      "title_ja": "Copilot Fusion",
+      "summary_ja": "ディスカッションのハイライト：私の職場では、最近、経営陣からの指示が「トークンの使用にこだわりすぎず、『設定したら後は気にしない』でCopilot Fusionに任せよう」となりました。\nただ集中できるようになったのは気が楽になりました / Fusionを試した友人たちからのフィードバックによると、どのモデルを使用しているのかが不透明で一貫性がなく、エラーがはるかに多く発生するという意見でした / モデルルーターについてよく考えましたが、個人的には",
+      "editor_note": "「Copilot Fusion」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    }
+  ],
+  "metrics": {
+    "translate_requests": 30,
+    "translate_failures": 0,
+    "summarize_requests": 30,
+    "summaries_success": 28,
+    "slot": "12",
+    "started_at": "2026-12-09T15:25:25.949129+09:00",
+    "finished_at": "2026-12-09T15:27:04.526745+09:00",
+    "story_count": 30
+  }
+}
