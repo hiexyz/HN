@@ -1,0 +1,1494 @@
+{
+  "date": "2026-12-16T23:00:00+09:00",
+  "slot": "23",
+  "stories": [
+    {
+      "rank": 1,
+      "id": 50903585,
+      "title_en": "Principles of Loop Engineering",
+      "url": "https://jonathannen.com/principles-of-loop-engineering/",
+      "hn_url": "https://news.ycombinator.com/item?id=50903585",
+      "score": 289,
+      "comment_count": 172,
+      "posted_at": "2026-12-15T11:35:41+00:00",
+      "comments": [
+        {
+          "id": 50906409,
+          "author": "bearinmind",
+          "text": "For devs that were used to guide implementation with tests pre-LLM era, it was a nobrainer that they would leverage their testing experience with agents. At least to me though, I've had to adapt my workflows with agents in many ways, and I'm still not satisfied.\nDisclaimer: I'm not working on mission critical software. In my context, tests mostly exist to support future code changes, so our goal is rarely to reach 100% correctness.\nIn some large/old(ish) projects I've gotten positive results with loops where the harness prevents agents from modifying all tests willy-nilly. Effectively they can add, but not edit/delete tests in specific modules. I don't use this looping strategy to implement entire features, just narrow tasks. I've found they converge more often to good checkpoints when I use reliable integration tests (not unit tests) as verifiable constraints. End-to-end tests tend to be less useful because 1. agents get lost trying to pinpoint the root cause when they fail 2. the tests are often slow and not truly deterministic.\nAnother similar example I've used is to optimize the performance of certain modules in isolation. I write performance tests with or without the LLM and t"
+        },
+        {
+          "id": 50904120,
+          "author": "Geof25",
+          "text": "Software development is rediscovering feedback loops and feedback driven process like Kaizen, which is nothing new for manufacturing since 1950s\nSo frowned upon Test Driven Development is just a first step in feedback driven development and a lot of software developers are really uncomfortable using it. And yet TDD helps you with keeping regressions at bay and anchors software behavior so you won't start accidentally shedding functionality on one side when adding more functionality on the other side."
+        },
+        {
+          "id": 50905431,
+          "author": "zumtrotz",
+          "text": "I've not yet fully come around to the idea of using AI agents for writing software. I recognize part of it is irrational, ie. \"how can i trust an AI agent to not mess up?!\", while I actively mess something up.\nIn addition to TDD, I wonder if it's worth brushing up on formal verification methods like weakest precondition calculus an Hoare logic to act as a backstop for AI produced code in isolation.\nIt feels like the business incentives heavily favor the use of AI, I'm not seeing a way out of it."
+        },
+        {
+          "id": 50905623,
+          "author": "jrflo",
+          "text": "I was really into this idea over the last year. I built really complex systems to put the agents on rails and let them run as long as possible while producing good output. With Opus 4.5, if I got it to run for an hour or two that was a success!\nBut, to be honest, none of this is necessary anymore. The frontier models are just inherently good at long-horizon tasks. I realized that many of my convoluted harnesses can just be replaced by a detailed set of instructions.\nRecently, I had Fable manage opus sessions building an iOS app from a 1 paragraph prompt. It did all of the testing in the simulator, taking screenshots as it went, and after 24 hours I had an amazing iOS app. I found maybe 1 or 2 UI bugs, but that's it. All I gave the model was detailed rubric in markdown with rules for when it's allowed to move on, and the paragraph idea for the app.\nA year ago, you would need to prod the agent every 30 minutes or so to keep it on track, but that's just not necessary anymore."
+        },
+        {
+          "id": 50905944,
+          "author": "mtklein",
+          "text": "The job of a software engineer is not just to write correct code, but to prove it's correct.\nThat proof can be absolute, partial, direct, indirect; it can come from a strong type system, static analysis, dynamic instrumentation, unit tests, fuzzing, machine-checkable proofs, a sketch on a napkin.\nThe point is, your code is only as good as you can prove it to be, no matter who's doing the coding."
+        },
+        {
+          "id": 50903712,
+          "author": "whazor",
+          "text": "When software doesn't have mistakes in the first place, then there is no need an agentic loop to fix them.\nHaving said that, we are looking to loops for implementing integrations automatically. When we know how a good integration looks like, then it should be able to be automated until it reaches a design limitation. Like how else can we maintain 9000 integrations with a small team?"
+        },
+        {
+          "id": 50905795,
+          "author": "gwbas1c",
+          "text": "I'd like to see someone write this up as a long-form book, with a lot more details about how each point is implemented. (Perhaps even with hands-on examples!)\nThat being said, initially, \"a strong understanding of what you are iterating towards\" and \"tolerance for a level of regression\" are general principles of how to build a product / run engineering in a small / early stage business, and have little to do with AI."
+        },
+        {
+          "id": 50904916,
+          "author": "sobriquet9",
+          "text": "Negative feedback is a basic principle in analog electronics. The problem with it is that delays can turn negative feedback into positive feedback, which causes runaway or oscillations."
+        }
+      ],
+      "title_ja": "ループエンジニアリングの原則",
+      "summary_ja": "ディスカッションのハイライト：LLM以前の時代にテストで実装を導くことに慣れていた開発者にとって、エージェントでテストの経験を活用することは当然のことでした/ソフトウェア開発では、フィードバックループやカイゼンのようなフィードバック主導のプロセスが再発見されていますが、これは1950年代以降の製造業にとっては目新しいことではありません。\nテスト駆動開発はあまり歓迎されていません / ソフトウェアを書くためにAIエージェントを使用するという考え方に、まだ完全に納得していません。",
+      "editor_note": "「ループエンジニアリングの原則」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 2,
+      "id": 50905922,
+      "title_en": "Perplexity: The Browser in the Agent API",
+      "url": "https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api",
+      "hn_url": "https://news.ycombinator.com/item?id=50905922",
+      "score": 17,
+      "comment_count": 5,
+      "posted_at": "2026-12-15T15:13:59+00:00",
+      "comments": [
+        {
+          "id": 50906433,
+          "author": "dhruv3006",
+          "text": "GPT-6.2 Sol: our harness 75.1% at $0.60 per task, OpenAI computer use 66.5% at $0.49. Difference: 8.6 ± 1.7 points,\nYou have compared in Bu Bench - any other benchmarks?"
+        },
+        {
+          "id": 50906415,
+          "author": "nanomader",
+          "text": "This vs codex 'computer use'? Or even better, much faster Skydive! I personally prefer computer use because it uses my personal browser but I guess it all depends on the needs"
+        },
+        {
+          "id": 50906260,
+          "author": "frabjoused",
+          "text": "Claude, OpenAI, T3 code, hell even my startups harness can do the same thing already."
+        },
+        {
+          "id": 50906383,
+          "author": "mritzmann",
+          "text": "The very first example on the page is the reason why GitHub (and other sites) is constantly overloaded :-/"
+        }
+      ],
+      "title_ja": "Perplexity：エージェントAPIのブラウザ",
+      "summary_ja": "ディスカッションのハイライト：GPT-6.2 Sol：当社のHarnessは75.1%、タスクあたり$0.60、OpenAIのComputer Useは66.5%、$0.49 / これはCodexの「Computer Use」と比較してどうでしょうか？あるいは、もっと良いのは、はるかに高速なSkydiveです！個人的には、自分の個人用ブラウザを使用できる「コンピュータ使用」の方が好みですが、すべてはニーズ次第だと思います。Claude、OpenAI、T3コード、さらには私のスタートアップのHarnessでさえ、すでに同じことができるのです。",
+      "editor_note": "「Perplexity：エージェントAPIのブラウザ」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 3,
+      "id": 50887502,
+      "title_en": "Polish Diacritics: How To?",
+      "url": "https://www.twardoch.com/download/polishhowto/index.html",
+      "hn_url": "https://news.ycombinator.com/item?id=50887502",
+      "score": 74,
+      "comment_count": 41,
+      "posted_at": "2026-12-14T09:21:01+00:00",
+      "comments": [
+        {
+          "id": 50905294,
+          "author": "kjanus03",
+          "text": "On the topic of diacritics in Polish - I have had the unfortune of reading a lot of Polish written without diacritics (most chats and comments) and found it unreadable and recently I made a small offline model that restores them from context, e.g. \"sad\" becomes \"sąd\" only when it means a court and stays \"sad\" when it means a fruit orchard:\nhttps://github.com/kjanus03/ogonki\nDid it with a small character-level CNN (8 convolution layers that see 38 characters on each side)"
+        },
+        {
+          "id": 50906151,
+          "author": "Combinerci",
+          "text": "If it weren't for the fact that \"zrobić łaskę\" (to do a favor) and \"zrobić laskę\" (to perform a favor) would be spelled the same way, I wouldn't use diacritics..."
+        },
+        {
+          "id": 50905143,
+          "author": "yakshaving_jgt",
+          "text": "As a learner, it seems as though ą always sounds like ą, whereas ę often sounds like e, depending on where it lands in the sentence, or maybe depending on the speaker's accent, or perhaps something else."
+        },
+        {
+          "id": 50904974,
+          "author": "Pet_Ant",
+          "text": "Why? And how is kreska different from acute? Do they mean functionally or visually?"
+        },
+        {
+          "id": 50906011,
+          "author": "rob74",
+          "text": "Before reading the page on the ogonek, I thought the Romanians were being difficult with insisting that their Ș and Ț should be written with a\ncomma\nbelow them and\nnot\nwith a cedille thank you wery much! But that's child's play compared to the design rules for the ogonek..."
+        },
+        {
+          "id": 50905195,
+          "author": "rdudek",
+          "text": "As a Polish person, we do love nitpicking on these diacritics."
+        },
+        {
+          "id": 50905354,
+          "author": "torlok",
+          "text": "\"Fun\" fact, when you look up ą in a Unicode table, it's called \"a with ogonek\". There's no English-native name for it, even though it translates directly to \"small tail\"."
+        }
+      ],
+      "title_ja": "ポーランド語のダイアクリティカルマーク：使い方",
+      "summary_ja": "ディスカッションのハイライト：ポーランド語のダイアクリティカルマークに関するトピックについて - 私はダイアクリティカルマークのないポーランド語（ほとんどのチャットやコメント）をたくさん読む不運に見舞われ、読みにくいと感じました。最近は / 「zrobić łaskę」（好意を施す）と「zrobić laskę」（性的な行為を行う）が同じ綴りになるという事実がなければ、私はダイアクリティカルマークを使わなかったでしょう... / 学習者としては、ąは常にąのように聞こえ、一方ęはしばしば",
+      "editor_note": "「ポーランド語のダイアクリティカルマーク：使い方」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 4,
+      "id": 50870037,
+      "title_en": "Wisdom, believed to be the oldest wild bird, spotted on Hawaiian island",
+      "url": "https://apnews.com/article/albatross-oldest-bird-hawaiian-islands-646731ead82f0d3abb03ade0481284b4",
+      "hn_url": "https://news.ycombinator.com/item?id=50870037",
+      "score": 88,
+      "comment_count": 27,
+      "posted_at": "2026-12-12T21:46:23+00:00",
+      "comments": [
+        {
+          "id": 50904384,
+          "author": "ajcp",
+          "text": "> Wildlife officials believe she is at least 75 years old and has produced up to 60 eggs that hatched as many as 30 chicks."
+        },
+        {
+          "id": 50905971,
+          "author": "torben-friis",
+          "text": "Almost doubling the other old members of the species (75 when it's usually 30-40 max) is crazy.\nIs it possible that it has some strange genetic alteration? It's close to beating the oldest bird period, wild or not."
+        },
+        {
+          "id": 50904362,
+          "author": "FartyMcFarter",
+          "text": "I wonder what long term memories this bird has."
+        },
+        {
+          "id": 50904930,
+          "author": "pingou",
+          "text": "\"Scientists have banded about 20% of the 1 million albatross that nest there, Underwood said, and none are as old as Wisdom.\n“There’s not any that are close,” he said. “The next closest ones are, you know, 30 or 40 years old.”\nVery interesting, I suspect they did not tag a lot of them at the beginning, and got lucky tagging this outlier because the gap between her and the next ones is gigantic."
+        },
+        {
+          "id": 50905422,
+          "author": "voy707",
+          "text": "Uplifting news? In 2026? Am I seeing correctly?"
+        },
+        {
+          "id": 50904840,
+          "author": "david-gpu",
+          "text": "I wish they chose their words more carefully. I presume that she is believed to be the oldest\nknown\nwild bird. Because surely there are millions of birds out there who are not being tracked."
+        },
+        {
+          "id": 50904604,
+          "author": "pfdietz",
+          "text": "I imagine probably not quite old enough to have been there for the famous WW2 battle, which was 84 years ago.\n(Why the downvote?)"
+        }
+      ],
+      "title_ja": "ハワイ島で、最古の野生の鳥とされるウィズダムが目撃される",
+      "summary_ja": "ディスカッションのハイライト： > 野生生物保護当局によると、このメスは少なくとも75歳で、これまでに最大60個の卵を産み、そのうち30羽のヒナが孵化したとのことです。/ 同種の他の高齢個体のほぼ2倍（通常は最大30～40歳なのに75歳）というのは驚くべきことです。\n何らかの奇妙な遺伝的変異がある可能性はあるのでしょうか？記録を破る寸前です／この鳥にどのような長期記憶があるのか気になります。",
+      "editor_note": "「ハワイ島で、最古の野生の鳥とされるウィズダムが目撃される」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 5,
+      "id": 50899404,
+      "title_en": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+      "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+      "hn_url": "https://news.ycombinator.com/item?id=50899404",
+      "score": 789,
+      "comment_count": 370,
+      "posted_at": "2026-12-15T00:41:50+00:00",
+      "comments": [
+        {
+          "id": 50901134,
+          "author": "aenis",
+          "text": "For some simple comparison, here is one of my benchmarks -- basically a \"design a car crash simulation engine, renderer and physics, put an AI-related joke in it, and pour syrup on the wreck\".\nI thought Fable 5.2 saturated the benchmark for good:\nhttps://youtu.be/9A37neVJfa4\n, but then Astra 6.3 proved me very, very wrong:\nhttps://youtu.be/n1AnyiGE48o\n.\nFor reference, Astra 6.2:\nhttps://youtu.be/q8C9Ct4qdh4\nCost wise, Fable 6.2 took 1.5 $200 subscriptions and around 12hrs to complete. Astra 6.3 took 48hrs, and only 80% of a $100 sub. Astra 6.2 completed in 2hrs and ate maybe 20% for its very mediocre submissions (easily beaten by Opus, Sonnet, and matched by Neon and Carbon on every metric).\nAstra 6.3 was a sight to behold when it was completing the task. It would spend a few hours researching flow simulations and optimizing it for a realtime laptop execution (the benchmark says: keep it above 15fps, max 10s precalculation stage before the run), how the tiniests of detail behave during a crash (a cable connecting the trailer to the car, for instance). Plus, well, it picked a nicer car and the AI joke is sort of fun with the \"security module, do not disconnect\" dealing a lot of dama"
+        },
+        {
+          "id": 50899945,
+          "author": "primitivesuave",
+          "text": "I've been working on 3D modeling for WW2 industrial engineering designs [1][2][3]. Previously Claude Opus 5.5 was the clear winner on producing 3D designs, now it is (by far) Astra 6.3.\nAlso, I used to expend a full week's worth of token allowance on these designs with Claude at the $200/month plan, now with Astra it is around 20-30% of a $200/month allowance for the same effort.\n1.\nhttps://bailey.ww2.design\n2.\nhttps://kearney-trecker.ww2.design\n3.\nhttps://schloemann.ww2.design"
+        },
+        {
+          "id": 50899537,
+          "author": "dabinat",
+          "text": "> I generated six images, then wrote a custom animation engine in C++ specifically for this 30-second video.\nIt fascinates me that because code is now cheap and disposable, code is now the solution to\nevery\nproblem, even when that would ordinarily make no sense or be considered a waste."
+        },
+        {
+          "id": 50899965,
+          "author": "daemonologist",
+          "text": "This (linked at the bottom of the OP) is insane, apparently generated by Astra in 3 hours - assets and everything:\nhttps://afterlight-piscine-des-ormes.openai.chatgpt.site/\n(There are\nsome\nerrors a human would spot immediately, and it slows way down in a few areas, but the sheer amount of detail and scale and variety of techniques had me walking virtually around with my mouth physically open. It's not just the environment you see in the screenshots - there are five or six pools with different themes that stream in.)"
+        },
+        {
+          "id": 50899863,
+          "author": "XenophileJKO",
+          "text": "Ok.. so I spent much of my weekend making a 20 minute 2D/3D animated movie for my friends with GPT-6.3 Astra and I've formed an opinion on it.\n1. The model is so far the strongest with modeling.\n2. Without some kind of meta structure (critics, etc) the model does not try very hard. Even when you specify maximal effort and quality, it just \"reaches low\". Example: Let's say you ask for a space battle, it would choose 2 ships.\n3. Animation of bodies is a real challenge for the model, animation in general is a challenge. I think because the model still \"tends\" to choose spaced sceenshots over ingesting the video. Even when using the video and the trying to focus on the bodies, it doesn't seem to be much better than Opus 5.5/GPT-6.2 in body kinetics. (Or I haven't figured out how to get it to do it.)\nThe end result is a model that is wildly good at creating environments and effects, but a frustrating mess as soon as you want things to move other than the camera (at least in 3D)\nEdit: Here is a 30 second test where I was trying to apply what I learned around quality control with varied levels of success...\nhttps://youtu.be/T8rYIIxYC2o"
+        },
+        {
+          "id": 50900658,
+          "author": "varun_ch",
+          "text": "I've seen this with recreating  a real place in 3D. The other day (pre 6.3 Astra), I was trying to get Codex to recreate the University of Waterloo campus in 3D using reference images, OpenStreetMap data, floor plans and whatever else it could find online. It turned out\nokay\nbut really nothing crazy:\nhttps://tm.varunbiniwale.com/75_image.png\nWith 6.3 Astra, someone else did something very similar, and turned it into a game and the output is genuinely stunning:\nhttps://tm.varunbiniwale.com/79_image.png\nApparently Astra can be fed campus walkthrough videos and use it to make a very accurate campus model (with details/materials, etc.).\nMy screenshots won't do it justice but if you've been to Waterloo's campus this would probably shock you with how accurate it is:\nhttps://waterloo.hanzpo.com/\nThe inaccuracies I can find on this are also clearly from outdated data sources not necessarily faults of the model... so insane."
+        },
+        {
+          "id": 50900110,
+          "author": "datadrivenangel",
+          "text": "I was impressed by how well Astra 6.3 did at making a portal knockoff game! It did this demo in ~15 minutes! (with another 30 or so minutes of back and forth polish):\nhttps://datadrivenangel.github.io/clortal/Alignment-Testing...."
+        },
+        {
+          "id": 50904490,
+          "author": "sanex",
+          "text": "It's definitely impressed me but it still struggles with human animation. I tried to have it make its own avatar and I still get the hands on backwards, weird arm movements, strange shapes. It feels nitpicky because I don't know shit about 3d animation or using blender and my prompt was basically download blender and do it and it worked but it's still not as easy as people make it sound to get something polished IMO."
+        }
+      ],
+      "title_ja": "GPT-6.3 Astraは、動画作成と3Dモデリングに優れた性能を発揮します",
+      "summary_ja": "ディスカッションのハイライト：簡単な比較のために、私のベンチマークの1つをご紹介します。基本的には「自動車衝突シミュレーションエンジン、レンダラー、物理エンジンを設計し、AI関連のジョークを盛り込んで、仕上げを加える」というものです。私は第二次世界大戦の産業工学設計の3Dモデリングに取り組んできました [1][2][3] / > 6つの画像を生成し、この30秒の動画のためにC++でカスタムのアニメーションエンジンを書きました。\nコードが今では安価で、",
+      "editor_note": "「GPT-6.3 Astraは、動画作成と3Dモデリングに優れた性能を発揮します」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 6,
+      "id": 50866753,
+      "title_en": "\"Christmascene\": A Christmas tree illuminated by quantum physics",
+      "url": "https://www.admin.ch/en/newnsb/zxLuwCDmpUy5",
+      "hn_url": "https://news.ycombinator.com/item?id=50866753",
+      "score": 22,
+      "comment_count": 0,
+      "posted_at": "2026-12-12T16:13:28+00:00",
+      "comments": [],
+      "title_ja": "「クリスマスシーン」：量子物理学によって照らされるクリスマスツリー",
+      "summary_ja": "コメント要約は現在利用できません。HNのスレッドを直接ご覧ください。",
+      "editor_note": "「「クリスマスシーン」：量子物理学によって照らされるクリスマスツリー」について、開発者コミュニティで注目が集まっています。",
+      "category": "Science"
+    },
+    {
+      "rank": 7,
+      "id": 50895017,
+      "title_en": "Skydive",
+      "url": "https://openai.com/index/meet-skydive/",
+      "hn_url": "https://news.ycombinator.com/item?id=50895017",
+      "score": 1574,
+      "comment_count": 1352,
+      "posted_at": "2026-12-14T19:02:44+00:00",
+      "comments": [
+        {
+          "id": 50895628,
+          "author": "hbn",
+          "text": "I know it's a cliché to reference at this point but that demo really looks like how people use computers in the film Her. The guy pushes his keyboard aside and docks his laptop closed cause he's using his desktop completely handsfree (the computers in the film had no mouse or keyboard at all)\nI'm still not entirely sold that this is how I want to use a computer because I'm much more precise with a keyboard than I am with my voice. In fact even just using speech-to-text, I can never get out of my own head like I have to be improvising a presentation. But I think a lot of people will be using computers like this in the future.\nSide note since I mentioned Her - I rewatched that movie again for the first time since AI really took off, and for as much as that movie correctly predicted, the one part it missed is that Theodore still comfortably keeps his job writing letters on behalf of people when that would obviously be a job to go right away. He even uses his AI to edit the letter he's writing for someone else. Why wouldn't the clients just do that!"
+        },
+        {
+          "id": 50896722,
+          "author": "mrluckysmith",
+          "text": "What's missing from the demo is the hesitation and doubt which always accompanies any creative process. The character in the video is fully confident what he needs to do and how.\nThis is not how it works in real life. We explore, click around, type - we use our computers through keyboard and mouse as extension of our bodies, almost in the mcluhanian sense: the physicality of tools allows to get us into the flow of creating. I feel that is not as easy to do with voice as in silence. Voice communication is mostly verbal, while the flow state is non-verbal.\nHowever this is a clear boon for disabled people."
+        },
+        {
+          "id": 50896056,
+          "author": "delillos",
+          "text": "I get the strangest sense of performance anxiety when I'm speaking to an AI. Maybe it comes from knowing that my usage is running out, or feeling like I can't slip up lest it interpret it the wrong way.\nI suppose the most unsettling part is that my thinking shifts to be entirely verbal. I feel like when I can sit back and chew on a problem, I'm not necessarily thinking in words, but in a variety of forms of abstraction. But when I'm sitting there, knowing my AI is waiting for me, feeling like I need to say something, I tend to speak prematurely and not capture all my thinking.\nI suppose something like this will be useful for lighter tasks, like responding to emails in succession or scheduling meetings. I'm not sure I feel comfortable with this form factor for more in-depth work yet, though."
+        },
+        {
+          "id": 50904414,
+          "author": "amai",
+          "text": "> Skydive instead sends a live video feed of the entire desktop so the model can see the screen continuously, including while actions are running. When talking out loud to Skydive, your voice goes straight into the model as a stream of audio tokens. The images, videos, and audio from the Skydive app are never stored or retained.\nNo thank you. I won't send my credit card numbers, secrets and passwords via live stream to OpenAI."
+        },
+        {
+          "id": 50895621,
+          "author": "dinga",
+          "text": "This is crazy. This is what Siri promised to be but never achieved.\nStill, for some reason I am skeptical about handing so much control over my machine to openAI (or any other private company for that matter)…\nNobody worried about the kind of dependence that occurs with these technologies?"
+        },
+        {
+          "id": 50897495,
+          "author": "bearinmind",
+          "text": "Even if Skydive cost $0, the limiting factors for such deep OS integration for many users and domains are privacy and security. The feature is sort of a glorified spyware. Privacy can be mostly solved with a fully offline solution. Eventually, Skydive-like integrations will be feasible for a larger pool of the population as models and hardware get better, faster, cheaper.\nI think Apple/Google will eventually offer a solid, offline and local baseline. Some more advanced features might be redirected to the cloud, but hopefully those will be opt-in. FOSS alternatives will exist for sure.\nOn mobile devices the story will be different because of different hardware constraints, but who knows what a lightweight Gemma 6 will be able to do do on phones.\n> Because Skydive can operate so quickly, we redesigned our safety systems to keep up. Our safeguards are able to check what Skydive is about to say or do in real time. If something looks unsafe, a safeguard can block the response or stop the action before it happens.\nLooks like these safeguards are some sort of classification system, but we all know they can be highly unreliable. The user is essentially relinquishing some (or complete) cont"
+        },
+        {
+          "id": 50899646,
+          "author": "skdotdan",
+          "text": "I think HN’ers are missing the bigger picture. Even if you don’t want to interact with a computer this way (some people want to, what about people with accessibility needs?), the key breakthrough is that the input is a video stream rather than a screenshot, and GPT acts much faster than before. With a bit of imagination, what happens when you apply this to robotics?"
+        },
+        {
+          "id": 50895884,
+          "author": "as-22",
+          "text": "The video gives the impression that you're constantly giving commands to the computer, even though in reality most of the time you spend at the computer is spent reading, researching, and so on.\nI doubt this will become the standard way of working. It could, however, be an improved version of Siri, Alexa, and the like. Still, it's very interesting, and I'm curious to see how it will be adopted."
+        }
+      ],
+      "title_ja": "スカイダイビング",
+      "summary_ja": "ディスカッションのハイライト：この時点でこれに言及するのは陳腐なことだとわかっていますが、このデモは本当に映画『her／彼女』の中で人々がコンピュータを使う様子に似ています／デモに欠けているのは、創造的なプロセスに常に伴う躊躇や疑問です／AIと話しているとき、私は非常に奇妙なパフォーマンスに対する不安を感じます。",
+      "editor_note": "「スカイダイビング」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 8,
+      "id": 50889013,
+      "title_en": "DeepSeek-v4.1-Flash-1214",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "hn_url": "https://news.ycombinator.com/item?id=50889013",
+      "score": 2279,
+      "comment_count": 966,
+      "posted_at": "2026-12-14T12:40:17+00:00",
+      "comments": [
+        {
+          "id": 50893886,
+          "author": "seizethecheese",
+          "text": "Competent flash models like DeepSeek Flash are systematically underserved by benchmarks.\nThere are three things that matter in an agent response: quality, cost and speed. Benchmarks move the goalpost on quality, to keep it calibrated, but this throws cost and speed out of whack.\nReal users actually have a lot of tasks where they really just want a minimum quality bar, but the funny thing is these are all \"saturated\" questions in benchmarks!\nI think there are two solutions.\n1. Arena systems that let users vote early on a sufficient answer. (I added this to an arena system forked off OpenCode I'm building, but feel insecure about it since it's counter to normal arena methodology.)\n2. Benchmarks that calibrated for speed and cost, and allow the questions to be \"saturated\"."
+        },
+        {
+          "id": 50891589,
+          "author": "neuronexmachina",
+          "text": "> I have been using openrouter and Claude code\nJust as a PSA, Claude Code is kind of cost-ineffective for Deepseek Flash due to a mismatch between Claude Code's breakpoint-based caching (\nhttps://platform.claude.com/docs/en/build-with-claude/prompt...\n) and Deepseek's prefix-caching. This is especially important with Deepseek Flash because its cache hits are 50x cheaper than cache misses. Pi or Deepseek's own dsh  will generally get much better cache hit-rates -- I often see >99% hit rates."
+        },
+        {
+          "id": 50896933,
+          "author": "wildcatqz",
+          "text": "It has similar scores as Gemini-4-Neon, so I gave the same medicinal chemistry tasks to both models. Here are the tasks and results:\n1. Extract hundreds of chemical structures from a patent and compile them with activities data. (Both models completed the task accurately)\n2. Perform structure-activity relationship analysis and made publication quality figures. (Both models completed the analysis well. Neon made better figures.)\n3. Based on this analysis and your medicinal chemistry knowledge, design novel compounds to improve properties. (As an experienced chemist, I judge both models made reasonable designs. Gemini-4-Neon made bolder changes, while DeepSeek tends to be more conservative)"
+        },
+        {
+          "id": 50889518,
+          "author": "small_model",
+          "text": "This is pretty big, I tested a sample prompt on both Astra 6.3 and DS 1214 and DS as 2x as fast and 32x cheaper with similar quality (code analysis task). I think i'm switching to Deepseek and cancelling my sub the price/speed is too insane now."
+        },
+        {
+          "id": 50889763,
+          "author": "prtmnth",
+          "text": "Amazing to see the sentiment across HN Twitter and Reddit for DeepSeek and open source models in general. The future is bright."
+        },
+        {
+          "id": 50898478,
+          "author": "jug",
+          "text": "I've always felt like DeepSeek was more of the real deal than GLM or Kimi. These two do well on benchmarks but were always weird in one way or another with thinking loops or bad international support of minor languages for their sizes. GLM 5.3 is >700B and far worse in Nordic languages than Gemma 4 31B which is just ridiculous in 2026. Agentic coding focus alone? Then it shouldn't be that massive.\nNone of this with DeepSeek. While of course not equaling that from a AAA lab, there's always a healthy dose of actual innovation and quality fine-tuning here, and even the DS V4.1 Flash model have been quite good indeed regardless if it's been Swedish creative writing or coding in .NET.\nI've been burned enough on Chinese models to consider them largely second tier other than on benchmarks, but I'm always interested in new DeepSeek launches.\nThey also have some of the boldest efficiency optimizations on the market (which shows up as extremely low token costs), bordering on too aggressive. The V4.1 series clearly improved over V4 on long contexts and instruction following though."
+        },
+        {
+          "id": 50890150,
+          "author": "sharperguy",
+          "text": "I find deepseek to be extremely capable of solving problems and implementing solutions, especially when compared to other models of similar token pricing.\nThe biggest downside is that its textual output in terms of writing summaries of what it did, and writing comments and commit messages seems to be quite terrible. It overexplains, writes winding explanations, using notation form, throwing in irrelevant details into the middle of sentences, and generally producing massive unreadable walls of text.\nI was really hoping part of this announcement would mention some improvement on that front, but at least improving its capabilities is also a good thing."
+        },
+        {
+          "id": 50889340,
+          "author": "peri-cl",
+          "text": "This page also has an English-language version (not clear why we're linking to /zh-cn/),\nhttps://api-docs.deepseek.com/updates/"
+        }
+      ],
+      "title_ja": "DeepSeek-v4.1-Flash-1214",
+      "summary_ja": "ディスカッションのハイライト：DeepSeek Flashのような優秀なフラッシュモデルは、ベンチマークによって体系的に過小評価されています。\nエージェントの応答において重要なことは3つあります。品質、コスト、そして速度です。/ >私はOpenRouterとClaude Codeを使用しています。\nお知らせですが、Claude Codeは、Claude Codeのブレークポイントベースの課金とDeepseek Flashの課金との不一致により、Deepseek Flashにとってコスト効率が悪いと言えます。Gemini-4-Neonと同程度のスコアなので、同じ医薬品化学のタスクを与えました。",
+      "editor_note": "「DeepSeek-v4.1-Flash-1214」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 9,
+      "id": 50905672,
+      "title_en": "This Weight Does Not Spark Joy",
+      "url": "https://ianbarber.blog/2026/11/18/this-weight-does-not-spark-joy/",
+      "hn_url": "https://news.ycombinator.com/item?id=50905672",
+      "score": 10,
+      "comment_count": 0,
+      "posted_at": "2026-12-15T14:54:02+00:00",
+      "comments": [],
+      "title_ja": "この重さは喜びをもたらさない",
+      "summary_ja": "コメント要約は現在利用できません。HNのスレッドを直接ご覧ください。",
+      "editor_note": "「この重さは喜びをもたらさない」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 10,
+      "id": 50903429,
+      "title_en": "The Xserve Raid Battery Module Has an iBook G3 Battery Inside",
+      "url": "https://www.jeffgeerling.com/blog/2026/xserve-raid-battery-module-ibook-battery/",
+      "hn_url": "https://news.ycombinator.com/item?id=50903429",
+      "score": 62,
+      "comment_count": 5,
+      "posted_at": "2026-12-15T11:12:29+00:00",
+      "comments": [
+        {
+          "id": 50904908,
+          "author": "twoodfin",
+          "text": "Presumably part of the commercial case for the Xserve was reuse of parts Apple was already buying in volume?\nCool discovery, I hope more of these machines get into the hands of Mac-interested retro computing nerds.\nEagerly awaiting a 65scribe video!"
+        },
+        {
+          "id": 50905099,
+          "author": "KingOfCoders",
+          "text": "At one point we had too much money left at the end of the year and bought lots of XServes and XSans. Those were the times."
+        }
+      ],
+      "title_ja": "Xserve RAIDバッテリーモジュールにはiBook G3のバッテリーが内蔵されています",
+      "summary_ja": "ディスカッションのハイライト：Xserveの商業的価値の一部は、Appleがすでに大量に購入していた部品を再利用することにあったのではないでしょうか？\n素晴らしい発見ですね。これらのマシンの多くがMacユーザーの手に渡ることを願っています／ある時期、年末に余剰資金が多かったので、XServeとXSanをたくさん購入しました。",
+      "editor_note": "「Xserve RAIDバッテリーモジュールにはiBook G3のバッテリーが内蔵されています」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 11,
+      "id": 50906074,
+      "title_en": "Ask HN: How do I stop getting dumber",
+      "url": "https://news.ycombinator.com/item?id=50906074",
+      "hn_url": "https://news.ycombinator.com/item?id=50906074",
+      "score": 7,
+      "comment_count": 3,
+      "posted_at": "2026-12-15T15:26:14+00:00",
+      "comments": [
+        {
+          "id": 50906443,
+          "author": "bluGill",
+          "text": "AI changes where you need to grow.  Nobody today needs to know how to make threads with a drop thimble - this use to consume 12+ hours a day for every human female (there is good reason this sexism that I won't go into), but now only a handful of people do it as a hobby and then only when they feel like it.\nWhat parts of programming remain important is still an open question.  What parts of human proxy are things you should turn into \"default approved don't bother me again on this\" and what parts of \"someone needs to approve this - because there are times to reject\"\nOur job right now is figure out where we are valuable.  Right now I'm focusing more and more of my time on requirements.  But AI is good at refining requirements too."
+        },
+        {
+          "id": 50906447,
+          "author": "deadbabe",
+          "text": "For one hour a day, work on some project that is entirely coded by hand, and with no references beyond man pages and other code."
+        },
+        {
+          "id": 50906440,
+          "author": "gspr",
+          "text": "By stopping the fucking idiocy of outsourcing your brain!\nEdit: I'm sorry. I didn't mean to yell at you. I just feel the word is going mad and I want to scream."
+        }
+      ],
+      "title_ja": "HNに質問：どうすれば愚かになるのを止められるか",
+      "summary_ja": "ディスカッションのハイライト：AIは成長が必要な分野を変える / 1日1時間、完全に手作業でコーディングされたプロジェクトに取り組み、マニュアルページやその他のコード以外のリファレンスは使用しない。/ 自分の脳をアウトソーシングするという愚行をやめることで！\n編集：申し訳ありません。",
+      "editor_note": "「HNに質問：どうすれば愚かになるのを止められるか」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 12,
+      "id": 50905789,
+      "title_en": "There's a difference between a programmer and vibecoder",
+      "url": "https://blog.404oops.com/theres-a-difference-between-a-programmer-and-vibecoder/",
+      "hn_url": "https://news.ycombinator.com/item?id=50905789",
+      "score": 57,
+      "comment_count": 81,
+      "posted_at": "2026-12-15T15:02:28+00:00",
+      "comments": [
+        {
+          "id": 50906244,
+          "author": "Waterluvian",
+          "text": "I think about how I've been driving cars for 20 years but my skills do not come anywhere close to those of a professional driver.\nNot that I need them to! I'm not driving an ambassador through the city or an F1 car on the track. My driving skills are sufficient for the task.  And I feel the same about vibecoding. You can really do meaningful work, and it would be\nembarrassing\nfor an F1 driver to be seen mocking soccer mom's minivan skills. And I see some programmers embarrass themselves like this.  But you certainly should never hire me to drive an F1 car or for the ambassador's motorcade."
+        },
+        {
+          "id": 50906445,
+          "author": "_pdp_",
+          "text": "The role of the developer is to encode intent into working software. That used to be done through syntax. Now it can be done through language. The role has not changed.\n\"Vibecoder\" does not describe anything meaningful. There are just people with different levels of skill and understanding. Sometimes that matters and sometimes it does not."
+        },
+        {
+          "id": 50905913,
+          "author": "Brajeshwar",
+          "text": "This is similar to the age old difference between a programmer and a coder. I wrote an article loooong back (2007) that got a lot of people arguing over and talking about it.\nhttps://brajeshwar.com/2007/are-you-a-programmer-or-a-coder/"
+        },
+        {
+          "id": 50906207,
+          "author": "Havoc",
+          "text": "A lot of these sort of arguments seem valid right now - models do still produce a lot of garbage - but also a subconscious attempt to prove that I'm still needed.\nIf you look at the trajectory of say chess its clear that there can come a point where that is simply no longer true.\nOr to use the articles example - the AI decides on it's own during a code review:\n>The netcode in here looks a bit sketchy. Can you fuzz it and take a look at it to see if I’m imagining things?”\nIt seems likely that the vibe coding and programming will converge over time because of this. It's human to want to be the difference maker but I don't think there is some inherent reason that will be true in the long run for programming (or most other knowledge work)."
+        },
+        {
+          "id": 50906122,
+          "author": "catoc",
+          "text": "”There's a difference between a programmer and vibecoder”\nYes.\nA programmer can be a vibecoder.\nBut not\nvibe\nversa."
+        },
+        {
+          "id": 50906371,
+          "author": "sebastiennight",
+          "text": "I'm not sure that this\nHere’s a fun one: The netcode in here looks a bit sketchy. Can you fuzz it and take a look at it to see if I’m imagining things?\nis a great example.\nIMO this is very naïve prompt engineering and the result you'll get from such vague, unsubstantiated, requests like this would already be quite unpredictable with junior devs, unreliable with models from a year ago, and only might (might!) work well with today's frontier models because they're so smart (and better communicators than the prompter in the example) and can do something useful from the worst of specs.\nPart of the job of engineering is being able to communicate with other engineers and technicians. If you're going to lead people, you should do so in a way that is unambiguous and allows them to perform.\nLLMs being in anybody's hands has turned everyone into Claude managers, and people who write like the OP's example are not the most impressive managers."
+        },
+        {
+          "id": 50906414,
+          "author": "engineerhead",
+          "text": "There is definitely a difference now but for how long? Wouldn't the difference keep reducing with models improving."
+        },
+        {
+          "id": 50906398,
+          "author": "kumarvvr",
+          "text": "Off topic question. Do the majority of professional programmers ever do non--ai-tool-assisted coding?\nI have been addicted to ai-tool based coding, and, so far, the code generated is to my satisfaction.\nI am using claude, and I spend a lot of time setting up rules and data model discussions for a project before beginning to code."
+        }
+      ],
+      "title_ja": "プログラマーとバイブコーダーには違いがあります",
+      "summary_ja": "ディスカッションのハイライト：私は20年間車を運転してきましたが、私のスキルはプロのドライバーのスキルにはまったく及びません。\nプロ並みのスキルが必要なわけではありません！私は大使館の車を運転しているわけではありません / デベロッパーの役割は、意図を機能するソフトウェアにコード化することです / これは、プログラマーとコーダーの昔からの違いに似ています",
+      "editor_note": "「プログラマーとバイブコーダーには違いがあります」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 13,
+      "id": 50854178,
+      "title_en": "How to get P-384 certificates from Let's Encrypt",
+      "url": "https://sslboard.com/blog/p384-certificates-lets-encrypt.md/",
+      "hn_url": "https://news.ycombinator.com/item?id=50854178",
+      "score": 224,
+      "comment_count": 86,
+      "posted_at": "2026-12-11T15:14:40+00:00",
+      "comments": [
+        {
+          "id": 50900809,
+          "author": "einichi",
+          "text": "I was thinking of going to RSA-3072 or even RSA-4096 instead, where supported, because we don't deal with much traffic on our web services, and for SSH keys the performance is negligible since we also do not expose any SSH ports to the entire Internet.\nHard to know what to do with the ongoing lack of information, my incomplete amateur conclusion was that EC seems more likely to be broken before RSA.\nWhat are you folks doing?"
+        },
+        {
+          "id": 50906330,
+          "author": "andy_ppp",
+          "text": "Great do people have the same thing for SSH?"
+        },
+        {
+          "id": 50901945,
+          "author": "mrb",
+          "text": "Weird that they claim to list\n\"Every client at a glance\"\nbut they don't list one popular client for Debian servers: uacme\nhttps://github.com/ndilieto/uacme/\nFor that one you need the option \"-b 384\". I tend to be paranoid so back when I enabled HTTP on my web servers in 2019 I went with 384-bit already. No need to change anything today. My paranoia paid up :-)"
+        },
+        {
+          "id": 50903522,
+          "author": "upofadown",
+          "text": "OpenBSD's acme-client defaults to RSA4096. It always has, the choice had nothing to do with the recent rumours. OpenBSD probably just got lucky.\nI would be OK with, say, RSA2048 but have been too lazy to try generatiing my own keypairs. I am not sure, but I think that would work."
+        },
+        {
+          "id": 50901382,
+          "author": "webprofusion",
+          "text": "For Windows (and linux if using the hub/agent) you can use Certify The Web:\nhttps://certifytheweb.com\n- you can set a P-386 key for your CSRs or you can even use ML-DSA is your Ca supports it (LE probably in February). Next minor update also does acme account keys so you can be end-to-end.\nNote that for Windows you can have an ML-DSA key type but only Server 2025 really starts to support PQC stuff and even then there's work to do.\nIt's particularly handy if you are a business that might need support etc but it works for anyone."
+        },
+        {
+          "id": 50900855,
+          "author": "eugene3306",
+          "text": "when I run \"certbot certificates\" , I see just \"ECDSA\".\nwhen I open the certificate details in a chrome browser, I see \"X9.62 ECDSA Signature with SHA-384\".\nIs it P-384 ?"
+        },
+        {
+          "id": 50900827,
+          "author": "sneak",
+          "text": "This says how to go about replacing Traefik’s default 4096 bit RSA with P-384.\nRSA isn’t postquantum, but neither is P-384, and it seems like the unreleased secret is that ECs are a lot less secure than previously believed. Nothing yet points to any issues with 4096 bit RSA.\nI’ll hold off on this until such time the postquantum story is fully ironed out.\n>\nTraefik’s ACME resolver defaults to RSA 4096, not P-256. A default Traefik install is therefore not part of the P-256 problem at all, and Chrome’s March 15, 2027 rule doesn’t touch it either, because Let’s Encrypt’s RSA chain has no P-256 CA. If you set EC256 at some point to get smaller certificates, that is the case to fix.\nSounds like Traefik defaults are fine for today."
+        },
+        {
+          "id": 50904909,
+          "author": "LoganDark",
+          "text": "Been trying to get P-521 certificates for years. Still upset that P-384 is the best CAs offer, especially now that P-256 is in hot water; I don't want to be only one step away from that."
+        }
+      ],
+      "title_ja": "Let's EncryptからP-384証明書を取得する方法",
+      "summary_ja": "ディスカッションのハイライト：当社のWebサービスではトラフィック量がそれほど多くなく、SSHキーのパフォーマンスはnegl（無視できるほど）であるため、サポートされている場合は、代わりにRSA-3072、あるいはRSA-4096に移行しようと考えていました。/ SSHについても同じように考えている人はいますか？/「すべてのクライアントを一目で確認」と謳っているのに、\n「すべてのクライアントを一目で確認」\nしかし、Debianサーバーで人気のクライアントであるuacmeがリストに載っていません。\nhttps://github.com/ndilieto/uacme/\nそれには...が必要です。",
+      "editor_note": "「Let's EncryptからP-384証明書を取得する方法」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 14,
+      "id": 50895419,
+      "title_en": "Technical Review at Oxide",
+      "url": "https://rfd.shared.oxide.computer/rfd/0801",
+      "hn_url": "https://news.ycombinator.com/item?id=50895419",
+      "score": 462,
+      "comment_count": 153,
+      "posted_at": "2026-12-14T19:25:33+00:00",
+      "comments": [
+        {
+          "id": 50899123,
+          "author": "NobodyNada",
+          "text": "I really like section 4.2, \"LLM-authored code comments\":\n> Writing prose forces us to test our own thinking — and this is especially true with respect to artifact comments: writing the narrative around code constitutes the first and most fundamental form of self-review. Using an LLM to write code comments deprives us of that self-review, while also making the code harder for others to review: LLMs continue to have obvious (and off-putting) tells in their prose.\nI spend a lot of time reading code, trying to have a comprehensive understanding of a system, and reviewing PRs. And as more and more of the code I work with is written by LLMs, I've been encountering a lot of serious problems that lead to unreadable code:\n- Really bad design decisions -- like a change being made at the wrong level of abstraction, resulting in a fragile mess\n- Sprawling unnecessary complexity\n- \"Trial-and-error\" programming that works around some problem without an understanding of the root cause\n- A stubborn refusal to reconsider design assumptions that turn out to be wrong\n- Terrible comments written in LLMese that do nothing to help the reader understand the code -- often they spend paragraphs on irreleva"
+        },
+        {
+          "id": 50898366,
+          "author": "Manuel_D",
+          "text": "My company made similar moves a couple months ago. We have Greptile review PRs, and if it's 5/5 we won't require a human reviewer (subject to code owners restrictions on critical modules, which always require human review).\nMore broadly, I think the human review is being pushed up to a higher level of abstractions. In the same vein that nobody really reads compiled machine code outside of a few niche roles, our workflow is moving towards humans defining interfaces and layers of abstraction, while the implementation of those interfaces is delegated to AI.\nOne thing we haven't really done well, IMO, is curbing the excessive unit tests generated by LLMs. We went from a few hundred unit tests (we're a small startup) at the end of 2025 to around 10K tests by mid 2026 and we were at 20K unit tests as of November. A disappointingly large number of these test are pretty meaningless, amounting to writing a field on a struct and then just reading that same field back again. It's true that we can just delete the unit tests, but there is very little incentive to do that. Well, our growing CI times are the incentive, but each individual deleted test hardly moves the needle so there's little net"
+        },
+        {
+          "id": 50897450,
+          "author": "bcantrill",
+          "text": "To give a little context for this, this RFD came out of some of the (well-meaning!) tension that we have observed internally at Oxide, and (to a lesser degree) some of the I-have-never-seen-the-code madness that seems to be today's dominant paradigm in online software engineering discourse. But I would not that other organizations are grappling with the same questions[0] -- and I would be curious if there is other writing on it.\n[0]\nhttps://x.com/yminsky/status/2131858108721070139"
+        },
+        {
+          "id": 50897947,
+          "author": "f3408fh",
+          "text": "I haven't had a chance to read the article yet, but this has also been a point of contention where I work. We've settled on having Claude assess the risk level of each PR, which determines whether an additional human review is required or if the author and an automated AI review are sufficient. With this system, an additional human review is never required for dev but may be required for prod, depending on the assessed risk level. We wanted to balance iteration speed, safety, and the increased review volume on code reviewers.\nThe most common criticism we've received internally is that this approach kicks the can down the road, shifting the review bottleneck to prod. We're hoping to counterbalance this by merging to prod more frequently. Time will tell.\nWe took inspiration from\nhttps://claude.dev/blog/solving-code-review-at-anthropic/\n."
+        },
+        {
+          "id": 50898606,
+          "author": "memjay",
+          "text": "Sadly my company goes the exact opposite way. Reviews are frowned upon and reading code is the worst sin.\nEverything needs to be automated. PR descriptions, review comments, fixing review comments, answering review comments. Everything generated, nothing read.\nI hate it.\nThis rigor you can get from thinking deeply about systems and building them nicely is such an awesome thing. Would love to work more like the people at Oxide."
+        },
+        {
+          "id": 50902776,
+          "author": "ballooney",
+          "text": "Years ago I was told (by a frenchman) that one of the lingering manifestations of a country being [relatively] recently founded by puritans is that Americans always tend towards writing Bibles for themselves. The Oxide RFDs always remind me of that."
+        },
+        {
+          "id": 50898824,
+          "author": "hungryhobbit",
+          "text": "Man I got so excited: review is the hardest part of agentic coding, and I really want to learn from the wise people who have found the best patterns for doing it ...\n... which is why I was super disappointed to find this was more like Claude-generated business-speak, with only a tiny paragraph at the end offering zero insights into how to actually review in the agentic era.\nAnyone else have any articles that are actual \"we're a modern tech company, we use Claude to write our code, here's the best pattern(s) we've found for doing review in the agentic era\"?"
+        },
+        {
+          "id": 50900737,
+          "author": "mrcwinn",
+          "text": "This is engineering navel gazing. This is a team that loves thinking about itself. Exhausting."
+        }
+      ],
+      "title_ja": "Oxideにおける技術審査",
+      "summary_ja": "ディスカッションのハイライト：セクション4.2「LLMが作成したコードコメント」がとても気に入っています。\n> 文章を書くことは、私たち自身の考え方を検証することを余儀なくされます。これは特にアーティファクトのコメントに関して当てはまります。文章を書く / 私の会社は数か月前に同様の動きを行いました / これに関する背景を少し説明すると、このRFDはOxide社内で観察された（善意の！）緊張の一部、および（ある程度は）「私は...」という考えの一部から生まれました。",
+      "editor_note": "「Oxideにおける技術審査」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 15,
+      "id": 50896804,
+      "title_en": "MacBooks can feel what you type: read keystrokes from the built-in motion sensor",
+      "url": "https://github.com/ds-kimi/keytremor",
+      "hn_url": "https://news.ycombinator.com/item?id=50896804",
+      "score": 421,
+      "comment_count": 136,
+      "posted_at": "2026-12-14T20:43:21+00:00",
+      "comments": [
+        {
+          "id": 50905140,
+          "author": "nikisweeting",
+          "text": "You can do all kinds of crazy things with all the hardware sensors in modern macs:\nhttps://pirate.github.io/mac-hardware-toys/"
+        },
+        {
+          "id": 50905674,
+          "author": "Cthulhu_",
+          "text": "I'm not sure why access to these sensors doesn't need your permissions, clearly it can be used for things like keylogging (...but then I assume every app can log your keys anyway), rudimentary location tracking, fingerprinting... but then, there's probably loads of other ways to do that anyway."
+        },
+        {
+          "id": 50897304,
+          "author": "teravor",
+          "text": "you can do so much better using a microphone. here is one of the first ancient showcases of this:\nhttps://github.com/shoyo/acoustic-keylogger\none way how you could actually do it these days would be to develop a model which isolates individual acoustic key-actions and clusters them. then you end up with a trivial substitution cipher (because you don't have the key -> cluster mapping) which you can then easily break."
+        },
+        {
+          "id": 50902443,
+          "author": "yonatan8070",
+          "text": "Do any other laptops feature IMUs like Macbooks? This feels like something that's super common in tablets and phones but I've never heard of it in a computer.\nIn general I feel that Apple adds a lot of sensors that others don't, like the hinge angle sensor."
+        },
+        {
+          "id": 50905547,
+          "author": "awwaiid",
+          "text": "I wonder if you could annotate text with an emotion measure based on how hard they jam they keys compared to their normal."
+        },
+        {
+          "id": 50905841,
+          "author": "joshspankit",
+          "text": "You’ll get those APIs shut down\nreal quick\nif it’s shown the motion sensor can record audio. It looks like it’s sensitive enough"
+        },
+        {
+          "id": 50897176,
+          "author": "0l",
+          "text": "Original paper on which this is based:\nhttps://arxiv.org/abs/2609.21569"
+        },
+        {
+          "id": 50898653,
+          "author": "wiretrace",
+          "text": "fun prior art: (sp)iPhone, CCS 2011. a phone just lying on the desk beside a keyboard recovered typed words using its 100 Hz accelerometer."
+        }
+      ],
+      "title_ja": "MacBookはタイピングを感知できます。内蔵のモーションセンサーからキーストロークを読み取ります。",
+      "summary_ja": "ディスカッションのハイライト： 最新のMacに搭載されているすべてのハードウェアセンサーを使って、あらゆる種類の奇妙なことができます。\nhttps://pirate.github.io/mac-hardware-toys/ / なぜこれらのセンサーへのアクセスにユーザーの許可が必要ないのかはわかりません。明らかにキーロギングなどの用途に使用できます（...しかし、どのアプリでもキーを記録できるのだと思います）。/ マイクを使えば、もっとうまくできます。",
+      "editor_note": "「MacBookはタイピングを感知できます。内蔵のモーションセンサーからキーストロークを読み取ります。」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 16,
+      "id": 50865952,
+      "title_en": "Mecari – Japanese pronunciation and pitch accent predictor",
+      "url": "https://google.github.io/mecari/",
+      "hn_url": "https://news.ycombinator.com/item?id=50865952",
+      "score": 106,
+      "comment_count": 31,
+      "posted_at": "2026-12-12T14:41:20+00:00",
+      "comments": [
+        {
+          "id": 50903561,
+          "author": "ohaodha",
+          "text": "Somewhat related, here's a website that gives you a minimal pairs exercise to practice recognition of pitch accent in Japanese: you're presented with an audio, and you have to determine which of the two options denotes the pitch accent you just heard.\nhttps://kuuuube.github.io/minimal-pairs/index.html"
+        },
+        {
+          "id": 50903249,
+          "author": "zerof1l",
+          "text": "Would be better if pitches were displayed in one of the common ways, instead of ^ and ! symbols. Next, some words may have multiple pitches, and pitch in some cases differs in Japan by dialect and region.\nWould love a tool that can analyze my recording in real time and tell me which pitch I’m using and compare it against the correct one.\nEDIT: to answer my own question, I found jpitch.org which looks promising."
+        },
+        {
+          "id": 50903452,
+          "author": "distantaidenn",
+          "text": "Might want to change that name. It's pretty close to a very famous company in Japan."
+        },
+        {
+          "id": 50905682,
+          "author": "totetsu",
+          "text": "There is this one to\nhttps://www.gavo.t.u-tokyo.ac.jp/ojad/eng/phrasing/index\nBut I never can really get the hang of it."
+        },
+        {
+          "id": 50906014,
+          "author": "rykam",
+          "text": "cool, but yea it would be even more interesting if it pronounced it out to you and could also check your pronunciation. Im imagining something like a Karaoke machine that judges your intonation"
+        },
+        {
+          "id": 50904423,
+          "author": "spuz",
+          "text": "There seems to be a bug where changing between the Readings|Readings + Pitch|Pronunciations|Pronunciations + Pitch|Tenji options sometimes updates the output and sometimes does not. This is using Firefox on MacOS."
+        },
+        {
+          "id": 50904052,
+          "author": "joshdavham",
+          "text": "Wow! Another cool project by Taku Kudo\nHe was also the creator of Mecab and a core maintainer for Google’s sentencepiece tokenizer."
+        },
+        {
+          "id": 50902262,
+          "author": "lordnacho",
+          "text": "Related to this, how close are we to be able to get a computer to give feedback on pronunciation?"
+        }
+      ],
+      "title_ja": "メルカリ – 日本語の発音とピッチアクセントの予測ツール",
+      "summary_ja": "ディスカッションのハイライト：これに関連して、日本語のピッチアクセントの認識を練習するための最小対の演習を提供するウェブサイトをご紹介します。音声が再生され、ピッチを検出する必要があります／^や！の記号ではなく、一般的な方法のいずれかでピッチが表示された方がよいでしょう／名前を変更した方がよいかもしれません。",
+      "editor_note": "「メルカリ – 日本語の発音とピッチアクセントの予測ツール」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 17,
+      "id": 50899866,
+      "title_en": "Kill Your Darlings: Your Network Edge Needs to Go",
+      "url": "https://taggart-tech.com/edge/",
+      "hn_url": "https://news.ycombinator.com/item?id=50899866",
+      "score": 178,
+      "comment_count": 87,
+      "posted_at": "2026-12-15T01:44:10+00:00",
+      "comments": [
+        {
+          "id": 50901836,
+          "author": "nine_k",
+          "text": "The text sounds a bit... simplistic? The Zero Trust paper [1] is 12 years old, and it offers much more detail.\nYes, your network should be a VPN, and WireGuard looks like the best choice currently. But WireGuard does not\nnatively\nprovide anything OIDC-related, it's what e.g. Tailscale offers. (Do you want to depend on Tailscale? Maybe!)\nNo central node that decides what to trust is removing a SPOF, but it also means that all trust is peer-to-peer, and enrolling a new node, and unenrolling a node, is a more involved process, thus more vulnerable to inconsistencies which are potentially exploitable.\nDefense in depth is not discussed, apparently. What do you do if one of your services has an RCE, so one of your services becomes compromised, with all the trust that other services put in it? How to quickly limit the blast radius? (How to even detect it soon enough?)\nI mean, yes, this is a good beginning, but it's a first step that mostly makes sense together with a number of other steps, not listed.\n[1]:\nhttps://services.google.com/fh/files/misc/gdc_airgapped_zero..."
+        },
+        {
+          "id": 50901114,
+          "author": "goblinux",
+          "text": "What do we do about the networked industrial edge? There continues to be no budget for upgrades there, and patching is truly not an option given the specialization and age of the hardware frequently down there. This is scarier to me than email or financial infrastructure going down. Power, water, food, medicine are all relying on such brittle systems.\nThis is the part I struggle with as a security professional. It feels like I’m a doctor in the 50s telling people that maybe smoking is bad for you. And every CISO I talk to just tells me “well we haven’t gotten cancer yet”\nI’m not sure how to quantify resilience for an audience like that"
+        },
+        {
+          "id": 50903283,
+          "author": "_pdp_",
+          "text": "> These threats are not advanced; the automated attack frameworks operate at roughly the skill equivalent of a first-year pentester.\nThere is a lot of denial and coping in security right now, which is totally understandable. But just like developers, security teams will learn to embrace these tools, and my suspicion is that by the end of 2027 much of internal security work (both defence and offence) will be run by AI agents. Just like with coding, there will still be a human element.\nIf you want to put these new types of tools to the test, I have two suggestions, both free and developed in the open (I built them).\nhttps://github.com/pdparchitect/noodle/tree/main/Incubator/P...\nhttps://github.com/pdparchitect/noodle/tree/main/Incubator/R...\nI guarantee you will be surprised by how much even a non-cyber model can pick up on security gaps."
+        },
+        {
+          "id": 50900765,
+          "author": "hannofcart",
+          "text": "> The attackers now move less like a thief in the night and more like a torrential downpour: both are trying to get into your house, but the thief is a slow, singular actor.\nI use a similar analogy at work:\n- Imagine there were wolves at the door\n- These wolves don’t sleep, they don’t tire\n- They relentlessly sniff and paw at every nook and gap, till they get an opening\n- They only need to get in once. you need to bolt every door shut tight every single time.\n- And these wolves can solve frontier math problems\nThis mental model keeps me from falling asleep and helps me stay up all night checking and rechecking every config."
+        },
+        {
+          "id": 50901161,
+          "author": "frostbyte64",
+          "text": "Why are we downplaying the offensive frameworks here? No, it's definitely not equivalent to a first-year pentester. That's a joke. It helps you move at light speed and sure, you can wire up the same harness yourself but that takes time.\nEvery decent OSS offensive framework is months of initial work."
+        },
+        {
+          "id": 50900153,
+          "author": "nemothekid",
+          "text": ">\nInstead, every group of assets, every service—especially the remotely-accessed ones—is gated behind access control rules based on identity. When you sign into the WireGuard network with your OAuth 2.0 or OIDC claims, your access is determined based on the verified identity. \"Verified\" here means strong credentials such as hardware keys, MFA, etc. Authentication then leads naturally to authorization at the networking layer, with identity-based policies in the WireGuard network determining what you can access.\nIf I have this right, isn't this BeyondCorp/ZeroTrust?"
+        },
+        {
+          "id": 50903910,
+          "author": "bluGill",
+          "text": "Internet is a singular word with no plural.\nSeparation does not work. Someone will find a way to bypass it because it makes their life easier. Not that firewalls are bad. They are good to have. But someone will find a way to bypass it.\nThere are plenty of stories about classified networks that are supposedly totally separate from the internet that yet have been infected with things that make it clear that there somehow was a connection anyway."
+        },
+        {
+          "id": 50903659,
+          "author": "InsidiousWombat",
+          "text": "Old security methods (the real ones, \"security by obscurity\" was always critique, not good method) work just fine, the problem in article  (not applying it coz laziness/other things pushing it out of the table) is actually one that LLMs are good at automating (main problem really being letting remote LLM access your machines, that's really thing you want LLM to be local for."
+        }
+      ],
+      "title_ja": "愛着のあるものを手放す：ネットワークエッジは廃止すべき",
+      "summary_ja": "ディスカッションのハイライト：文章が少し…／ネットワーク化された産業用エッジについてはどうすればよいでしょうか？そこでは引き続きアップグレードのための予算がなく、ハードウェアの専門性と経過年数を考えると、パッチ適用は本当に選択肢ではありません。これらの脅威は高度なものではなく、自動化された攻撃フレームワークは、おおよそ1年目のペンテスターと同等のスキルで動作します。\nセキュリティ分野では、否定や対処が数多く見られます。",
+      "editor_note": "「愛着のあるものを手放す：ネットワークエッジは廃止すべき」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 18,
+      "id": 50889233,
+      "title_en": "HashiCorp HCP Terraform is still down after the weekend",
+      "url": "https://status.hashicorp.com",
+      "hn_url": "https://news.ycombinator.com/item?id=50889233",
+      "score": 688,
+      "comment_count": 426,
+      "posted_at": "2026-12-14T12:58:59+00:00",
+      "comments": [
+        {
+          "id": 50894889,
+          "author": "hinkley",
+          "text": "There’s a lesson that I think has been missed for the rest of us in this whole ordeal/drama (depending on if you’re a spectator or trapped in the mud).\nMy end goal for any deployment process is that we still have a way to deploy even if CI is down. Ultimately I have more esoteric reasons for doing this that involve feedback loops and learned helplessness, but the CI should be mandatory until it is not.\nAll the best automation I’ve encountered began life as a person having a process, that process being documented as a runbook, the runbook being debugged, all the corner cases handled, and converted to code. Often with several of those loops running concurrently.\nIn a worse case scenario, two of your most senior staff should be able to pair program on running the entire build process by hand in a clean directory, and generating a valid build. Because eventually a hotfix and a CI problem will happen at the same time. Not like the one happening now hopefully, but raid arrays crap out sometimes. And us-east-1 is a sumbitch. You can also have one build that poisons every agent it touches and have a screaming customer on the phone at the same time.\nThe tricky bit is that once the automatio"
+        },
+        {
+          "id": 50890042,
+          "author": "dangoodmanUT",
+          "text": "This seems pretty existential to an infra company.\nIt must be _really, really bad_ for this to happen, I'm sure leadership is aware of the bleeding their causing.\nI hope that companies are still not locked up because of this and have been able to move off as needed (i've heard reports on X that people can't get off it because they can't get on to change configs/DNS/whatever)"
+        },
+        {
+          "id": 50895829,
+          "author": "ashtronaut",
+          "text": "Hi, current employee here. There is a struggle inside the company where employees want to communicate, but we are being held back. It hurts to see this outcome given all the hard work that we put into the tool and Arvind's decision making."
+        },
+        {
+          "id": 50896523,
+          "author": "dvgrn",
+          "text": "It seems that there's suddenly a bit of new news at that link -- restoration by 8pm EST today (Monday), with a customer re-enable step.\nVery odd.  I remember clicking the \"Subscribe to updates\" button at the top of that page, but so far I haven't seen any notification emails about this.\nThe page now says:\nWe are providing an update on the HCP Terraform environment (previously known as Terraform Cloud, Terraform SaaS).\nWe are preparing for HCP Terraform service restoration. We expect return to service will be achieved by 8pm Eastern/5pm Pacific on Monday December 14, 2026.\nFollowing the service suspension, we are implementing a feature that will require customers to re-enable operations for their tenant, and allow customers to resume operations at their discretion and control.\n(Oops, whalesalad got a post in a few minutes ahead of me.)"
+        },
+        {
+          "id": 50892933,
+          "author": "tommyvan",
+          "text": "I found out over the weekend while watching a Fireship YT that one of the multiple paths the attacker used for exfil was my service. Being mentioned in the same sentences as ec2 and GH themselves would be something i'd normally be happy about, but not on an incident report about transports used in an attack that has the entire internet pissed.\nBefore anyone get's angry at me for wrecking their stuff tho, the attacker used the free tier of my service to attempt the secrets exfil, this wasn't some hole i left open myself. they also used other services like EC2, GH artifacts, and even GH job logs, basically they grabbed anything that could carry stolen text across the internet for them."
+        },
+        {
+          "id": 50901929,
+          "author": "esher",
+          "text": "https://status.hashicorp.com/incidents/01M9W3KK98B4ENHPNQQ8F...\n- an update!"
+        },
+        {
+          "id": 50891141,
+          "author": "alberth",
+          "text": "mitchellh comments from 3-days ago:\nhttps://x.com/mitchellh/status/2131409696053461387?s=20\nhttps://nitter.cf/mitchellh/status/2131409696053461387?s=20"
+        },
+        {
+          "id": 50890134,
+          "author": "pluralmonad",
+          "text": "I am having a hard time coming up with a scenario that makes this reasonable. Are the attackers in control of their systems still? I guess worst case is they don't even know."
+        }
+      ],
+      "title_ja": "HashiCorp HCP Terraformは週末を過ぎてもダウンしたままです",
+      "summary_ja": "ディスカッションのハイライト：この一連の苦難/騒動（傍観者か、泥沼に陥っているかによって異なりますが）の中で、私たち残された者にとって見落とされている教訓があると思います。\nどのようなデプロイにおいても私の最終目標は / これはインフラ企業にとってかなり根源的なことのように思えます。\nこのような事態が起こるということは、_本当に、本当に悪い_ことなのでしょう。経営陣は、自分たちが引き起こしている損失を認識しているはずです。\nこの会社が... / こんにちは、現在在職中の従業員です。",
+      "editor_note": "「HashiCorp HCP Terraformは週末を過ぎてもダウンしたままです」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 19,
+      "id": 50894248,
+      "title_en": "No home",
+      "url": "https://ethanmarcotte.com/wrote/no-home/",
+      "hn_url": "https://news.ycombinator.com/item?id=50894248",
+      "score": 506,
+      "comment_count": 200,
+      "posted_at": "2026-12-14T18:15:13+00:00",
+      "comments": [
+        {
+          "id": 50895864,
+          "author": "antiloper",
+          "text": "> I’m not trying to single out any specific application here\nBad behaviors ought to be called out. It's Figma.\nEdited to add a link to a video demonstrating this \"feature\", with the blue mic:\nhttps://youtu.be/ZjnmbxmmfPM?t=581\n(and to get the pop up on the canvas itself click on the \"generic AI sparkle\" button on the top-right of a frame)"
+        },
+        {
+          "id": 50903064,
+          "author": "merrohn",
+          "text": "I think this is a symptom of the professionalisation of product management.\nPreviously people would really care about the products they developed and the starting point for any decision was how to help the user complete their task as easily as possibly. Now the starting point is engagment, growth, retention, metrics, adoption. New \"features\" are force on users even when they are not wanted because that is how the product manager is judged.\nAnother case in point: Patreon. I subscribe to a podcast, I only go to Patreon to listen to that podcast but now they default the home screen to some feed of \"Other creators you may be interested in\". I do not go Patreon to discover creators! I do not want this, and there is no way to opt out.\nThis has just become the default for \"how to do softrware\" in 2026 and I believe product managers fall in to this way of thinking without even being aware of it. User empathy is completely no existent."
+        },
+        {
+          "id": 50897677,
+          "author": "makmanalp",
+          "text": "> Every product feature is a story about the organization that shipped it. It’s a story about the priorities they set for themselves, and how they allocated time, money, and people.\nAmen.\n>  I couldn’t help but wonder: did anyone on this product team raise any objections when they were asked to build a feature that would surveil their users? Were those questions discussed, or even heard\nInternal tech emails (leaked or more often just released during discovery for lawsuits) are often our best source for what goes on in those meetings. And it's often just what you'd expect unfortunately. See for yourself:\nhttps://files.techemails.com/\nhttps://www.techemails.com/"
+        },
+        {
+          "id": 50898501,
+          "author": "zefhous",
+          "text": "Only tangentially related, but this made me think of a bad experience I had after a recent iOS update. I was listening to Music, and I felt a surprisingly strong sense of being violated when I unexpectedly heard my music transition between songs. Apparently they decided to turn on their new Song Transitions feature by default so people would learn about it.\nMusic can be so personal and emotional for many people, and a specific recording is almost a sacred object. The act of taking songs I’m intimately familiar with and messing with the outro/intro without my knowledge felt like a desecration and was highly offensive to me.\nI was honestly surprised at how strong/visceral my reaction was, and I thought about how whoever made that product decision probably didn’t give it a second thought or consideration that it could even bother anyone. I’m probably in the minority in terms of that experience, but I gotta think I’m not the only one."
+        },
+        {
+          "id": 50898577,
+          "author": "andai",
+          "text": ">Just to state the obvious: I don’t want to encounter literal, actual audio surveillance while I’m moving rectangles around on a screen. But even more than that, I want a tech industry that wouldn’t even consider that as an option.\nFortunately, there is such an industry! It is called Free Software.\nFree Software is about Freedom, freedom\nfrom\nsuch horrors, first and foremost.\nhttps://www.gnu.org/philosophy/free-sw.html"
+        },
+        {
+          "id": 50895484,
+          "author": "cryptopian",
+          "text": "I know he's literally a web designer, but I love his site design. Simple, bold, but not intrusive"
+        },
+        {
+          "id": 50896385,
+          "author": "howdyhowdy",
+          "text": "I'd happily scream into the void with this person. Well captured exhaustion"
+        },
+        {
+          "id": 50897123,
+          "author": "ashton314",
+          "text": "I don’t\nhate\nmost of the UI changes in macOS. Maybe my eyes are just still in good enough shape to read stuff in Liquid Glass.\nI\ndespise\nall the \"write with Siri\" prompts everywhere. Writing is the\nlast\nthing I want to do with AI.\nEspecially\nin something like Messages. WHO IN THEIR RIGHT MIND USES AI TO COMPOSE A TEXT MESSAGE TO FRIENDS?!\nAnyway, I’ve tried to turn it off as much as I can. I’m also experimenting with a Linux desktop and I’m really enjoying the peace and quiet."
+        }
+      ],
+      "title_ja": "- 予定はない",
+      "summary_ja": "ディスカッションのハイライト： > ここで特定のアプリケーションを挙げるつもりはありません。\n悪い行動は指摘されるべきです / これは製品管理のプロフェッショナル化の兆候だと思います。\n以前は、人々は自分たちが開発した製品を本当に大切にしており、それがあらゆる意思決定の出発点でした / > すべての製品機能は、それをリリースした組織の物語なのです。",
+      "editor_note": "「- 予定はない」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 20,
+      "id": 50893169,
+      "title_en": "Gemini Agent",
+      "url": "https://gemini.google/overview/agent/",
+      "hn_url": "https://news.ycombinator.com/item?id=50893169",
+      "score": 597,
+      "comment_count": 294,
+      "posted_at": "2026-12-14T17:12:31+00:00",
+      "comments": [
+        {
+          "id": 50904296,
+          "author": "krzyk",
+          "text": "I don't get it. When I go to this page I see just advert for Gemini and to choose subscription level (redirected to\nhttps://gemini.google/about/\n).\nLet me guess, again US only feature?"
+        },
+        {
+          "id": 50894152,
+          "author": "tfsh",
+          "text": "The agent is really cool and scarily good at knowing what I care about. Perhaps it's a meagre form of some of these self hosted agents people are talking about (OpenClaw, Hermes, etc), but this works for the masses.\nEvery now and then it'll send me a message in the agent chat about things which are relevant to me, and I had just forgotten about. E.g:\n- Telling me about new shops opening nearby selling a certain type of produce, I had complained a few months ago I couldn't find locally\n- letting me know a delivery which had been delayed\n- surfacing new trailers for a show it knows I'm heavily invested in, and other trailers from gamescon, etc."
+        },
+        {
+          "id": 50894355,
+          "author": "AnonC",
+          "text": "You’ll see a generic Google Gemini page on this link if you’re not in the launch countries list (emphasis mine):\n> Where is the Gemini agent available?\n> The new Gemini agent is rolling out free of charge for users 18 and older with personal Google accounts in the\nUnited States, Canada, Australia, and South Korea\nacross mobile, web, and desktop."
+        },
+        {
+          "id": 50894413,
+          "author": "tomrod",
+          "text": "It is so weird to me that they are (1) doing this for consumer accounts first instead of workspace; (2) doesn't speak to any 3rd party integrations or MCPs.\n>> Where is the new Gemini agent available?\n>The new Gemini agent is rolling out free of charge for users 18 and older with personal Google accounts in the United States, Canada, Australia, and South Korea across mobile, web, and desktop. Learn more about availability here.\n>> How do I find it, and are my regular chats going away?\n> Select Agent at the top of the left menu in Gemini to start one continuous conversation with your personal AI assistant. Nothing you already use in Gemini is going away—you can still start or open individual, focused chats and Notebooks anytime.\n>> What apps can Gemini agent work with?\n> It can connect natively with the Google apps you already use, including Gmail, Google Calendar, and Drive—no third-party setup required. In the U.S., Canada, and Australia, it can also call local businesses, and in the U.S. you can check out with Google Pay.\n>> Does gemini agent complete actions without asking?\n> No. Even when running tasks in the background, Gemini works under your direction—not indiscriminately. Y"
+        },
+        {
+          "id": 50894605,
+          "author": "saaaaaam",
+          "text": "I still have no idea how I a consumer can sign up for Gemini.\nI pay for Google Workspace for my small business. I get some Gemini, but I'm not really sure what. And I don't really know how I upgrade so I get the good stuff. And I don't really know what the good stuff is. And every time I've tried to do anything in the Google Cloud whatever it's just... very confusing. And with the number of reports of people getting their accounts locked for basically nothing, I am scared to even try to use it.\nAnd I'm not an engineer, but I'm pretty technically adept."
+        },
+        {
+          "id": 50903348,
+          "author": "zaptheimpaler",
+          "text": "I don't have access to this and haven't tried ChatGPT Dots yet.. how different are these things from a regular chat/agent session with the right MCPs/skills attached?"
+        },
+        {
+          "id": 50898208,
+          "author": "danpalmer",
+          "text": "I've had these messages waiting when I woke up the last 2 days. Scoped to only my personal life, which is not very busy, it:\n- Pointed out that in 2 days I have a conflict with a scheduled call and a comedy night.\n- Told me there's train disruption in 2 weeks for a journey that it had inferred I have based on the locations I'll be in on the two days either side.\n- Reminded me that I'm oncall today (which I always forget until 15 mins before).\n- Told me my PR on an open source project got merged (wouldn't have seen this email for a week).\nOverall, really good. Very useful, good signal to noise ratio."
+        },
+        {
+          "id": 50894918,
+          "author": "jkelleyrtp",
+          "text": "I'm actually somewhat optimistic for this. I was thinking today that I wanted a personal agent thing, but I don't particularly trust the companies in this space too much. I'm not sure I trust their ability to fend off security issues or handle my personal data properly. But Google... they host my email. So, it's not a big stretch to wire up an agent. And Neon seems very capable.\nI hope they invest in this, if it works out well it might actually be super useful."
+        }
+      ],
+      "title_ja": "Geminiエージェント",
+      "summary_ja": "ディスカッションのハイライト：私には理解できない / エージェントは本当にクールで、私が気にしていることを知っているのが恐ろしいほど上手い / サービス開始国のリストに該当しない場合、このリンクから一般的なGoogle Geminiのページが表示されます（強調は筆者による）：\n> Geminiエージェントはどこで利用できますか？\n> 新しいGeminiエージェントは",
+      "editor_note": "「Geminiエージェント」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 21,
+      "id": 50897197,
+      "title_en": "Unauthorized access to the information system of France's Ministry of Finance",
+      "url": "https://presse.economie.gouv.fr/acces-illegitime-au-systeme-dinformation-de-la-direction-generale-du-tresor/",
+      "hn_url": "https://news.ycombinator.com/item?id=50897197",
+      "score": 284,
+      "comment_count": 70,
+      "posted_at": "2026-12-14T21:12:33+00:00",
+      "comments": [
+        {
+          "id": 50901849,
+          "author": "cpa",
+          "text": "The agency that was hacked is the French Treasury, which advises the government on economic policy and doesn't collect taxes. So the theories in other comments about targeting people to stealing their Bitcoin seem fairly unlikely.\nI know, it could still be used to pivot into other government systems, but there's not indication of that at the moment (although we'll probably never know)."
+        },
+        {
+          "id": 50897983,
+          "author": "baxtr",
+          "text": "If I had to bet: these people are after crypto bag holders. France has some history of gangs targeting wealthy crypto investors around Paris in violent robberies and kidnappings.\nhttps://www.forbes.com/sites/digital-assets/2026/02/14/franc..."
+        },
+        {
+          "id": 50901718,
+          "author": "dfdydx",
+          "text": "Note that the Direction générale du Trésor, which is the subject of the article, does not handle taxes at all - it’s a policy department (and to a much smaller extent a debt management and regulation department). Despite the name, it is a very different beast from the US Department of the Treasury."
+        },
+        {
+          "id": 50903573,
+          "author": "fancyfredbot",
+          "text": "The French government has an explicit policy of reducing its dependency on Microsoft (and all non-European software). It's probably helpful for that agenda to name Microsoft as responsible for the vulnerable systems. Although to be honest I strongly suspect the vulnerability will turn out to have been one which was patched recently."
+        },
+        {
+          "id": 50897918,
+          "author": "egorfine",
+          "text": "KYC = Kill Your Customer.\nAnd ironically France is leading here:\nhttps://apnews.com/article/france-police-kidnapping-cryptocu..."
+        },
+        {
+          "id": 50898397,
+          "author": "touwer",
+          "text": "All these governments are on Microsoft for their security. Good thinking"
+        },
+        {
+          "id": 50898027,
+          "author": "steve1977",
+          "text": "My French is bad, but mon dieu, encore une faille critique liée à un applicatif Microsoft..."
+        },
+        {
+          "id": 50904764,
+          "author": "tehologist",
+          "text": "My first thought was which frontier lab did it this time?"
+        }
+      ],
+      "title_ja": "フランス財務省の情報システムへの不正アクセス",
+      "summary_ja": "議論のハイライト：ハッキングされた機関は、政府に経済政策を助言し、税金を徴収しないフランス財務省です/もし私が賭けるとしたら：これらの人々は仮想通貨の保有者を狙っています/記事の対象となっているDirection générale du Trésor（フランス財務省）は、税務を一切扱っておらず、政策部門です（そして、はるかに小規模な債務管理部門でもあります）。",
+      "editor_note": "「フランス財務省の情報システムへの不正アクセス」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 22,
+      "id": 50895210,
+      "title_en": "I got hacked and now treat local security with more care",
+      "url": "https://mrlokans.work/posts/towards-a-more-secure-local-environment/",
+      "hn_url": "https://news.ycombinator.com/item?id=50895210",
+      "score": 384,
+      "comment_count": 170,
+      "posted_at": "2026-12-14T19:14:50+00:00",
+      "comments": [
+        {
+          "id": 50896786,
+          "author": "mjr00",
+          "text": "> My best guess: the agent read it, it went through the router infrastructure, reached one of the providers for DeepSeek and somewhere along this way was exposed.\n> Disclaimer: I can’t prove this was the real path; the agent session reading the .env file is the only exposure I could find in my laptop history (though with everything listed below I can’t rule out other paths). I don’t hold a grudge against the routing provider or any of the model providers, it’s my fault anyway to leave the private information lying around unprotected.\nThe article says the lesson learned is not let agents read certain files, but my read on it is that fundamentally you're shipping your entire LLM inputs and outputs through potentially hostile hosts, e.g. these routers which are all providing tokens at a \"discount\" and are clearly motivated to resell your data because they have no actual business relationship with you, and this all seems impossible to secure against? Feels like the lesson is not to use these discount token routers...\nIf you have to operate with a mindset of \"everything I send through an LLM should be treated as if it's being sent directly to hackers\" that really seems like it limits wh"
+        },
+        {
+          "id": 50903044,
+          "author": "prima-facie",
+          "text": "> I installed some skills from the internet without checking them first and ran playwright installations and uv / pnpm installations.\nSo the secret key leak could've been from a number of places, not just the model misbehaving.\nI always run Pi in a sandbox. Without a sandbox Qwen tries to read my system directories like /etc and others.\nI put together a short tutorial about sandboxing your agent using Podman and Bubblewrap, mainly for the Linux crowd, as MacOS seems to use other tools.\nhttps://wooptoo.com/blog/pi-sandbox-bubblewrap-podman/"
+        },
+        {
+          "id": 50901813,
+          "author": "hackernud3s",
+          "text": "There is a simple fix. `chmod 600 .env` and run agents as a different user.\nDon't count on agent guardrails to protect your secrets, that's always been the OS's job."
+        },
+        {
+          "id": 50905653,
+          "author": "edmundkwok",
+          "text": "We definitely need defense in depth, especially on our local machines. If anyone is interested, I'm building an egress firewall for macOS that is agent-aware and can tell when an install script is making outbound connectivity, and flag it for review. It also uses an AI judgement model (Jev) to help block obvious exfils - gotta fight AI with AI. It's free for download at\nhttps://meetnosi.com\n."
+        },
+        {
+          "id": 50896971,
+          "author": "ostensible",
+          "text": "That's a wrong lesson. It's counterproductive to try to prevent inevitable leak -- it only needs to happen once. And eventually it will, regardless of amount of effort to prevent it.\nInstead, focus on making the leak inconsequential. And assume everything is already leaked."
+        },
+        {
+          "id": 50898203,
+          "author": "fra",
+          "text": "I’ve been afraid of this exact thing happening to me, and built myself a little setup that better protects my secrets from agents. Maybe it will inspire some of you:\nhttps://blog.baldassari.me/a-safer-setup-for-vibe-coding/"
+        },
+        {
+          "id": 50896793,
+          "author": "dole",
+          "text": "> Is it enough? Well, no. 1Password can get hacked.\nInterestingly/ironically wrote this a day before 1Password's most recent breach announcement."
+        },
+        {
+          "id": 50900147,
+          "author": "rietta",
+          "text": "This incident seems to parallel the findings HD Moore recently published\nhttps://www.dragos.com/blog/ai-supply-chain-security-canary-...\n. This very much calls into question the trust of LLM routers.\nFor me personally, it's either actual fully local on my own GPU or Claude or Codex direct from those providers at this point. AWS direct would be fine if you want to pay by the token."
+        }
+      ],
+      "title_ja": "ハッキングされたことがあるので、現在はローカルセキュリティにより注意を払っている",
+      "summary_ja": "ディスカッションのハイライト： > 私の最も可能性の高い推測は、エージェントがそれを読み取り、ルーターのインフラストラクチャを通過し、DeepSeekのプロバイダーの1つに到達し、その過程のどこかで漏洩したということです。\n> 免責事項：私はc / > インターネットからいくつかのスキルを事前に確認せずにインストールし、Playwrightのインストールとuv / pnpmのインストールを実行しました。\nつまり、秘密鍵の漏洩はnuから発生した可能性があります／簡単な解決策があります。",
+      "editor_note": "「ハッキングされたことがあるので、現在はローカルセキュリティにより注意を払っている」について、開発者コミュニティで注目が集まっています。",
+      "category": "Security"
+    },
+    {
+      "rank": 23,
+      "id": 50894420,
+      "title_en": "Wait till AI turns its attention to papers in the humanities and social sciences",
+      "url": "https://twitter.com/paulg/status/2132515722815316160",
+      "hn_url": "https://news.ycombinator.com/item?id=50894420",
+      "score": 275,
+      "comment_count": 429,
+      "posted_at": "2026-12-14T18:25:33+00:00",
+      "comments": [
+        {
+          "id": 50903428,
+          "author": "red_admiral",
+          "text": "The twitter thread is too dismissive of the humanities and social sciences. The question about what AI will do is interesting, and the Sokal hoax was real (though  many quantitative disciplines have also gone through a replication crisis).  It's just not clear to me that the people on the thread understand what the humanities can do at their best.\nSo, via ACOUP that lots of people here have heard of:\nhttps://acoup.blog/2020/07/03/collections-the-practical-case...\nThe whole thing is worth reading, but if you just want a non-AI summary:\n\"And it should come thus as little surprise that these skills – a sense of empathy, of epistemic humility, sound reasoning and effective communication – are the skills we generally look for in effective leaders. Because, fundamentally, the purpose of formal education in the humanities, since the classical period, was as training in\nleadership\n.\""
+        },
+        {
+          "id": 50904460,
+          "author": "bluenose69",
+          "text": "I think AI is well-suited to catch plagiarism, so I welcome its use in the humanities and social sciences (HSS henceforth).  It almost seems that every year or two, some high-level academic from these disciplines is said to have plagiarized papers or theses.\nI looked in some detail of the case of a former Harvard president, and it sure seems that plagiarism was at play, with whole paragraphs being only very slightly altered from sources. The fact that the material can get past reviewers suggests that an AI can help, because it can have the relevant literature \"in its head\" as it reads.\nPerhaps the problem is in the nature of the HSS writing.\nIn science and mathematics, the text flows from the ideas, based on experiment, calculation, etc. The text is often along the lines of \"procedure x yielded result y\".\nBy contrast, HSS text is often along the lines of \"author x said so-and-so\".  An explanation for plagiarism in at least some HSS fields may be that authors copy material from papers as they read them. When they decide to write a paper they take this material and paste it into a new file. In theory they ought to put quote marks around text and state citations for each. To avoid rej"
+        },
+        {
+          "id": 50899651,
+          "author": "tkgally",
+          "text": "I’m sure it already has.\nI am a semiretired academic, and I used to supervise master’s and Ph.D. theses in fields like language policy, second-language education, and corpus linguistics. Earlier this year, after Claude and others became able to carry out long-term projects, I started doing some private experiments to see how well they could do entire research projects, from coming up with original topics to collecting and analyzing data through writing finished papers, completely autonomously. I incorporated multiple check loops into the process to try to catch hallucinations, reasoning gaps, etc.\nThe results of my first experiments, in March and April, were so-so: the papers might have been publishable in lesser journals, but the research was narrow and not terribly interesting. One reason, it seems, is that I had prompted the agents to be very cautious in making claims and not to overhype their results.\nLater I tried a few open-ended research projects, where I just posed a research question to Claude, gave it a repository and some other tools, and let it work in several scheduled sessions a day for a month or more. Some of the projects ended up spinning their wheels, but one, on "
+        },
+        {
+          "id": 50906243,
+          "author": "andrew_eu",
+          "text": "My recent experiences with academics, particularly PhD candidates, has been that while a minority of people try to keep LLMs out of their work, the overwhelming majority use LLMs at the very least to reduce the toil of reviewing papers. I have heard of several cases of a reviewer using ChatGPT to scrutinize a paper under embargo. This is not discipline specific. Of course the humanities will be impacted if not already.\nAt least personally, I would rather the major labs dump their tokens into problems that can actually help humanity (e.g. commercially viable fusion) rather than \"studying\" humanity."
+        },
+        {
+          "id": 50904383,
+          "author": "ChrisMarshallNY",
+          "text": "This shows a key difference between \"hard\" science (STEM, etc), and \"soft\" science (squishy stuff).\nOur brains are still \"\nHere, there be draggones\n.\" No one has ever measured what makes us conscious, sentient, and self-aware. Our \"soul,\" to use a suitably \"fuzzy\" word, but everyone knows it's there. Even the most storied social scientist is making (pretty wild, in many cases) guesses. Because there's so much unknown, these guesses can be almost like alchemical theory.\nSoft science is a bunch of blindfolded people, describing an elephant. Hard science is easier to quantify; even if we don't have the measurement system ironed out. We can see that it's there, and our guesses are a lot more realistic than with soft science.\nIt might be interesting to see what comes of AI applying its own brand of research to the \"soft\" sciences. I suspect that our own emotional makeup, and cultural bias, affects our research."
+        },
+        {
+          "id": 50901214,
+          "author": "throwaway81523",
+          "text": "Those kinds of papers aren't SUPPOSED to be right.  They're only supposed to move the field in the right general direction on average.  Like training a neural net, you know.  A combination of making your best guess, and random perturbations.  Do we understand literature better now than 200 years ago?  Yes probably.  Does every individual paper make things better?  Probably not, and it's not under the author's control.  You just hope for the statistical aggregate to go the right away."
+        },
+        {
+          "id": 50906018,
+          "author": "kjuulh",
+          "text": "AI is going to gradually succeed at fields where feedback loops become in reach of the autonomous system.\n- Software was one of the first fields where agents really shine\n- Mathematics was the next, it is a complex fields for discoveries, but coupled with a solid feedback loop, it can succeed for very long running projects.\nFields with a long feedback loop will probably tend to be more difficult for AI . Will it still be good at finding flaws in these papers, oh yes, I'd imagine so. New research will probably be a bit difficult however."
+        },
+        {
+          "id": 50901917,
+          "author": "blululu",
+          "text": "Thinking about this some more and aside the obvious flame bait of the tweet, I do feel like there is a positive truth to this claim and this might net out to be a positive. These days I now routinely have an agent spin up a research/data analysis project in numerous social science domains to better understand issues. There is no need to rely on second hand sources anymore. The institutional nature of academic papers presents a lot of fundamental issues to their reliability in aggregate. A research grant must show something and cannot conclude nothing. Without imputing any bad motives or failures to the researchers the incentives in many social sciences are unfavorable for research. From a purely epistemological perspective, null results are results. I generally like to know all the caveats of data collection and the limitations of statistical methods when evaluating a claim. With an AI it is like having your own post-doc and grad student who can assemble and collate large volumes of publicly available data and then run numerical analyses on it. If a citizen social scientist like myself can do this, then a full time researcher is going to be far more capable."
+        }
+      ],
+      "title_ja": "AIが人文科学や社会科学の論文に注目するのを待つ",
+      "summary_ja": "ディスカッションのハイライト：このTwitterスレッドは、人文科学と社会科学を軽視しすぎている / AIは剽窃を見つけるのに適していると思うので、人文科学と社会科学（以下、HSS）での使用を歓迎する / すでに使用されているに違いない。\n私はセミリタイアした学識者で、修士課程と博士課程の学生の指導を担当していました。",
+      "editor_note": "「AIが人文科学や社会科学の論文に注目するのを待つ」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 24,
+      "id": 50888309,
+      "title_en": "Show HN: Polyhedron nets, rearrange and fold in SVG+JS",
+      "url": "https://erdos.dev/polyhedra/#cuboctahedron",
+      "hn_url": "https://news.ycombinator.com/item?id=50888309",
+      "score": 42,
+      "comment_count": 7,
+      "posted_at": "2026-12-14T11:12:09+00:00",
+      "comments": [
+        {
+          "id": 50905332,
+          "author": "rollulus",
+          "text": "If the objective is printing, cutting and glueing, then including “glueing flaps” in the svg would be nice, no?"
+        },
+        {
+          "id": 50903549,
+          "author": "andybak",
+          "text": "I need to fix a few things but in the spirit of \"if you like this then you'll probably like this\":\nhttps://ixxyxr.github.io/polyhydra-web"
+        },
+        {
+          "id": 50904329,
+          "author": "jobarion",
+          "text": "Is it known if, starting from a random net, it's possible to reach every other net by moving one piece?"
+        },
+        {
+          "id": 50903247,
+          "author": "Macuyiko",
+          "text": "Nice work! As it turns out, a while ago I (attempted to) work on a general approach which is capable to find folded up solutions starting from a given polyhedron net, without any assumptions with regards to edge pairing, convexity, or target shape. It's a surprisingly tricky problem for larger shapes."
+        }
+      ],
+      "title_ja": "Show HN：多面体の展開図、SVG+JSで並べ替えて折りたたむ",
+      "summary_ja": "ディスカッションのハイライト：目的が印刷、裁断、接着であるなら、SVGに「接着フラップ」を含めるのが良いのではないでしょうか？/ いくつかの点を修正する必要がありますが、「これが気に入ったら、おそらくこれも気に入るでしょう」という趣旨で：\nhttps://ixxyxr.github.io/polyhydra-web / ランダムな展開図から始めて、1つのパーツを動かすことで他のすべての展開図に到達できるかどうかはわかっていますか？",
+      "editor_note": "「Show HN：多面体の展開図、SVG+JSで並べ替えて折りたたむ」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 25,
+      "id": 50894458,
+      "title_en": "Permission received from Arm to keep running this site",
+      "url": "https://arm.jonpalmisc.com/?date=20261214",
+      "hn_url": "https://news.ycombinator.com/item?id=50894458",
+      "score": 904,
+      "comment_count": 106,
+      "posted_at": "2026-12-14T18:28:49+00:00",
+      "comments": [
+        {
+          "id": 50894896,
+          "author": "jonpalmisc",
+          "text": "Hi again. TLDR: someone from Arm reached out, we had some calls, they worked out some details with legal internally, and were able to resolve this. :)\nThank you to everyone who helped bring attention to this previously, and respect to both Arm and the person who fought internally for me to make this right.\nHappy holidays, and enjoy the site! Ping me wherever if you have feature requests, etc (unless you are a lawyer)"
+        },
+        {
+          "id": 50894835,
+          "author": "conkeisterdoor",
+          "text": "I don't write ARM ASM, but I'm very glad to see this got resolved after the reading that post from last month.\nLooking at the Wayback Machine snapshot from the August 8th, looks like the verbiage on the landing page was just updated to add some reasonable copyright details, plus an explicit call-out that the page is a community resource."
+        },
+        {
+          "id": 50895600,
+          "author": "dang",
+          "text": "Recent and related:\nPer Arm's request, this site will be discontinued on 4 December 2026 :(\n-\nhttps://news.ycombinator.com/item?id=50617499\n- Nov 2026 (296 comments)"
+        },
+        {
+          "id": 50895976,
+          "author": "dare944",
+          "text": "In case the folks at ARM happen to be reading this: thank you for working through the issue to arrive at an amicable resolution. With so many reports of companies acting with impunity toward their users, it's nice to see a story like this end on a positive note."
+        },
+        {
+          "id": 50894673,
+          "author": "jmole",
+          "text": "I wish we could read Arm's internal side of the story here."
+        },
+        {
+          "id": 50894692,
+          "author": "cwillu",
+          "text": "https://news.ycombinator.com/item?id=50618435\n> There are no laws that require a company to issue copyright and trademark takedowns; they could have easily granted permission instead.\nAnd wouldn't you know it, it turns out that a low-touch solution\nwas\npossible!"
+        },
+        {
+          "id": 50894900,
+          "author": "kv85s",
+          "text": "This is not the first time ARM has been heavy-handed:\nhttps://x.com/Fox0x01/status/1691774253014618222\nhttps://www.theregister.com/software/2023/08/31/arm-wrestles..."
+        },
+        {
+          "id": 50894901,
+          "author": "QuantumNomad_",
+          "text": "Congrats to him :) Glad to see that it worked out"
+        }
+      ],
+      "title_ja": "このサイトの運営を継続するための許可をArmから取得済み",
+      "summary_ja": "ディスカッションのハイライト：こんにちは。私はARM ASMを書くわけではありませんが、先月の投稿を読んだ後、この問題が解決されたのを見てとても嬉しく思っています。\n8月8日のWayback Machineのスナップショットを見ると、次のように見えます/最近の関連情報：\nArmの要請により、このサイトは2026年12月4日に閉鎖されます :(\n-\nhttps://news.ycombinator.com/item?id=50617499\n- 2026年11月（コメント数296件）",
+      "editor_note": "「このサイトの運営を継続するための許可をArmから取得済み」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 26,
+      "id": 50893962,
+      "title_en": "I cut GTA Online loading times by 70% (2021)",
+      "url": "https://nee.lv/2021/02/28/How-I-cut-GTA-Online-loading-times-by-70/",
+      "hn_url": "https://news.ycombinator.com/item?id=50893962",
+      "score": 387,
+      "comment_count": 172,
+      "posted_at": "2026-12-14T18:00:33+00:00",
+      "comments": [
+        {
+          "id": 50899591,
+          "author": "laserDinosaur",
+          "text": "Guilty Gear Strive has a similar issue - on launch day people noticed that the game took FOREVER to boot and connect to the server. Around 3 minutes just to get to the main menu (which was made worse due to the frequent game crashes due to the lobby system). It was such a long wait I remember people saying there HAS to be a day 1 patch on the way. Well someone figured out they were making around 127 sequential HTTP requests [1] to connect to their servers. So someone just wrote their own utility[2] to batch up all the requests with a keep alive header, booting the game in seconds. It took over a YEAR later for the developers to implement this fix (which must have been a few minutes in an afternoon for a dev).\nHow it shipped like this, and stayed like this for over a year, boggles the mind.\n[1]\nhttps://news.ycombinator.com/item?id=27711972\n[2]\nhttps://github.com/optix2000/totsugeki"
+        },
+        {
+          "id": 50896729,
+          "author": "eBombzor",
+          "text": "Melancholy for the pre AI times where random geniuses would post fun stuff like this."
+        },
+        {
+          "id": 50895514,
+          "author": "karim79",
+          "text": "I remember this as well. incredible work and worthy of recognition.\nIt reminds me of when I was a budding software engineer decades ago and I was using PHP's serialize function, which was extremely slow for what I needed it to do. So I basically created an alternative which was to get PHP to write #include files with exported variables and read those in instead. Happy days."
+        },
+        {
+          "id": 50896354,
+          "author": "hinkley",
+          "text": "Frog boiling is a particularly pernicious form of performance issue. Some companies are set up to catch it and some are not.\nMy last project, the biggest reduction in average response time was a frog-boiling incident. I worked on a raft of changes less than half time for 3-4 months. We'd had initiatives that consumed more than 3 man-years of effort to deliver half of what I did in under 8 weeks of work, tightening up some code idioms and libraries we used in all new code, so that we accumulated hundreds and hundreds of 0.5ms performance regressions that didn't show up in the weekly analyses."
+        },
+        {
+          "id": 50894743,
+          "author": "HelloUsername",
+          "text": "One of the highest amount of upvotes and comments: 28.feb2021\nhttps://news.ycombinator.com/item?id=26296339\n3883 points 699 comments"
+        },
+        {
+          "id": 50895618,
+          "author": "matheusmoreira",
+          "text": "Iconic. GTA became synonymous with quadratic behaviour to me after this post."
+        },
+        {
+          "id": 50904153,
+          "author": "lbriner",
+          "text": "I understand missing something that is inefficient but the clock time is short enough not to notice but for none of their system devs to ask why the loading is so slow is really shocking when you consider their budgets.\nMaybe it is a case of their Devs have all the latest hardware and don't notice but no-one then asks, \"what if 99% of our customers are using hardware with a 50th of the performance?\""
+        },
+        {
+          "id": 50894470,
+          "author": "jcmontx",
+          "text": "I remember this one, one of the top articles I've ever read. Some people are in a league of their own."
+        }
+      ],
+      "title_ja": "GTAオンラインのロード時間を70%短縮しました（2021年）",
+      "summary_ja": "ディスカッションのハイライト：『ギルティギア -ストライヴ-』にも同様の問題があります。発売日に、ゲームの起動とサーバーへの接続にものすごく時間がかかることに人々が気づきました／AIが登場する前の時代には、思いがけない天才たちがこのような面白いものを投稿していたのが懐かしいです。/ 私も覚えています。",
+      "editor_note": "「GTAオンラインのロード時間を70%短縮しました（2021年）」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 27,
+      "id": 50899093,
+      "title_en": "Verification of the Alpöge–Anonymous–Claude Lean Proofs",
+      "url": "https://math.mit.edu/~drew/alpoge-anon-claude/index.html",
+      "hn_url": "https://news.ycombinator.com/item?id=50899093",
+      "score": 138,
+      "comment_count": 124,
+      "posted_at": "2026-12-15T00:05:28+00:00",
+      "comments": [
+        {
+          "id": 50899709,
+          "author": "hannofcart",
+          "text": "As a mathematics know-nothing, could someone in the know pls shed light on whether this is 14 million lines of genuinely complex logic in Lean, or is it the case that the proof is very long because it includes a lot of code that is actually data?\nOr to put it another way, if I were to randomly sample 10 consecutive lines in the 14M lines of proof would I be much more likely to land on part of some large table / dictionary of values? Or would I likely land at genuinely complex logic?"
+        },
+        {
+          "id": 50899094,
+          "author": "slopinthebag",
+          "text": "Apparently the lean proofs have been obfuscated. For example:\ntheorem w072955.w765667 : AbcInequalityRationals.Statement :=\nW439130.W398142\nand\ntheorem w143389 {y : F} (hy : V P : v921748 k F,\n0≤P.v121985x→0≤P.v121985y）\nthe obfuscation is systemic and goes well beyond theorem names."
+        },
+        {
+          "id": 50900774,
+          "author": "ChrisArchitect",
+          "text": "Earlier:\nhttps://news.ycombinator.com/item?id=50897003"
+        },
+        {
+          "id": 50903658,
+          "author": "dinkelberg",
+          "text": "Does this reveal what his definition of \"absolute shtuki\" is?"
+        },
+        {
+          "id": 50905545,
+          "author": "philipwhiuk",
+          "text": "> Andrew Sutherland (MIT), checks run with Claude Code.\nAre we getting it to mark it's own homework here."
+        },
+        {
+          "id": 50899895,
+          "author": "bhouston",
+          "text": "I guess we just have to target a few hundred agents at the obfuscated code now right?  It should be possible to brute force fix this obfustication?  Just adds some cost + time."
+        },
+        {
+          "id": 50905164,
+          "author": "carterschonwald",
+          "text": "im kinda intellectually disgusted st this point by this guy.  mathematicians are the most poorly funded discipline, and at this point this guy has his name stamped on all these north stars of entire sub fields by dint of broad domain literacy and essentially unlimited inference budget thats easily in the millions."
+        },
+        {
+          "id": 50899556,
+          "author": "tristanj",
+          "text": "First, people complained that the Riemann hypothesis proof was Lean slop. It was 17 million lines long, had irrelevant subproofs that that simply returned True, and the cleaned up version is 99.5% shorter. The poor quality of the Lean proof caused a lot of drama, and led many people to accuse the proof of being fake.\nSo when Levent solved more problems, he decided to just announce the results on X, and not include Lean proofs. Presumably, he wanted to clean them up and release them later.\nMeanwhile, OpenAI gets ahead of him and announces that they have also solved the same problems, and their announcement is accompanied by verified Lean proofs. People begin doubting whether Levent even solved these problems in the first place. Memes are shared with captions like: \"I have discovered a truly marvelous proof that P = NP, but this margin is too narrow to contain it\".\nIn response, Levent decides to release obfuscated versions of his proofs, to show he actually solved them & not get sniped by OpenAI. At least, this is better than publishing slop. And now people are upset about that too.\nGoes to show, no matter what you do, you can't please everybody."
+        }
+      ],
+      "title_ja": "Alpöge–Anonymous–Claude Lean証明の検証",
+      "summary_ja": "ディスカッションのハイライト：数学に全く疎い私に、詳しい方から、これがLeanにおける真に複雑なロジックの1400万行なのか、それとも証明が  なのか、ご教示いただけないでしょうか。/どうやらLeanの証明は難解にされているようです/以前の投稿：\nhttps://news.ycombinator.com/item?id=50897003",
+      "editor_note": "「Alpöge–Anonymous–Claude Lean証明の検証」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 28,
+      "id": 50892557,
+      "title_en": "NIH director says \"Havana syndrome\" research was manipulated, unethical",
+      "url": "https://arstechnica.com/health/2026/12/nih-director-says-havana-syndrome-research-was-manipulated-unethical/",
+      "hn_url": "https://news.ycombinator.com/item?id=50892557",
+      "score": 239,
+      "comment_count": 192,
+      "posted_at": "2026-12-14T16:41:25+00:00",
+      "comments": [
+        {
+          "id": 50906095,
+          "author": "jawiggins",
+          "text": "There was an interested post yesterday from a talaban member where he seemed to say he and his colleagues had been hit by a discombulator many times:\nhttps://x.com/saeedaop/status/2132548717790351816"
+        },
+        {
+          "id": 50895839,
+          "author": "amai",
+          "text": "The Havanna syndrom can be explained by a weapon like the discombulator.\nhttps://www.aljazeera.com/amp/features/2026/1/26/the-discomb..."
+        },
+        {
+          "id": 50893400,
+          "author": "mtharrison",
+          "text": "I thought the US had already bought the weapon used on the black market in 2024?"
+        },
+        {
+          "id": 50896131,
+          "author": "amai",
+          "text": "See also\nhttps://www.thecipherbrief.com/inside-the-cia-havana-syndrom..."
+        },
+        {
+          "id": 50904449,
+          "author": "Rover222",
+          "text": "There's been some interesting X chat recently of Afghanis recounting stories of being immobilized in their beds as US special forces passed overhead or approached.\nOf course the US/China/Russia(?) have some directed energy weapons that are classified."
+        },
+        {
+          "id": 50893259,
+          "author": "api",
+          "text": "I’m not an expert on this topic but I’ve always thought the easy dismissal by many of the idea of a microwave weapon was weird and silly.\nThis isn’t some crazy sci fi notion. You could build one in theory from an old microwave oven but of course don’t try for many reasons. Doesn’t seem far fetched at all in theory."
+        },
+        {
+          "id": 50896690,
+          "author": "burnt-resistor",
+          "text": "It seems to be likely either high-power pulsed RF or Mass Psychogenic Illness (MPI). I don't think the Western public will ever know which it was conclusively."
+        },
+        {
+          "id": 50899049,
+          "author": "nobodyandproud",
+          "text": "The comments on HN are receptive to discussion; the comments on Ars are very dismissive.\nWhat’s the deal?"
+        }
+      ],
+      "title_ja": "米国国立衛生研究所（NIH）の所長が、「ハバナ症候群」に関する研究が操作され、非倫理的であったと発言",
+      "summary_ja": "ディスカッションのハイライト：昨日、タリバン構成員による興味深い投稿がありました。彼と彼の仲間が何度もディスコンビュレーターの攻撃を受けたと言っているように見えました。\nhttps://x.com/saeedaop/status/ / ハバナ症候群は、ディスコンビュレーターのような兵器によって説明できます。\nhttps://www.aljazeera.com/amp/features/2026/1/26/the-discomb... / アメリカはすでに2024年に闇市場で使われた兵器を購入したと思っていたのですが？",
+      "editor_note": "「米国国立衛生研究所（NIH）の所長が、「ハバナ症候群」に関する研究が操作され、非倫理的であったと発言」について、開発者コミュニティで注目が集まっています。",
+      "category": "Science"
+    },
+    {
+      "rank": 29,
+      "id": 50867084,
+      "title_en": "Relativistic Ringworlds (2019)",
+      "url": "https://oikofuge.com/relativistic-ringworlds/",
+      "hn_url": "https://news.ycombinator.com/item?id=50867084",
+      "score": 41,
+      "comment_count": 14,
+      "posted_at": "2026-12-12T16:49:21+00:00",
+      "comments": [
+        {
+          "id": 50905644,
+          "author": "maebert",
+          "text": "To add some fun numbers:\nTaking into account the Lorentz factor a ring world with a 2 light year radius “merely” has to turn with a rim velocity of 213,000m/s (about 0.7c) to generate 1g of centrifugal gravity. A full revolution would take 3220 days, and a year on the station would be only about 1.42 to a stationary observer."
+        },
+        {
+          "id": 50905284,
+          "author": "Meneth",
+          "text": "So if not 0.99999999999998c, what radial velocity\nshould\na 1-light-year-radius  ringworld have, to get gravity 1g on its surface?"
+        },
+        {
+          "id": 50904335,
+          "author": "qubex",
+          "text": "This is fun speculation, but I found myself going down another route: how the hell do you spin something like that up? Relativistic conservation of momentum is going to mess with your mind even worse."
+        },
+        {
+          "id": 50903474,
+          "author": "Gravityloss",
+          "text": "Isn't the relativistic correction for centripetal acceleration known also experimentally from synchrotrons?\nSo taking those corrections into account, if we had a 8 light minute radius ring world at 1 g, would there be relativity effects basically at all?"
+        },
+        {
+          "id": 50902540,
+          "author": "nukanse",
+          "text": "A weird fact about ring worlds, is that if it has to emulate earth's 24 hour day and 1g if gravity, the ringworld diameter has to be e*(sun diameter)."
+        }
+      ],
+      "title_ja": "相対論的リングワールド（2019年）",
+      "summary_ja": "ディスカッションのハイライト：おもしろい数字をいくつか追加します。\nローレンツ因子を考慮すると、半径2光年のリングワールドは、「たった」213,000m/s（約0.7c）のリム速度で回転すればよいことになります。つまり、0.99999999999998cでなければ、どのような半径方向速度が\n半径1光年のリングワールドが、\n半径1光年のリングワールドは、表面で重力1gを得るためにどのような半径方向速度を持つべきでしょうか？/ これは楽しい推測ですが、私は別の方向に向かっていました。一体どうやってこのようなものを回転させるのか？",
+      "editor_note": "「相対論的リングワールド（2019年）」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 30,
+      "id": 50893491,
+      "title_en": "US cybersecurity firm Kryptos Logic provided code which powered Predator spyware",
+      "url": "https://www.lighthousereports.com/investigation/hidden-exploits/",
+      "hn_url": "https://news.ycombinator.com/item?id=50893491",
+      "score": 289,
+      "comment_count": 29,
+      "posted_at": "2026-12-14T17:30:31+00:00",
+      "comments": [
+        {
+          "id": 50894532,
+          "author": "simonreiff",
+          "text": "I have a question; I'm more familiar with anti-money laundering (AML) compliance and less familiar with export regulations on trafficking in zero-day cyber-vulnerabilities. Can someone explain what the legal restrictions currently are in the US on selling nonpublic software applications exploiting vulnerabilities in widely used software? Does the US government enforce these restrictions with lots of well-funded investigative offices, or is this like some one-dude-who-stopped-working-after-COVID office that covers the whole enforcement arm of the export control office? I just don't know much about this area legally though I am an attorney, so would appreciate if anyone is familiar with enforcement/regulation in this area. This seems like a significant gap. Interesting article."
+        },
+        {
+          "id": 50894462,
+          "author": "joe_the_user",
+          "text": "The overall situation seems to be that there's been a common interest between companies that liked cheap software development where companies have no liability for damage to customers and intelligence agencies liking a world where the \"smartest people\" can break into any system. IE, a world where zero-days always exist and always come to the agencies in a trickle.\nHowever many people have denounced the situation but only the rise of AI has made the consequences significant."
+        },
+        {
+          "id": 50895028,
+          "author": "DonnchaOC",
+          "text": "Amnesty International has published a technical report analyzing many of the exploits supplied by Kryptos Logic to Intellexa\nhttps://securitylab.amnesty.org/latest/2026/12/the-spyware-s..."
+        },
+        {
+          "id": 50899682,
+          "author": "hashstring",
+          "text": "Wasn’t Marcus Hutchins working for Kryptos until 2024?"
+        },
+        {
+          "id": 50895342,
+          "author": "sailfast",
+          "text": "Unfortunately it sure seems like the last paragraph about “small cadre of people able to do this” might be getting less true as more security models hit the streets. Script kiddies with bazookas as a norm. Going to be interesting!"
+        },
+        {
+          "id": 50897098,
+          "author": "TheAncientOne",
+          "text": "Build software with AI that millions of users use, than use AI to find 0day in your own software and sell it for millions =) LOL"
+        },
+        {
+          "id": 50893899,
+          "author": "usernomdeguerre",
+          "text": ">Around the same time, an American investment group purchased a controlling stake in Israel’s NSO Group, which had been blacklisted by the Commerce Department in 2021, and installed David Friedman, Donald Trump’s former lawyer and ambassador to Israel, as the firm’s executive chairman.\nI guess I missed this story, one wonders whether Donald Trump's personal interests will be serviced by NSO Group from here on out."
+        },
+        {
+          "id": 50901055,
+          "author": "09712037",
+          "text": "This bold statement from Tal Dilian is deeply ironic considering his own cybercrime track record: \"[...] the global trend is not a retreat from advanced cyber capabilities, but growing recognition of their importance to national security, counterterrorism and the fight against cybercrime. [...]\"\nHe reminds me of someone from another industry who is just as double-faced: Justin Sun. Right after Tron was flagged as a massive hub for illicit funds, Sun launched the T3 Financial Crime Unit back in 2024 to \"fight crypto crime,\" despite his own history of fraud charges and criminal investigations, only for its alliance members to quickly abandon ship and see the whole initiative quietly disbanded recently."
+        }
+      ],
+      "title_ja": "米国のサイバーセキュリティ企業Kryptos Logicが、Predatorスパイウェアを動作させるコードを提供",
+      "summary_ja": "ディスカッションのハイライト：質問があります。私はマネーロンダリング防止（AML）コンプライアンスにはよく精通していますが、ゼロデイのサイバー脆弱性の取引に関する輸出規制にはあまり精通していません／全体的な状況としては、顧客への損害について責任を負わない安価なソフトウェア開発を好む企業間で共通の利益があったようです／アムネスティ・インターナショナルは、多くの",
+      "editor_note": "「米国のサイバーセキュリティ企業Kryptos Logicが、Predatorスパイウェアを動作させるコードを提供」について、開発者コミュニティで注目が集まっています。",
+      "category": "Security"
+    }
+  ],
+  "metrics": {
+    "translate_requests": 30,
+    "translate_failures": 0,
+    "summarize_requests": 30,
+    "summaries_success": 28,
+    "slot": "23",
+    "started_at": "2026-12-16T00:54:52.676116+09:00",
+    "finished_at": "2026-12-16T00:56:35.713992+09:00",
+    "story_count": 30
+  }
+}
