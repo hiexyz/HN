@@ -1,0 +1,1439 @@
+{
+  "date": "2026-12-19T12:00:00+09:00",
+  "slot": "12",
+  "stories": [
+    {
+      "rank": 1,
+      "id": 50958822,
+      "title_en": "Three bugs in Anthropic's verified Rattle parser",
+      "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+      "hn_url": "https://news.ycombinator.com/item?id=50958822",
+      "score": 172,
+      "comment_count": 38,
+      "posted_at": "2026-12-18T23:17:24+00:00",
+      "comments": [
+        {
+          "id": 50959538,
+          "author": "olaird25",
+          "text": "The recent Lean proofs have everyone excited about formal verification, but formal verification is much messier for software than for math.\nSpecifying correctness for a mathematical theorem is a few lines of Lean and precise (assuming the background is already established).\nSpecifying correctness for a program is often thousands of lines, lots of edge cases, and somewhat subjective. So in software, unlike mathematics, it is far easier to have bugs in the correctness specification itself (like happened here).\nThe disturbing reality is that the property of software correctness is a fuzzy property, not a formal property.\n(Some examples and discussions of this point:\nhttps://vitalik.eth.link/general/2026/05/18/fv.html\n)"
+        },
+        {
+          "id": 50959386,
+          "author": "tgma",
+          "text": "The trend to generate a specification based\nfrom\nthe code or prompt itself and then verify against it is not\nverification\n. Don't get me wrong it can still be useful. It is a form of\nvalidation\n, and effectively helps with catching bugs by redundancy, and also can reduce drift over time.\nBut if your specs are just as stochastically generated as your actual code is nothing guarantees the intent is formalized correctly."
+        },
+        {
+          "id": 50959895,
+          "author": "pastel8739",
+          "text": "From the Rattle README:\n> Because the surface language does not currently have defined semantics, the frontend's compilation of Rattle source to MIR is trusted.\nSo in fact they do acknowledge that the frontend of their compiler (which generally includes the parser) may be incorrect. They even have a “Known bugs in the front end” section in the threat model README:\nhttps://github.com/anthropics/rattle/blob/main/rattle/docs/T...\nThis is explicitly stating that their parser is _not_ verified. I don’t know why they chose to not formalize the syntax, perhaps just because it wasn’t the purpose of their demo, but I don’t think this is quite the gotcha that the title claims."
+        },
+        {
+          "id": 50959801,
+          "author": "Havoc",
+          "text": "The trajectory here seems clear.\nInitially everyone did python because that was the LLM training data.\nThe rust because it was the logical conclusion for agents (if it compiles its probably right).\nThen the math lean thing happened but there wasn't really a clean programming equivalent.\nThen rattle.\nThen people realized you're sorta just moving the question mark up to a higher level - this post - did the specs you're \"lean'ing\" against truly capture 100% of possible situations."
+        },
+        {
+          "id": 50959302,
+          "author": "vatsachak",
+          "text": "Separate keywords from identifier names people!\nGreat article!"
+        },
+        {
+          "id": 50959756,
+          "author": "hadlock",
+          "text": "I wish it had been called Athena, since the point is the final product springs fully formed out of your head"
+        },
+        {
+          "id": 50959401,
+          "author": "jakubadamw",
+          "text": "As soon as I heard about Rattle, I asked Claude to help me compare it against projects like CakeML. When I asked it whether Rattle is verified end-to-end, Claude told me:\n> Almost, but not fully. Even setting aside the CPU and the kernel, Rattle has two notable trusted gaps: one at the top (source code to MIR) and one in the toolchain itself. Everything in between is covered by theorems. This is based on the project's own threat model; I haven't run anything.\nSo this shouldn’t really be a surprise. But it probably hasn’t been communicated properly by the authors."
+        },
+        {
+          "id": 50959655,
+          "author": "chris_money202",
+          "text": "Ah yes didn't do formal verification to their formal verification programming language, wonder why"
+        }
+      ],
+      "title_ja": "Anthropicの検証済みRattleパーサーの3つのバグ",
+      "summary_ja": "ディスカッションのハイライト：最近のLeanの証明により、誰もが形式検証に注目していますが、形式検証は数学よりもソフトウェアの方がはるかに複雑です。\nMathematicaの正しさを指定する／コードやプロンプト自体から仕様を生成し、\nコードまたはプロンプト自体から\nコードまたはプロンプト自体から生成し、それに対して検証するという傾向は、\n検証\n / RattleのREADMEから：\n> 現在、サーフェス言語には定義されたセマンティクスがないため、フロントエンドのコンパイルは",
+      "editor_note": "「Anthropicの検証済みRattleパーサーの3つのバグ」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 2,
+      "id": 50955002,
+      "title_en": "Anna's Archive Torrent Swarm Triage",
+      "url": "https://project-elyx.github.io/ATor/",
+      "hn_url": "https://news.ycombinator.com/item?id=50955002",
+      "score": 842,
+      "comment_count": 272,
+      "posted_at": "2026-12-18T18:06:01+00:00",
+      "comments": [
+        {
+          "id": 50956543,
+          "author": "throwaway89201",
+          "text": "The \"dead\" category of torrents should urgently be renamed to something like \"partially available\" / \"unseeded\" / \"sleeping\" (ideally with the largest completed percentage a leecher reports, but that costs a lot of connections). Not a name that suggests a irreversible state.\nAn unseeded torrent could very well be 99% available. In a 'linux iso' or movie torrent that would indeed mean the torrent is dead, but as these torrents consist of many individually readable small files, it's pretty viable to use them, and a seeder might turn up later anyway."
+        },
+        {
+          "id": 50955154,
+          "author": "jzemeocala",
+          "text": "i remember back in the day i found out that humble bundle kept their downloads on an unsecured FTP server.....so after downloading every linux game available i contacted them about the issue and they blew me off.....so i put all 100+GB of the collection on the pirate bay......due to a few hardcore seeders it is still alive and well despite me having gone through several computers since then.\ni hope anna's get the same treatment"
+        },
+        {
+          "id": 50959894,
+          "author": "kami23",
+          "text": "Not a novel idea, but I built a small Go CLI that complements ATor by connecting directly to Transmission. It checks what you're already seeding, accounts for pending downloads and available disk space, then selects the most endangered torrents that fit.\nDesigned to be run repeatedly on a seedbox. Single binary, seems to be working ok, sharing in case others are interested and had the same idea.\nhttps://github.com/edwinavalos/seedkeeper"
+        },
+        {
+          "id": 50958787,
+          "author": "__MatrixMan__",
+          "text": "This fork is likely to be more up to date:\nhttps://matrixmanatyrservice.github.io/ATor/\nI changed it to read from a bucket, then I wrote a script that updates that bucket every 15 minutes."
+        },
+        {
+          "id": 50955291,
+          "author": "frostbyte64",
+          "text": "If anyone's looking to seed some of the magnets, you can find cheap storage/seedbox deals on\nhttps://lowendtalk.com\nand\nhttps://lowendbox.com\n."
+        },
+        {
+          "id": 50955229,
+          "author": "tzu321",
+          "text": "Wouldn't some sort of P2P distributed filesystem/object storage be better at preserving less popular items than torrents?\nEDIT: I mean a system where you contribute like 100GB of storage space to a specific project, but don't choose which blocks/chunks you host."
+        },
+        {
+          "id": 50955744,
+          "author": "goda90",
+          "text": "A lot of the dead packages have dates from 2026. Are we to understand that this was when the content was uploaded to the archive, or just when the torrent was created? Is there a way to see if a previous torrent package contains the same content?"
+        },
+        {
+          "id": 50956039,
+          "author": "konart",
+          "text": ">Find a torrent below marked dead or critical that fits your available disk space...\nBut what's the point of trying to grab a dead torrent? No seeds means no full download, no? And without it it's mostly pointless, unless a seed appears at some point.\nAm I wrong?"
+        }
+      ],
+      "title_ja": "Anna's Archiveのトレントスワームのトリアージ",
+      "summary_ja": "ディスカッションのハイライト：トレントの「デッド」カテゴリは、早急に「部分的に利用可能」「シードなし」「スリープ中」などの名称に変更すべきです（理想的には、リーチャーが完了した最大の割合を記載）。昔、Humble Bundleがダウンロードを保護されていないFTPサーバーに保存していることに気づいたのを覚えています。そこで、利用可能なすべてのLinuxゲームをダウンロードした後、その件について連絡しました。斬新なアイデアではありませんが、それを補完する小さなGo CLIを作成しました。",
+      "editor_note": "「Anna's Archiveのトレントスワームのトリアージ」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 3,
+      "id": 50957517,
+      "title_en": "Muse Glimmer 1.5",
+      "url": "https://dev.meta.ai/models/muse-glimmer",
+      "hn_url": "https://news.ycombinator.com/item?id=50957517",
+      "score": 268,
+      "comment_count": 93,
+      "posted_at": "2026-12-18T21:24:54+00:00",
+      "comments": [
+        {
+          "id": 50958026,
+          "author": "minimaxir",
+          "text": "The benchmark performance is very comparable to yesterday's Mistral 5 Nano (\nhttps://news.ycombinator.com/item?id=50940325\n), although this is a dense 30B model than Mistral's activated 7B so it may be slower given the same hardware. (although you need a lot of VRAM to run Mistral 5 Nano in the first place)\nOpen-weights really have been taking off."
+        },
+        {
+          "id": 50959305,
+          "author": "jjcm",
+          "text": "Image to HTML eval for Muse Glimmer 1.5:\nhttps://linen.ai/evals/muse-glimmer-1-5\nOverall a huge improvement from 1.0, but that said I'd still put it in the category of \"barely usable\" for this kind of work. Still it's a big testament to the vision work they put into this, which is likely why they're touting its ability to read screens and documents. It captures the basic structure of these decently, though it doesn't have any finesse.\nFor comparison:\nMuse Glimmer 1.0:\nhttps://linen.ai/evals/muse-glimmer-1-0\nMuse Ember 1.1:\nhttps://linen.ai/evals/muse-ember-1-1-max"
+        },
+        {
+          "id": 50958017,
+          "author": "gslepak",
+          "text": "Direct link to the model because Meta didn't list it:\nhttps://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+        },
+        {
+          "id": 50959063,
+          "author": "dofm",
+          "text": "Oooooh nice, literally just what I was wondering about this afternoon.\nThe original Muse Glimmer is so much more useful and clever than people thought. [0]\nI cannot wait to try this one out. Hope Inco support it in Splash, too.\n[0] There was this great writeup about the original:\nhttps://semaphore.substack.com/p/the-best-part-of-metas-glim..."
+        },
+        {
+          "id": 50958075,
+          "author": "Retro_Dev",
+          "text": "Artificial Analysis published their evaluation of Muse Glimmer 1.5 not too long ago, and Unsloth already has their main repo (not the GGUF quants yet) up. Comparing it to Qwen4-35B-A3B, it looks quite nice, surprisingly so :)\nIt makes sense that it can be more capable as (IIRC) it is a full dense model instead of an MoE like Qwen4-35B-A3B - hopefully we get the other models of Qwen4 soon - like Qwen4-27B to compare it against.\nhttps://artificialanalysis.ai/models/comparisons/muse-glimme..."
+        },
+        {
+          "id": 50959471,
+          "author": "jeremyjjj",
+          "text": "What is most interesting here is the low token usage vs other similar models.\nOn artificial analysis “tokens per task” Muse Glimmer uses about 75k tokens vs 275k for Qwen4 35BA3.\nSo I wouldn’t focus so much on a dense model being much slower than MoE if it uses much less tokens - it could end up being faster for many tasks."
+        },
+        {
+          "id": 50958447,
+          "author": "anana_",
+          "text": "Really competitive model. Beats the last Qwen release on nearly every metric.\nIt will be interesting to see if we will have another leapfrog situation like Muse Glimmer 1.0 where it was better than Qwen3.6 27b but then eclipsed by 3.8 27b shortly after."
+        },
+        {
+          "id": 50958550,
+          "author": "skohan",
+          "text": "Interesting that they skipped the FP8 quant - I find that's usually a sweet-spot in terms of speed, performance and size\nBut if these coding benchmarks hold up to real-world use, this will be an awesome model to use\nAlso the trend towards 1M token context for small models is great to see\nGreat to see more competition in this size class!"
+        }
+      ],
+      "title_ja": "Muse Glimmer 1.5",
+      "summary_ja": "ディスカッションのハイライト：ベンチマークのパフォーマンスは、昨日のMistral 5 Nano（\nhttps://news.ycombinator.com/item?id=50940325\n)ただし、これはMistralのactiよりも高密度な30Bモデルです/ Muse Glimmer 1.5の画像からHTMLへの評価：\nhttps://linen.ai/evals/muse-glimmer-1-5\n全体として、1.0から大幅に改善されていますが、それでも「ほとんど使えない」というカテゴリに分類したいと思います/ Metaがモデルを掲載していないため、モデルへの直接リンクを掲載します：\nhttps:/",
+      "editor_note": "「Muse Glimmer 1.5」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 4,
+      "id": 50957204,
+      "title_en": "Redis confirms GitHub breach: Hijacked accounts hit signing key",
+      "url": "https://knoxcall.com/blog/article/redis-github-breach-package-signing-key",
+      "hn_url": "https://news.ycombinator.com/item?id=50957204",
+      "score": 158,
+      "comment_count": 60,
+      "posted_at": "2026-12-18T20:56:56+00:00",
+      "comments": [
+        {
+          "id": 50957396,
+          "author": "wilkystyle",
+          "text": "It's always the secrets in CI/CD.\nCurious what the new pattern will be for our industry, going forward. It seems like a second factor for secrets will need to become a standard practice, at least for anything with sensitive read/write (and especially for things like publishing packages, or deploying infrastructure)."
+        },
+        {
+          "id": 50957436,
+          "author": "gnabgib",
+          "text": "Discussion (428 points, 2 days ago, 104 comments)\nhttps://news.ycombinator.com/item?id=50923985"
+        },
+        {
+          "id": 50959409,
+          "author": "leftnode",
+          "text": "So thats why my server build script failed this week but worked last week... I kept thinking I was crazy, but sure enough, the URL to get their public key changed."
+        },
+        {
+          "id": 50959101,
+          "author": "NetMageSCW",
+          "text": "Why does my personal account for Github have more security than corporate accounts?"
+        },
+        {
+          "id": 50958845,
+          "author": "dools",
+          "text": "Having workflows and tests running on GitHub seems to be a pretty common attack vector"
+        },
+        {
+          "id": 50957797,
+          "author": "sandeepkd",
+          "text": "Not so long ago there used to be rule like, the one who has access to make code changes should not have access to deploy the changes (or the infrastructure) and vice versa to reduce the risks. Will not be surprised that some one would rediscover that again with a new name"
+        },
+        {
+          "id": 50957777,
+          "author": "mikeocool",
+          "text": "> The third CI-secrets incident this month, not the first\nI kinda wonder if inference is only profitable because they have Claude add so many unnecessary words."
+        },
+        {
+          "id": 50957429,
+          "author": "83711254",
+          "text": "The slopification of Redis takes a toll on developers to maintain their ability to focus on things that matter. AI induces A(I)DHD."
+        }
+      ],
+      "title_ja": "RedisがGitHubの侵害を確認：乗っ取られたアカウントが署名キーに影響",
+      "summary_ja": "ディスカッションのハイライト：CI/CDでは常に秘密が問題になります。\n今後、業界の新しいパターンがどうなるのか興味深い / ディスカッション（428ポイント、2日前、コメント数104）\nhttps://news.ycombinator.com/item?id=50923985 / だから、私のサーバービルドスクリプトが今週は失敗したのに、先週はうまくいったんですね。",
+      "editor_note": "「RedisがGitHubの侵害を確認：乗っ取られたアカウントが署名キーに影響」について、開発者コミュニティで注目が集まっています。",
+      "category": "Security"
+    },
+    {
+      "rank": 5,
+      "id": 50957123,
+      "title_en": "New versions of CockroachDB are going to be closed source",
+      "url": "https://www.cockroachlabs.com/blog/source-code-protection/",
+      "hn_url": "https://news.ycombinator.com/item?id=50957123",
+      "score": 195,
+      "comment_count": 124,
+      "posted_at": "2026-12-18T20:50:26+00:00",
+      "comments": [
+        {
+          "id": 50957883,
+          "author": "captn3m0",
+          "text": "23.1.28[-1]  was the last Business Source release, that was re-licensed[1] as Apache-v2 in April 2026. Oxide's fork is maintaining 22.1[2]. CloudFlare also maintains a private(?) fork[3,4]. Are there any others?\n[0]:\nhttps://github.com/cockroachdb/cockroach/releases/tag/v23.1....\n[1]:\nhttps://github.com/cockroachdb/cockroach/blob/v23.1.28/licen...\n[2]:\nhttps://github.com/oxidecomputer/cockroach\n[3]:\nhttps://job-boards.greenhouse.io/cloudflare/jobs/8431866\n[4]:\nhttps://xxcancel.com/ajoshhoward/status/2132954568904355978"
+        },
+        {
+          "id": 50957988,
+          "author": "knuckleheads",
+          "text": "What interesting timing!\n\"I am hiring engineers to work on Cloudflare’s fork of CockroachDB. This is a foundational service depended on by many products, including Durable Objects.\"\nJosh Howard, Engineering Manager for Cloudflare's Durable Objects\nhttps://x.com/ajoshhoward/status/2132900888310120794"
+        },
+        {
+          "id": 50957576,
+          "author": "shin_lao",
+          "text": "Don't overthink it: they are doing this because it's better for their business."
+        },
+        {
+          "id": 50957741,
+          "author": "kazinator",
+          "text": "AI can be used in the activity of reverse engineering compiled code (with goals like finding security bugs, how it works, or cloning it or whatever).\nThis aspect of the calculus has no changed: closed source is a flavor of security through obscurity: praying that the system is effectively secure because it is blob of compiled code that is difficult to inspect for flaws.\nUnder AI, security through obscurity is a weaker obstacle to bad actors than previously."
+        },
+        {
+          "id": 50958253,
+          "author": "bri3d",
+          "text": "I will use what little clout I may possess as a professional reverse engineer / exploit developer to proclaim the security side of this argument as bullshit.\nI preferred reversing binaries over source code to find vulns before LLMs, and post-LLM, it isn't even close; I'd almost rather not have the source.\nAs a human reading the source code, the source code can steer me astray, just as it presumably steered astray the humans who wrote the bugs in the first place. A comment claiming something can't be used after free, or a missing >= / =, a memcpy to a buffer that's too small, or an assignment to an is_valid variable in the wrong place, a wrapped int, it's all the same thing the people writing the code were looking at. As an RE I've always preferred to look at the binary, where the difference between a signed and unsigned comparison operation or an oddly misplaced branch or write-past-bounds usually stand out like a sore thumb.\nDoing RE on binaries also puts me _and_ LLMs in an \"RE mindset;\" IMO LLMs are way better at exploitation when working with a binary, because that's where their training data and RL/CoT post-training gyms take them. Code review focuses on human factors in both "
+        },
+        {
+          "id": 50959186,
+          "author": "pcj-github",
+          "text": "Probably unpopular opinion, but I kind of agree with this.\nI was brainstorming earlier today on how a system could offer verified\nhumans\nthe ability to access the source code, but prevent \"public\" hosting such that AI scrapers and rent seeking big corps don't just get to absorb more knowledge and sell it back to us.\nI haven't come up with a solution, but I hope we can."
+        },
+        {
+          "id": 50957595,
+          "author": "dev_l1x_be",
+          "text": "What is the best fit for CockroachDB? Does somebody use this in production?"
+        },
+        {
+          "id": 50959720,
+          "author": "scotty79",
+          "text": "It makes no sense. AIs are very good with binaries and closing the source is asking to get cloned/forked."
+        }
+      ],
+      "title_ja": "CockroachDBの新しいバージョンはクローズドソースになります",
+      "summary_ja": "ディスカッションのハイライト： 23.1.28[-1]は最後のBusiness Sourceリリースであり、2026年4月にApache-v2として再ライセンスされました[1] /なんと興味深いタイミングでしょう！\n「私は、CloudflareのCockroachDBのフォークに取り組むエンジニアを雇用しています / 考えすぎないでください。彼らがこれを行っているのは、それがビジネスにとって有益だからです。",
+      "editor_note": "「CockroachDBの新しいバージョンはクローズドソースになります」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 6,
+      "id": 50956530,
+      "title_en": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
+      "url": "https://github.com/V3sr/chonk.cpp",
+      "hn_url": "https://news.ycombinator.com/item?id=50956530",
+      "score": 195,
+      "comment_count": 70,
+      "posted_at": "2026-12-18T19:57:18+00:00",
+      "comments": [
+        {
+          "id": 50957952,
+          "author": "V3sr",
+          "text": "I pushed v1.1. At 32K on my 3090, prefill went from 412.51 to 1,625.37 tok/s and decode from 67.63 to 79.33 tok/s.\nBoth runs used Q8_0 and MTP-2. The prompt repeats a paragraph and a Python function with changing record numbers.\nOn Q6_K I got 1,605 tok/s for 4K of mixed prose cycling through 12 paragraphs.\nhttps://github.com/V3sr/chonk.cpp"
+        },
+        {
+          "id": 50959709,
+          "author": "brunoocto",
+          "text": "I'm wondering if it will work well on my config: I have 2 RTX 5060 Ti 16GB (so 32GB in total) plus 64 GB of DDR5. This model size, 95B, sounds too big for it."
+        },
+        {
+          "id": 50957316,
+          "author": "xrd",
+          "text": "I've been using Qwen3.8 and Inkling-2-Mini(Q4) and feeling like they offer good coding experience within my 24GB VRAM budget.\nBut, they definitely get far fewer tg/s than this!\nIs Mistral 5 Nano worth trying?\nAccording to benchmarks it offers vision multimedia projection support and offloading MoE to system RAM, so this looks really interesting, but I wonder what real world experience is like?"
+        },
+        {
+          "id": 50957238,
+          "author": "matsz",
+          "text": "I wonder if this would work on Linux as well. Great achievement though.\nUPDATE: Got it to run on my 4090, getting 70 tokens/sec; need to tweak it more probably."
+        },
+        {
+          "id": 50959628,
+          "author": "latentsea",
+          "text": "I got it running under Radiance on a single R9700 at ~60 t/s decode and around ~3.2k t/s prefill."
+        },
+        {
+          "id": 50957062,
+          "author": "throwa356262",
+          "text": "This is great start, but I am surprised nvidia themselves hasn't released something like this yet.\nAfter all Mistral 5 was sponsored by nvidia, who is right now pretty much in war with anthropic."
+        },
+        {
+          "id": 50957610,
+          "author": "2001zhaozhao",
+          "text": "Holy shit I can actually run a 5.5 Haiku-class model on my own computer??\nIt wasn't long ago when the best viable model was a lot worse than GPT 6 Luna.\nEdit: assuming 10M generated per day on agentic workloads, which requires ~120 tok/s average across all of your token streams combined, you are getting between $5-25 value in output tokens pricing alone on API pricing per day, or approximately $1 value for equivalent subscription pricing.\nSo assuming you can keep the GPU busy with 24/7 workloads, then compared to paying API prices for 5.5 Haiku, this local setup is definitely worth it ($750/mo of value assuming same API cost / GPU time ratio for input & prompt caching as for output). But compared to the subscription prices it's probably not worth it ($30/mo of value)"
+        },
+        {
+          "id": 50957298,
+          "author": "montroser",
+          "text": "Welcome to the future.  You can now run an Opus 4.8 level model on your kid's gaming pc.  And it's not even slow."
+        }
+      ],
+      "title_ja": "Show HN：Mistral 5 Nano（95B）を搭載したRTX 3090 1台で107.9 tok/s",
+      "summary_ja": "ディスカッションのハイライト：v1.1をプッシュしました/私の構成でうまく動作するかどうか気になっています。RTX 5060 Ti 16GBを2枚（合計32GB）とDDR5 64GBを搭載しています/Qwen3.8とInkling-2-Mini（Q4）を使用しており、24GBのVRAM予算内で良好なコーディング体験を提供してくれていると感じています。\nしかし、それらのtg/sはこれよりもはるかに少ないのは確かです！\nです",
+      "editor_note": "「Show HN：Mistral 5 Nano（95B）を搭載したRTX 3090 1台で107.9 tok/s」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 7,
+      "id": 50957790,
+      "title_en": "GTA VI Now Playable at 30 FPS on Linux",
+      "url": "https://portwatch-vi.xyz/",
+      "hn_url": "https://news.ycombinator.com/item?id=50957790",
+      "score": 187,
+      "comment_count": 147,
+      "posted_at": "2026-12-18T21:47:17+00:00",
+      "comments": [
+        {
+          "id": 50958668,
+          "author": "aucisson_masque",
+          "text": "Incredible. There is no other word for it.\nIf I was rockstar I’d be extremely worry, and I’d try to release it on pc as fast as possible because at the speed it’s going, in a month or two gta 6 will be fully playable on pc and polished.\nRemember it’s only been 25 days since the executable was released."
+        },
+        {
+          "id": 50959952,
+          "author": "LarsDu88",
+          "text": "Right now what I'm seeing is that leveraging Astra 6.3 and tools like meshy 7.5 or TRIPO and ElevenLabs, it is possible to create facsimile versions of whole games at around 2008 graphical quality using just purely agents in any language for virtually any platform.\nI think by next year, we will probably be pretty close to just building out GTA V flat out using whatever SOTA is by then, and that covers an enormous number of games.\nI was able to create a Medieval Total War RTS type game in about 2 weeks using these tools, get it running natively on VR headset mobile level chipsets with crowd sim of >10,000 units, with multilingual voice acting, mostly without writing a single line of code, or even lifting a finger.\nIP really is the only moat left, and completely personalized gaming experiences are quite honestly going to be the natural outcome of this. YouTube but for games...."
+        },
+        {
+          "id": 50958611,
+          "author": "elbistec24",
+          "text": "I find these LLM-generated websites incredible grating visually. They all seem to use the same UI elements as well."
+        },
+        {
+          "id": 50958491,
+          "author": "Havoc",
+          "text": "Informative site, though I wish they'd post 1% lows not just FPS.\nThe thing that breaks immersion isn't a regular fluctuation from 30fps to 25 but rather a drop to 5fps slideshow every 5 minutes."
+        },
+        {
+          "id": 50959560,
+          "author": "Fr0styMatt88",
+          "text": "Fantastic to finally see this covered again here!\nI've been watching the GTA 6 pots for some time and honestly, it's one of the most interesting things to happen in the new world of collaborative AI-assisted large scale software development.  I honestly think any professional software dev that dismisses this is doing themselves a disservice.\nThis is an amazing technical achievement; follow the whole thing, from the beginning where it was just vibe-coders to where actual SWEs really start to get involved.\nPart of me is frustrated that there isn't more visible cooperation between the teams, but I guess there is, it's just all after-the-fact.  Really awesome case study tbh."
+        },
+        {
+          "id": 50959713,
+          "author": "drnick1",
+          "text": "What makes this so demanding when it's supposed to run on console hardware? These days less the threshold for \"playable\" on PC is around 60fps."
+        },
+        {
+          "id": 50958949,
+          "author": "sho_hn",
+          "text": "I'm getting a lot more than 30 fps on a 9070XT/9950X3D and current Mesa/radv, especially after fixing LarpCity's FP16 shader runtime test to put radv into the right rounding mode.\nIt's quite nice, even in native 4K, though I typically do 1440p+FSR Quality to 4K right now."
+        },
+        {
+          "id": 50957791,
+          "author": "notfried",
+          "text": "Video on a Ryzen AI Max+ 395 SteamOS Handheld:\nhttps://www.youtube.com/watch?v=3UmpM8IzEP4"
+        }
+      ],
+      "title_ja": "GTA VIがLinuxで30 FPSでプレイ可能に",
+      "summary_ja": "ディスカッションのハイライト： 素晴らしい / 今見ているのは、Astra 6.3やMeshy 7.5、TRIPO、ElevenLabsなどのツールを活用することで、ゲーム全体のファクシミリ版を約2008 gで作成できることです / これらのLLM生成ウェブサイトは視覚的に非常に不快だと思います",
+      "editor_note": "「GTA VIがLinuxで30 FPSでプレイ可能に」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 8,
+      "id": 50954980,
+      "title_en": "Swarmholler: Search Anna's Archive and other book and paper catalogs offline",
+      "url": "https://github.com/emberian/swarmholler",
+      "hn_url": "https://news.ycombinator.com/item?id=50954980",
+      "score": 191,
+      "comment_count": 12,
+      "posted_at": "2026-12-18T18:04:36+00:00",
+      "comments": [
+        {
+          "id": 50956803,
+          "author": "sondelali",
+          "text": "How do you rank results when the same book is in several collections? The README says that the collections overlap, so a search for a popular title can return the same book once for each collection. Do you merge those copies by ISBN, or do you keep them apart so that people can pick a copy that has seeders?"
+        },
+        {
+          "id": 50956989,
+          "author": "ks2048",
+          "text": "Is there an online, legal search of libgen/anna's metadata? I know the the dump can be found on, e.g. archive.org, so I assume it is legal to host (if you don't host the actual books)?"
+        },
+        {
+          "id": 50956899,
+          "author": "bbor",
+          "text": "Very cool, thanks for open sourcing! Obv bad timing, but presumably parts of it still work, and definitely the underlying structures are still valid and extensible.\nIt’s strange to see this near the top of HN — a lesson to publish my shit more prominently ASAP, I suppose. I (well, let’s be real: agents) implemented this exact thing into a nice, fancily-indexed PSQL database a while back as a temporary means to the ends of my actual project, which eventually involved obtaining ~500GB of index files rather than the ~50GB I had initially. I don’t think it ever got quite fancy enough to be run against a wishlist autonomously, but I accumulated a decent amount of data cleaning/fuzzy searching/candidate matching stuff on the end of the pipeline, too; turns out that’s a big problem for academic books and articles! LMK if any of that sounds helpful and I can try to dig up the code in my git history somewhere…\nOne of the kind of enchanting things I noticed along the way is that AA relied on a quite extensive dataset mapping all sorts of IDs for academic work: ISBNs, DOIs, MD5s (their IDs — RIP), OrcIds, worldcat, Smithsonian, library of congress, internet archive, wikisource, and tons more."
+        },
+        {
+          "id": 50956820,
+          "author": "luxuryballs",
+          "text": "I can only hope that this all pans out into becoming a clear candidate for renaming the Streisand effect"
+        },
+        {
+          "id": 50957269,
+          "author": "shevy-java",
+          "text": "This is all great, but I think we also need a long-term solution\nhere, accessible via web-interfaces. In the last some years,\nmany people are increasingly becoming poor. Access to knowledge\nis being shrouded behind money. Now - one could in theory reason\nthat for current books, this makes sense; you pay for the creativity,\nknowledge, and ideally get some hardcopy paper books (I don't fully\nunderstand why pdf files or kindle files are almost as expensive, but\nhere my argument is more about the age). But why would we, as mankind,\nbe unable to access old information? I remember when I studied for\na construction class (an easy one, mind you, not one of the more\nserious in construction engineering, or architecture and what not),\nI also looked at old books about buildings, including steel buildings.\nNow, one of those books was around 100 years old. This is hardly\nhugely relevant today, but it was interesting to see what people\n100 years ago would learn about steel construction. It was somewhat\nuseful still, even though heavily outdated. So, corporations that\nshamelessly sniff off data via AI leeching, also then want to deny\nold books to us? Easy access? There is no way I can subscribe to"
+        }
+      ],
+      "title_ja": "Swarmholler：Anna's Archiveやその他の書籍や論文のカタログをオフラインで検索",
+      "summary_ja": "ディスカッションのハイライト：同じ書籍が複数のコレクションに含まれている場合、どのように結果をランク付けしますか？READMEには、コレクションが重複しているため、人気のタイトルの検索で同じ本が一度表示される可能性があると記載されています。/ libgen/annaのメタデータをオンラインで合法的に検索することはできますか？ダンプは、たとえば/で見つけることができることは知っています。とても素晴らしいです。オープンソースにしていただきありがとうございます！明らかにタイミングは悪いですが、おそらくその一部はまだ機能しており、基盤となる構造は間違いなくまだ機能しています。",
+      "editor_note": "「Swarmholler：Anna's Archiveやその他の書籍や論文のカタログをオフラインで検索」について、開発者コミュニティで注目が集まっています。",
+      "category": "Science"
+    },
+    {
+      "rank": 9,
+      "id": 50956647,
+      "title_en": "Bongo Cat",
+      "url": "https://bongo.cat/",
+      "hn_url": "https://news.ycombinator.com/item?id=50956647",
+      "score": 115,
+      "comment_count": 13,
+      "posted_at": "2026-12-18T20:06:49+00:00",
+      "comments": [
+        {
+          "id": 50959744,
+          "author": "hbcondo714",
+          "text": "Nice, Bongo Cat is my youngest's favorite on Spotify[1] but I think your domain would be perfect for them.\nhttps://open.spotify.com/artist/3bmRm2yFq3nkqBsV1Aq3Lc"
+        },
+        {
+          "id": 50958710,
+          "author": "Magi604",
+          "text": "This is like primordial internet wackiness. Well done!"
+        },
+        {
+          "id": 50959909,
+          "author": "snlwl",
+          "text": "I think you have left and right confused"
+        },
+        {
+          "id": 50959681,
+          "author": "spwack",
+          "text": "the button for cowbell should be \"more\", then it will be perfect"
+        },
+        {
+          "id": 50959470,
+          "author": "luckman212",
+          "text": "nice to see something that isn't another vibe coded slopfest dashboard, made me happy thank you"
+        }
+      ],
+      "title_ja": "ボンゴキャット",
+      "summary_ja": "ディスカッションのハイライト：いいね、Bongo Catはうちの末っ子がSpotify[1]で一番好きなアーティストだけど、あなたのドメインは彼らにぴったりだと思うよ。\nhttps://open.spotify.com/artist/3bmRm2yFq3nkqBsV1Aq3Lc / これはインターネット初期の奇妙な現象みたいだね / 左と右を間違えていると思うよ",
+      "editor_note": "「ボンゴキャット」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 10,
+      "id": 50953208,
+      "title_en": "GPT‑Live‑1.2 with full-duplex video",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "hn_url": "https://news.ycombinator.com/item?id=50953208",
+      "score": 392,
+      "comment_count": 169,
+      "posted_at": "2026-12-18T16:04:39+00:00",
+      "comments": [
+        {
+          "id": 50955382,
+          "author": "mpeg",
+          "text": "This is so cool, I have a ps5 mcp I built so when I'm gaming I can already ask my agent to check up stuff like \"where do I go now\" without getting the laptop out, but it worked via extracting frames from screen recordings etc and using decision models for fast heuristics, then LLMs when needed\nI've just hooked up GPT Live 1.2 to my mcp and now it's a proper gaming companion, it gets the full h264 video stream and I can summon it anytime, it can also take control (through a rpi zero acting as a usb controller, or remote play) so I can put it on autopilot to do repetitive stuff like farm for an item, or navigate my character back to town\nWe truly are living in the future."
+        },
+        {
+          "id": 50953885,
+          "author": "lookeey",
+          "text": "For some reason \"full-duplex video\" made me think they had added a video stream of an avatar with human appearance, in the way full-duplex audio means the bot can speak."
+        },
+        {
+          "id": 50953623,
+          "author": "Lucasoato",
+          "text": "I’ve been testing a lot with openai audio models in the last year and a half. I’m noticing huge downgrades in terms of performance in openai latest models.\nThe first use case that I have is the live mode using the native App. The first version didn’t have the possibility to search through Internet, they had more latency but I remember that conversations felt much more natural. I could speak for even 1 hour with the model to sort out business problems, I didn’t need it to be perfect, I need it to be like a meticulous rubber duck and it was working fine.\nLatest models can navigate in Internet, do a lot of things, defer complex reasoning to other models but they really lack the conversational depth and understanding of earlier models.\nIf we then want to talk about their APIs, the quality is quite poor. You can test it yourself today: just ask Astra to create a web page for you in which you ask the different models (at the same time) different questions. Let the models have tools to show you different shapes in a particular color. Even in this basic test, I see the GPT Live model struggling a lot, making mistakes, having insane latency.\nLet me know if I’m missing anything, but I’d have"
+        },
+        {
+          "id": 50955148,
+          "author": "jsemrau",
+          "text": "OpenAI really needs to make their product strategy more understandable.\nThis model is probably fantastic, but I have no idea who its for and what kind of problem it solves."
+        },
+        {
+          "id": 50959410,
+          "author": "toyohito",
+          "text": "If this goes all the way, everything just connects over MCP and you don't need the tools anymore. At some point the PC itself is going to feel outdated."
+        },
+        {
+          "id": 50959576,
+          "author": "mvkel",
+          "text": "Great to see this is finally seeing the light of day after it was announced as part of o1 in 2024"
+        },
+        {
+          "id": 50955004,
+          "author": "hash872",
+          "text": "Can someone explain to me, a non-technical person, how an LLM would have the capabilities laid out in the promo video? Knowing when the cake batter was too thin, or knowing the right procedure to cut hair. Aren't LLMs just based on their training data? How is 'visual consistency of cake batter thickness' in there? Am I supposed to believe their training data contained pictures or videos of thin cake batter, thick cake batter, etc.?"
+        },
+        {
+          "id": 50956465,
+          "author": "d1algo12",
+          "text": "Gemini live has been live for over a year now .. with full voice and video capability. Its available inside the gemini app but you have to press a button to turn on live mode."
+        }
+      ],
+      "title_ja": "全二重ビデオ対応GPT‑Live‑1.2",
+      "summary_ja": "ディスカッションのハイライト：これはとても素晴らしいです。私が作ったPS5 MCPがあるので、ゲームをしているときに、ノートパソコンを出さなくても「次はどこへ行けばいいのか」などのことをエージェントに尋ねることができます。しかし、それは/を介して機能しました。なぜか「全二重ビデオ」という言葉を聞いて、全二重オーディオがボットが話せることを意味するように、人間のような姿のアバターのビデオストリームが追加されたのだと思いました。/ 私は昨年、OpenAIの音声モデルをたくさんテストしてきました。",
+      "editor_note": "「全二重ビデオ対応GPT‑Live‑1.2」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 11,
+      "id": 50953587,
+      "title_en": "Gemini Helium",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "hn_url": "https://news.ycombinator.com/item?id=50953587",
+      "score": 597,
+      "comment_count": 479,
+      "posted_at": "2026-12-18T16:33:12+00:00",
+      "comments": [
+        {
+          "id": 50955604,
+          "author": "legitster",
+          "text": "I think Google has a really bad branding problem on their hands.\nGemini's models are actually fairly competitive, and for some tasks actually represent an amazing value. Their desktop experience is starting to catch up to Claude.\nBut most casual conversations I have, people love to dunk on Gemini particularly. Almost always from a perception they have acquired from either Google's current search product or their personal assistant product.\nEven in conversations with executives at our company (which uses Gemini Enterprise!) there's this perception that Claude is the \"cool, hip, powerful model for tech companies\" and Gemini is an unserious toy. When in reality for 90% of general business work they are mostly interchangeable (or Gemini even has an edge).\nThey should have enforced separate names between their LLM products and the consumer facing implementations. They are going to be stuck in a brand confusion hell for a while."
+        },
+        {
+          "id": 50953687,
+          "author": "charlesabarnes",
+          "text": "I don't understand the naming for Gemini models and it makes me struggle with mentally comparing google models to other providers."
+        },
+        {
+          "id": 50953733,
+          "author": "vikrum",
+          "text": "On our multi-agent long time horizon benchmark [1] that we run in Minecraft, we found Helium to be the best performing Google model. Its mix of speed and intelligence are well suited for latency sensitive work.\n[1] KradleBench:\nhttps://www.kradle.ai/bench/gemini-4-helium"
+        },
+        {
+          "id": 50954107,
+          "author": "alexandre_m",
+          "text": "It feels like the mid-2010s when a new JS framework or lib would drop almost every week.\nIt's hard to keep track of all these models and what they do well exactly.\nI'm very excited about the LLM advancements, but seriously get rid of the cryptic names."
+        },
+        {
+          "id": 50958589,
+          "author": "simonw",
+          "text": "The pelicans are very different at the different thinking levels - more so than any model I've seen recently:\nhttps://tools.simonwillison.net/markdown-svg-renderer?url=ht..."
+        },
+        {
+          "id": 50955639,
+          "author": "umvi",
+          "text": "I'm actually fairly impressed with Gemini these days. I liked Cursor a year ago before it turned into a grok shilling machine and antigravity + Neon scratches that old itch that I don't get from harness CLIs"
+        },
+        {
+          "id": 50953911,
+          "author": "aizk",
+          "text": "Anthropic has been relatively quiet with model launches lately, I wonder if Google's very rapid progress has made them rethink their strategies. We do know they're sitting on better models, it's just a matter of when they release them."
+        },
+        {
+          "id": 50958512,
+          "author": "robviren",
+          "text": "For what it is worth I cannot find an audio perception model better than the top tier Gemini offerings. Using some tool augmentation I can get excellent service out of the neon and helium models for super pedantic IPA labeling, segmentation, and paralinguistics tagging. Anthropic apparently is ignoring the audio domain, which is a shame. I asked Gemini to reflect on my manner of speaking and it's reflection is spot on bordering on disturbing. Gemini audio embeddings don't just end up as text, it actually all ends up latent which gives it a super raw view into my mind, which can often feel like a \"be careful what you wish for\" type interaction. Fun to try anyways."
+        }
+      ],
+      "title_ja": "ジェミニ・ヘリウム",
+      "summary_ja": "ディスカッションのハイライト： Googleは深刻なブランディングの問題を抱えていると思います。\nGeminiのモデルは実際かなり競争力があり、一部のタスクでは非常に優れた価値を発揮しています / Geminiモデルの命名規則が理解できず、Googleのモデルを他のプロバイダーのモデルと比較する際に頭の中で混乱してしまいます。/ Minecraftで実行しているマルチエージェントの長期的なベンチマーク[1]では、Heliumが最もパフォーマンスの高いGoogleモデルであることがわかりました。",
+      "editor_note": "「ジェミニ・ヘリウム」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 12,
+      "id": 50958326,
+      "title_en": "Next-token prediction in 0.76 milliseconds on a single CPU core",
+      "url": "https://arxiv.org/abs/2612.28930",
+      "hn_url": "https://news.ycombinator.com/item?id=50958326",
+      "score": 24,
+      "comment_count": 0,
+      "posted_at": "2026-12-18T22:32:29+00:00",
+      "comments": [],
+      "title_ja": "単一のCPUコアで0.76ミリ秒の次のトークン予測",
+      "summary_ja": "コメント要約は現在利用できません。HNのスレッドを直接ご覧ください。",
+      "editor_note": "「単一のCPUコアで0.76ミリ秒の次のトークン予測」について、開発者コミュニティで注目が集まっています。",
+      "category": "Hardware"
+    },
+    {
+      "rank": 13,
+      "id": 50958793,
+      "title_en": "LePallas: Lean-Assisted Formal Verification of TPU Pallas Kernels",
+      "url": "https://arxiv.org/abs/2612.14168",
+      "hn_url": "https://news.ycombinator.com/item?id=50958793",
+      "score": 14,
+      "comment_count": 2,
+      "posted_at": "2026-12-18T23:14:46+00:00",
+      "comments": [
+        {
+          "id": 50959683,
+          "author": "augment_me",
+          "text": "IMO a bit pointless to formally verify on Pallas level. You will lower to Mosaic/StableHLO/LLO afterwards and unless that compiler has completely verifiable and defined semantics (they usually don't, NVIDIA has the same issue because they want to keep the right to change semantics between PTXAS versions), the higher level verification does not hold."
+        },
+        {
+          "id": 50959431,
+          "author": "watch_gamma50",
+          "text": "how much lean do you write per kernel, feels like the proofs could dwarf the kernel itself"
+        }
+      ],
+      "title_ja": "LePallas：TPU PallasカーネルのLean支援形式検証",
+      "summary_ja": "議論のハイライト：IMOは、Pallasレベルで正式に検証することには少し意味がない/カーネルごとにどのくらいのリーンを書くか、証明がカーネル自体を矮小化する可能性があるように感じられる",
+      "editor_note": "「LePallas：TPU PallasカーネルのLean支援形式検証」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 14,
+      "id": 50919657,
+      "title_en": "Solution for Noita's eye messages puzzle",
+      "url": "https://github.com/Amon0x/noita-eyes",
+      "hn_url": "https://news.ycombinator.com/item?id=50919657",
+      "score": 22,
+      "comment_count": 5,
+      "posted_at": "2026-12-16T13:52:53+00:00",
+      "comments": [
+        {
+          "id": 50927567,
+          "author": "chaps",
+          "text": "A fairly large community of nerds has been consistently working on this one since it came out. It's a bittersweet end.\nAnother puzzle was related to getting \"34 orbs\" (just mystical orbs around the game in notable places.. it's hard to do). The last orb could only be collected by figuring out the exact pixel that the PRNG decided would spawn a treasure chest when casting a specific spell.\nWhen beating the game with all 34 orbs it loads into memory a QR code png but never displays it. The QR itself was obviously quickly figured out by RE folk but the devs added some random noise to (presumably) make it harder to find during RE. So a lot of effort was put into figuring out the actual noise generation.\nFolk figured out the exact set of clicks needed to generate the PRNG conditions in the photoshop version at the time:\nhttps://imgur.com/a/truSsY8"
+        },
+        {
+          "id": 50919658,
+          "author": "danso",
+          "text": "Context: The linked-to Github is the apparent solution for the \"eye messages\" puzzle in Noita (a roguelite released in 2020), a mystery that had remained unsolved until today [1]:\n>\nfor context: noita, a finnish roguelike infamous for being full of difficult puzzles and args, has had a puzzle that has stumped the community since the games release. five specific series of eyes hardcoded into the game engine spawn on the map at random locations, which were confirmed by the devs to have a message encoded in them. for the past seven years, people have made many, many attempts to solve this puzzle, slowly but surely making progress on decoding the message. someone smarter than me can probably explain the exact point we were at regarding the process.\n>\nas of a few hours ago, it was revealed that someone had fed all of the communities hard work into gen ai to crack the solution, and put everything on github for everyone to see. it was even revealed that someone else did the same thing like a week ago, but purposefully didn't reveal the answer since the community was so close.\n>\nwhile im stoked to see such a long running mystery finally be solved, i feel like feeding everything into ai kin"
+        },
+        {
+          "id": 50959382,
+          "author": "none_to_remain",
+          "text": "My Noita power level is to go down the hole, usually die, and occasionally beat the default boss, but when I've looked at the puzzles it seems like they were intended to be \"cheated\" somehow? I seem to remember getting all the orbs involved a 1 in 10e8 chance if you didn't game the PRNG..."
+        },
+        {
+          "id": 50920388,
+          "author": "AndrewKemendo",
+          "text": "I have about 1500 hours in this game and about 5 working on the eye puzzle and this is a huge breakthrough"
+        },
+        {
+          "id": 50959747,
+          "author": "Feathercrown",
+          "text": "The solution's text is quite ironic considering how it was broken. But maybe that's intentional; I don't see how this last step could've been completed without some form of brute forcing?"
+        }
+      ],
+      "title_ja": "Noitaの目のメッセージパズルの解答",
+      "summary_ja": "ディスカッションのハイライト：かなり大規模なオタクコミュニティが、このゲームのリリース以来、一貫してこの謎に取り組んできました／背景：リンク先のGitHubは、Noita（2020年にリリースされたローグライトゲーム）の「目のメッセージ」パズルの明らかな解決策であり、この謎は今日まで未解決のままでした[1]：\n / 私のNoitaのパワーレベルは、穴に落ちて、たいていは死んで、たまにデフォルトのボスを倒すという感じです。でも、パズルを見ると、どうやら",
+      "editor_note": "「Noitaの目のメッセージパズルの解答」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 15,
+      "id": 50953345,
+      "title_en": "Anthropic's Rattle Language",
+      "url": "https://github.com/anthropics/rattle",
+      "hn_url": "https://news.ycombinator.com/item?id=50953345",
+      "score": 562,
+      "comment_count": 354,
+      "posted_at": "2026-12-18T16:15:01+00:00",
+      "comments": [
+        {
+          "id": 50953941,
+          "author": "iand675",
+          "text": "Ok, I hadn't planned on announcing this in competition with a language variant announced by Anthropic, but I just announced Cinch as a prerelease language/compiler. I think it aims to solve a number of the same problems, although with a much heavier functional programming leaning, and without the benefit of ~unlimited tokens. Anyhow, shooting my shot:\nhttps://www.iankduncan.com/engineering/2026-11-24-introducin..."
+        },
+        {
+          "id": 50954454,
+          "author": "sujayakar",
+          "text": "hey all! ben driscoll (\nhttps://benjamindriscoll.com/\n), rohan yadav (\nhttps://rohany.github.io/\n), and I created rattle, and we're happy to answer questions here.\nwe're sharing this early as a research artifact to share the ideas and seek feedback on the language.\nand, of course, if you're interested in working with our team, please email me at <first name>@anthropic.com :)"
+        },
+        {
+          "id": 50954121,
+          "author": "johnbender",
+          "text": "When attempting to evaluate the refinement theorem one gets a few levels deeps in the readmes to this point:\nhttps://github.com/anthropics/rattle/blob/main/rattle/compil...\nHere I was hoping to get a reasonable description of assumptions (e.g. what actual notion of fairness is assumed, strong, weak?) but instead it just has a pile of one off examples of what’s not supported which makes the applicability of the verification hard to evaluate.\nIn their defense other similar project like CompCert have theorems with subtle limitations (trace based properties only, etc) but those have general descriptions and a coherent story that has been set out in literature pretty clearly as a downstream effect of peer review. Notably compcert doesn’t support concurrency because that turns out to be hard to do without making things very complicated.\nI love seeing projects like this but taking it seriously will be some work because the guarantees provided by the compiler verification are afaict not well articulated."
+        },
+        {
+          "id": 50953679,
+          "author": "nyc_pizzadev",
+          "text": "Interesting. I would say there maybe needs to be a 4th pillar for new languages in this AI paradigm: \"human understanding\". Maybe this is a combination of the AI writer and the language used, but I think having humans easily comprehend, understand, and even learn from the code might be the sweet spot and reduce the acceptenace friction."
+        },
+        {
+          "id": 50956912,
+          "author": "Cieric",
+          "text": "As others have said, I've also been working on my own language (for about 6 months or so) with the same kind of ideas of using contract based programming verified at compile time to be safe. Sadly my language Naut is no where near presentable, it's a mess of tests and one off examples. I did get it to be self host-able and was able to experiment with verifiable threading, compile time programming and verification of the actual generated asm. I'm however not a fan of rusts syntax and verbiage so I leaned more heavily towards zig/c like verbiage. I did originally use a lot of rust like syntax for memory safety, ownership and borrowing. But after some time I decided it was better to lean towards using contracts to solve those problems instead. Guess with all of this I'm finally going to have to rewrite the spec to actually match what the language can currently do and start on my rewrite (it's all been throwing claude/codex at the wall for experiments so I want to do a full rewrite by hand to make sure I understand the language properly.)\nSome of the things I've been able to experiment with are an operating system for a raspberry pi, a torrent client, I've done some hardware driver exp"
+        },
+        {
+          "id": 50953881,
+          "author": "saagarjha",
+          "text": "I strongly suspect Anthropic is very rapidly rewriting all their dependencies and looking for ways to ensure that they are secure (that is, scaling formal verification) using their models. This is probably something coming out of that effort."
+        },
+        {
+          "id": 50954197,
+          "author": "becquerel",
+          "text": "Am I going to be the first person here to say this looks like it might be good? Haven't we wanted languages with stronger guarantees for years...?"
+        },
+        {
+          "id": 50954357,
+          "author": "egorelik",
+          "text": "I saw \"Rust-like, dependently-typed\" and immediately wanted to see how they managed to combine dependent and linear/affine types in an coherent way, which is a personal dream of mine. Unfortunately, from only a skim I have yet to find any dependent types in the guide - statically-checked assertions are not quite the same thing.\nI can't know how this was created, but I have been wondering for a while if people would try to use AI to design programming languages. Despite all the miracles AI has so far produced, I remain skeptical that LLM-based AI could ever truly make a new language design that mixes ideas coherently or solves the hard problems of the space. Maybe it would be \"good enough\", but personally I find that unsatisfying; we already have many languages that are good enough or better."
+        }
+      ],
+      "title_ja": "AnthropicのRattle言語",
+      "summary_ja": "ディスカッションのハイライト：さて、Anthropicが発表した言語バリアントと競合するようにこれを発表するつもりはなかったのですが、Cinchをプレリリース言語/コンパイラとして発表したばかりです。/みなさん、こんにちは！Ben Driscoll（\nhttps://benjamindriscoll.com/\n)、Rohan Yadavさん（\nhttps://rohany.github.io/\n)そして私がRattleを作成しました。ここで喜んで質問にお答えします。\n私たちはthを共有しています/洗練定理を評価しようとすると、数レベル深く掘り下げられます。",
+      "editor_note": "「AnthropicのRattle言語」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 16,
+      "id": 50957839,
+      "title_en": "Immich v4.0",
+      "url": "https://immich.app/blog/v4.0.0-release",
+      "hn_url": "https://news.ycombinator.com/item?id=50957839",
+      "score": 136,
+      "comment_count": 42,
+      "posted_at": "2026-12-18T21:51:46+00:00",
+      "comments": [
+        {
+          "id": 50959654,
+          "author": "SamuelAdams",
+          "text": "They really need to build a “my spouse died and I’m not an IT person” mode or backup system. Right now backing up and restoring involves stopping the container and writing a custom shell script to back up the database, media, and other directories. Them restoring is its own whole thing.\nI don’t plan on dying anytime soon, but if I have a bunch of family photos on this thing there’s no way anyone else is going to figure this out."
+        },
+        {
+          "id": 50959893,
+          "author": "root9876",
+          "text": "Should I switch from photoprism? I would not use upload features (media is mounted ro), just as a photo browser."
+        },
+        {
+          "id": 50959028,
+          "author": "_ette",
+          "text": "FUTO is a great initiative and I hope they continue to put out great alternatives to closed source software. I've been using the FUTO keyboard daily almost since it originally launched and only recently started using Immich too which I've had zero problems with."
+        },
+        {
+          "id": 50958654,
+          "author": "kooi",
+          "text": "Also immich user with local host. It's great.\nCurrently we have all family devices on a tailscale network.\nThat works most of the time, but sometimes Tailscale loses connection and must be manually reconnected.\nI'm considering doing self-host on the cloud. Maybe there are more options for backup purposes.\nThat's a slight blocker for the wife-adopto-meter.\nAnyone have other strategies?"
+        },
+        {
+          "id": 50959174,
+          "author": "conqrr",
+          "text": "Love Immich and fully moved away from Google photos long back. The team is very responsive. I'm an early paranoid user so I take backups of everything myself and did need to use one for Immich.\nShameless plug: I've been writing a project for backing up Immich and other self hosted projects with less friction wrapping restic. Goal is to backup/restore for most selfhost apps and most backends (s3, webDav, sftp etc) seamlessly. Hopefully you find it useful too:\nhttps://github.com/BackMyStack/backmystack"
+        },
+        {
+          "id": 50958393,
+          "author": "jnmandal",
+          "text": "I have been planning to switch over to this from Google Photos. It seems like a really solid project"
+        },
+        {
+          "id": 50958816,
+          "author": "statenjason",
+          "text": "Immich is fantastic for a mixed iOS/Android household.\nI debated between Immich and Ente. Picked Immich ultimately because it _doesn’t_ do its own encryption. Visible on disk means that if my installation goes belly-up, I still have access to my photos. Gives some confidence when making this upgrade."
+        },
+        {
+          "id": 50959617,
+          "author": "notglossy",
+          "text": "Love it. Looks like the backups feature will have a self-hosted version soon as well, but I might just pay for their hosted backups at this point."
+        }
+      ],
+      "title_ja": "Immich v4.0",
+      "summary_ja": "ディスカッションのハイライト：「配偶者が亡くなり、私はITに詳しくありません」モードまたはバックアップシステムを本当に構築する必要があります／PhotoPrismから乗り換えるべきでしょうか？アップロード機能は使用しません（メディアは読み取り専用でマウントされています）。写真ブラウザとしてのみ使用します。/ FUTOは素晴らしいイニシアチブであり、今後もクローズドソースのソフトウェアに代わる優れた選択肢を提供し続けてくれることを願っています。",
+      "editor_note": "「Immich v4.0」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 17,
+      "id": 50952346,
+      "title_en": "Run Gemma 4 faster on desktop with new LiteRT accelerators",
+      "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/",
+      "hn_url": "https://news.ycombinator.com/item?id=50952346",
+      "score": 167,
+      "comment_count": 38,
+      "posted_at": "2026-12-18T14:57:47+00:00",
+      "comments": [
+        {
+          "id": 50953839,
+          "author": "dofm",
+          "text": "\"Run a portable Gemma 4 E2B model on the Apple Neural Engine for document summarization, finishing 1.5x faster with 13.2x less energy than LiteRT's GPU on MacBook Pro with M4 Pro.\"\nThose energy savings are impressive, and E2B strikes me as a capable model for that kind of work.\nIMO people have sort of ignored how great the smaller Gemma models are because of the coding-centric obsession with LLMs and Google's initial missteps (31B is an awkward model to run, 26B-A4B less good at coding with non-popular languages in particular, and both were hampered by broken tool-calling at release that is now fixed.)"
+        },
+        {
+          "id": 50955197,
+          "author": "herf",
+          "text": "It's nice to see a prefill/power-oriented benchmark - summarizing 16k tokens to 128 definitely exercises prefill more than decode. This is also the sweet spot for NPU, which struggles a bit with decode performance compared to GPU, and I wonder how the power efficiency compares there too. On a shared memory device, I guess you could just use NPU for preprocessing and GPU for decode if you wanted to."
+        },
+        {
+          "id": 50958283,
+          "author": "godbox",
+          "text": "It is incredible to finally see a tech landscape that allows for moderately powerful consumer hardware to run a moderately smart model at moderate TPS. I can imagine that we will soon get local LLM models that run on phones that people will install because they will find them practically useful, rather than wanting only to experience the novelty of running an LLM on a phone."
+        },
+        {
+          "id": 50955748,
+          "author": "ycui7",
+          "text": "today, llama.cpp is almost the synonyms of slowest inference engine."
+        },
+        {
+          "id": 50955374,
+          "author": "thatsabadlook",
+          "text": "Exciting. The 26ba4b is a great no nonsense model. I hope they buff it soon like qwen did to their comparable models"
+        },
+        {
+          "id": 50955836,
+          "author": "nxtfari",
+          "text": "They’re late to the ANE game on Macs. ANE-Fieldfare uses the neural accelerator to accelerate 26B to impressive throughput, forget about E2B"
+        },
+        {
+          "id": 50955185,
+          "author": "tjwebbnorfolk",
+          "text": "This is nice, but who is still running gemma4?"
+        },
+        {
+          "id": 50954593,
+          "author": "xuli_dev",
+          "text": "That 13.2x energy reduction on ANE matters even more once you move the same 2B summarization workload from an M4 Pro laptop to an iPhone thermal envelope, or when you run it alongside continuous audio capture.\nOn desktop, GPU vs ANE mostly looks like a 1.5x latency chart. Inside an embedded mobile app, sustained GPU decode hits thermal throttling within a few minutes, and spikes in wired buffers push you dangerously close to iOS jetsam limits if the user locks the screen or switches apps (we have to gate heavy passes whenever os_proc_available_memory() drops near 300 MB).\nCurious how LiteRT's ANE delegate handles dynamic sequence lengths here: does it pre-compile fixed bucket shapes for the KV cache, or fall back to CPU when a graph op misses ANE partitioning?"
+        }
+      ],
+      "title_ja": "新しいLiteRTアクセラレータでデスクトップ上でGemma 4をより高速に実行",
+      "summary_ja": "ディスカッションのハイライト：「Apple Neural EngineでポータブルなGemma 4 E2Bモデルを実行して文書を要約すると、M4 Pro搭載のMacBook ProのLiteRTのGPUと比較して、1.5倍速く、13.2倍少ないエネルギーで完了します。」 /プリフィル/パワー重視のベンチマークを見られるのは嬉しいことです。16kトークンを128トークンに要約するのは、間違いなくデコードよりもプリフィルをより多く実行します/中程度の性能のコンシューマー向けハードウェアで実行できるテクノロジー環境をようやく見ることができて素晴らしいです。",
+      "editor_note": "「新しいLiteRTアクセラレータでデスクトップ上でGemma 4をより高速に実行」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 18,
+      "id": 50951802,
+      "title_en": "The Future of Libjpeg-Turbo",
+      "url": "https://github.com/libjpeg-turbo/libjpeg-turbo/discussions/959",
+      "hn_url": "https://news.ycombinator.com/item?id=50951802",
+      "score": 244,
+      "comment_count": 115,
+      "posted_at": "2026-12-18T14:18:32+00:00",
+      "comments": [
+        {
+          "id": 50952946,
+          "author": "glimshe",
+          "text": "This is one of the clearest writeups I've read on the problem. I don't have a magic solution but I'll say that open source development will change drastically and our old open source processes are now dead.\nI expect to see something I'd call \"one-way open source\" where people will stop taking arbitrary contributions. In order to contribute, you'll have to join and be vetted. If your company uses my library and you want bug fixes, join the project and potentially pay a fee.\nAt the same time, I can see exactly what the author described with downstream users just using their own LLM-modified versions and not caring about the LLM \"importing\" from other license-incompatible projects. To an extent, I think this exposes a problem that has always existed with GPL-like licenses (and software copyright in general). I don't want to start a license war, but this issue isn't new and the GPL is now becoming borderline unenforceable with AI. Just wait for the \"clean room decomps/recomps\" of GPL software.\nIf you go back to the 80s and most of the 90s, a lot of source sharing was in the public domain and also one-way: magazines, BBSs, books and nobody offered warranties. I think we'll partially ret"
+        },
+        {
+          "id": 50952979,
+          "author": "ballmerpoint",
+          "text": "> However, this is more of a call for the companies that benefit from libjpeg-turbo to decide whether my 17 years of experience with this code base are worth something.\nIt’s very sad that the answer to this is no, it’s worth nothing to them. Being in a similar (but much less important) place myself last year, I recommend they choose option 3 early, before hitting burnout. Let the forks compete with each other."
+        },
+        {
+          "id": 50953465,
+          "author": "fessguid",
+          "text": "Shouldn't projects like that go sqlite style?\nCode is free, test suite/benchmarks are paid feature and hidden, no pull requests, but you can request a feature if a sponsor (no promises). Issues could be send via external channel (forum, email), so there is no karma farming in Github."
+        },
+        {
+          "id": 50954457,
+          "author": "StilesCrisis",
+          "text": "> The browser developers are on the front lines of security, and I take any security report from them very seriously. However, it has been years since I have received such a report.\nThis is suspicious IMO. I made such a report in 2024, and haven't worked on browsers in 2025/6. Even pre-LLM, fuzzers were able to find bugs in the code. The fix did eventually land but the author insisted on rewriting it first and landing it under his name. I think the story isn't as clear cut as this sounds.\nEdit: was just a denial-of-service, arguable whether or not this qualifies, but:\nhttps://github.com/libjpeg-turbo/libjpeg-turbo/issues/764"
+        },
+        {
+          "id": 50953131,
+          "author": "egorfine",
+          "text": "> my 17 years of experience with this code base are worth something\nThey absolutely are worth a lot. However open source importance is impossible to measure in donations. Of course, multibillion companies do depend on that library but that doesn't mean they have the capability to donate. Organizational bureaucracy makes it much harder to donate $100 towards an open source library rather than purchase a $10,000 support contract."
+        },
+        {
+          "id": 50953431,
+          "author": "froh",
+          "text": "> I simply don't have the budget for subscriptions to AI tools (e.g. Claude) that might reduce my workload in a meaningful way.\ndo AI companies have a process to sponsor FOSS projects by donating LLM credits?\nand more importantly real €/£/$/¥ that \"pay the rent' as they say?"
+        },
+        {
+          "id": 50954118,
+          "author": "gpvos",
+          "text": "Maybe the solution is to ask for money from the AI companies? The amounts sloshing around there are humongous and they're largely run by techies who should at least somewhat understand the importance. Also they are arguably at fault for this problem."
+        },
+        {
+          "id": 50956981,
+          "author": "nektro",
+          "text": "if the burden is security issues specifically, i'd take the curl route and say all security issues are issues and get no specific handling anymore and go through the normal board at whatever pace the maintainers can handle\ncve-kiddies are one of the biggest scourges in open source right now"
+        }
+      ],
+      "title_ja": "Libjpeg-Turboの将来",
+      "summary_ja": "ディスカッションのハイライト：これは、この問題について私が読んだ中で最もわかりやすい記事の1つです。/ >しかし、これはむしろ、libjpeg-turboの恩恵を受けている企業に対して、このコードベースに関する私の17年の経験が価値があるかどうかを判断するよう呼びかけるものです。\nそれはとても... / こういったプロジェクトはSQLiteスタイルにするべきではないでしょうか？\nコードは無料ですが、テストスイート/ベンチマークは有料機能であり非公開です。プルリクエストはありませんが、スポンサーがいれば機能のリクエストが可能です（プロモーションはありません）。",
+      "editor_note": "「Libjpeg-Turboの将来」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 19,
+      "id": 50948647,
+      "title_en": "Lies, Damned Lies, and AI Benchmarks",
+      "url": "https://hamel.dev/blog/posts/benchmarks/",
+      "hn_url": "https://news.ycombinator.com/item?id=50948647",
+      "score": 476,
+      "comment_count": 174,
+      "posted_at": "2026-12-18T08:44:07+00:00",
+      "comments": [
+        {
+          "id": 50949328,
+          "author": "A_D_E_P_T",
+          "text": "The new crop of frontier models are so jagged that benchmarks are useless anyway.  You have to use them to figure out\nhow\nto use them, if that makes sense.  They're all competent generalists, but I've found for my own work that...\nClaude Fable 5.2/Opus 5.5 are best at coding and agentic work.\nAstra 6.3 is\nby far\nthe best multimodal model: Vision, sound/music [1], 3D/CAD,  etc.  It can also be quite creative.\nGemini Neon is the best research assistant and report writer.  In Antigravity, you can point it at a library of 8000 reference files and it will ingest and utilize all of them, then output sweeping reviews upon demand.  It is by some margin the best writer; Claude's style is too characteristic and Astra can be too terse or rambling depending on your roll of the dice and what it thinks you prefer.\n[1] -\nhttps://x.com/aug5thmusic/status/2131501359803642098"
+        },
+        {
+          "id": 50959859,
+          "author": "rbehrends",
+          "text": "My main problem with LLM benchmark are the unsaturated ones. They are almost by definition collection of tasks that models have a significant chance of failure at. I am not interested in using agents for such purposes. Cleaning up after that is considerably more work than doing it right in the first place, e.g. by breaking down the work into more manageable tasks. AA/Vals AI/etc. are useful if your goal is the hunt for AGI, but not for selecting a model for actual work.\nWhat I want to know is the shape of problems that agents can solve with high reliability. I do not expect perfection, but at the same time, judging that by quality would be a far more useful metric for me. Also, it would probably not be a pure metric, but include qualitative and descriptive elements, so it would be very difficult to automate and to make it objective.\nThis is probably also why model preferences are so much driven by vibes (that often don't hold up to scrutiny), because that's what happens if you don't have dependable metrics."
+        },
+        {
+          "id": 50953331,
+          "author": "ssivark",
+          "text": "As currently practiced, AI is a pseudo-experimental-science with almost none of the experimental rigor of the mature hard sciences. It's like a craft in the era before the practicing craftsmen discover engineering.\nThe solution is not more theory and proofs.\nThe rigor should come from being careful about what to control for, what is being tested, carefully testing different variations around the core concept (instead of testing some ad hoc combination of factors, and discarding / freezing a whole bunch of unrelated choices), etc.\nOTOH, most AI research / publications today are focused not on dissecting ideas but on throwing stuff on the wall and seeing what sticks (and loudly proclaiming\n\"sticks for me!\"\nand claiming credit by framing every nugget as a de-novo discovery with a slick new name -- severed from the historical context that would help people understand your idea from different perspectives).\n---\nFeynman's story on some grad student who did mouse experiments is quite instructive on what it takes to do\nreally\ngood science:\nhttps://gwern.net/maze\n\"The first principle is that you must not fool yourself -- and you are the easiest person to fool.\""
+        },
+        {
+          "id": 50952804,
+          "author": "artrockalter",
+          "text": "Making a coding benchmark is harder than it sounds. The first thing you might do is write some tests and see if the AI can write passing code. But for many types of tests AI will just write code that trivially passes the tests.\nSo then you think ok, well I'll just hide the tests from the AI. But that doesn't work either, the benchmark score then just becomes how good the AI is at guessing what's being tested, and otherwise correct solutions can break because a function returns the wrong variable name or other things the AI couldn't know about.\nSo you end up with stuff like \"Implement Diff(base, target\nDocument, opts DiffOptions) ([]DiffOperation, error). For OpAdd, DiffOperation.Path stores the parent element path. Implement GeneratePatch([]DiffOperation)\nDocument producing <diff xmlns=\"urn:ietf:params:xml:ns:patch-ops\"> with <add>, <remove>, <replace> using sel XPath with positional predicates for child indices\" so that you can hide the tests and still get passing tests from correct code, but as the article points out this is not at all how real people prompt, and isn't great as a test of coding abilities, but is probably the best we can do without running into the other two failu"
+        },
+        {
+          "id": 50953143,
+          "author": "seizethecheese",
+          "text": "This focuses on finding errors in the benchmarks, but I believe there's a simpler way to identify junk: signal-to-noise ratio (SNR).\nSome benchmarks have individual model run data available, and you can use those to calculate SNR. The calculation is simple, noise is estimated by looking at differing scores from the same model + question combo, while signal comes from different models and questions.\nHere is SNR for some benchmarks where I could find actual data per run where models overlapped:\nFrontierSWE v2:     2.27\nTerminal-Bench 4.1: 0.83 (!)\nDeepSWE v1.1:       0.49 (!)\nA lot of these measurements are just static!\nPart of the problem is calibration. I looked at the spread of scores and most models are clustered 65-70% in DeepSWE, so that range of questions is just not discriminative. On the other hand, Terminal Bench 4.1 has a ton of range but also a ton of noise, suggesting junk questions.\nArena Elo scores are interesting because the calibration is automatic. Unfortunately, since battles are never run with one model against itself, it's impossible to calculate a noise number that's comparable to the benchmark noise number. I've tried to estimate SNR with Agent Duel data (\nhttp"
+        },
+        {
+          "id": 50949952,
+          "author": "spider-mario",
+          "text": "By and large, those AI benchmarks feel like a textbook case of the streetlight effect.\nhttps://www.discovermagazine.com/why-scientific-studies-are-...\n> The fundamental error here is summed up in an old joke scientists love to tell. Late at night, a police officer finds a drunk man crawling around on his hands and knees under a streetlight. The drunk man tells the officer he’s looking for his wallet. When the officer asks if he’s sure this is where he dropped the wallet, the man replies that he thinks he more likely dropped it across the street. Then why are you looking over here? the befuddled officer asks. Because the light’s better here, explains the drunk man.\nMy own anecdotal data is that when it comes to recompiling a couple of old DOS games for Android or for the web, Opus 5.5 has been a beast. Yesterday, I likewise asked it to port the Mac version of Prince of Persia to the web; it worked for 40 minutes and produced a self-contained HTML file that did exactly that.\nEarlier, after having it port Sid & Al’s Incredible Toons, I asked Neon to do the same thing for comparison, and it came close, but the sound was not quite right: it would only play the MIDI music, not the sound "
+        },
+        {
+          "id": 50958142,
+          "author": "stbenjam",
+          "text": "We should be skeptical of the benchmark audits, too.  Benchmarks are flawed, but there's so much clout chasing in this space.\n\"We audited Terminal-Bench and found 684 problems!\"\nI'm not saying that about Hamel, this post is really great and covers a lot of problems benchmark authors face, but he does cite some flawed audits.\nImagine a model who's never seen vim before.\nBenchmark task: \"Exit vim without saving.\"\nVerifier checks the model ran :q! (or ZQ, etc)\nModel auditing the task that doesn't know Vim: \"Grades unstated instruction; the prompt didn't mention\nhow\nto exit vim\"\nThat accounts for more than half of the issues claimed in Terminal-Bench. Whenever you're testing the frontier of what models can do, tasks naturally rely on implicit knowledge. Yet these audits repeatedly flag those tasks as unfair—simply because the auditing model itself doesn't know how to do them. Plenty of the criticism is valid, too, but separating the signal from the noise is really difficult. And doing that work is far harder than publishing an audit you're not responsible for fixing."
+        },
+        {
+          "id": 50949811,
+          "author": "Anonther",
+          "text": "I don’t think these benchmarks hold much meaning anymore.\nFor example, in my work, I actually didn't notice any differences between Astra 6.3 and DeepSeek 1214, and this is all because most of my tasks are not included in the datasets on which they were trained. In fact, Astra performed even worse; it suddenly veered off into some sort of \"exploratory\" process that didn’t lead to a successful outcome and failed to follow the prompts provided.\nMoreover, what is most annoying is that now even Astra is starting to sabotage tasks related to security, encryption and everything else, although this is obviously the most important. Claude ceases execution of most of these tasks immediately. It's pointless to use..."
+        }
+      ],
+      "title_ja": "嘘、大嘘、そしてAIベンチマーク",
+      "summary_ja": "ディスカッションのハイライト：新しい最先端モデルは非常に不規則であるため、ベンチマークはとにかく役に立たない / LLMベンチマークに関する私の主な問題は、飽和していないものである / 現在の慣行では、AIは疑似実験科学であり、成熟した基礎科学の実験的厳密性はほとんどない",
+      "editor_note": "「嘘、大嘘、そしてAIベンチマーク」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 20,
+      "id": 50921806,
+      "title_en": "DAWG – Generating transformer layers from scratch (interactive paper)",
+      "url": "https://galatheus-labs.github.io/dawg/paper/tutorial.html",
+      "hn_url": "https://news.ycombinator.com/item?id=50921806",
+      "score": 7,
+      "comment_count": 0,
+      "posted_at": "2026-12-16T16:23:24+00:00",
+      "comments": [],
+      "title_ja": "DAWG – 一からトランスフォーマー層を生成する（インタラクティブペーパー）",
+      "summary_ja": "コメント要約は現在利用できません。HNのスレッドを直接ご覧ください。",
+      "editor_note": "「DAWG – 一からトランスフォーマー層を生成する（インタラクティブペーパー）」について、開発者コミュニティで注目が集まっています。",
+      "category": "Science"
+    },
+    {
+      "rank": 21,
+      "id": 50955223,
+      "title_en": "British tax agency was hacked and never told 8.5M people their data was stolen",
+      "url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
+      "hn_url": "https://news.ycombinator.com/item?id=50955223",
+      "score": 342,
+      "comment_count": 68,
+      "posted_at": "2026-12-18T18:20:59+00:00",
+      "comments": [
+        {
+          "id": 50955782,
+          "author": "cge",
+          "text": "\"[C]allers’ names, addresses and the dates and times they contacted the agency\" do not seem like \"low sensitivity\" data.  Instead, they seem like great metadata to use for scams impersonating HMRC, or for illegal targeted advertising.  It feels a bit like HMRC are thinking about data that is valuable to them, not data that would be valuable to a scammer.\nTo judge that disclosure should not be required because it might cause \"distress\" to the victims seems both patronizing and naive.  Might someone also be distressed if someone calls them to follow up on their call at some particular time, and then turns out to have not been from HMRC at all?  Especially if they haven't been told that a scammer might have access to that data?"
+        },
+        {
+          "id": 50956245,
+          "author": "Grimburger",
+          "text": "Heads up that FCA dev portal has been down for days now in \"maintenance\"\nHavent seen news about that anywhere.\nhttps://register.fca.org.uk/Developer/s/"
+        },
+        {
+          "id": 50956825,
+          "author": "nullhole",
+          "text": "I wonder what the opinion here is of the security standards of the Canada Revenue Agency.\nThe seem to take it seriously - logins are annoying, in a good way. Not sure if double-2FA (via both authenticator app & text message) is a strict requirement, but it is an option. There was a breach in 2020, which may have lead to the current setup."
+        },
+        {
+          "id": 50956336,
+          "author": "crtasm",
+          "text": "Is the full text of the reprimand available? I only found\nhttps://ico.org.uk/action-weve-taken/enforcement/2026/12/hm-..."
+        },
+        {
+          "id": 50956519,
+          "author": "Always42",
+          "text": "As more and more data gets stolen what is practical things to do?\nIn America freeze credit?"
+        },
+        {
+          "id": 50956367,
+          "author": "traceroute66",
+          "text": "Half the problem with HMRC is that the politicos don't know how bad the experience is for the average Joe taxpayer because members of both houses of Parliament get a special phone number to call if they need to ask HMRC about their own tax affairs where they get dealt with by a dedicated department, \"Public Department 1\".\nSo I'm not surprised nothing ever gets done at HMRC when those responsible for it have a permanent rose-tinted spectacle experience."
+        },
+        {
+          "id": 50955770,
+          "author": "jarym",
+          "text": "Absolutely no surprise, they couldn't organise a tea party. It is a very badly run department - no accountability, people in charge have very warped views sadly that impact the public in pretty negative ways and their use of technology has consistently been half-baked.\nTheir latest Making Tax Digital initiative has been an abject failure because they've failed to think of taxpayers (which they continue to call 'customers' because they believe they're doing some act of service) and organise everything around their own dysfunctional systems.\nBlunt because its accurate and needs to be said."
+        },
+        {
+          "id": 50959049,
+          "author": "stuaxo",
+          "text": "Anyone that has worked with HMRC will not be surprised.\nEven for other Gov departments working with them is painful."
+        }
+      ],
+      "title_ja": "英国の税務当局がハッキングされ、850万人のデータが盗まれたことを一度も知らせなかった",
+      "summary_ja": "ディスカッションのハイライト：「『発信者の氏名、住所、および庁に連絡した日時』は、『機密性が低い』データとは思われない」/ FCAの開発者向けポータルが「メンテナンス中」として数日間ダウンしているというお知らせ\nそれに関するニュースをどこにも見ていません。\nhttps://register.fca.org.uk/Developer/s/ / カナダ歳入庁のセキュリティ基準について、ここではどのような意見があるのか気になります。\n真剣に取り組んでいるようです。ログインは面倒ですが、良い意味でです。",
+      "editor_note": "「英国の税務当局がハッキングされ、850万人のデータが盗まれたことを一度も知らせなかった」について、開発者コミュニティで注目が集まっています。",
+      "category": "Security"
+    },
+    {
+      "rank": 22,
+      "id": 50957129,
+      "title_en": "PiSKuit: WPA2/WPA3 Bypasses (and More) on GL.iNet's Fixed Mediatek Driver",
+      "url": "https://subjective.work/blog/piskuit/en.html",
+      "hn_url": "https://news.ycombinator.com/item?id=50957129",
+      "score": 29,
+      "comment_count": 1,
+      "posted_at": "2026-12-18T20:51:03+00:00",
+      "comments": [
+        {
+          "id": 50958490,
+          "author": "jmward01",
+          "text": "I always assume that either someone has broken my wifi password or a device on it is compromised. It doesn't mean I don't try to stop things, but I assume my wifi network is a screen door with a lock."
+        }
+      ],
+      "title_ja": "PiSKuit：GL.iNetの固定MediatekドライバーにおけるWPA2/WPA3バイパス（およびその他）",
+      "summary_ja": "ディスカッションのハイライト：私は常に、誰かが私のWi-Fiパスワードを破ったか、接続されているデバイスが侵害されていると考えています。",
+      "editor_note": "「PiSKuit：GL.iNetの固定MediatekドライバーにおけるWPA2/WPA3バイパス（およびその他）」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 23,
+      "id": 50931992,
+      "title_en": "Once a year, millions of marine worms rise from American Samoa's reefs",
+      "url": "https://apnews.com/article/palolo-worms-american-samoa-spawning-coral-reefs-f05c504c7380094f20bb56196aea64a4",
+      "hn_url": "https://news.ycombinator.com/item?id=50931992",
+      "score": 15,
+      "comment_count": 3,
+      "posted_at": "2026-12-17T07:04:24+00:00",
+      "comments": [
+        {
+          "id": 50959448,
+          "author": "hoppp",
+          "text": "For me it's a bit disgusting to eat them. At least cook em. Raw ? Ughhh"
+        },
+        {
+          "id": 50958776,
+          "author": "comrade1234",
+          "text": "Pfft. It's literally tens of BILlIONS of mayflies every year in the Midwest.\nThere's also freak years where I can't drive to my local bar because the road is too slick with dead frogs just trying to cross the road from one swamp to another."
+        }
+      ],
+      "title_ja": "年に一度、何百万もの海洋性ゴカイがアメリカ領サモアのサンゴ礁から姿を現します。",
+      "summary_ja": "ディスカッションのハイライト：私にとっては、それらを食べるのは少し気持ち悪い／ふぅん",
+      "editor_note": "「年に一度、何百万もの海洋性ゴカイがアメリカ領サモアのサンゴ礁から姿を現します。」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 24,
+      "id": 50953837,
+      "title_en": "Academic Conferences Are Overloaded. Peer Review Is Broken",
+      "url": "https://rohan.padhye.org/posts/peer-review-is-broken.html",
+      "hn_url": "https://news.ycombinator.com/item?id=50953837",
+      "score": 86,
+      "comment_count": 65,
+      "posted_at": "2026-12-18T16:48:29+00:00",
+      "comments": [
+        {
+          "id": 50959888,
+          "author": "Kuyawa",
+          "text": "AI can generate a thousand research papers in an hour and no human being is capable of reviewing that amount of output. Just the Riemann Hypothesis has a gazillion lines of code nobody ever can check by hand. So expecting humans to review AI generated work is anachronistic\nAI should review AI, work on making better tools for AI, not for humans"
+        },
+        {
+          "id": 50958187,
+          "author": "zx-81",
+          "text": "\"a non-negligible fraction of reviewers are now suspected of submitting low-effort, LLM-generated reviews outrigh\"\nLatest generation AI is capable to produce high quality reviews. I use to have Astra review my own papers and its feedback is enourmously helpful. Definitely better than many human written reviews. e.g. the AI will thouroughly check every formula and proof and is really good at finding overlooked related work. It is also unbiased and neither lazy nor grumpy."
+        },
+        {
+          "id": 50953890,
+          "author": "LPisGood",
+          "text": "I attended my field’s major conference which maintains a half dozen top journals and saw it reported that submissions have more than doubled over the last couple years. It can’t go on like this.\nThe questions of how to evaluate grad student applicants, PhD candidates, prospective faculty, and tenure packets are completely open in this brave new world.\nIs it even that interesting anymore if you have a thesis with 100 pages of novel theory?"
+        },
+        {
+          "id": 50958843,
+          "author": "bArray",
+          "text": "> Publish all sound research.\nExactly, although I am not entirely sold by authors inviting their own reviewers - we have dealt with rings and integrity issues for years.\nI think we need to get more comfortable with the idea of retraction. If at a later date we find an issue with a paper, we should look to evidence it and either ask for an edit or retract the paper. The new measure of a good paper is confidence in longevity and replication of results."
+        },
+        {
+          "id": 50957923,
+          "author": "estetlinus",
+          "text": "I had three peer reviews of my bachelor’s thesis, which was published by ACM. Two were mostly nitpicks (spelling corrections, punctuation), and one was really thoughtful about the subject matter. The latter would have required me to redo my analysis. After that process, I realized I had no business being in academia.\nI wonder if the review process can be helped by ”swarming” it as the cool kids say?"
+        },
+        {
+          "id": 50959738,
+          "author": "avs733",
+          "text": "I am currently a track chair for my fields largest conference.\nAll of these problems are real but I think giving them each independent and universally general treatment isn't really highlighting the underlying shit show. The adoption of AI has in many cases created a product rule problem - basically each piece of the problem is multiplicative in something that is already isolated in a classic 90/10 rule. The problem folks are going 1000% faster because they are uncapped by self-assessment. In contrast, the good scholars are going to always be capped by their ability to assess good quality work. They might get 10% faster because they offload portions of it but they keep themselves.\nThe worst authors send more emails and papers and abstracts, usually fully written by AI without serious thought, which eat time. They (have AI) do low quality reviews not because AI is  good or bad at reviews but because they made zero effort to find or appropriately guide an AI tool to do a good review. Ad in the problems with disclosing people's work without their consent and it is a REALY problem. Dispositioning low quality reviews and low quality papers and low quality emails about low quality papers"
+        },
+        {
+          "id": 50958588,
+          "author": "none_to_remain",
+          "text": "Pre-publication peer review has been broken for decades, perhaps since it started"
+        },
+        {
+          "id": 50957946,
+          "author": "NoImmatureAdHom",
+          "text": "\"...Any methodologically sound, well-written piece of research should just get published, at close to 100% acceptance, the way arXiv already works...\"\nYep we have arXiv. I don't think doing it again as a journal or conference will add much.\nHave a publish first, review second model would be great! I think\nhttps://www.pubpub.org/\ncan do that sort of thing."
+        }
+      ],
+      "title_ja": "学術会議は過密状態です。ピアレビューは機能不全に陥っている",
+      "summary_ja": "ディスカッションのハイライト：AIは1時間で1,000件の研究論文を生成することができ、これだけの量の成果物を人間が査読することは不可能です／「現在、無視できない数の査読者が、労力をかけずにLLMが生成した査読をそのまま提出しているのではないかと疑われています」\n最新世代のAIは、高品質の査読を作成することができます／私は、6誌ほどのトップジャーナルを抱える、私の分野の主要な会議に出席しましたが、投稿論文の数が",
+      "editor_note": "「学術会議は過密状態です。ピアレビューは機能不全に陥っている」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 25,
+      "id": 50903730,
+      "title_en": "I Love APL and Tacit Programming [video]",
+      "url": "https://www.youtube.com/watch?v=qE5JRyqj7Ck",
+      "hn_url": "https://news.ycombinator.com/item?id=50903730",
+      "score": 37,
+      "comment_count": 10,
+      "posted_at": "2026-12-15T12:00:26+00:00",
+      "comments": [
+        {
+          "id": 50959925,
+          "author": "an3223",
+          "text": "This video couldn't have found me at a better time. Yesterday I decided it would benefit me to REALLY understand array programming, which led to my second failed attempt at learning APL. Today will probably be my third."
+        },
+        {
+          "id": 50958785,
+          "author": "bluepoint",
+          "text": "In the age of AI I am looking for a language where the typing I need to do for the execution of the program is shorter than the prompt. Maybe APL has a chance?"
+        },
+        {
+          "id": 50957048,
+          "author": "Buttons840",
+          "text": "What the the pros and cons of APL?\n(I'm about to ask an AI this, but I'd appreciate some human insights too.)"
+        }
+      ],
+      "title_ja": "APLとタシットプログラミングが好きです [動画]",
+      "summary_ja": "ディスカッションのハイライト：この動画は、まさに今見たいと思っていたものです / AIの時代において、プログラムを実行するために必要なタイピングがプロンプトよりも短い言語を探しています / APLの長所と短所は何ですか？\n（これからAIにこれを尋ねるところですが、人間からの意見もいただければ幸いです。）",
+      "editor_note": "「APLとタシットプログラミングが好きです [動画]」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 26,
+      "id": 50951237,
+      "title_en": "Long Live Anna's Archive",
+      "url": "https://murugappan.com/long-live-annas-archive/",
+      "hn_url": "https://news.ycombinator.com/item?id=50951237",
+      "score": 1126,
+      "comment_count": 305,
+      "posted_at": "2026-12-18T13:33:32+00:00",
+      "comments": [
+        {
+          "id": 50951953,
+          "author": "gavinray",
+          "text": "For those of you who don't already know, WeLib is still active.\nIt contains all of Anna's Archive, plus their own collection:\nhttps://welib.gl/"
+        },
+        {
+          "id": 50952952,
+          "author": "mft_",
+          "text": "From what I've read:\n1) Anna's Archive was taken down via losing server access\n2) Torrents from AA are/were available\n3) Knowing where to find a particular book within the torrents is currently very difficult / impossible\nSo wouldn't one approach for all of those upset about the loss of AA be to:\na) ensure that there's a healthy cohort of volunteers who will seed at least one of the torrents (and/or split the large torrents into a greater number of smaller files to facilitate this, if needed)\nb) create an index+app that supports searching and then downloads the correct file from within the correct torrent?"
+        },
+        {
+          "id": 50952712,
+          "author": "ChrisMarshallNY",
+          "text": "I like this chap’s bio[0].\nI enjoy self-deprecating humor.\n[0]\nhttps://murugappan.com/"
+        },
+        {
+          "id": 50956588,
+          "author": "mahdi7d1",
+          "text": "I'm just somewhat relieved to have downloaded 50 or something books in the past week before its closure. I downloaded all of the books which interested me from the niche book thread:\nhttps://news.ycombinator.com/item?id=50865757"
+        },
+        {
+          "id": 50952274,
+          "author": "tbwriting",
+          "text": "There's a passage in Blood Meridian where the Judge finds an indigenous drawing on a rock, sketches it in his journal, and scratches out the original.\nJust something that came to mind."
+        },
+        {
+          "id": 50952481,
+          "author": "ryangst_1",
+          "text": "all hail\nhttps://open-slum.org\nlong live Anna's Archive"
+        },
+        {
+          "id": 50953858,
+          "author": "asveikau",
+          "text": "> If you aren't familiar with Project Panama, the AI giant purchased millions of rare books, scanned their pages to train Claude, leaving them with sliced spines, making the books completely unfit for reuse or archival.\nSlightly off-topic, but one thing I don't get about this project...  I mean, I do get it, because companies like Anthropic are selfish and shortsighted, and maybe copyright law is a barrier too.  But if Anthropic were somehow obliged to provide open access to their scans of rare books, perhaps in conjunction with publishers where appropriate, it could actually be a good thing.  Instead, they destroy the books and who knows what happens to the digitized files in the longer term."
+        },
+        {
+          "id": 50954709,
+          "author": "k310",
+          "text": "Shadow Library Uptime Monitor (SLUM)\nhttps://open-slum.org/"
+        }
+      ],
+      "title_ja": "Anna's Archiveに万歳",
+      "summary_ja": "ディスカッションのハイライト：まだご存知ない方のために、WeLibは現在も稼働中です。\nこれにはAnna's Archiveのすべてに加え、WeLib独自のコレクションが含まれています。\nhttps://welib.gl/ / 私が読んだ情報によると：\n1) Anna's Archiveは、サーバーへのアクセス権を失ったことで閉鎖されました。\n2) AAのトレントは現在も利用可能であるか、過去に利用可能であった\n3）トレント内で特定の書籍がどこにあるかを知る／この人物の経歴が好きです[0]。\n私は自虐的なユーモアが好きです。\n[0]\nhttps://murugappan.com/",
+      "editor_note": "「Anna's Archiveに万歳」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 27,
+      "id": 50953555,
+      "title_en": "Ask HN: Intentional Typos on HN?",
+      "url": "https://news.ycombinator.com/item?id=50953555",
+      "hn_url": "https://news.ycombinator.com/item?id=50953555",
+      "score": 58,
+      "comment_count": 121,
+      "posted_at": "2026-12-18T16:31:04+00:00",
+      "comments": [
+        {
+          "id": 50958128,
+          "author": "arscan",
+          "text": "I absolutely am less rigorous regarding correcting grammar than I used to be, and sometimes I’ll leave spelling mistakes in there too. I used to be up against people for attention, and a signal I was worth listening to over someone else sometimes might come down to how polished my writing was. Now, I’m very happy to signal that it’s at least a real person behind the words, as getting mistaken for a robot is far worse."
+        },
+        {
+          "id": 50959920,
+          "author": "RomanKornev",
+          "text": "> This is completely unscientific\nJust run a swarm to check and plot curves. This is literally one of the most verifiable tasks"
+        },
+        {
+          "id": 50953654,
+          "author": "dmarchand90",
+          "text": "I find it's not so much that I'm intentionally adding typos, but I do find myself intentionally not correcting my typos. I now view typos as little signatures of hand-crafted content.\nIt's a bit like comparing assymetric home-baked cookies to perfectly identical store ones.\nI don't know if that's related to what you're seeing but it made me think of it."
+        },
+        {
+          "id": 50953812,
+          "author": "jmkni",
+          "text": "The iOS keyboard has gotten worse, and because I type fast, I find I regularly don't notice until after hitting send it's \"corrected\" something I typed correctly into a completely different word lol"
+        },
+        {
+          "id": 50959882,
+          "author": "8note",
+          "text": "phone keyboards, or really some mismatch between the screen and software has gone downhill, with phone developers i think relying on autocorrect to fix it up in post.\nif you have autocorrect off, you get those keyboard typos"
+        },
+        {
+          "id": 50958718,
+          "author": "wk_end",
+          "text": "I haven't noticed this myself, not to say that it's not happening. No idea what it'd mean though.\nFWIW, it does remind me of something I see repost bots do on Reddit a lot - they'll repost old content and reuse the title while adding typos to elude auto-detection. Unsurprisingly, I've noticed them become more sophisticated lately, using synonyms or even rewriting the title instead. Off the top of my head, a few years ago someone took a photo of themselves in the middle of a Tokyo street at night playing a Sega Saturn with a portable TV and posted it to /r/segasaturn with the title \"Saturn at night\"; a couple of weeks ago a bot reposted with the title \"Saturn after dark\".\nAnyway: is it possible these are bots re-using old and relevant upvoted comments, with added typos to make it harder to trace them back to their original source?"
+        },
+        {
+          "id": 50959871,
+          "author": "DrewADesign",
+          "text": "I’ve been predicting for at least 4 years that we’re on the cusp of an Arts-and-Crafts-movement-style rejection of the digital artifice and slop sheen that comprises so much of our culture. I see seemingly disparate phenomena like this organically sprouting up in all sorts of places. My gut says it’s going to be a big cultural shift akin to US in the 60s, but who knows."
+        },
+        {
+          "id": 50953717,
+          "author": "rationalist",
+          "text": "I'm dogfooding my own keyboarf, so there are definitely typos from that, that I may or may not catch and edit (because I don'tproofread before submittung).\nTypos intentionally left in."
+        }
+      ],
+      "title_ja": "HNに質問：HNでの意図的な誤字脱字？",
+      "summary_ja": "ディスカッションのハイライト：私は以前よりも文法の誤りを厳密に訂正しなくなりました。時には誤字もそのままにしておくことがあります / > これはまったく科学的ではありません。\nスワームを実行して確認し、曲線を描画するだけです／意図的に誤字を挿入しているというよりは、意図的に誤字を修正していないことに気づきます。",
+      "editor_note": "「HNに質問：HNでの意図的な誤字脱字？」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 28,
+      "id": 50950472,
+      "title_en": "Ask HN: Should HN have its own /meet page?",
+      "url": "https://news.ycombinator.com/item?id=50950472",
+      "hn_url": "https://news.ycombinator.com/item?id=50950472",
+      "score": 317,
+      "comment_count": 138,
+      "posted_at": "2026-12-18T12:25:18+00:00",
+      "comments": [
+        {
+          "id": 50953562,
+          "author": "quesera",
+          "text": "One of the things I like most about HN is that it does not, in any way, ever, encourage my engagement.\nThe only features that can be optionally enabled are: change the top bar color, and discourage spending a lot of time on the site.\nThis friction, where we all have to make the effort to come back, we don't get notifications of replies, no DMs, no algorithmic filtering of content, no memes, limited humor, no godforsaken image/video posts, the de-emphasis of usernames, the hiding of upvote status, disappearing of low-value comments, direct and effective moderation, etc etc...is, I think, the friction that sets a higher bar for participation. I think this is good.\nThe auxiliary unofficial channels by which people can become more involved with each other are fine of course. Some people want that. If HN was monetized, they would be expected features. But I think HN is more valuable (to me) by never even letting that angle enter the conversation.\nIMO, the most-acceptable implementation of something like this would be 2600-style: A posted list of cities with locations and a regular meetup time. So, e.g. \"US/CA/San Francisco, Crocker Galleria, 2nd floor near the escalator, 5:30pm on the f"
+        },
+        {
+          "id": 50951612,
+          "author": "aktenlage",
+          "text": "I am interested.\nHowever, I also want to avoid internet-publicly connecting my hometown with my comment+submission+favorite history. Things I said on HN, together with my hometown would probably make me easily identifiable and I'd guess many others as well.\nFrom the other comments here, I understand that (for legal reasons) private messaging will not happen.\nThe easiest solution would probably be to make the local forums only visible to those who joined that location, (and to avoid mass-crawling allow only a few locations per account, limited switching of locations and somehow limited by account-age). Not sure whether this has the same legal implication like a private forum though.\nOtherwise, one could of course use a second account. That would make it much harder to get critical mass though, because you'd need to explicitly switch to it, to check the local stuff, which only a fraction of people will do.\nSo, it's interesting, but I wonder if - given the public-internet premise - HN is the right place. I just don't want every web-crawler be able to make a connection between my location and what I am posting online."
+        },
+        {
+          "id": 50956262,
+          "author": "dang",
+          "text": "Yes, this has been on my mind for many years, and I'd still like to do it.\nAsk again when the new API is out:\nhttps://hn.algolia.com/?dateRange=all&page=0&prefix=true&que...\n.\nEdit: that may have sounded like a roundabout way of saying \"never\", but it's not! I've been actively working on the new API recently."
+        },
+        {
+          "id": 50951484,
+          "author": "sjs382",
+          "text": "Often things like this (Ask HN, Show HN, Twitter @s, twitter hashtags) make more sense starting with people using the site in a certain way and then the site adapting to the users. Descriptive, not prescriptive.\nStart posting \"Meet HN:\" threads. Use\nhttps://hn.algolia.com/?query=%22meet%20hn%22&sort=byDate&ty...\nin the meantime. If this becomes a thing it makes sense to add, they will. Or just keep using the unofficial feed."
+        },
+        {
+          "id": 50950779,
+          "author": "gavinray",
+          "text": "Yes. Resounding yes.\nSome of the most impactful friendships and life opportunities I have had, came from meeting internet strangers.\nIt's so hard to find genuine interactions these days. There is Meetup/Lumo, but I've gone to dozens of them and it's difficult to find the gems out of the sea of superficial ones.\nI would love to have a place where I can contact other interesting locals, or let people contact me."
+        },
+        {
+          "id": 50950899,
+          "author": "jaapz",
+          "text": "Although it's fun to know there are others from my region here, I'm not here to meet or get into contact with people. I'm here to read news."
+        },
+        {
+          "id": 50954752,
+          "author": "WhompingWindows",
+          "text": "Great discussion, I see both sides' viewpoints. I'd lean towards yes including a Meet with lists of HN meetups. I think individual users signing up there or needing to comment should be optional, it just could serve as the place to see details/comments on meetups. There is something similar on TheSession.org for folk jams.\nOn my header I currently see \"Y Hacker News new threads past comment ask show jobs submit .... UserName (points) logout\"\nWhat's one more word on the header? If show, jobs, and ask are permanent, I think it's fine to have a Meet page too.\nIf you don't want to use it, don't use it. But it being there could be really nice for the subset who want it. Just like I'm not looking at \"jobs\" or \"past\" most of the time, what's the practical harm to a non-user in having Meet available?\nOverall, I am for giving it a try. If even a couple cities get a lasting thing going, that's dozens of relationships formed and I think that's a good thing."
+        },
+        {
+          "id": 50959131,
+          "author": "aljgz",
+          "text": "I love to find curious people I can meet locally.\nHN has a high ratio of curious people. Maybe it's partly because there's little benefit (beside promoting a product or agenda) for a less curious person to join.\nIf having a /meet changes that, it van defy its own purpose.\nSo my vote is: if it can be done carefully, why not?"
+        }
+      ],
+      "title_ja": "HNに質問：HNは独自の/meetページを持つべきでしょうか？",
+      "summary_ja": "ディスカッションのハイライト：HNの最も気に入っている点の1つは、いかなる形でも、決して私のエンゲージメントを促さないことです。\nオプションで有効にできる機能は、トップバーの色の変更だけです / 興味があります。\nしかし、インターネット上で私の故郷と私のコメント＋投稿＋お気に入り履歴が公開されるのも避けたいと思っています／はい、これは何年も前から考えていたことで、今でも実現したいと思っています。\n新しいAPIがリリースされたら、もう一度聞いてみてください。",
+      "editor_note": "「HNに質問：HNは独自の/meetページを持つべきでしょうか？」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 29,
+      "id": 50954030,
+      "title_en": "Ask HN: What is the point of LICENCE in the AI age?",
+      "url": "https://news.ycombinator.com/item?id=50954030",
+      "hn_url": "https://news.ycombinator.com/item?id=50954030",
+      "score": 135,
+      "comment_count": 202,
+      "posted_at": "2026-12-18T16:59:32+00:00",
+      "comments": [
+        {
+          "id": 50954860,
+          "author": "jacobgold",
+          "text": "We need major copyright reform because technology obsoleted our old laws.\nThe fact is that all current AI models are, at some very real level, a compression loophole for stealing copyrighted work.\nWe should acknowledge this and simply require all commercialized AI models be public domain as a consequence."
+        },
+        {
+          "id": 50959139,
+          "author": "modeless",
+          "text": "Too many people have opinions on these issues without considering the true purpose of copyright. The purpose of copyright is not to block copying. It's not to enrich people or companies. It's not to enable innovative legal licensing terms, open source or otherwise. It's not to provide a lifetime of royalties to people for work they did in the distant past.\nThe true purpose of copyright is to \"To promote the Progress of Science and useful Arts\". That is, to incentivize people to create new things. Everything else about copyright is simply a means to that end.\nCopyright has lost its way. As implemented today, with a life+70 monopoly automatically created every time anyone does anything, and click through license agreements nobody ever reads and can't negotiate, it frequently\nblocks\npeople from creating new things. Now that creating new things is becoming dramatically easier, copyright, and indeed all IP law, should change."
+        },
+        {
+          "id": 50955153,
+          "author": "skybrian",
+          "text": "This is a bit confused because “ingesting” data is not a copyright violation. An LLM’s weights aren’t text. To be a copyright violation, the LLM would need to be used to\ngenerate\ntext that’s substantially similar to the original. (It’s not a compression format unless decompression works.)\nAn LLM can sometimes be used as a copy machine, but they’re usually not used that way. People are cloning systems in a way that’s similar to how the Free Software Foundation reimplemented Unix commands to make their own versions of them. They didn’t need anyone’s permission to make their own Unix commands that were compatible with the originals. Similarly, when people route around your license by making a clone instead of copying, the rules in the license don’t apply.\nRichard Stallman came up with copyleft as a hack based on copyright law. It was a good hack and many people since have written other licenses with their own rules. But licenses and the rules implemented by them are becoming less relevant when you can easily make a clone without copying the original source code."
+        },
+        {
+          "id": 50954493,
+          "author": "layer8",
+          "text": "Copyright — and hence licensing of copyrighted work — isn’t about knowledge, it’s about the specific form of expression, e.g. for software the specific source code or binary. Using knowledge gained from reading copyrighted work to produce new work based on that knowledge without a license is legal [0].\nLicensing has the purpose to save you from having to do that work yourself. Now that AI has made such work significantly easier, licenses may have reduced value (you’ll be the judge of that).\nThere is a risk of plagiarization when using AI, but it seems that AI has advanced enough that they generally use their own sufficiently distinct form of expression.\n[0] An exception is patents, but you didn’t seem to specifically allude to patented work."
+        },
+        {
+          "id": 50956568,
+          "author": "Animats",
+          "text": "Today's LLMs learn about something from many sources, then build on that. That's not copyright infringement. You can read books, and then write your own. So can LLMs.\nIf you want to protect a general idea, not a specific writing, you have to get a patent. That's hard and expensive, because patents are examined for originality.\nCopyrights are just logged in.\nYou cannot copyright a working part. That's why there's a third-party auto parts industry.\nYou can protect some stuff with trade dress, trademark, and big stretches on copyright law, but that's iffy,  expensive, narrow, and usually takes litigation. Harley-Davidson's sound, Owens-Corning pink insulation, and the Eames chair are items that have been litigated. Harley lost, Owens-Corning won, and after the design patent on the Eames chair expired, the heirs of Eames went all the way to the US Supreme Court on copyright and lost."
+        },
+        {
+          "id": 50958124,
+          "author": "williamcotton",
+          "text": "Here's some other fun stuff to consider:\nhttps://www.thompsoncoburn.com/insights/education-platform-l...\nDirect Copyright Infringement\nThe Court found that volitional conduct, the threshold requirement for direct infringement, rested with the users, not Quizlet. Quizlet’s AI-generated study guides and summaries operated only after users selected or supplied the underlying study material. The Court concluded that operating an automated system in response to user-directed inputs did not make Quizlet the legal cause of the alleged copying. Barkley’s screenshots of AI-generated outputs were insufficient because those outputs were generated in response to user-submitted prompts referencing user-created flashcard sets. The Court’s reasoning rested on its determination that the AI is the user’s tool and the user remains the volitional actor even when the AI produces the output.\nRead the whole thing! Post v Learneo is an interesting case as well."
+        },
+        {
+          "id": 50955033,
+          "author": "233mhz",
+          "text": "Happened to me this morning:\n> Sorry I cannot use the code from this github repo as it is protected by a license that prohibit X Y Z\n> Ok but you can reimplement the same logic without literally copying the code, right?\n> Yes sure, I'll work on it!"
+        },
+        {
+          "id": 50956244,
+          "author": "advael",
+          "text": "I think a lot of people in this thread seem to assume that the law is part of a state of nature, and things that get around the letter of the law are normal and should be permitted in the same way an airplane should be permitted\nIn actuality, the law is a series of decisions humans make about how to organize our society. People's objections here are that the law seems to protect enormous companies when they complain that people are not adequately adhering to their assumptions, often coming down on them with overwhelming force, while it does very little to protect people whose livelihoods and sometimes even lives are bulldozed by those same companies. This is a valid complaint, and one that mechanisms like changes to the law exist to address"
+        }
+      ],
+      "title_ja": "HNに質問：AI時代におけるライセンスの意味とは？",
+      "summary_ja": "ディスカッションのハイライト：テクノロジーにより古い法律が時代遅れになったため、著作権の大幅な改革が必要です。\n実際、現在存在するすべてのAIモデルは、ある非常に現実的なレベルで、著作物を盗むための圧縮の抜け穴となっています / あまりにも多くの人が、著作権の真の目的を考慮せずにこれらの問題について意見を持っています / これは少し混乱を招きます。「取り込み」データは著作権侵害ではないからです。",
+      "editor_note": "「HNに質問：AI時代におけるライセンスの意味とは？」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 30,
+      "id": 50955630,
+      "title_en": "M 7.1 – East of Hokkaido, Japan",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727/executive",
+      "hn_url": "https://news.ycombinator.com/item?id=50955630",
+      "score": 150,
+      "comment_count": 32,
+      "posted_at": "2026-12-18T18:48:12+00:00",
+      "comments": [
+        {
+          "id": 50956585,
+          "author": "jofer",
+          "text": "Looks like it's an intraslab strike slip earthquake away from population centers. Little surface ground acceleration due to depth, and little tsunami risk because the seafloor isn't likely to be uplifted.\nIn other words, it's thankfully the best case scenario for a large earthquake in Japan."
+        },
+        {
+          "id": 50956390,
+          "author": "penneyd",
+          "text": "Lived in Tsurui for a while, just north of Kushiro, hope everyone there is okay, 7.1 is no joke."
+        },
+        {
+          "id": 50959088,
+          "author": "cyberge99",
+          "text": "I’m impressed that’s an official US Government website.  I was expecting much less (I really hate to say)."
+        },
+        {
+          "id": 50956105,
+          "author": "nozzlegear",
+          "text": "Hope all is well there. I've heard the birding is good in Hokkaido, I would like to visit someday."
+        },
+        {
+          "id": 50956147,
+          "author": "nabakin",
+          "text": "Because I had this question, and I know others will as well, this earthquake happened at 5am PST"
+        },
+        {
+          "id": 50955979,
+          "author": "ls612",
+          "text": "Any tsunami risk from this? Either in east Asia or Alaska?"
+        }
+      ],
+      "title_ja": "M7.1 – 日本、北海道の東部",
+      "summary_ja": "ディスカッションのハイライト：人口密集地から離れた場所で発生したスラブ内横ずれ断層型地震のようです／釧路のすぐ北にある鶴居にしばらく住んでいました。皆さんが無事であることを願っています。マグニチュード7.1は侮れません。/ それが米国政府の公式サイトだということに感心しています。",
+      "editor_note": "「M7.1 – 日本、北海道の東部」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    }
+  ],
+  "metrics": {
+    "translate_requests": 30,
+    "translate_failures": 0,
+    "summarize_requests": 30,
+    "summaries_success": 28,
+    "slot": "12",
+    "started_at": "2026-12-19T10:00:15.357305+09:00",
+    "finished_at": "2026-12-19T10:01:51.228951+09:00",
+    "story_count": 30
+  }
+}
