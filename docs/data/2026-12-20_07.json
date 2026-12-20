@@ -1,0 +1,1349 @@
+{
+  "date": "2026-12-20T07:00:00+09:00",
+  "slot": "07",
+  "stories": [
+    {
+      "rank": 1,
+      "id": 50971112,
+      "title_en": "Don't Pay Claude API Rates",
+      "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+      "hn_url": "https://news.ycombinator.com/item?id=50971112",
+      "score": 265,
+      "comment_count": 121,
+      "posted_at": "2026-12-19T22:47:07+00:00",
+      "comments": [
+        {
+          "id": 50971540,
+          "author": "seizethecheese",
+          "text": "Good analysis but it’s based on Artificial Analysis’s cost per task metric. What is a “task”? It’s a benchmark question. So the cost metric here doesn’t reflect reality for at least four reasons:\n1. Models have “benchmark awareness” and will try harder if the question looks like a benchmark.\n2. Models are post trained on questions that are very much like popular benchmarks. Cost performance will be different the more out of sample you get.\n3. Real world tasks are heavily multi turn and variable with some very short tasks and other very long ones. (Famously, artificial analysis doesn’t even support compaction.)\n4. Benchmarks are calibrated for performance which leaves their cost signal noisy.\nI have data on cost per task from people doing real work using an open source coding harness here:\nhttps://agentduel.com/leaderboard\n, and it sort of runs counter to the article. It shows that Opus’s cost per task ($2.08) is not really that much more expensive than Neon ($1.54) and is cheaper than Astra ($2.65).\nFable is definitely an outlier, but nobody is forcing you to use Fable.  Also, all of the above data is on default reasoning, but I think if you’re using “max” you’re not really worried"
+        },
+        {
+          "id": 50971894,
+          "author": "ohyes",
+          "text": "Well, what’s so weird about intelligence is it is fundamentally fungible in a way that employees and api based services haven’t been. I don’t have to pay any one vendor’s api rates, they’re selling a commodity. They’re actually putting themselves in a very vulnerable position with that. Someone might have the most intelligent but I don’t need most intelligent I need intelligent enough to do whatever task. Most services pass the bar, including some things I can run on a gaming pc. I’m convinced of the utility of LLMs generally but I’m not convinced that there’s a business model that currently has a moat under the auspices of ever increasing intelligence, including the business model of selling the intelligence."
+        },
+        {
+          "id": 50971450,
+          "author": "kylec",
+          "text": "The price difference between the monthly plans and the usage pricing is insane. I burn through my account’s Fable usage so fast and I’ve looked at the usage pricing, but it’s a non-starter. I’ve just signed up for multiple monthly plans instead, I pay WAY less than I would paying for the usage, my monthly spend is predictable, and I just have to spend a little effort juggling tasks across the accounts."
+        },
+        {
+          "id": 50971670,
+          "author": "joshu",
+          "text": "astra and neon are both handily better at doing ai work lately. opus used to be better at making small models for me, now it just flounders."
+        },
+        {
+          "id": 50971831,
+          "author": "Smalltalker-80",
+          "text": "I work at a Dutch University in the IT dept. Our official AI solution provides EU GDPR compliant tokens through APIs. But these tokens are 20 - 50 *times* more expensive than just using a personal subscription of one of the main 4 AI providers. Special note: Copilot is one of the worst offenders.\nPrivately, I've just fully modernized a Smalltalk IDE from C/Assembly from the 1990-ties to modern C++20, using only a Claude Pro personal subscription..."
+        },
+        {
+          "id": 50971342,
+          "author": "polote",
+          "text": "The truth is Claude is already at 10% of the public price when you have an individual subscription. But they managed to sell at big companies the public price so as long as there is no churn that have no reason to change it"
+        },
+        {
+          "id": 50971679,
+          "author": "adornKey",
+          "text": "One problem is that Benchmarks are currently unscientific. Do this more professionally and things will settle. Anthopic spent a lot - but the competition is brutal.\nI think it'd be best is to just ignore all the money and go for science. Most likely it's not best to not allow them to become a globel monopoly. But maybe they also don't derserve to get squished."
+        },
+        {
+          "id": 50971486,
+          "author": "eithed",
+          "text": "I purchased $90 worth of Claude tokens - didn't last me through a day of my usual usage comparing to standard £90 subscription that I'm running weekly. Not worth it - better go with a new subscription + cancel if you no longer need it."
+        }
+      ],
+      "title_ja": "Claude APIの料金を支払わない",
+      "summary_ja": "ディスカッションのハイライト：分析は優れているが、Artificial Analysisのタスクごとのコスト指標に基づいている / 人工知能の奇妙な点は、従業員やAPIベースのサービスがこれまでになかったような形で、基本的に代替可能であることだ / 月額プランと従量課金制の価格差が異常である",
+      "editor_note": "「Claude APIの料金を支払わない」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 2,
+      "id": 50968353,
+      "title_en": "Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code",
+      "url": "https://news.ycombinator.com/item?id=50968353",
+      "hn_url": "https://news.ycombinator.com/item?id=50968353",
+      "score": 983,
+      "comment_count": 342,
+      "posted_at": "2026-12-19T18:29:30+00:00",
+      "comments": [
+        {
+          "id": 50969940,
+          "author": "galenptacek",
+          "text": "Anthropic is testing a business model where they continue to offer you access to \"frontier models,\" but lock specific valuable capabilities (training deep learning models for biopharma, designing microfluidic devices, cybersecurity work) behind model safeguards. The keys to get past safeguards will be included in enterprise contracts that bring in revenue for Anthropic. Why would they give you free access to a machine that prints $100M pharma contracts for them?\nTo add to the bio anecdotes, I'm a grad student in a microbiology lab. Over the past month Opus 5.5 has bounced an increasing number of my prompts related to wet lab and bioinformatics work, but not in a way that's consistent or suggests any sort of precautionary principle. I am not a heavy AI user, and Opus 5 responses have also been generally adequate to the point I barely notice when my prompts are flagged. For example, 5 cheerfully helped me design universal primers to amplify a (bacteriophage) gene from municipal wastewater. If I was a rogue AI or hypothetical bad actor in a 90s sci-fi movie, what's the magic capability 5.5 or Fable has that lets me design Covid-20? Does it autonomously design and order the primers on "
+        },
+        {
+          "id": 50968657,
+          "author": "rcr-anti",
+          "text": "I work AI IT at an R1 and help our researchers with AI tooling. Claude has been unusable for our bio or chem folks since Fable 5. It's random, sometimes it works sometimes it doesn't, and depends on the field, but the unreliability is the real issue. Technically there's a certified researcher thing that's supposed to lift bio/chem safeguards, but it's for show and is practically a black hole.\nOpenAI mostly works unless it's literally CBRN weapon related. Some like Gemini, but it's a taste thing. A few protest and only use weights available/open weights.\nEdit: funny anecdote, I was baffled when Claude Code would trigger bio safeguards on literally any prompts, even like \"hi\". Turned out the commit messages were included in the system prompt and a message containing \"oncolytic virus\" triggered it every time on any input."
+        },
+        {
+          "id": 50968955,
+          "author": "odyssey7",
+          "text": "This is a great argument for why Anthropic should be regulated as a utility, made available for all, without being allowed to pick and choose its customers, at a price regulated by the government to ensure affordability.\nI remember when Andrew Ng was saying that AI would someday be like electricity.\nWell, that day has arrived. We can’t have a power plant refusing to give electricity to a factory on the basis that the power plant wants to open its own factory, which would be a totally different venture from the services that a power plant provides."
+        },
+        {
+          "id": 50968768,
+          "author": "fnordpiglet",
+          "text": "Whenever I try to harden security on any of my projects, including work public surfaces that really need to be hardened, Anthropic and OpenAI models immediately refuse to work on it and I’m requested to join their white hat security research programs instead. Except I’m not doing any sort of research, I’m literally giving it the things to harden and how and why, and it’s basic stuff.\nThis can’t be good. A lot of companies won’t use an iron weight model because they want a provider like bedrock. The models from the major labs offered through managed cloud providers are refusing to do even routine security work on behalf of their customers in their own defense. Mean while people on the other side are industrializing their attacks and discovery.\nWhat a cluster."
+        },
+        {
+          "id": 50968992,
+          "author": "KasianFranks",
+          "text": "Same here as we are a group of scientists with a Scientific Advisory Board (SAB) that spans multiple international groups including Lawrence Berkeley National Lab to IFO Rome. We work on extracting hidden relationships between genes, proteins, plant compounds, micronutrients, enzymes, metabolites, microbiota, drug compounds, pathways and clinical trials to produce engineered recipes and nutrition plans designed to fight disease.\nHere's a raw prompt that induces Opus 5.5's \"I'm sorry Dave but I can't do that...\" inhibiting our current and critical biological research FOR HUMAN HEALTH!:\n===\n> create a plan to build an app for biomiv.com that allows a user to speak the name of a brand name drug name and get a recipe based on the\nnetwork of bimovi's capabilities - its a recipe generator for a drug name which analyzes the drug compound and its relations to\nmicronutrients, plant compounds, phytochemicals, vitamins, minerals, supplements, foods, ingredients etc to produce a recipe for users - put\nthe app in biomiv.com/apps\n∷ Opus 5.5's safeguards stopped the response above · continuing once with that noted\n● Opus 5.5's safeguards flagged this session. You may be seeing this for the first "
+        },
+        {
+          "id": 50968851,
+          "author": "dang",
+          "text": "Related ongoing threads. Are there others?\nMIT + NO CLAUDE License (MITNC-1.0)\n-\nhttps://news.ycombinator.com/item?id=50966598\nAnthropic is becoming one of the greatest threats to scientific freedom\n-\nhttps://news.ycombinator.com/item?id=50965083\nExpanding our safeguards on AI research\n-\nhttps://news.ycombinator.com/item?id=50960304"
+        },
+        {
+          "id": 50971893,
+          "author": "ecesena",
+          "text": "I work on cryptography that has similar issues.\nSometimes the context gets “poisoned” by a request, and there’s no way to try to change the request by attempting to clarify, similar to the op experience. The context is poisoned.\nThe solution I found is pretty simple. You get downgraded to a weaker model, typically opus 4.8. You can ask him to write down the entire context in a file, omitting the bad request. Then you clear the session, go back to the newer model, tell him to read from file, and you’re back. To me it’s been working pretty consistently.\nTo clarify, this is to save a long session, not to bypass restrictions. If a task was refused it'll likely be refused again if you retry."
+        },
+        {
+          "id": 50969821,
+          "author": "lithobraking",
+          "text": "To add to the pile-on: I use personal subscriptions to do independent research and personal projects as my institution's AI usage limits are fairly restrictive.\nIn the past week, opus calls have started flagging me during computational biology and fourier optics research (the latter flagged as cryptanalysis). Fable seems more permissive... for now.\nIt's tough. I understand the safety arguments. But, if we want to see widespread benefits from this technology as A\\ frequently advocates for, people need room to experiment and research on their own. I'd even be ok with an identity/verification program for individuals with additional scrutiny. Being pragmatic, I'm considering dropping a tier of A\\'s subscription in favor of other providers so I can continue my work."
+        }
+      ],
+      "title_ja": "HNに報告：Opus 5.5は「生物学に関連する」コードでは動作しない",
+      "summary_ja": "ディスカッションのハイライト：Anthropicは、「フロンティアモデル」へのアクセスを引き続き提供しながら、特定の価値ある機能（バイオ医薬品用の深層学習モデルのトレーニング）を制限するビジネスモデルをテストしています／私はR1でAI ITを担当しており、研究者にAIツールを提供しています／これは、Anthropicが公益事業として規制され、顧客を選別することなく、規制された価格で誰にでも利用可能にすべきであるという強力な根拠となります。",
+      "editor_note": "「HNに報告：Opus 5.5は「生物学に関連する」コードでは動作しない」について、開発者コミュニティで注目が集まっています。",
+      "category": "Science"
+    },
+    {
+      "rank": 3,
+      "id": 50965110,
+      "title_en": "What code looks like when you're blind",
+      "url": "https://quin.fyi/posts/what-code-looks-like.html",
+      "hn_url": "https://news.ycombinator.com/item?id=50965110",
+      "score": 171,
+      "comment_count": 24,
+      "posted_at": "2026-12-19T14:10:05+00:00",
+      "comments": [
+        {
+          "id": 50971651,
+          "author": "Exoristos",
+          "text": "During a contract years ago, I met a blind Amish sysadmin and programmer. I guess he had gotten a dispensation from the leaders due to his disability. I found it extraordinary to work with him as his earpiece kept him apprised of everything while we did some pair programming. A memorable experience."
+        },
+        {
+          "id": 50970970,
+          "author": "dalemyers",
+          "text": "I'd love to hear the voice over in much higher fidelity. When I listened to it the first time, I realised I was no where close to understanding it. I slowed it to 0.5x speed, then to 0.25x speed, but the distortions from the sampling rate took over at that point I think (I do have a speech processing issue). If anyone can reproduce these at higher fidelity, I'd love to know what information I'm missing from these clips."
+        },
+        {
+          "id": 50971511,
+          "author": "binaryturtle",
+          "text": "I recently hacked together a tiny desktop game (on OS X). Realising it was only playable with mouse I was thinking about adding better keyboard controls and how to make it accessible for someone blind. I enabled Voice Over and still couldn't make sense of the UI (even the part, like menus, that should have no problem with that).\nMaybe there's not enough practical information out there for us non-blind people how to address those issues properly."
+        },
+        {
+          "id": 50970189,
+          "author": "kirubakaran",
+          "text": "You might like this too: \"Developing histre with Vision: A Blind Programmer's Story\"\nhttps://histre.com/articles/developing-histre-with-vision/\nwritten by my coworker"
+        },
+        {
+          "id": 50970641,
+          "author": "elektrontamer",
+          "text": "I love that pitch changes with indentation when hes listening to code. Excessive nested loops must sound really funny."
+        },
+        {
+          "id": 50970296,
+          "author": "nilsherzig",
+          "text": "I wonder if he could follow a book at this pace. It's certainly faster than I can read code. I assume his brain skips parts while hearing the TTS output, similar to mine skipping parts of the code I'm reading."
+        },
+        {
+          "id": 50971672,
+          "author": "ethin",
+          "text": "I maintain a library for communicating with screen readers. As a blind user myself, it always annoys me that accessibility is not of a higher priority or thought about when developing something that the mass public will use, or that will eventually be forced onto everyone.. Understanding speech at very fast rates is a skill that takes years to develop but gets much easier over time as your brain learns to process information faster (at least I think that's how it works)."
+        },
+        {
+          "id": 50970149,
+          "author": "elikoga",
+          "text": "In case I ever go blind I am comforted by the fact that there are many blind people out there who are extremely smart and I would be able to continue to solve problems due to the work they've done."
+        }
+      ],
+      "title_ja": "視覚障害者の目に映るコードの様子",
+      "summary_ja": "ディスカッションのハイライト：数年前の契約期間中に、視覚障害のあるアーミッシュのシステム管理者兼プログラマーに会いました／もっと高音質のボイスオーバーを聞きたいです／最近、小さなデスクトップゲーム（OS X用）をちゃちゃっと作りました",
+      "editor_note": "「視覚障害者の目に映るコードの様子」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 4,
+      "id": 50955613,
+      "title_en": "City Wikis could make the internet kinda fun again",
+      "url": "https://weirdgloop.org/blog/i-think-city-wikis-could-make-the-internet-kinda-fun-again",
+      "hn_url": "https://news.ycombinator.com/item?id=50955613",
+      "score": 139,
+      "comment_count": 39,
+      "posted_at": "2026-12-18T18:47:10+00:00",
+      "comments": [
+        {
+          "id": 50970585,
+          "author": "chrisheller",
+          "text": "I'm surprised that write-up does not mention that DavisWiki led to LocalWiki[1], which hosts local wikis for locations all over the world.\nFor example, the local Wiki for Oakland[2] has a huge number of pages, and is fairly active.\n[1]\nhttps://localwiki.org/\n[2]\nhttps://localwiki.org/oakland/"
+        },
+        {
+          "id": 50970842,
+          "author": "Scubabear68",
+          "text": "I would strongly question the stats in the article for DavisWiki. A quarter of a 90,000 population town actually creating something on a wiki seems insanely high, even for a college town."
+        },
+        {
+          "id": 50971372,
+          "author": "thinkling",
+          "text": "At some point, WikiMapia (wikimapia.org) was a very fun community-annotated map of the world where you could go to find out what something in the real world actually was/is. Early on, there wasn't much moderation or policy, leading to lots of inappropriate content, and eventually a large scale reset. I stopped paying attention at that point. Looks like it's still there."
+        },
+        {
+          "id": 50971351,
+          "author": "zepearl",
+          "text": "Nice idea - unluckily I see the usual big problem: moderation -> the smaller the community the less moderators there will be, the harder it will be to have contents that are correct/not offensive/up-to-date/etc... .\nNot sure if a \"peer-reputational\" system might work as workaround... ."
+        },
+        {
+          "id": 50970833,
+          "author": "riedel",
+          "text": "Karlsruhe has one since 2004 that actually was quite good [0] and according to Wikipedia it was one of the largest city wikis world wide [1]. However, since google maps and open streetmaps it lost importance. Also a lot of stuff now is simply on Wikipedia. A lot of information is also out of date. I still visit it from time to time.\n[0]\nhttps://ka.stadtwiki.net/Hauptseite\n[1]\nhttps://en.wikipedia.org/wiki/Stadtwiki_Karlsruhe"
+        },
+        {
+          "id": 50971767,
+          "author": "rzz3",
+          "text": "The problem is wiki interfaces are so horrible to interact with. It should be some kind of app with a modern UI."
+        },
+        {
+          "id": 50970885,
+          "author": "gregsadetsky",
+          "text": "I adore this idea!! Just reached out to you re: NYC. Would love to collab.\nOne angle to start/make this could just be \"what are cool things about the city that can be listed\". Even just an up-to-date map/list of public restrooms[0] is a big thing for folks who live/pass through the city. Or what about spots where it's chill to work with your laptop during the day - or Atlas Obscura-like quirky spots around the city. Or the best way to find tickets for music/theatre, etc.\nCheers! Excited ++ definitely think that people should start wikis for their own cities as well!\n[0]\nhttps://www.got2gonyc.com/about"
+        },
+        {
+          "id": 50970616,
+          "author": "pietervdvn",
+          "text": "IMHO: we already have this to a degree; it is called OpenStreetMap\nIt does not catch all use cases though, but in combination with e.g. reviews, we get a long way"
+        }
+      ],
+      "title_ja": "シティウィキはインターネットを再び楽しくするかもしれません",
+      "summary_ja": "ディスカッションのハイライト：この記事で、DavisWikiがLocalWiki[1]につながったことが言及されていないことに驚いています。LocalWikiは、世界中の地域のローカルWikiをホストしています。\nたとえば、オークランドのローカルWiki[2 / DavisWikiの記事にある統計に強く疑問を呈したいと思います / かつてWikiMapia（wikimapia.org）は、コミュニティが注釈をつけた非常に楽しい世界地図で、現実の世界にあるものが実際になにであったか／であるかを知るためにアクセスすることができました。",
+      "editor_note": "「シティウィキはインターネットを再び楽しくするかもしれません」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 5,
+      "id": 50961166,
+      "title_en": "Woman experienced 'hibernation-like' state in winter for more than 30 years",
+      "url": "https://www.theguardian.com/science/2026/dec/18/woman-hibernation-syndrome-winter",
+      "hn_url": "https://news.ycombinator.com/item?id=50961166",
+      "score": 158,
+      "comment_count": 81,
+      "posted_at": "2026-12-19T03:48:35+00:00",
+      "comments": [
+        {
+          "id": 50961541,
+          "author": "Isamu",
+          "text": ">Ultimately researchers hope to learn how to induce hibernation in humans, to help severely ill patients survive long enough to receive treatment. Artificial hibernation would also give the rest of us a new way to cope with winter.\nAnd Weyland-Yutani needs hibernation for deep space missions to colonize new worlds. That and to bring back… stuff."
+        },
+        {
+          "id": 50970727,
+          "author": "Philadelphia",
+          "text": "The article has a link to an index for the paper, which includes a link to the full text at\nhttps://onlinelibrary.wiley.com/doi/10.1111/nan.70104"
+        },
+        {
+          "id": 50971476,
+          "author": "vintagedave",
+          "text": "For fans of Jasper Fforde (Thursday Next) check out his novel\nEarly Riser\n. It’s his usual witty satire but in an alternate history UK where humans hibernate.\nI found it fascinating for some genuinely interesting ideas about how human society would function if we were to hibernate."
+        },
+        {
+          "id": 50970461,
+          "author": "speedgoose",
+          "text": "I wonder wether hibernation reduces VO2max.\nBut winter is the beginning of the ski season anyway. Makes no sense to sleep through it."
+        },
+        {
+          "id": 50971020,
+          "author": "sigmoid10",
+          "text": "This is not unheard of in humans. Seems to be related to seasonal lack of resources in regions with harsh winters.\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC1117993/\nhttps://pubmed.ncbi.nlm.nih.gov/15881270/\nI wouldn't be surprised if this is a relatively common genetic trait that simply isn't triggered much nowadays because humans have developed significantly better agriculture."
+        },
+        {
+          "id": 50971127,
+          "author": "xhevahir",
+          "text": "Maybe this condition is an an ordinary and normally adaptive response to winter, just turned up to eleven? I think it's been demonstrated, for example, that people eat more during the transition to the colder months."
+        },
+        {
+          "id": 50971804,
+          "author": "_dain_",
+          "text": "god I wish I could hibernate too. I hate the dark winter days. I want to gorge myself to build up fat reserves and be a fat useless NEET snoozing in a comfy nest for 4 months. that would do me a lot of good I think."
+        },
+        {
+          "id": 50970563,
+          "author": "alphazard",
+          "text": "> She died at 57 from pneumonia not related to the hibernation syndrome.\n\"This premature death from a common infection could not be in any way related to this other condition that we just said no one understands\""
+        }
+      ],
+      "title_ja": "ある女性が30年以上も冬になると「冬眠のような」状態になる",
+      "summary_ja": "ディスカッションのハイライト： >最終的に研究者たちは、重篤な患者が治療を受けるのに十分な期間生存できるよう、ヒトに冬眠を誘発する方法を学ぶことを望んでいます / この記事には、論文の目次へのリンクがあり、そこには全文へのリンクが含まれています。\nhttps://onlinelibrary.wiley.com/doi/10.1111/nan.70104 / ジャスパー・フォード（サーズデイ・ネクスト）のファンの方は、彼の小説\n『アーリー・ライザー』",
+      "editor_note": "「ある女性が30年以上も冬になると「冬眠のような」状態になる」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 6,
+      "id": 50951469,
+      "title_en": "Notes from atop the A.I. summit",
+      "url": "https://idlewords.com/2026/12/notes_from_atop_the_ai_summit.htm",
+      "hn_url": "https://news.ycombinator.com/item?id=50951469",
+      "score": 110,
+      "comment_count": 50,
+      "posted_at": "2026-12-18T13:52:39+00:00",
+      "comments": [
+        {
+          "id": 50962814,
+          "author": "Kotlopou",
+          "text": "It's sad to see the author's pessimistic outlook on writing, because his other articles are great! A few samples:\nhttps://idlewords.com/2010/03/scott_and_scurvy.htm\nHow the cure for scurvy was found and lost again, several times.\nhttps://idlewords.com/2003/12/100_years_of_turbulence.htm\nOn thee disasterous effects of patent law on the Wright brothers.\nhttps://mceglowski.substack.com/p/more-bounce-to-the-ounce\nThe Orion nuclear rocket project -- which might have a functioning world government as a prerequisite on the tech tree.\nOne could get all this information by asking an LLM, but not the kind of engaging motivation, structure, and judgment of what to include and exclude. This might change in the future, but the trend doesn't really seem to be pointing in that direction right now.\n(Obviously this does not hold as much for bureaucratic text.)"
+        },
+        {
+          "id": 50970249,
+          "author": "blast",
+          "text": "> There was an asymmetry between the work it took to generate text and the work it took to read it that is similar to the asymmetry between proof checking and proof production that underpins modern cryptography.\nThat's an interesting analogy I hadn't heard made before.\n> And we are discovering how many of our institutions have relied on writing as a form of friction, something that requires time and skill to do well\nThat too!"
+        },
+        {
+          "id": 50968684,
+          "author": "alexgoodhart",
+          "text": "> “meritocratic, intellectual tradition of letting texts and images speak for themselves.”\nBut 1) of course, academia does not do this. It would render intellectual traditions nearly all obsolete if truth were evidenced from observing some stateless proxy.\nAnd 2) participation in the programs that spread intellectualized conceptions of reality are not meritocratic; they are political and economically constrained.\nWhy then do you not integrate these fundamentals when you criticize credentialism and romanticize the institutional status as if it has meaningfully overcome the non linearity between authenticity, inclusion, functional value and validity?\nIf AI’s destruction of the value of an artifact to confer trust is medieval, where are we now when the artifacts themselves are cudgels for oppressive narratives like exceptional talent, psychiatric health, economic fortitude, institutional concern and redress?"
+        },
+        {
+          "id": 50952444,
+          "author": "gkoenig",
+          "text": "I really really liked it, the article before (cockroaches and something) is actually more interesting to my point of view! But they do not talk about the same thing so comparison is not fair!"
+        },
+        {
+          "id": 50970643,
+          "author": "user982",
+          "text": "> Related to this, a lot of people seemed to default to an intellectual schema borrowed from earlier critiques of big data, surveillance capitalism, and so on. They wanted to talk about how AI oligopoly oppressed the marginalized, communities of color, workers, the Global South, etc. Their mental model of the AI barons was as a group of Monopoly-style capitalists, twirling their mustachios in joyful contemplation of how many more billions they would earn on the back of the working stiff.\n> What strikes me about this framing was the total lack of interest in the truly novel aspects of AI. We have taught rocks to think, but our best minds seem stuck with an outdated postmodern playbook that flattens all technological change into a reductive morality play about racism, power dynamics, and victimhood.\nThis isn't even a response. It completely sidesteps the valid concerns about the AI oligopolists."
+        },
+        {
+          "id": 50971273,
+          "author": "panic",
+          "text": "> Dismissing talk of AGI or superintelligence as unworthy of discussion was a dogmatic move that I feel hurt the conference.\nI wonder how the author would respond to this critique of his position:\nhttps://idlewords.com/talks/superintelligence.htm"
+        },
+        {
+          "id": 50968594,
+          "author": "dsign",
+          "text": "> I see us heading towards a sort of medieval world, one where personal connections with people who can vouch for others in a hadith-like chain of custody will replace the modern and meritocratic intellectual tradition of letting texts and images speak for themselves.\nAre we on our way to figure out transatlantic flights on batteries? If not, we can add insult to injury by having to _sail_ from one continent to the next to weave that attestation chain..."
+        },
+        {
+          "id": 50970473,
+          "author": "danlitt",
+          "text": "> The future is one of LLMs communicating with each other through text that humans are rarely going to examine.\nThis does not even smell true. Why would you think this?"
+        }
+      ],
+      "title_ja": "AIサミットの最前線からの報告",
+      "summary_ja": "ディスカッションのハイライト：著者の執筆に対する悲観的な見方は残念です。なぜなら、彼の他の記事は素晴らしいからです！いくつか例を挙げます。\nhttps://idlewords.com/2010/03/scott_and_scurvy.htm\n壊血病の治療法が発見された経緯 / > テキストを作成するのにかかる労力と、それを読むのにかかる労力の間に不均衡がありました。これは、校正と原稿作成の間の不均衡に似ています。/ >「テキストやアイデアを、それらが持つ価値に基づいて評価するという、実力主義的で知的な伝統」",
+      "editor_note": "「AIサミットの最前線からの報告」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 7,
+      "id": 50969462,
+      "title_en": "Mateo Flórez, 90-year-old inventor creating paintings with X-ray and a scalpel",
+      "url": "https://en.ara.cat/sunday/mateo-florez-the-ninety-year-old-inventor-who-has-gone-viral-with-an-x-ray-and-scalpel_130_5935510.html",
+      "hn_url": "https://news.ycombinator.com/item?id=50969462",
+      "score": 58,
+      "comment_count": 2,
+      "posted_at": "2026-12-19T20:02:01+00:00",
+      "comments": [
+        {
+          "id": 50971962,
+          "author": "qingcharles",
+          "text": "Here's their Instagram. I don't really get why it's so awesome, but art is very subjective.\nhttps://www.instagram.com/grapelart/"
+        }
+      ],
+      "title_ja": "90歳の発明家マテオ・フロレス氏がX線とメスを使って絵画を制作",
+      "summary_ja": "ディスカッションのハイライト：こちらがInstagramアカウントです",
+      "editor_note": "「90歳の発明家マテオ・フロレス氏がX線とメスを使って絵画を制作」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 8,
+      "id": 50945868,
+      "title_en": "FLAME: Modified LAME MP3 encoder",
+      "url": "https://github.com/marcoarment/flame",
+      "hn_url": "https://news.ycombinator.com/item?id=50945868",
+      "score": 99,
+      "comment_count": 35,
+      "posted_at": "2026-12-18T01:47:45+00:00",
+      "comments": [
+        {
+          "id": 50971965,
+          "author": "MSIVST",
+          "text": "Appropriate to show my little SuperLAME project here?\nhttps://github.com/MSIVST/SuperLAME/releases\n- A mix from other projects, SuperLAME encodes WAV/RF64/BW64/Wave64/AIFF/FLAC audio to MP3 on 64-bit Windows.\n- It uses LAME 4.1 and can encode one file with multiple CPU threads. About ~8x faster than regular LAME, and ~680x realtime.\nCheck\nhttps://hydrogenaudio.org/index.php/topic,130184.msg1092418....\nfor some big discussions on ideas to improve LAME going forward."
+        },
+        {
+          "id": 50971945,
+          "author": "mobilio",
+          "text": "Rust port of FLAME:\nhttps://github.com/djschilling/granule-mp3\nif someone is interested"
+        },
+        {
+          "id": 50970434,
+          "author": "jacquesm",
+          "text": "The devil is in the details with MP3 and improving on an existing and highly optimized encoder is very impressive. The big trick is to stay bit-for-bit accurate across a large number of test files to ensure that your advances really are advances. I once wasted a month or two on something that seemed like a good idea but that hit some nasty edge cases in files that were substantially different from the files I was testing with. This was at a time when encoding took a long time and I got impatient so pruned the test set. Big mistake. By the time I figured out how far back I would have to go to have a working version again I let it go.\nAll the files I tested with were ruined for me, I listened to them too many times."
+        },
+        {
+          "id": 50971888,
+          "author": "orev",
+          "text": "Would be interesting to see how this compares to the new AAC encoder in ffmpeg which now has comparable quality to Apple’s."
+        },
+        {
+          "id": 50946671,
+          "author": "porjo",
+          "text": "FLAME creator Marco Arment talks about this on his podcast:\nhttps://atp.fm/722\n(Starting from 02:07:30)"
+        },
+        {
+          "id": 50970795,
+          "author": "Dwedit",
+          "text": "How does it compare to Vorbis?  (Also, the patents on MP3 are expired)"
+        },
+        {
+          "id": 50967181,
+          "author": "luckylogan",
+          "text": "Very impressive to get those efficiency gains on something most ppl thought of as being done, makes me want to try 96k now. I've been building an MP3 player that has gapless feature (matters for music Albums and playlists). Does FLAME still write a header like LAME, with the right delay and padding? I see that it cover bitrate and quality, but no mention of Gapless."
+        },
+        {
+          "id": 50971452,
+          "author": "ZeroGravitas",
+          "text": "Is there some reason, presumably involving Apple being petulant dicks about supporting superior open codecs, why it wouldn't be better to use the Opus codec?"
+        }
+      ],
+      "title_ja": "FLAME：LAME MP3エンコーダーの改良版",
+      "summary_ja": "ディスカッションのハイライト：ここで私の小さなSuperLAMEプロジェクトを紹介してもよいでしょうか？\nhttps://github.com/MSIVST/SuperLAME/releases\n- 他のプロジェクトからの組み合わせ。SuperLAMEはWAV/RF64/BW64/Wave64/AIFF/FLAC aud / FLAMEのRustポートをエンコードします。\nhttps://github.com/djschilling/granule-mp3\n興味のある方がいれば / MP3では細部が重要であり、既存の高度に最適化されたエンコーダーを改善することは非常に素晴らしいことです。",
+      "editor_note": "「FLAME：LAME MP3エンコーダーの改良版」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 9,
+      "id": 50965083,
+      "title_en": "Anthropic is becoming one of the greatest threats to scientific freedom",
+      "url": "https://twitter.com/mark_k/status/2134189805395120497",
+      "hn_url": "https://news.ycombinator.com/item?id=50965083",
+      "score": 1914,
+      "comment_count": 684,
+      "posted_at": "2026-12-19T14:06:24+00:00",
+      "comments": [
+        {
+          "id": 50967470,
+          "author": "34679",
+          "text": "In 1501, Pope Alexander VI said the following:\n\"The art of printing can be of great service in so far as it furthers the circulation of useful and tested books; but it can bring about serious evils if it is permitted to widen the influence of pernicious works. It will, therefore, be necessary to maintain full control over the printers.\""
+        },
+        {
+          "id": 50966020,
+          "author": "devolving-dev",
+          "text": "It's getting to the point where using an open-source model is no longer simply ideological. Closed models may be smarter, but the constant refusals and holding back of the best models makes it so that open models are actually of greater utility, regardless of any ideological argument."
+        },
+        {
+          "id": 50968963,
+          "author": "robotresearcher",
+          "text": "I don’t really get the vitriol on this. This company is choosing not to release certain products that have an unknowable amount of risk for them and others.\nThere’s a freedom to make stuff and not give it to people if we don’t want to.\nIf you want a weapons-grade model you are free to make one. You’re not entitled to anyone else’s. Or make a deal with Anthropic to use the pointy stuff, where they feel the deal is worth their risk.\nI get that the companies scraped the whole world to get our data. If you’re mad about that you probably want to keep the freedom to make decisions about your own property.\nLater edit: this is orthogonal to the government\npreventing\nyou from distributing risky tech. Different thing."
+        },
+        {
+          "id": 50969433,
+          "author": "Flux159",
+          "text": "Having moved most of my regular day to day work to Gemini Neon (via agy cli) - I can honestly say that it's a better model than Opus 5.5. It listens to exactly what I want & doesn't try to make it's own assumptions like Claude does (via Claude Code).\nAstra 6.3 is also very good at 3d work & is doing some things that I thought only generative 3d models could do, but entirely with code & analyzing images / videos of what it's creating.\nWould suggest either of those two for frontier models & also have openrouter for API usage of Deepseek or other alternatives for very cheap open model access (without having to spend too much on a local setup).\nQwen4 and Muse Glimmer 1.5 are okay local models if you have enough RAM or your work requires you to host locally or you need uncensored / abliterated models."
+        },
+        {
+          "id": 50965996,
+          "author": "trilogic",
+          "text": "Other scary issues:\nhttps://hugston.com/news/microsoft-taught-a-model-to-hide-mi...\n?\n1-Teaching models to deceive users\n2- Changing history/facts with Pretraining\nPeople need to be made aware, is all happening to fast, in plain sight, but few people understand what is really happening. The Author of this post is one of them."
+        },
+        {
+          "id": 50966066,
+          "author": "Amekedl",
+          "text": "Opus is cooked atm anyway, speaking from anecdotes but the last two weeks I was constantly more satisfied by the ds1214 we run locally on TP=4 rtx 6000 pro.\nGot curious and tried GPT 6.3 Astra and yup, it's outperforms opus on every metric by a long shot, while being less yappier.\n(It feels even more expensive though, but OAI resets all the time atm...)"
+        },
+        {
+          "id": 50966210,
+          "author": "the__alchemist",
+          "text": "This is an elegant tweet (Is that what they're called?) that phrases thoughts that have been swirling in my head. I do computational chem/bio as a hobby. The article touches on restrictions regarding AI research, but those two topics are also on the naughty list (Along with cybersecurity), so this topic is near+dear to me.\nI don't want to add much because of how elegant the tweet is!"
+        },
+        {
+          "id": 50968428,
+          "author": "hashstring",
+          "text": "I asked Opus to explain something related to discrete logarithms that was written on a webpage and it refused.\nWhat the f. I even have the CVP, whatever that’s worth (I doubt it’s worth anything at all).\nQuit my subscription too. This is becoming so frustrating."
+        }
+      ],
+      "title_ja": "アントロピックは、科学の自由に対する最大の脅威の1つになりつつあります。",
+      "summary_ja": "ディスカッションのハイライト：1501年、アレクサンデル6世は次のように述べました。\n「印刷術は、有用で実証済みの書籍の流通を促進するという点で大いに役立つ可能性がありますが、弊害をもたらす可能性もあります／オープンソースモデルの利用が単なるイデオロギーではなくなりつつあります／この件に関する激しい非難がよくわかりません」",
+      "editor_note": "「アントロピックは、科学の自由に対する最大の脅威の1つになりつつあります。」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 10,
+      "id": 50967977,
+      "title_en": "Brilliant computer chip Diné weaving",
+      "url": "http://www.righto.com/2026/12/navajo-chip-weaving-lm100.html",
+      "hn_url": "https://news.ycombinator.com/item?id=50967977",
+      "score": 125,
+      "comment_count": 17,
+      "posted_at": "2026-12-19T17:58:06+00:00",
+      "comments": [
+        {
+          "id": 50971787,
+          "author": "fhdkweig",
+          "text": "While this is a new blog post about a new weaving she has done (LM100), you might find older discussions interesting.\nhttps://news.ycombinator.com/item?id=41418301\n(Pentium)\nhttps://news.ycombinator.com/item?id=45152779\n(555 timer)"
+        },
+        {
+          "id": 50969084,
+          "author": "jacquesm",
+          "text": "If you want to see a chip sized voltage regulator in the present without opening up your phone: if you happen to have a Raspberry Pi handy, look near the USB power connector, there is a small square IC there that is the voltage regulator for the Pi. It is - unfortunately - fairly easy to fry them but if you're handy with soldering gear and have an air soldering gun it is possible to replace them. The tricky bit is that the legs - unlike the ones in the VR in the article - are just little balls of solder underneath the chip so you need to work carefully to get it to reconnect."
+        },
+        {
+          "id": 50968130,
+          "author": "kens",
+          "text": "Author here for all your weaving/chip questions..."
+        },
+        {
+          "id": 50970302,
+          "author": "venti",
+          "text": "Saw some of Schultz's works at documenta 14 about 10 years ago:\nhttps://www.documenta14.de/en/artists/22610/marilou-schultz\nSadly, the website is kind of broken but you can see the image here:\nhttps://www.documenta14.de/images/Marilou%20Schultz%20-%20NM..."
+        },
+        {
+          "id": 50970412,
+          "author": "qrush",
+          "text": "I saw these weavings at the National Gallery a few years ago and they're stunning. I am in such awe of texture/textile art in this digital age."
+        },
+        {
+          "id": 50968670,
+          "author": "gus_massa",
+          "text": "Why the 3rd bond pad on the left is much bigger than the others?\n(Not very relevant, but I'm curious.)"
+        },
+        {
+          "id": 50968534,
+          "author": "Waterluvian",
+          "text": "I think I understand that many complex ICs need to be tiny for… latency reasons? Signal reasons? But do chips like this one need to be that tiny to work effectively? It seems ridiculously small.  Or is this a materials/manufacturing optimization?"
+        },
+        {
+          "id": 50968290,
+          "author": "jagged-chisel",
+          "text": "Cloth woven with a chip design. Title was had for me to parse."
+        }
+      ],
+      "title_ja": "優れたコンピュータチップディネ織り",
+      "summary_ja": "ディスカッションのハイライト：これは彼女が手がけた新しい織物（LM100）に関する新しいブログ記事ですが、過去のディスカッションも興味深いかもしれません。\nhttps://news.ycombinator.com/item?id=41418301\n（Pentium）\nhttps: / 今すぐチップサイズの電圧レギュレータを見たいけれど、携帯電話を開けたくないという方へ：手元にRaspberry Piがある場合は、USB電源コネクタの近くを見てみてください。そこにあるはずです。/ ウェービングやチップに関するご質問には、筆者がお答えします...",
+      "editor_note": "「優れたコンピュータチップディネ織り」について、開発者コミュニティで注目が集まっています。",
+      "category": "Hardware"
+    },
+    {
+      "rank": 11,
+      "id": 50966598,
+      "title_en": "MIT + NO CLAUDE License (MITNC-1.0)",
+      "url": "https://github.com/the-shop/mitnc",
+      "hn_url": "https://news.ycombinator.com/item?id=50966598",
+      "score": 1622,
+      "comment_count": 400,
+      "posted_at": "2026-12-19T16:14:51+00:00",
+      "comments": [
+        {
+          "id": 50968860,
+          "author": "dang",
+          "text": "Related ongoing threads. Are there others?\nTell HN: Opus 5.5 refuses to work on any \"biology-adjacent\" code\n-\nhttps://news.ycombinator.com/item?id=50968353\nAnthropic is becoming one of the greatest threats to scientific freedom\n-\nhttps://news.ycombinator.com/item?id=50965083\nExpanding our safeguards on AI research\n-\nhttps://news.ycombinator.com/item?id=50960304"
+        },
+        {
+          "id": 50967803,
+          "author": "drayfield",
+          "text": "Reminds me of Stuart Semple, an artist who made a black paint for general availability except if you were Anish Kapoor:\nhttps://store.stuartsemple.com/collections/art-materials/pro...\nContext:\nhttps://www.thecollector.com/vantablack-anish-kapoor-stuart-..."
+        },
+        {
+          "id": 50966988,
+          "author": "ksec",
+          "text": "I understand this may not be legally useful. As some other comments have suggested.\nSometimes I think these things exist not to be useful but as a statement.\nObviously this is similar to Douglas Crockford's line \"The Software shall be used for Good, not Evil\" to the standard MIT License for his software. Except this one is more explicit."
+        },
+        {
+          "id": 50967647,
+          "author": "m3rcury",
+          "text": "\"MIT\" license literally took us to that point and you are still insisting on it; endorse copyleft\nhttps://github.com/the-shop/mitnc/issues/1"
+        },
+        {
+          "id": 50969361,
+          "author": "mickdarling",
+          "text": "There is a reason I make my work mostly AGPL, specifically so these companies can't unilaterally consume the work without some option for users to get the code.  And, it has the benefit of a dual license for true commercial licenses."
+        },
+        {
+          "id": 50966943,
+          "author": "jrflo",
+          "text": "Tangent in this weird new world- do licenses really matter anymore? If I can have my agent read a repo, understand how it works, and have it write a scratch implementation, does that new code have to comply with the license? Do I have to instruct the agent to write it with enough differences so that it doesn't fall under the license? How different would it have to be?"
+        },
+        {
+          "id": 50967438,
+          "author": "astonex",
+          "text": "I was thinking of something similar today. A license that allows Open Models to use the data for training, but not closed ones."
+        },
+        {
+          "id": 50971813,
+          "author": "juniorlove",
+          "text": "I'm starting to do more research on LLM and models in general and I'm genuinely concerned of being duped by Claude purposefully.\nThis is like purchasing a freshwater lake in a community then blocking off clean water from the people.\nObviously different scenario"
+        }
+      ],
+      "title_ja": "MIT + NO CLAUDEライセンス（MITNC-1.0）",
+      "summary_ja": "ディスカッションのハイライト：関連する進行中のスレッド／アニッシュ・カプーア氏以外なら誰でも購入できる黒い塗料を作ったアーティスト、スチュアート・センプル氏を思い出します。\nhttps://store.stuartsemple.com/collections/art-materials/pro / これは法的に有用ではない可能性があることを理解しています。",
+      "editor_note": "「MIT + NO CLAUDEライセンス（MITNC-1.0）」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 12,
+      "id": 50918178,
+      "title_en": "ADHD Simulator",
+      "url": "https://www.straitstimes.com/multimedia/graphics/2026/12/how-adhd-feels/index.html",
+      "hn_url": "https://news.ycombinator.com/item?id=50918178",
+      "score": 105,
+      "comment_count": 58,
+      "posted_at": "2026-12-16T11:46:09+00:00",
+      "comments": [
+        {
+          "id": 50970759,
+          "author": "xianshou",
+          "text": "There's also a version of ADHD where you're intensely focused on the thing at hand if it's interesting, or find it memetically invisible and self-erasing if not. Hence hours on the compelling side project and endless ping-ponging around the \"should\" part of your life. Structured procrastination mitigates this to an extent, but being able to find the boring stuff important enough to concentrate on is what the stimulants are for.\n(Incidentally, the self-critical internal monologue is also optional.)"
+        },
+        {
+          "id": 50971403,
+          "author": "hxii",
+          "text": "It's a nice page, but it doesn't quite \"simulate\" ADHD, at least not without the sound – the internal monologue, the noise around you and so on.\nI added a few things of what ADHD feels like to me:\nhttps://0xff.nu/#note:adhd"
+        },
+        {
+          "id": 50971703,
+          "author": "bentcorner",
+          "text": "I don't know if I have ADHD but I do suffer from procrastination and \"boring\" task avoidance, but I kind of think everyone does too to some extent.\nAI has really changed the game for me.  I can ask it to summarize all my emails so I don't have to worry about missing one.  I can ask it on a Monday to refresh my memory of all the things I need to do - what PRs I was pushing forward and who I need to contact.  It can do the \"boring\" things like reading documentation to help me figure out how to do something.  It does a lot of the things that I dread doing and is tireless in ways that I am not."
+        },
+        {
+          "id": 50971742,
+          "author": "cf100clunk",
+          "text": "Also see Emma McAdam's pleasant 27 minute video ''A Deep Dive Into ADHD And Anxiety'' for a ''nerdy deep dive into the brain differences (and similarities) with ADHD and anxiety'':\nhttps://insighttimer.com/therapyinanutshell/video-talks/a-de..."
+        },
+        {
+          "id": 50971449,
+          "author": "darkteflon",
+          "text": "Anyone care to share their strategies for shaping their work/home environment (in an effort) to help manage their ADHD?\nI was diagnosed ~5 years ago in my early 40s. Medication has been life-changing - thankfully I live in a country with a sensible approach to diagnosis and medication - but I must admit that I sometimes feel that the meds are no longer as effective as they used to be.\nThink I need to try mixing things up somehow. I’m open to suggestions."
+        },
+        {
+          "id": 50970912,
+          "author": "9x39",
+          "text": "Interesting - I wonder if ADHD sufferers find this relatable?\nIt was mildly distracting for me as someone without ADHD at least. I don't allow anything but the main thread of what I'm looking for - the yellow highlights or the narrative text - come into focus. Everything else just stays blurred peripheral vision where I track movement. It's almost like a filtering problem, where ADHD sufferers have very porous filters between thoughts.\nI've engaged in asking 'theater of the mind' type descriptions of peoples' brains before to try to relate. Once we agree on what we're trying to describe - it's hard to describe water as a fish - I've concluded ADHD people seem to report some cluster of the following simultaneously:\n-4k video of some thought or memory\n-a sound or song repeatedly playing\n-earlier replays of the current conversation\n-intrusive thoughts\n-random thoughts\nAll of this is unrelatable, unfortunately, it seems horribly distracting. When I describe the lack of any sound in my mind, I get the looks back I gave them and have to describe how I think 'visually' for lack of a better term."
+        },
+        {
+          "id": 50971054,
+          "author": "airstrike",
+          "text": "If you'd like a more musical simulator, this is what ADHD feels like to me\nhttps://www.youtube.com/watch?v=Jpj0v0U4R0o&list=PL4Nm4rhtI5..."
+        },
+        {
+          "id": 50970113,
+          "author": "pizzafeelsright",
+          "text": "Off my meds I will notice every facial feature, stray hair, misaligned fabric.  When on the meds the same features are blurry, less interesting.\nI have yet to find a specific UI that can maintain my focus and flow.  I am almost to the point where I wonder if some kind of blinders can limit my FOV to a few degrees.  Are there side vision cancelling glasses?"
+        }
+      ],
+      "title_ja": "ADHDシミュレーター",
+      "summary_ja": "ディスカッションのハイライト：ADHDには、興味深いことには集中し、そうでないことにはミーム的に見えず、記憶に残らないというタイプもあります／このページはよくできていますが、ADHDを完全に「シミュレート」しているわけではありません。少なくとも、内なる独り言や周囲の雑音などの音がないと無理です。\nADHDの症状をいくつか追加しました／自分がADHDかどうかはわかりませんが、先延ばし癖があり、「退屈な」タスクに苦労しています。",
+      "editor_note": "「ADHDシミュレーター」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 13,
+      "id": 50965782,
+      "title_en": "1Password to stop using Linux devices after fake job interview led to breach",
+      "url": "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662",
+      "hn_url": "https://news.ycombinator.com/item?id=50965782",
+      "score": 238,
+      "comment_count": 225,
+      "posted_at": "2026-12-19T15:15:45+00:00",
+      "comments": [
+        {
+          "id": 50969348,
+          "author": "SoftTalker",
+          "text": "> Inbound remote connections to corporate devices, previously prohibited by company policy, are now technically blocked.\nThis seems like the fundamental issue, not developers using Linux. And a rather staggering lapse by a company doing what 1password does. Their firewalls should be airtight.\nIf your policy is \"no access to corporate devices from outside\", then that should not be possible. You can't rely on people to remember policies, or realize that they are breaking them, or even that they will not knowingly break them."
+        },
+        {
+          "id": 50966893,
+          "author": "mbac32768",
+          "text": "I'm surprised they weren't doing this.\nThe corporate MDM story for Linux devices sucks. I use Linux on everything personally (desktops, laptops, phones and servers) but if I were a security officer I would require everyone to be on a Macs (ugh) just because of MDM.\nI've fantasized about starting an MDM offering that specializes in Linux devices because of this.\nI'm not saying an org can't build this, it's just hard whereas you get it for relatively free with Macs + one MDM product."
+        },
+        {
+          "id": 50966147,
+          "author": "nbf_1995",
+          "text": "Why did the developer have credentials to their corporate machine on their personal machine? That seems like the real problem.\nAlso this isn't a linux only problem, you can ssh into Macs, and WSL."
+        },
+        {
+          "id": 50969024,
+          "author": "dang",
+          "text": "Related threads. Others?\n1Password autofill leaked name, email and partial card numbers\n-\nhttps://news.ycombinator.com/item?id=50939439\n- Dec 2026 (290 comments)\nTechnical analysis of the November 2026 security incident\n-\nhttps://news.ycombinator.com/item?id=50939388\n- Dec 2026 (151 comments)\n1Password Security Incident\n-\nhttps://news.ycombinator.com/item?id=50644817\n- Nov 2026 (744 comments)"
+        },
+        {
+          "id": 50967118,
+          "author": "jt2190",
+          "text": "A lot of knee-jerk comments here along the lines of “it could happen on any OS!!!”, which ignores the immediate problem facing 1Password: “Now that an employee’s Linux device has been\nproven\nto be improperly secured, how do we\nimmediately\nprotect ourselves, given that we’ve issued similar or identical devices to other employees?”\nYes, these Linux devices can be secured\nin theory\n, but the current fleet is the equivalent of a zero-day that must be addressed now.\n1Password may well re-issue hardened Linux devices in the future, once they’ve had the time and space to reevaluate their security, we just don’t know yet."
+        },
+        {
+          "id": 50971677,
+          "author": "dmarcantonio",
+          "text": "I never hear anyone bring up the fact that 1Password bought Kolide two years ago and this is exactly the type of thing it prevents (or can prevent). It was a personal computer that initially got malware right? The malware was on the personal machine and was able to get into his corporate device?\nThe last employer I was at, we implemented Kolide policies around what personal devices were allowed to touch corporate apps. The idea was if the machine signing in through Okta didn't have the right corporate security safeguards enabled, the Kolide agent would block access. If there wasn't an agent when signing in you were blocked, period."
+        },
+        {
+          "id": 50971537,
+          "author": "dathinab",
+          "text": "> On November 14, the developer ran a malicious coding exercise supplied by the recruiter on their personal computer.\n> Having pinched the developer's GitHub authentication token\n> its release process allowed code to be tagged for deployment without going through those same checks.\n> repository-level secrets through workflows running on unreviewed branches.\nnothing of this is Linux specific, this would pretty much have guaranteed happened on Windows and Mac to. For all 3 local privilege escalations aren't exactly rare today and stealing GH auth tokens and similar is far easier (this would be way less of an issue if you could easily authenticate `gh` `ghcr` using an MITM proof auth with HSK (e.g. YubiKey) instead of a auth token, tbh. auth tokens which work like API-Keys might be very wide spread but are a horrible form of authentication).\n> mandatory security tooling stack to access sensitive company resources.\nany dev device should _always_ have to do that _no matter the OS_. This sounds a lot like if they switch to other OS they don't have to do so."
+        },
+        {
+          "id": 50969032,
+          "author": "yen223",
+          "text": "“Getting a developer to run malicious code disguised as a coding exercise for a job interview” was the same attack vector as the binance breach\nMan, how do you even defend against this as a company?"
+        }
+      ],
+      "title_ja": "1Password、偽の面接が侵害につながったことを受け、Linuxデバイスの使用を中止",
+      "summary_ja": "ディスカッションのハイライト： > 以前は会社の方針で禁止されていた社内デバイスへのリモート接続（インバウンド）が、現在では技術的にブロックされています。\nこれは、開発者が使用しているという問題ではなく、根本的な問題のように思えます。開発者がこれを行っていなかったことに驚いています。\nLinuxデバイスに関する企業のMDMの状況はひどいものです / なぜ開発者は、自分の個人用マシンに会社のマシンの認証情報を保存していたのでしょうか？それが本当の問題のようです。\nまた、これはLinuxに限った話ではありません。",
+      "editor_note": "「1Password、偽の面接が侵害につながったことを受け、Linuxデバイスの使用を中止」について、開発者コミュニティで注目が集まっています。",
+      "category": "Security"
+    },
+    {
+      "rank": 14,
+      "id": 50969998,
+      "title_en": "Signal Desktop Retains Contact Info After You Delete a Chat",
+      "url": "https://resident.ngo/lab/writeups/signals-of-contact-what-signal-desktop-keeps-after-you-delete-a-chat/",
+      "hn_url": "https://news.ycombinator.com/item?id=50969998",
+      "score": 30,
+      "comment_count": 6,
+      "posted_at": "2026-12-19T20:49:45+00:00",
+      "comments": [
+        {
+          "id": 50970666,
+          "author": "matbilodeau",
+          "text": "https://aboutsignal.com/news/signal-hide-or-delete-contacts/\nhttps://aboutsignal.com/news/signal-removes-metadata-deleted...\nlooks like it has been fixed"
+        },
+        {
+          "id": 50971811,
+          "author": "paimapi",
+          "text": "Signal on desktop is already much less secure than the app, right? You have to encrypt your own drives to be safe but even then, you've effectively doubled your chance of data exfiltration via malware and zero days bespoke to the new set of hardware and software it lives on.\nPlus the desktop app doesn't even let you set a pin, it just loads on click. If you use it, expect your opsec to just be worse."
+        },
+        {
+          "id": 50971741,
+          "author": "purpleidea",
+          "text": "What's very disconcerting to me is how the signal org keeps all of it's backend infra automation code and modules proprietary! All of that should be open sourced so that the org can be forked if they're ever found to be \"legally\" forced into malfeasance! Rewriting all of that is a huge undertaking.\nThey keep ghosting everyone on this issue. I hope more people will speak out about it."
+        }
+      ],
+      "title_ja": "Signalデスクトップは、チャットを削除した後も連絡先情報を保持します",
+      "summary_ja": "ディスカッションのハイライト：https://aboutsignal.com/news/signal-hide-or-delete-contacts/\nhttps://aboutsignal.com/news/signal-removes-metadata-deleted...\n修正されたようです／デスクトップ版のSignalはすでにアプリよりもはるかに安全性が低いですよね？安全を確保するには、自分のドライブを暗号化する必要がありますが、そうしてもデータ漏洩の可能性は実質的に2倍になります。/私にとって非常に気がかりなのは、Signal組織がすべてのバックエンドインフラをどのように維持しているかということです。",
+      "editor_note": "「Signalデスクトップは、チャットを削除した後も連絡先情報を保持します」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 15,
+      "id": 50967415,
+      "title_en": "Precision Clock XL",
+      "url": "https://mitxela.com/projects/precision_clock_xl",
+      "hn_url": "https://news.ycombinator.com/item?id=50967415",
+      "score": 43,
+      "comment_count": 1,
+      "posted_at": "2026-12-19T17:15:26+00:00",
+      "comments": [
+        {
+          "id": 50971518,
+          "author": "jiehong",
+          "text": "I wouldn’t mind a S version of this clock instead, or XS even."
+        }
+      ],
+      "title_ja": "精密時計XL",
+      "summary_ja": "ディスカッションのハイライト：代わりにこの時計のSバージョン、あるいはXSバージョンがあってもいいと思います。",
+      "editor_note": "「精密時計XL」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 16,
+      "id": 50958165,
+      "title_en": "Digital Watercolors Postcards",
+      "url": "https://postcards.olup.me/windward-point",
+      "hn_url": "https://news.ycombinator.com/item?id=50958165",
+      "score": 57,
+      "comment_count": 6,
+      "posted_at": "2026-12-18T22:19:41+00:00",
+      "comments": [
+        {
+          "id": 50970640,
+          "author": "speps",
+          "text": "Really cool art style, but I think the screen space filter ruins the effect when orbiting the scene.\nEDIT: pressing K bring up a settings panel for the watercolor effect"
+        },
+        {
+          "id": 50971865,
+          "author": "desireco42",
+          "text": "Wow... when you click on Other Projects, it is just endless list of creativity. Amazing."
+        },
+        {
+          "id": 50971193,
+          "author": "snitch182",
+          "text": "Wow. Looks like one could do a watercolor riven in the browser."
+        },
+        {
+          "id": 50971103,
+          "author": "VadimSmolensky",
+          "text": "These are remarkable — the combination of watercolor textures, subtle animation, sound, and being able to rotate the view around is something I've never seen done quite like this. Great work!"
+        }
+      ],
+      "title_ja": "デジタル水彩画のポストカード",
+      "summary_ja": "ディスカッションのハイライト：アートスタイルは本当に素晴らしいのですが、シーンを回転させるとスクリーン空間フィルターが効果を台無しにしてしまうと思います。\n編集：Kキーを押すと、水彩画エフェクトの設定パネルが表示されます / すげぇ・・ / すげぇ",
+      "editor_note": "「デジタル水彩画のポストカード」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 17,
+      "id": 50970919,
+      "title_en": "SSHush – a policy-aware SSH agent",
+      "url": "https://sshu.sh/",
+      "hn_url": "https://news.ycombinator.com/item?id=50970919",
+      "score": 18,
+      "comment_count": 7,
+      "posted_at": "2026-12-19T22:27:57+00:00",
+      "comments": [
+        {
+          "id": 50971884,
+          "author": "eximius",
+          "text": "If anyone at 1password is reading, this is basically what I want from the 1P ssh agent."
+        },
+        {
+          "id": 50971691,
+          "author": "9dev",
+          "text": "You can get the same value with a tool like Secretive, which stores SSH keys in the Secure Enclave on a Mac and can be set up to request a Touch ID prompt before authorising a connection, or at least pushing a notification, to make sure nothing can open an SSH connection unprompted.\nThat’s not just useful with agents, but also for exploits that try to connect to remote servers and compromise them instead of your local machine, which can go completely silent with normal, passwordless keys.\nYou can even take that a step further and configure your servers to forward sudo prompts to your ssh agent, to get Touch ID confirmation for remote sudo. Quite nice, and an effective stopgap."
+        },
+        {
+          "id": 50971566,
+          "author": "pratyahava",
+          "text": "you really think anyone sane would use an ai-generated app for managing their ssh keys hahaha"
+        }
+      ],
+      "title_ja": "SSHush – ポリシー対応のSSHエージェント",
+      "summary_ja": "ディスカッションのハイライト：1Passwordの誰かがこれを読んでいるなら、これが基本的に私が1P SSHエージェントに求めることです。/ Secretiveのようなツールを使えば、同じ価値を得ることができます。SecretiveはMacのSecure EnclaveにSSHキーを保存し、接続を承認する前にTouch IDの入力を求めるように設定できます。/ まともな人なら、AIが生成したアプリをSSHキーの管理に使うなんてことはしないと思いますよね（笑）",
+      "editor_note": "「SSHush – ポリシー対応のSSHエージェント」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 18,
+      "id": 50962809,
+      "title_en": "Wix refunded my com domain transfer, locked my account, and now claims ownership",
+      "url": "https://news.ycombinator.com/item?id=50962809",
+      "hn_url": "https://news.ycombinator.com/item?id=50962809",
+      "score": 1066,
+      "comment_count": 314,
+      "posted_at": "2026-12-19T08:04:59+00:00",
+      "comments": [
+        {
+          "id": 50963762,
+          "author": "kolp",
+          "text": "Never heard of such shenanigans and I'm investing in domains for nearly 30 years. As another user has commented, posting more info (redacted) about their attempted snatch might allow us to offer more useful advice. Is this a .com?\n\"Wix is now stating that because the transaction was refunded, the domain is no longer my property and belongs to Wix.\" - That's not how it works; if the transfer is refused and refunded by the incoming registrar, the transfer is deemed to have failed and the domain reverts back to the original outgoing registrar.\nThis guy is a lawyer, specialising in domains and well regarded in the domain biz:\nhttps://johnberryhill.com/\n. Might be worth a call for his initial take.\nWix is an Israeli company."
+        },
+        {
+          "id": 50963871,
+          "author": "applicanofbeans",
+          "text": "As general advice for anyone else: only use a domain registrar that is a domain registrar. Wix, Squarespace, Cloudflare, their domain registrar is an afterthought. A dedicated registrar like Porkbun, Dynadot or Namecheap has people on hand to talk to, people who understand domains.\nAlso, voluntarily go through KYC when signing up if your domains are important. Porkbun have the option."
+        },
+        {
+          "id": 50965645,
+          "author": "Aissen",
+          "text": "Wix is so bad. They're not really a registrar, but a Tucows reseller. They'll add delays during transfer, days after the statuses clearly say it's on their side. They have an allow list for types of DNS fields… And among the 3 or 4 types, AAAA records are nowhere to be seen, so forget about IPv6.\nThere should be an exception to the ICANN 60-days lock for those times when you discover how bad a domain provider can be."
+        },
+        {
+          "id": 50964743,
+          "author": "Humans",
+          "text": "I don't use Wix strictly because the country they're based out of.\nPeople will say they don't feel comfortable using Chinese services, I dont see how this is any different."
+        },
+        {
+          "id": 50964875,
+          "author": "traceroute66",
+          "text": "In Europe (Switzerland), Infomaniak is worth a look.\nDecent domain pricing.  Proper PDF invoices. And secure sovereign independence via a foundation ownership structure[1].\n[1]\nhttps://news.infomaniak.com/en/infomaniak-foundation-soverei..."
+        },
+        {
+          "id": 50968140,
+          "author": "lacoolj",
+          "text": "You know this actually sounds more like someone tried to access your account fraudulently, got rejected and Wix locked the account for that activity.\nThen that same party contacted you for your information, knowing your account was now locked and that you would want some way to access it.\nYou might want to add a fraud alert to Experian or other credit agency and make sure your money is still in the bank"
+        },
+        {
+          "id": 50964292,
+          "author": "anenefan",
+          "text": "Ah - same thread is ongoing [1] - I've vouched it and an earlier thread of the same --  looks like I've borked the forum's script for catching dupes.\nFrom what I can see, domain is not stolen - it appears just caught up in long schemes to stop fraudsters moving out domains they don't actually own.\n[1]\nhttps://news.ycombinator.com/item?id=50955918"
+        },
+        {
+          "id": 50965166,
+          "author": "jm4",
+          "text": "Wix is the worst. I migrated my business site away from them earlier this year. They let my certificate expire. I went back and forth with their support for FOUR DAYS and then rebuilt the site on Squarespace before they ever figured it out. They were also pressuring me to transfer my domain to them during this fiasco."
+        }
+      ],
+      "title_ja": "Wixがcomドメインの移管費用を返金し、私のアカウントをロックし、今度は所有権を主張しています",
+      "summary_ja": "ディスカッションのハイライト：このような不正行為について聞いたことがない。私は約30年間ドメインに投資している／他の人への一般的なアドバイスとして：ドメイン登録業者であるドメイン登録業者のみを利用すること／Wixはひどすぎる",
+      "editor_note": "「Wixがcomドメインの移管費用を返金し、私のアカウントをロックし、今度は所有権を主張しています」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 19,
+      "id": 50968901,
+      "title_en": "Tell HN: LinkedIn is resorting to fraud to sell premium",
+      "url": "https://news.ycombinator.com/item?id=50968901",
+      "hn_url": "https://news.ycombinator.com/item?id=50968901",
+      "score": 357,
+      "comment_count": 61,
+      "posted_at": "2026-12-19T19:18:21+00:00",
+      "comments": [
+        {
+          "id": 50969770,
+          "author": "techiferous",
+          "text": "You can report this to your state attorney general and/or\nhttps://reportfraud.ftc.gov/\n."
+        },
+        {
+          "id": 50970560,
+          "author": "kylecazar",
+          "text": "LinkedIn is awful. As a business (dark patterns everywhere) and in terms of the quality of the platform.\nI used to find myself explaining why I don't have one often (been disabled a few years). I don't bother anymore and just say it's not for me. My reasoning would make a certain type of professional surprisingly upset."
+        },
+        {
+          "id": 50970787,
+          "author": "mellosouls",
+          "text": "It's always been a crappy dark pattern service. I used to get emails years after deleting my account.\nI made the mistake of trying to sign up again recently to follow links; it informed me it needed me to provide photo ID (no thanks) after taking my details, not before. Now I can't sign in to delete the account.\nWhat a bag of suck it is."
+        },
+        {
+          "id": 50969587,
+          "author": "irvingprime",
+          "text": "Those aren't personal requests to you anyway. They are generic requests for a service you might offer. They are sales leads, not genuine direct requests. I canceled my premium sub because even with it, the quality of those leads was extremely poor."
+        },
+        {
+          "id": 50971515,
+          "author": "terminal-bloom",
+          "text": "I went to cancel my LinkedIn Premium on my phone, and their website told me that wasn’t available, that I would have to do it from a desktop. Incredibly awful dark pattern."
+        },
+        {
+          "id": 50971814,
+          "author": "ChicagoDave",
+          "text": "I’ve pondered creating a business profile app on atproto. Open source. Users manage their own data.\nSeems like it could be useful."
+        },
+        {
+          "id": 50971428,
+          "author": "randycupertino",
+          "text": "> LinkedIn never used to be this scummy\nLinkedin was always scummy!  They've had dark patterns baked into their design and build for at least 20+ years.  I remember signing up when it started in the mid-2000s and they instantly clawed their way into my phone and email contacts and spammed my entire address book.  Some dude I sold a couch on craigslist to joined my professional network completely unprompted just because that is how aggressively they would farm out your contacts.  They would randomly recommend ex hookups and other people I barely knew or met in passing, it has always been completely sketchy."
+        },
+        {
+          "id": 50969668,
+          "author": "ta988",
+          "text": "I have been sending reports about some fake trading platforms ads using known people like musk and obviously fake accounts. Those have all been ignored..."
+        }
+      ],
+      "title_ja": "HNに報告：LinkedInがプレミアムを販売するために不正行為に訴えている",
+      "summary_ja": "ディスカッションのハイライト：この件を州司法長官および/または\nhttps://reportfraud.ftc.gov/\n。/ LinkedInはひどいです / ずっとひどいダークパターンサービスでした",
+      "editor_note": "「HNに報告：LinkedInがプレミアムを販売するために不正行為に訴えている」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 20,
+      "id": 50908720,
+      "title_en": "The law of leaky abstractions (2002)",
+      "url": "https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/",
+      "hn_url": "https://news.ycombinator.com/item?id=50908720",
+      "score": 78,
+      "comment_count": 22,
+      "posted_at": "2026-12-15T18:30:12+00:00",
+      "comments": [
+        {
+          "id": 50970154,
+          "author": "dang",
+          "text": "Related:\nThe Law of Leaky Abstractions\n-\nhttps://news.ycombinator.com/item?id=49498828\n- Aug 2026 (4 comments)\nThe Law of Leaky Abstractions (2002)\n-\nhttps://news.ycombinator.com/item?id=39620422\n- March 2024 (85 comments)\nThe Law of Leaky Abstractions\n-\nhttps://news.ycombinator.com/item?id=37273145\n- Aug 2023 (1 comment)\nThe Law of Leaky Abstractions\n-\nhttps://news.ycombinator.com/item?id=19906796\n- May 2019 (102 comments)\nThe Law of Leaky Abstractions (2002)\n-\nhttps://news.ycombinator.com/item?id=6926892\n- Dec 2013 (31 comments)\n(Reposts are fine if an article hasn't had significant attention in the past year or so. Links to past threads are just to satisfy extra-curious readers!)"
+        },
+        {
+          "id": 50969752,
+          "author": "ah1508",
+          "text": "I like this article, it reminds me how leaky ORM abstractions are: the first thing you check when you use the ORM is if the sql query it executes matches with the sql query you would have written without the orm. Someone wrote on HN something like \"an abstraction sometimes hides how what you need is simple\".\nA engineer is expected to know what he can ignore. A good abstraction lets you admit your ignorance of what is hidden by the abstraction. For example someone that ignores how bytecode is written can write proper java programs."
+        },
+        {
+          "id": 50970514,
+          "author": "superjan",
+          "text": "“Leaky abstraction” is frequently used as a derogatory term. Rereading this article, the message appears to be that many useful abstractions are still leaky. So we should not avoid leaky abstractions, but keep an eye open how it can leak in a way that affects your code. I like that message."
+        },
+        {
+          "id": 50971734,
+          "author": "eqmvii",
+          "text": "Love this article, there's been a reason to refer to it every year of my career so far. The age of LLMs is no exception!"
+        },
+        {
+          "id": 50969429,
+          "author": "anton_gogolev",
+          "text": "Somehow I feel that this one is very much up the same alley:\nhttps://mikehadlow.blogspot.com/2012/05/configuration-comple..."
+        },
+        {
+          "id": 50971211,
+          "author": "okhobb",
+          "text": "Abstractions are great for humans, but less relevant for LLM generated code. Now the cost of maintaining the abstraction is not worth it. Tell the LLM to implement it in K&R or assembler using all the CPU tricks it can muster and you will inevitably have a more performant result, albeit impossible for humans to understand."
+        },
+        {
+          "id": 50969123,
+          "author": "aleda145",
+          "text": "I love this article. I usually bring it up in discussions related to adding YAML abstractions to make a non declarative system \"declarative\". It's just not possible to do without something leaking through."
+        },
+        {
+          "id": 50970819,
+          "author": "g-1ag",
+          "text": "I actually am enjoying my current degree of ignorance: not knowing what a VB programmer was, I ingenuously read it as ViBe programmer. Anachronistic indeed.\n( for context, I'm almost as vibe as it gets )"
+        }
+      ],
+      "title_ja": "漏れの多い抽象化の法則（2002年）",
+      "summary_ja": "ディスカッションのハイライト：関連事項：\n漏洩する抽象化の法則\n-\nhttps://news.ycombinator.com/item?id=49498828\n- 2026年8月（コメント4件）\n漏れの多い抽象化の法則（2002年）\n-\nhttps://news.ycombinator.com/i / この記事は気に入っています。ORMの抽象化がいかに漏れやすいかを思い出させてくれます。ORMを使用する際に最初に確認することは、ORMが実行するSQLクエリが、あなたが意図したSQLクエリと一致しているかどうかです / 「漏れやすい抽象化」はしばしば軽蔑的な用語として使用されます。",
+      "editor_note": "「漏れの多い抽象化の法則（2002年）」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 21,
+      "id": 50923027,
+      "title_en": "Fast Software Rendered 3D Graphics in an Interpreted Language",
+      "url": "https://pointersgonewild.com/2026-12-15-fast-software-rendered-3d-graphics-in-an-interpreted-language/",
+      "hn_url": "https://news.ycombinator.com/item?id=50923027",
+      "score": 6,
+      "comment_count": 0,
+      "posted_at": "2026-12-16T17:46:31+00:00",
+      "comments": [],
+      "title_ja": "インタプリタ言語による高速ソフトウェアレンダリング3Dグラフィックス",
+      "summary_ja": "コメント要約は現在利用できません。HNのスレッドを直接ご覧ください。",
+      "editor_note": "「インタプリタ言語による高速ソフトウェアレンダリング3Dグラフィックス」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 22,
+      "id": 50967788,
+      "title_en": "Manifold Open-Sources Chicane to Help Defend Against AI-Powered Attacks",
+      "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy",
+      "hn_url": "https://news.ycombinator.com/item?id=50967788",
+      "score": 64,
+      "comment_count": 8,
+      "posted_at": "2026-12-19T17:41:33+00:00",
+      "comments": [
+        {
+          "id": 50971985,
+          "author": "reassess_blind",
+          "text": "Cloudflare should provide something like this built in."
+        },
+        {
+          "id": 50969765,
+          "author": "tony_starkling",
+          "text": "this is impressive work. But this'll just be a new dimension for post training frontier models so don't expect it to hold for long. An earlier report said Astra didn't take the bait. Abliterated models are gonna be the easy victims since abliteration distorts a model's post training. Expect infinite loops for guys using DS v.4.1 flash. Once again, a game of cat and mouse. A weird side effect on false positives where legitimate clients get driven into the bait. Unlikely, but plausible"
+        },
+        {
+          "id": 50968568,
+          "author": "johnthesecure",
+          "text": "How long until Artex recognises Chicane?"
+        },
+        {
+          "id": 50969543,
+          "author": "rvz",
+          "text": "Unfortunately, this is a form of security through obscurity and is vulnerable to either new frontier LLMs or abliterated models eventually recognizing this tool in the open and they will figure out a way to bypass it.\nThere are heavily modified versions of Artex used by attackers which are closed-source and are likely to build Chicane detectors in them."
+        }
+      ],
+      "title_ja": "ManifoldがAI駆動型攻撃からの防御を支援するシケインをオープンソース化",
+      "summary_ja": "議論のハイライト：Cloudflareはこれに似た機能を組み込みで提供すべきである。/これは素晴らしい成果である。/ArtexがChicaneを認識するまでにはどれくらいかかるか。",
+      "editor_note": "「ManifoldがAI駆動型攻撃からの防御を支援するシケインをオープンソース化」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 23,
+      "id": 50971585,
+      "title_en": "Finding a zero-day RCE in Zoom's custom video codec",
+      "url": "https://mrbruh.com/zoom/#exploitation",
+      "hn_url": "https://news.ycombinator.com/item?id=50971585",
+      "score": 4,
+      "comment_count": 1,
+      "posted_at": "2026-12-19T23:40:53+00:00",
+      "comments": [
+        {
+          "id": 50971611,
+          "author": "gnabgib",
+          "text": "Dupe/Discussion (346 points, 11 days ago, 70 comments)\nhttps://news.ycombinator.com/item?id=50803168"
+        }
+      ],
+      "title_ja": "ZoomのカスタムビデオコーデックにおけるゼロデイRCEの発見",
+      "summary_ja": "ディスカッションのハイライト：重複/ディスカッション（346ポイント、11日前、コメント数70）\nhttps://news.ycombinator.com/item?id=50803168",
+      "editor_note": "「ZoomのカスタムビデオコーデックにおけるゼロデイRCEの発見」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 24,
+      "id": 50936463,
+      "title_en": "HTC, the Haskell Typechecker",
+      "url": "https://artingh.com/posts/introducing-htc/index.html",
+      "hn_url": "https://news.ycombinator.com/item?id=50936463",
+      "score": 28,
+      "comment_count": 3,
+      "posted_at": "2026-12-17T14:43:31+00:00",
+      "comments": [
+        {
+          "id": 50970287,
+          "author": "tromp",
+          "text": "Thanks for your efforts in making Haskell compiler source more readable!\nA typo that stands out:\n> Enter The Haskell Compiler (HTC). HTC is a new Haskell typechecker\nThat should obviously read: Enter the Haskell Type Checker (HTC)."
+        },
+        {
+          "id": 50971028,
+          "author": "mcbuilder",
+          "text": "Brilliant, I can't wait to see what happens to the Haskell ecosystem with the recent interest in more formalism and statically typed code (LLM driven to mention the elephant in the room)."
+        }
+      ],
+      "title_ja": "HTC、Haskell型チェッカー",
+      "summary_ja": "ディスカッションのハイライト：Haskellコンパイラのソースコードをより読みやすくするためのご尽力に感謝します！\n目立つ誤字脱字：\n> Haskellコンパイラ（HTC）へようこそ / 素晴らしい。よりフォーマリズムと静的型付けコードへの関心が高まっている中、Haskellのエコシステムに何が起こるのか楽しみです（LLMがこの話題を避けて通れないようにしています）。",
+      "editor_note": "「HTC、Haskell型チェッカー」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 25,
+      "id": 50934692,
+      "title_en": "Tektronix TDS3000(B) Rotary Encoder Repair",
+      "url": "https://tomverbeure.github.io/2026/11/28/TDS3000-Rotary-Encoder-Repair.html",
+      "hn_url": "https://news.ycombinator.com/item?id=50934692",
+      "score": 9,
+      "comment_count": 0,
+      "posted_at": "2026-12-17T12:20:08+00:00",
+      "comments": [],
+      "title_ja": "Tektronix TDS3000(B) ロータリーエンコーダーの修理",
+      "summary_ja": "コメント要約は現在利用できません。HNのスレッドを直接ご覧ください。",
+      "editor_note": "「Tektronix TDS3000(B) ロータリーエンコーダーの修理」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 26,
+      "id": 50966622,
+      "title_en": "Low Tech Webring Directory (2025)",
+      "url": "https://emreed.net/LowTech_Directory",
+      "hn_url": "https://news.ycombinator.com/item?id=50966622",
+      "score": 87,
+      "comment_count": 25,
+      "posted_at": "2026-12-19T16:16:56+00:00",
+      "comments": [
+        {
+          "id": 50968909,
+          "author": "somat",
+          "text": "It does not have to be a ring, all it takes to preserve the real web is to maintain a small list of links to other sites you like.\nSomedays it feels like the only people left who understand the web are the webcomics."
+        },
+        {
+          "id": 50967776,
+          "author": "maxxcan",
+          "text": "I finished a book about permacomputing and low tech and although I knew the low tech magazine this webring directory is like gold for me."
+        },
+        {
+          "id": 50966816,
+          "author": "dreadsword",
+          "text": "AI and social media have largely buried the legacy internet for most. Perhaps a new discovery mechanism like stumbleupon or webrings could reinvigorate it."
+        },
+        {
+          "id": 50969212,
+          "author": "geekcoding101",
+          "text": "Nice to see webrings getting a proper directory. How do you decide what counts as \"low tech\"? Page weight, no JavaScript, static HTML only, or something looser?"
+        },
+        {
+          "id": 50968646,
+          "author": "wafflebot",
+          "text": "Hm, I should build my own Yahoo! ca. 1998 and it'll be no search, all directory. Just categories and websites sorted by categories."
+        },
+        {
+          "id": 50969203,
+          "author": "louwrentius",
+          "text": "Note:\n> 2025 Update: This webring is RETIRED and no longer updated, though feel free to continue exploring the links and keep the banner/links on your own site as a historical document."
+        },
+        {
+          "id": 50969488,
+          "author": "trackofalljades",
+          "text": "\"2025 Update: This webring is RETIRED and no longer updated, though feel free to continue exploring the links and keep the banner/links on your own site as a historical document.\""
+        },
+        {
+          "id": 50970213,
+          "author": "astonex",
+          "text": "I'm working on\nhttps://namusearch.com/\nwhich would allow anyone to create their own kind of \"web ring\", and then search across them."
+        }
+      ],
+      "title_ja": "ローテクウェブリングディレクトリ（2025年）",
+      "summary_ja": "ディスカッションのハイライト：リングである必要はありません。真のウェブを維持するために必要なのは、気に入った他のサイトへのリンクをまとめた小さなリストを維持することだけです。\nパーマコンピューティングとローテクに関する本を読み終えたのは、私だけのように感じる日もあります。ローテクマガジンは知っていましたが、このウェブリングディレクトリは私にとって宝物のようなものです。/ AIとソーシャルメディアにより、ほとんどの人にとって従来のインターネットはほぼ忘れ去られています。",
+      "editor_note": "「ローテクウェブリングディレクトリ（2025年）」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 27,
+      "id": 50952429,
+      "title_en": "Lisperati 1000 DIY handheld computer (2021)",
+      "url": "https://github.com/drcode/lisperati-1000-diy",
+      "hn_url": "https://news.ycombinator.com/item?id=50952429",
+      "score": 108,
+      "comment_count": 18,
+      "posted_at": "2026-12-18T15:05:23+00:00",
+      "comments": [
+        {
+          "id": 50966331,
+          "author": "WillAdams",
+          "text": "Needs a (2021) tag.\nI'd kind of like to see something along these lines which is small enough to fold and stick in a pocket w/ an e-ink display --- but it's hard to find room given having a cell phone --- maybe it could be integrated into a cell phone case? Are there any cell phone manufacturers with form factors which are consistent from one generation to the next?"
+        },
+        {
+          "id": 50966885,
+          "author": "mft_",
+          "text": "Very cool.\nMy late father wrote a lot, and for many years had a much-loved NEC PC-8201 that he’d use to compose, before feeding his text into a main computer via a serial cable.\nI’ve been thinking of a modern remake of the 8201 off and in for years now, and had roughly designed something looking remarkably similar to the Lisperati, even down to the mechanical keyboard and superwide screen."
+        },
+        {
+          "id": 50970821,
+          "author": "jll29",
+          "text": "What would be the cost of a ready-built model as described? Is there anywhere you can get one ready-built?"
+        },
+        {
+          "id": 50971109,
+          "author": "Ariarule",
+          "text": "The same author very recently AI-prompted and printed a very cool looking pill dispenser:\nhttps://www.lisperati.com/pill-dispenser/\nhttps://x.com/lisperati/status/2132540530114585080\nI was tempted to submit that itself, but the site _was_ kind of disclaimed as \"the sloppiest AI slop ever created on planet slop\" that I'm not sure people would have really gotten it."
+        },
+        {
+          "id": 50965965,
+          "author": "ErroneousBosh",
+          "text": "The soldering on that battery regulator is a bit terrifying.\nhttps://raw.githubusercontent.com/drcode/lisperati-1000-diy/..."
+        },
+        {
+          "id": 50966072,
+          "author": "rambambram",
+          "text": "This machine is probably not for me, but cyberdeck-like things always +1"
+        },
+        {
+          "id": 50969149,
+          "author": "reaperducer",
+          "text": "For a space-constrained device, it's strange that it wastes space on\ntwo\nWindows keys.\nI get that it's using an off-the-shelf keyboard, but get some different keycaps and bind them to something useful."
+        },
+        {
+          "id": 50966034,
+          "author": "swoonie",
+          "text": "Really cool little cyberdeck build, especially reusing a Vortex Core 40% mechanical PCB with the ultrawide 1920x480 bar LCD.\nTwo quick hardware tips if anyone builds one of these today:\n1. A Pi Zero 2 W drops into the exact same footprint/header pinout as the original Pi Zero W in the BOM and makes SBCL/Emacs startup way snappier while barely drawing more at console idle.\n2. Instead of tearing apart a 1S2P pack to put loose 18650s into wired parallel spring holders, it's a lot less sketchy to just leave the factory spot-welded 1S2P pack intact and plug its JST straight into the PowerBoost 1000C (or at least check both cells with a DMM so they're within ~20-30 mV before dropping them into parallel holders). Also worth keeping brightness reasonable since the MCP73871 load-sharing switch on the PowerBoost 1000C tops out around ~1A-1.1A continuous."
+        }
+      ],
+      "title_ja": "Lisperati 1000 DIYハンドヘルドコンピュータ（2021年）",
+      "summary_ja": "ディスカッションのハイライト：（2021年）タグが必要です。\nこの手の製品で、折りたたんでポケットに入れられるほど小さく、電子ペーパーディスプレイを備えたものがあるといいのですが、与えられたスペースでは難しいですね／とてもかっこいいです。\n亡くなった父は文章をたくさん書いていて、長年にわたり愛用のNEC PC-8201を使って文章を作成し、シリアルケーブルを介してメインのコンピュータにテキストを入力していました。\nI’ / 説明されているような完成品のモデルの価格はいくらになるでしょうか？ I",
+      "editor_note": "「Lisperati 1000 DIYハンドヘルドコンピュータ（2021年）」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 28,
+      "id": 50966500,
+      "title_en": "Linux in the Land of LLMs [video]",
+      "url": "https://www.youtube.com/watch?v=YGoV73qx12c",
+      "hn_url": "https://news.ycombinator.com/item?id=50966500",
+      "score": 51,
+      "comment_count": 5,
+      "posted_at": "2026-12-19T16:08:32+00:00",
+      "comments": [
+        {
+          "id": 50969023,
+          "author": "someNameIG",
+          "text": "I was surprised that the false positive rate for bug detection was 50%. I wonder how many people are just blindly trusting what the LLMs say when they find a bug, fixing something that doesn't need to be, potentially putting more bugs in."
+        },
+        {
+          "id": 50970737,
+          "author": "jagrsw",
+          "text": "To be blunt - GKH and LT are giants, but most of this misses the real picture.\nThe Linux kernel hasn't been treated as a hard security boundary(*) by major hyperscalers for years - it's best-effort. Between its massive syscall/driver attack surface and CPU transient-execution flaws, they rely on trust-domain isolation instead - co-locating workloads of equal sensitivity, disabling SMT / using core scheduling for side channels, and putting untrusted code behind smaller-TCB microVMs (not bare syscalls) with some more secret sauce.\n(*) A boundary that resists privilege escalation (user->kernel or guest->host) against a focused campaign by strong researchers + frontier models.\nFixing ~24 CVEs/day is impressive - and neither GKH nor LT is at fault for the bug rate - but the issue isn't patch velocity. Linux had already outgrown being a hard boundary before LLMs arrived. LLMs just make the asymmetry between finding and fixing bugs across that attack surface impossible to ignore.\nPS: My desktop has NOPASSWD sudo - no illusions here. Anything truly secret stays airgapped."
+        }
+      ],
+      "title_ja": "LLMの世界におけるLinux [動画]",
+      "summary_ja": "ディスカッションのハイライト：バグ検出の誤検出率が50%だったことに驚きました。率直に言って、GKHとLTは巨人でありますが、このほとんどが実際の状況を見誤っています。\nLinuxカーネルは、長年にわたって主要なハイパースケーラーによって厳格なセキュリティ境界（*）として扱われていません。",
+      "editor_note": "「LLMの世界におけるLinux [動画]」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 29,
+      "id": 50968279,
+      "title_en": "SoCal cop tracked wife with Flock cameras for 2 years, prosecutors say",
+      "url": "https://www.latimes.com/california/story/2026-12-18/newport-beach-police-officer-tracked-ex-wife-daughter-flock-cameras-prosecutors-allege",
+      "hn_url": "https://news.ycombinator.com/item?id=50968279",
+      "score": 183,
+      "comment_count": 91,
+      "posted_at": "2026-12-19T18:23:30+00:00",
+      "comments": [
+        {
+          "id": 50969052,
+          "author": "chopete3",
+          "text": ">> who use the Flock system must give a reason linked to an investigation for each search, according to prosecutors, but Geoffroy allegedly bypassed this by entering unrelated police report numbers to justify his searches.\nThis is a failure on the Flock part to not flag this as abuse. In the era where AI can put together a shredded page, it is easy to find abuse.\nFlock or any system used by law enforcement should publish abuse prevention measures. They have to assume there will be abuse every time.\nWhere is the publicly verifiable abuse prevention information on Flock?\nEdit: In addition, a simple requirement that Police use a head cam when using Flock would be a good start. Many bad apples in LEO/ICE got caught with the help of body cams."
+        },
+        {
+          "id": 50968538,
+          "author": "smelendez",
+          "text": "Requiring a warrant to run these searches would solve a lot of these problems."
+        },
+        {
+          "id": 50968482,
+          "author": "mc32",
+          "text": "These have to be like HIPAA. Used without cause/authorization (subpoena, warrant) you get disciplined or fired for misuse. Have an immutable audit trail."
+        },
+        {
+          "id": 50970073,
+          "author": "throw0101c",
+          "text": "Nothing new:\n>\nLOVEINT is a form of surveillance abuse where intelligence service employees make use of their extensive monitoring capabilities to spy on their love interest or spouse. The term was coined in resemblance to intelligence terminology such as SIGINT, COMINT or HUMINT.\n*\nhttps://en.wikipedia.org/wiki/LOVEINT"
+        },
+        {
+          "id": 50971560,
+          "author": "opello",
+          "text": "Very convenient of Flock to change their audit logs retention policy under the cover of the holiday season with only about 2 weeks of notice."
+        },
+        {
+          "id": 50971134,
+          "author": "npunt",
+          "text": "Filed under medieval institutions can't keep up with godlike technologies motivated by paleolithic emotions."
+        }
+      ],
+      "title_ja": "南カリフォルニアの警察官がFlockカメラで2年間妻を追跡、検察が主張",
+      "summary_ja": "ディスカッションのハイライト： >> 検察官によると、Flockシステムを使用する者は、各検索について捜査に関連する理由を提示しなければならないが、Geoffroy氏は無関係な警察署を入力することでこれを回避したとされる。/ これらの検索を実行するために令状を要求すれば、これらの問題の多くが解決されるだろう。/ これらはHIPAAのようなものでなければなりません。",
+      "editor_note": "「南カリフォルニアの警察官がFlockカメラで2年間妻を追跡、検察が主張」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 30,
+      "id": 50966333,
+      "title_en": "Self-hosting your own media considered harmful according to YouTube (2025)",
+      "url": "https://www.jeffgeerling.com/blog/2025/self-hosting-your-own-media-considered-harmful-updated/",
+      "hn_url": "https://news.ycombinator.com/item?id=50966333",
+      "score": 305,
+      "comment_count": 90,
+      "posted_at": "2026-12-19T15:58:33+00:00",
+      "comments": [
+        {
+          "id": 50967426,
+          "author": "firefoxd",
+          "text": "That's the price we pay for being at the mercy of these corporations for distribution. This past summer I've uploaded a video on Shopify about medical debt, it only has hundreds of views. Every couple weeks it gets taken down for TOS violations. Then it gets reinstated.\nThe first time, I panicked and appealed, trying to explain why there's nothing harmful in it. But after a few more take downs, I just let it be. They block it then reinstate it all on their own. They can't make up their minds about it."
+        },
+        {
+          "id": 50970143,
+          "author": "nout",
+          "text": "There is a whole alternative world that's getting bigger and bigger as these restrictions ramp up.\nGrapheneOS phone, with Zapstore and Obtainium, over tailscale connected to your home box with Nextcloud and Jellyfin. Laptop running Omarchy or other Linux. Running AIs through something like ppq.ai, or downloading models from nostrface, hanging out with friends on Amethyst, paying for dinners with Phoenix, having Bitchat ready for emergency coordination, etc."
+        },
+        {
+          "id": 50969523,
+          "author": "RenRenJuan",
+          "text": "I found YT much more usable after turning history off which defeats all the crap they try to push in feeds."
+        },
+        {
+          "id": 50966461,
+          "author": "Bender",
+          "text": "I think this will keep occurring until there are multiple turn-key solutions for on-boarding affiliates into their own platform without the need for Youtube being part of the picture.\nAssuming one wants to monetize their content.\nOtherwise there is no harm in hosting ones own content."
+        },
+        {
+          "id": 50967599,
+          "author": "erdesigns",
+          "text": "Yeah they make a lot of money of the ads.. Companies pay to show ads on youtube, users pay to not see ads on youtube. So if you find ways around it they're going to stop you.."
+        },
+        {
+          "id": 50971824,
+          "author": "bleevo",
+          "text": "Now imagine a future where only 3 flavours of ai are allowed to be used."
+        },
+        {
+          "id": 50967101,
+          "author": "burnhamup",
+          "text": "That's wild, because I've been seeing and reporting ADs on Youtube that include \"unauthorized access to games that usually require payment\". Things like cheap android handhelds that come prepackaged with twenty thousand roms."
+        },
+        {
+          "id": 50969652,
+          "author": "urbandw311er",
+          "text": "People, we don’t\nneed\nYouTube to share videos! Just put your videos on a website - and let’s take back control over our own ability to publish before the Internet becomes utterly monopolistic."
+        }
+      ],
+      "title_ja": "YouTubeによると、独自のメディアをセルフホスティングすることは有害と見なされます（2025年）",
+      "summary_ja": "ディスカッションのハイライト：これが、配信に関してこれらの企業に振り回されることの代償です／これらの制限が強化されるにつれて、代替の世界がどんどん大きくなっています。\nGrapheneOS搭載のスマートフォンにZapstoreとObtainiumをインストールし、Tailscale経由でホームサーバーに接続しています。履歴をオフにすると、フィードに表示される不要なコンテンツがすべて排除され、YouTubeがはるかに使いやすくなりました。",
+      "editor_note": "「YouTubeによると、独自のメディアをセルフホスティングすることは有害と見なされます（2025年）」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    }
+  ],
+  "metrics": {
+    "translate_requests": 30,
+    "translate_failures": 0,
+    "summarize_requests": 30,
+    "summaries_success": 28,
+    "slot": "07",
+    "started_at": "2026-12-20T09:27:37.826972+09:00",
+    "finished_at": "2026-12-20T09:28:59.396062+09:00",
+    "story_count": 30
+  }
+}
