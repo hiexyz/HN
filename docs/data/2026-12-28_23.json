@@ -1,0 +1,1363 @@
+{
+  "date": "2026-12-28T23:00:00+09:00",
+  "slot": "23",
+  "stories": [
+    {
+      "rank": 1,
+      "id": 51075712,
+      "title_en": "JSON Huang: an algorithm for parsing JSON on GPUs",
+      "url": "http://chunkofcoal.com/posts/gpu-json/",
+      "hn_url": "https://news.ycombinator.com/item?id=51075712",
+      "score": 119,
+      "comment_count": 26,
+      "posted_at": "2026-12-27T16:51:00+00:00",
+      "comments": [
+        {
+          "id": 51076832,
+          "author": "the_arun",
+          "text": "Do LLMs use JSON while training or other use cases? If not, why it needs to be GPU friendly? OR are you saying JSON parsing is so boring & GPUs are getting everywhere that we could use GPUs?"
+        },
+        {
+          "id": 51076317,
+          "author": "resarytrew",
+          "text": "For small documents, GPU is unlikely to help: the overhead costs will eat up all the gains. It’s more interesting to see where the threshold lies for large files and batches, especially if the result remains on the GPU. Without measurements that take data transfer into account, this is still a nice demonstration of parallel scan (and a great name)."
+        },
+        {
+          "id": 51076204,
+          "author": "bob1029",
+          "text": "Fun name but the latency of communication with the GPU ruins this idea for most JSON documents. Even if the GPU can do it instantly you'd need documents beyond 10kb in size for this show uplift."
+        },
+        {
+          "id": 51076751,
+          "author": "pmarreck",
+          "text": "How much faster is this than just using SIMD ops?"
+        },
+        {
+          "id": 51076177,
+          "author": "pixelpoet",
+          "text": "Why would you do this though? Simply sending the data to the GPU would be slower than just parsing it on CPU (on non-UMA machines), and that's without getting into the complexities of float parsing..."
+        },
+        {
+          "id": 51076763,
+          "author": "6510",
+          "text": "If you can replace escaped quotes \\\" with place holders the problem becomes as simple as splitting the JSON string into an array on quotes where even entries are logic and odd entries are strings.\nReplacing the escaped quotes isn't easy as you get \\\\\" and \\\\\\\" etc but you could settle for just detecting the lack of them and only use this approach if it's allowed."
+        },
+        {
+          "id": 51076427,
+          "author": "1nxpired",
+          "text": "with directsotrage support or cpu fallback (small files), I might have some use for it."
+        },
+        {
+          "id": 51076733,
+          "author": "bikeshaving",
+          "text": "This year I learned that Chrome V8’s JSON parser is updating at a semi-monthly cadence for some reason (benchmaxxing?), and that this resulted in a zero-day use-after-free (CVE-2026-143945). I dunno, would parsing it in the GPU mean we can stop churning the most basic of parsers?\nhttps://github.com/v8/v8/commits/c00d450dc6098c50b94569ec8ae..."
+        }
+      ],
+      "title_ja": "JSON Huang：GPU上でJSONを解析するアルゴリズム",
+      "summary_ja": "ディスカッションのハイライト：LLMはトレーニング中やその他のユースケースでJSONを使用していますか？そうでない場合、なぜGPUフレンドリーである必要があるのでしょうか？それとも、JSONの解析はとても退屈で、GPUがどこにでも使われるようになっているから、私たちはできると言っているのでしょうか？/ 小さなドキュメントの場合、GPUが役立つ可能性は低いです。オーバーヘッドコストがすべての利点を帳消しにしてしまいます。/ 面白い名前ですが、GPUとの通信のレイテンシーが、ほとんどのJSONドキュメントにおいてこのアイデアを台無しにします。",
+      "editor_note": "「JSON Huang：GPU上でJSONを解析するアルゴリズム」について、開発者コミュニティで注目が集まっています。",
+      "category": "Hardware"
+    },
+    {
+      "rank": 2,
+      "id": 51074546,
+      "title_en": "Pulling Up the Ladder, Locking Down the Future",
+      "url": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/",
+      "hn_url": "https://news.ycombinator.com/item?id=51074546",
+      "score": 201,
+      "comment_count": 95,
+      "posted_at": "2026-12-27T15:02:38+00:00",
+      "comments": [
+        {
+          "id": 51076087,
+          "author": "dw_arthur",
+          "text": "I got depressed seeing that twitter screenshot of Terrance Tao sitting there asking an open model questions about math.  In the future, if you aren't employed in the right department at a handful of American corporations you may no longer be able to do research.  I hope we don't look back at 2026 as some sort of high point in how useful AI is allowed to be to the average person.\nReferenced post:\nhttps://x.com/CountBellamarre/status/2135248498429673497"
+        },
+        {
+          "id": 51076829,
+          "author": "matheusmoreira",
+          "text": "This makes me so depressed. We could have had unimaginable power. It was right there. They took it away from us."
+        },
+        {
+          "id": 51076831,
+          "author": "eezing",
+          "text": "I think the doom and gloom narratives are necessary regardless of the outcome."
+        },
+        {
+          "id": 51076155,
+          "author": "yuvalr1",
+          "text": "I refuse to believe that a dictatorship cartel or rouge AI taking over the world are the only two available options. There must be a middle path that does not create a dystopia."
+        },
+        {
+          "id": 51076027,
+          "author": "skybrian",
+          "text": "This article makes an implicit assumption that equality is a goal and I think that’s unrealistic and unnecessary. Independence seems like a better goal. For example, reducing your dependence on Google is a whole lot more feasible than competing with Google.\nThe way you get independence from an AI lab’s rules is by being prepared to switch. Anthropic can’t actually ban pre-training. You just have to be able to switch to something else.\nYou should arrange so that choosing another LLM is just a selection from a dropdown menu and try out other models occasionally. Competition between LLM providers is very healthy and by actually switching, you do your bit to ensure that continues.\nAccess to the best LLMs is less important if your goal is independence. Although I wouldn’t want to write code by hand anymore, I can still get by without using the latest ones if I need to."
+        },
+        {
+          "id": 51076701,
+          "author": "bloqs",
+          "text": "Never in human history have humans failed to adapt. Doomerism is always naive."
+        },
+        {
+          "id": 51076629,
+          "author": "xg15",
+          "text": ">\nI’m not trying to dismiss the safety argument out of hand, but I have very little trust in a handful of private companies or the government being the right people to decide what is acceptable.\nI agree with the author, but I would like to know who or what\nwould\nbe trustworthy to decide this."
+        },
+        {
+          "id": 51074660,
+          "author": "joshstrange",
+          "text": "Author here, happy to discuss this further. I cut quite a bit of rabbit holes or nuanced explanations including a section on why I think these frontier models deserve to be in the public domain, I might write a different post on that since this was getting long."
+        }
+      ],
+      "title_ja": "はしごを引っ張り上げ、未来を封鎖する",
+      "summary_ja": "ディスカッションのハイライト：テレンス・タオ氏が座って数学に関するオープンモデルの質問をしているTwitterのスクリーンショットを見て、気が滅入りました／これを見てとても気が滅入りました／結果がどうであれ、悲観的な話は必要だと思います。",
+      "editor_note": "「はしごを引っ張り上げ、未来を封鎖する」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 3,
+      "id": 51073598,
+      "title_en": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+      "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+      "hn_url": "https://news.ycombinator.com/item?id=51073598",
+      "score": 221,
+      "comment_count": 147,
+      "posted_at": "2026-12-27T13:29:24+00:00",
+      "comments": [
+        {
+          "id": 51076175,
+          "author": "01100011",
+          "text": "Shower thought: what happens in some far future scenario where the price of doped and etched silicon goes to nearly zero, and the bottlenecks of computation are simply energy and heat dissipation? Do we build increasingly specialized hardware that just sits dark 99% of the time?\nI have this weird vision of a future where dark silicon is a building material."
+        },
+        {
+          "id": 51075462,
+          "author": "waynecochran",
+          "text": "Seems wild that only one Dutch company can do this. Seems like a vulnerable spot … one could slow AI down by taking out a single company."
+        },
+        {
+          "id": 51074829,
+          "author": "Surdaf-nuvdo7-w",
+          "text": "Can’t wait for China to figure this stuff out. 2050s will be interesting. I assume China will be able to do it by end of century."
+        },
+        {
+          "id": 51076315,
+          "author": "schleck8",
+          "text": "That's much less than I would have guessed"
+        },
+        {
+          "id": 51076695,
+          "author": "pjs_",
+          "text": "I remember being at TSMC around 2017/2018 and seeing the fraction of wafer volume that was going to mining ASICs, blew my mind that the infrastructure could flex like that"
+        },
+        {
+          "id": 51075591,
+          "author": "dotancohen",
+          "text": "EUV: Extreme ultraviolet lithography\nThat's the process by which these high precision processors are mass produced."
+        },
+        {
+          "id": 51074762,
+          "author": "amluto",
+          "text": "An interesting geopolitical question, though: how will the growth of EUV-lithography AI FLOPS compare with the growth of DUV-lithography AI FLOPS over the next decade or so?  Huawei and its partners are making a big push to get the most out of DUV."
+        },
+        {
+          "id": 51076708,
+          "author": "bethekidyouwant",
+          "text": "This is a poor breakdown for painting a picture of what’s going on with the global usage of the most advanced node(s)"
+        }
+      ],
+      "title_ja": "NvidiaのAIチップは、世界のEUV生産能力の6〜9%を占めており、2023年の1%から増加しています。",
+      "summary_ja": "議論のハイライト：シャワーを浴びながら考えたこと：遠い将来、ドーピングおよびエッチングされたシリコンの価格がほぼゼロになり、計算のボトルネックが単純にエネルギーとhになるというシナリオはどうなるか / たった1社のオランダ企業しかこれを実現できないのはおかしい / 中国がこの技術を習得するのを待ちきれない",
+      "editor_note": "「NvidiaのAIチップは、世界のEUV生産能力の6〜9%を占めており、2023年の1%から増加しています。」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 4,
+      "id": 51072633,
+      "title_en": "New Collision Attacks on SHA-512",
+      "url": "https://eprint.iacr.org/2026/3595",
+      "hn_url": "https://news.ycombinator.com/item?id=51072633",
+      "score": 409,
+      "comment_count": 133,
+      "posted_at": "2026-12-27T11:10:56+00:00",
+      "comments": [
+        {
+          "id": 51072807,
+          "author": "xyzmrm",
+          "text": "Of course, the full 80-step SHA-512 is not yet broken, but the rate of progress has been striking in the past two years: collision attacks are now practical down to 38 steps (vs 28 in 2024), and the cost of finding a 38-step collision has dropped from 2^99 to 2^53.58 (~1,479 V100-hours) within the past year.\nInterestingly Hongbo Yu (among others) is also co-author of the 2005 papers breaking MD5 and SHA-1, and the paper concludes that the methods apply to SHA-256 with 38-39 steps, i.e. 60% of the 64 rounds. Not really a problem today, but a reason to be crypto-agile if you want to support algorithms for 10-20+ years."
+        },
+        {
+          "id": 51074024,
+          "author": "512bitCrypto",
+          "text": "If you are having doubts about what to choose, favor cryptomaxxing[0] (bigger keys, bigger internal states, bigger security parameters).\nAttacks always get better, and now it's pretty clear that AI is greatly accelerating how fast they get better. Relying on outdated assumptions from the past 40 years is unwise.\nThe bigger the security margins, the better you'll sleep at night.\n[0]\nhttps://kerkour.com/crypto-post-quantum-ai-2026"
+        },
+        {
+          "id": 51072798,
+          "author": "stymaar",
+          "text": "For the record Sha-512 has 80 steps so it's only a attack on a very weakened version of sha2.\nInteresting work for sure, but the not the kind of “oh shit AI broke a fundamental crypto algorithm again” thay you might expect from the title."
+        },
+        {
+          "id": 51075426,
+          "author": "strenholme",
+          "text": "OK, so we have 38-round collisions. That’s nice. There are\nalready\nknown attacks for 57 rounds of SHA-512.  SHA-512 is 80 rounds, so these attacks are nowhere near practical. MD5 and SHA-1 were broken within 10 years of publication; SHA-256/SHA-512 have been around for 25 years and still haven’t been broken.\nIt was around 2000 we started making cryptographic hashes that are secure (e.g. SHA-256/SHA-512; Whirlpool; etc.)"
+        },
+        {
+          "id": 51074077,
+          "author": "gustavocesarmar",
+          "text": "The interesting result is the cliff after step 38.\nFrom 37 to 38 steps, the work goes from 2^52.39 to 2^53.58 compressions (only about 2.3 times more work) and the memory from 99 MiB to 7.06 GiB. But from 38 to 39 steps it's 2^53.58 to 2^93.01 - that's about 2^39.4, or roughly 750 billion times more work!\nThis paper cuts the 38 step cost by about 45 bits (from 2^99.0) but the 39 step cost by only about 8 bits (from about 2^101).\nThe abstract credits the new message-difference structures for 37 and 38 steps, but describes a different approach for 39 steps.\n38 steps itself was at 2^99 before this paper, so the cliff can move when someone finds a better structure."
+        },
+        {
+          "id": 51073232,
+          "author": "Sesse__",
+          "text": "Is there a specific reason why this talks about “steps” when everything else in cryptography seems to use “rounds”? Or is the terminology just different between encryption and hashing?"
+        },
+        {
+          "id": 51076462,
+          "author": "teravor",
+          "text": "one of the core principles behind cryptographic primitives is performance. when designing them they carefully choose the rounds to be just past (20% to 50%) what is believed to be breakable.\nto somewhat simplify, core cryptographic primitive security is basically just chaos theory (initial sensitivity to initial conditions) in the domain of bits. and much like how you can have some success predicting a dynamic differential equation chaotic system for a little while, you can break some number of rounds of a cryptographic primitive.\nif you are feeling paranoid you can always sacrifice some performance by increasing the number of rounds. though you would want to be careful to continue the pattern the initial designers began (eg. the constants in SHA2). in the case of AES you can just yank out the entire key schedule and replace it with a CSPRNG (most implementations cache the round keys anyway).\nwhat you don't want to do is mix the rounds of multiple primitives together to create a custom round. you wouldn't know how their interaction affects their properties and may end up with a 'negative' sum of their parts. you can of course do a cascade of ciphers (and have the CSPRNG continue th"
+        },
+        {
+          "id": 51073116,
+          "author": "zelphirkalt",
+          "text": "When one runs `sha512sum` on command line, does that do the \"80 steps\"? Does the number of steps have to match, what \"everyone\" is using to put hashsums on websites, to enable integrity checking/verification? Isn't the margin of 38 to 80 still huuuuuge?"
+        }
+      ],
+      "title_ja": "SHA-512に対する新たなコリジョン攻撃",
+      "summary_ja": "ディスカッションのハイライト：もちろん、80ステップのSHA-512全体がまだ破られているわけではありませんが、過去2年間の進歩の速度は目覚ましいものがあります。コリジョン攻撃は現在、38ステップまで実用化されています（28ステップと比較して）。何を\\|\\n選択するか迷っている場合は、クリプトマックスシング[0]（より大きな鍵、より大きな内部状態、より大きなセキュリティパラメータ）を優先してください。\n攻撃は常に進化しており、現在は事前段階です。ちなみに、SHA-512は80ステップあるため、これはまだ攻撃の初期段階に過ぎません。",
+      "editor_note": "「SHA-512に対する新たなコリジョン攻撃」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 5,
+      "id": 51073734,
+      "title_en": "Tinyapps.org: catalog of <1.44MB software for Windows and Mac",
+      "url": "https://tinyapps.org/",
+      "hn_url": "https://news.ycombinator.com/item?id=51073734",
+      "score": 196,
+      "comment_count": 24,
+      "posted_at": "2026-12-27T13:45:12+00:00",
+      "comments": [
+        {
+          "id": 51075107,
+          "author": "LanceJones",
+          "text": "I used to run a Windows 95 shareware newsletter in 1996-97. Most of the apps were sub 2MB because I was using a 28.8Kbps modem to download them. CNET acquired my newsletter when I hit 120k subscribers. Thanks for the memories!"
+        },
+        {
+          "id": 51074542,
+          "author": "enjoyyourlife",
+          "text": "9 year old discussion:\nhttps://news.ycombinator.com/item?id=14748924\nI remember that being posted shortly after I created my account here."
+        },
+        {
+          "id": 51075040,
+          "author": "gdcbe",
+          "text": "Might want to have a filter on what is using dynamic libraries and how much those account for. E.g. Some languages are by default / more often statically compiled, and I honestly think from a security and sanity perspective that is a good thing... But if you are not able to distinguish in static vs dynamic you are kinda comparing apples and pears from the get go..."
+        },
+        {
+          "id": 51076333,
+          "author": "alex_young",
+          "text": "1.44MB was the capacity of a 3.5 inch floppy disk.\nThe floppy disk was how people shared computer viruses before everyone had email."
+        },
+        {
+          "id": 51074812,
+          "author": "CameronBanga",
+          "text": "Not an old app, but did a similar idea earlier this year on building a tiny VPS and deploying a site on it:\nhttps://tinyvps.cameron.software\n.\nPage is small, but that's easy. But it's sitting on a VPS with only 128MB of RAM that I got off TierHive."
+        },
+        {
+          "id": 51074894,
+          "author": "nperez19",
+          "text": "It would be interesting to include any dev blogs to the apps to know what patterns helped them keep the software so small. Was it that they were very opinionated by constraining feature scope? Or did they spend a lot of time optimizing the software?"
+        },
+        {
+          "id": 51073735,
+          "author": "_mpn_",
+          "text": "Not mine and an old website, considering how bloated modern software is now. But still an interesting site regardless."
+        },
+        {
+          "id": 51075304,
+          "author": "skrellm",
+          "text": "Good to see some of my FLOSS projects on the list! :-) I've asked Miles to add SKrellM as well.\nhttps://bztsrc.gitlab.io/skrellm/"
+        }
+      ],
+      "title_ja": "Tinyapps.org：WindowsおよびMac用の1.44MB未満のソフトウェアカタログ",
+      "summary_ja": "ディスカッションのハイライト：1996～97年にWindows 95のシェアウェアに関するニュースレターを運営していました／9年前のディスカッション：\nhttps://news.ycombinator.com/item?id=14748924\n私がここでアカウントを作成した直後に投稿されたのを覚えています。/ ダイナミックライブラリを使用しているものとその使用量にフィルターをかけるとよいかもしれません。",
+      "editor_note": "「Tinyapps.org：WindowsおよびMac用の1.44MB未満のソフトウェアカタログ」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 6,
+      "id": 51074580,
+      "title_en": "Model_Citizens: 40th Chaos Communication Congress",
+      "url": "https://events.ccc.de/congress/2026/infos/startpage.html",
+      "hn_url": "https://news.ycombinator.com/item?id=51074580",
+      "score": 97,
+      "comment_count": 41,
+      "posted_at": "2026-12-27T15:05:27+00:00",
+      "comments": [
+        {
+          "id": 51075271,
+          "author": "weinzierl",
+          "text": "Unfortunately I will miss it this year and there are only the streams as consolation.\nThe ones I'm looking forward to:\n- Routing ohne CPU\n- Fuzzing is not dead\n- Formal verification in Lean"
+        },
+        {
+          "id": 51075824,
+          "author": "sva_",
+          "text": "I feel like the selection of interesting talks gets more slim by the year, sadly."
+        },
+        {
+          "id": 51076228,
+          "author": "neuralkoi",
+          "text": "Pizlo's talk coming up at 19:55:\nhttps://events.ccc.de/congress/2026/hub/event/40c3-2821-how-..."
+        },
+        {
+          "id": 51076210,
+          "author": "djdeutschebahn",
+          "text": "Is there a us based pendant for the yearly ccc event or the club as an org?"
+        },
+        {
+          "id": 51076465,
+          "author": "iljak",
+          "text": "If you ignore the “Jahrestagung Schrebergartenfachverband” vibes there are still some really good talks worth attending ;)"
+        },
+        {
+          "id": 51075933,
+          "author": "tristor",
+          "text": "I am sad that I missed it this year, I was unable to get tickets despite my efforts.  It looks like a lot of great talks, and I was very much looking forward to lockpicking with SSDeV.  Forty years is a long time, glad to see it's still going strong."
+        },
+        {
+          "id": 51075633,
+          "author": "staubfinger",
+          "text": "CCC is no longer what it used to be - from a technical it security perspective. way too much politics and ideology - kind of sad."
+        }
+      ],
+      "title_ja": "Model_Citizens：第40回カオス・コミュニケーション・コングレス",
+      "summary_ja": "ディスカッションのハイライト：残念ながら今年は参加できず、慰めとしてストリームしかありません。\n私が楽しみにしているのは次のものです。\n- CPUなしのルーティング\n- ファジングは死んでいない\n- 正式検証／残念ながら、興味深い講演の選択肢が年々少なくなっているように感じます。/ Pizloさんのトークは19時55分からです。\nhttps://events.ccc.de/congress/2026/hub/event/40c3-2821-how-...",
+      "editor_note": "「Model_Citizens：第40回カオス・コミュニケーション・コングレス」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 7,
+      "id": 51072336,
+      "title_en": "Asahi Linux Progress Linux 7.4",
+      "url": "https://asahilinux.org/2026/12/progress-report-7-4/",
+      "hn_url": "https://news.ycombinator.com/item?id=51072336",
+      "score": 336,
+      "comment_count": 136,
+      "posted_at": "2026-12-27T10:13:54+00:00",
+      "comments": [
+        {
+          "id": 51073334,
+          "author": "kamranjon",
+          "text": "Just want to say that their updates are always just a treasure trove of information, their breakdown of the Apple trackpad goes further than anything I’ve seen:\n“The Taptic Engine is essentially a tiny spring-loaded weight pushed around a box by electromagnetic induction. It is therefore capable of extremely precise and fast movement. For example, by carefully timing the Taptic Engine’s vibrations, wavefronts can be made to constructively interfere at any given point on the surface of the trackpad, which is why every click feels like it comes from directly under your finger. It is also possible to fine-tune the timbre of the haptics too, making clicks “sound” different depending on the circumstance. macOS also leverages the Taptic Engine for all sorts of cool force feedback tricks; when scrubbing through a video in QuickTime or Final Cut Pro for example, the trackpad will vibrate, simulating the detents of a physical rotary encoder!”\nWhat I’m curious about, and maybe someone here would know - did Apple just invent this new way of doing trackpads? It seems so fundamentally different but also designed to mimic existing trackpad experiences while surpassing them. Also seems to have fe"
+        },
+        {
+          "id": 51072730,
+          "author": "samemrecebi",
+          "text": "Asahi Linux is great and I prefer it far more than aurora silicon for my use case (NixOS on M1 Pro). I hope we will get more great developments next year!"
+        },
+        {
+          "id": 51076571,
+          "author": "semicond",
+          "text": "Communicating like this is the best part of Asahi, even more important than the code. Honestly. So many other open source projects should take notes."
+        },
+        {
+          "id": 51075982,
+          "author": "justauserid",
+          "text": "My respect for this project increases with every release, and every changelog they post, even though I will hold off installing it until <Touch ID> is supported (I've tried it and I am now used to setting a very long laptop password :/). Though I hope M1 Pro doesn't shift out from the left side, on that device support line, by that time :)"
+        },
+        {
+          "id": 51072722,
+          "author": "neverrroot",
+          "text": "Thanks for the hard work!\nTruly hope you make it to a proper stable/lts, fingers crossed."
+        },
+        {
+          "id": 51073653,
+          "author": "codethief",
+          "text": "> Similarly, Apple’s application cores\npretend\nto support Arm’s PMUv3 specification when asked, however they do not and hypervisors will not trap a guest’s virtualised PMUv3 register accesses properly.\nAh yes, this recently bit me when I was trying to set up nested (hardware-accelerated) virtualization on my M3 MacBook. (I.e. a Linux guest inside another Linux guest running – via Apple Virtualization/UTM – on an MacOS host.)\n> All supported Apple SoCs exhibit this behaviour, and as such the kernel already has workarounds in place for the M1 and M2 series to enable virtualisation. Michael Reeves has kindly submitted patches upstream to add M3 series support to these workarounds, enabling the use of hardware-accelerated VMs on all devices with an M3 series SoC!\nThat's fantastic news!"
+        },
+        {
+          "id": 51076578,
+          "author": "zer0zzz",
+          "text": "After trying Aurora I realized there’s a few things it does really well that I hope improves with asahi, and wouldn’t require genai:\n1) if they havnt already, make the installation process easier and more so the uninstallation process. It’s annoying to remove asahi using diskutil every single time.\n2) multi distro support, I hope this changes once the upstreaming is complete\n3) side note, I’m a little\nUnsure why Aurora and asahi can’t coexist on the same distro through different kernel packages"
+        },
+        {
+          "id": 51072590,
+          "author": "obilgic",
+          "text": "is there finally a competition for linux on apple silicon now?"
+        }
+      ],
+      "title_ja": "Asahi Linux Progress Linux 7.4",
+      "summary_ja": "ディスカッションのハイライト：彼らのアップデートは常に情報の宝庫であり、Appleのトラックパッドに関する分析は、これまでに見たどの分析よりも踏み込んだものであることをお伝えしたいと思います。\n「Taptic Engine / Asahi Linuxは素晴らしいもので、私のユースケース（M1 Pro上のNixOS）では、Aurora Siliconよりもはるかに気に入っています / このようなコミュニケーションこそがAsahiの醍醐味であり、コードよりもさらに重要です」",
+      "editor_note": "「Asahi Linux Progress Linux 7.4」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 8,
+      "id": 51035710,
+      "title_en": "I spent 4 days trying to fake a human mouse",
+      "url": "https://sylvestre.dev/blog/human-mouse-movement",
+      "hn_url": "https://news.ycombinator.com/item?id=51035710",
+      "score": 246,
+      "comment_count": 69,
+      "posted_at": "2026-12-24T10:27:21+00:00",
+      "comments": [
+        {
+          "id": 51072716,
+          "author": "reassess_blind",
+          "text": "Runescape bot creators have been trying to solve this problem for decades, although I'm convinced Runescape's anti-bot measures barely consider mouse movements at all these days, despite them collecting them, given they have a mobile game client now."
+        },
+        {
+          "id": 51072669,
+          "author": "alembic_fumes",
+          "text": "I like to use various keyboard-based mouse input methods like keyd (warpd), keynav, and having a dedicated mouse layer programmed into my keyboard, etc. and I swear that whenever I use these to navigate websites I encounter way more of those \"Are you a human?\" -questionnaires. Finally I know why!"
+        },
+        {
+          "id": 51076263,
+          "author": "thefourthchime",
+          "text": "I played with mouse movements while building an anti bot browser. It didn’t move the needle much. The biggest gains were faking GPUs and system fonts. That and using a LLM to solve CAPCHAs.\nSkimming this blog, I’m a little surprised he didn’t try training a model for this. It seems like a good fit.\nIf anyone is curious.\nhttps://github.com/jonclegg/stealthbox"
+        },
+        {
+          "id": 51072395,
+          "author": "dewey",
+          "text": "There's also a popular library that does that and is used for large scale scraping:\nhttps://github.com/oxylabs/OxyMouse"
+        },
+        {
+          "id": 51075455,
+          "author": "egeozcan",
+          "text": "Naive question: Can't you just use a11y APIs, or just the keyboard keypresses to navigate? They wouldn't be desperate enough to block the non-mouse users, no?"
+        },
+        {
+          "id": 51072994,
+          "author": "brap",
+          "text": "I wonder how something like SkyDive handles this. Does it attempt to fake cursor movement at all, or just clicks? Or maybe the model decides dynamically?"
+        },
+        {
+          "id": 51072674,
+          "author": "teiferer",
+          "text": "I like the technical challenge too.\nBut isn'tit sad that we spend so much time with this cat-and-mouse game? Somebody spent time to write code to detect a machine and now somebody else spent time to fake a human. The spiral will continue. Is this a good use of our time as humans in this life?"
+        },
+        {
+          "id": 51073246,
+          "author": "nmeofthestate",
+          "text": "Is the bot detection implemented on the client side? If so it'd make sense just to look at what it's doing."
+        }
+      ],
+      "title_ja": "私は4日間、人間のマウスを偽造しようと試みました。",
+      "summary_ja": "議論のハイライト：RuneScapeのボット作成者は何十年もの間、この問題を解決しようとしてきました。しかし、RuneScapeのボット対策は現在、マウスの動きをほとんど考慮していないと確信しています。d / 私はkeyd（warpd）、keynavなどのさまざまなキーボードベースのマウス入力方法を使ったり、専用のマウスレイヤーをキーボードにプログラムしたりするのが好きです。/ アンチボットブラウザを構築する際に、マウスの動きを試してみました。",
+      "editor_note": "「私は4日間、人間のマウスを偽造しようと試みました。」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 9,
+      "id": 51036693,
+      "title_en": "Tailremote, a WebRTC desktop streaming that fits on a floppy",
+      "url": "https://github.com/LewisOrton/tailremote",
+      "hn_url": "https://news.ycombinator.com/item?id=51036693",
+      "score": 68,
+      "comment_count": 27,
+      "posted_at": "2026-12-24T12:27:54+00:00",
+      "comments": [
+        {
+          "id": 51076642,
+          "author": "LewisOrton",
+          "text": "I'm surprised it's shared here. Author here, happy to answer a few questions:\n1. totally agree with Sean. TailRTC is tiny only because it cuts everything a browser needs, no TURN, software codecs, video receive etc and only for remote desktop streaming\n2. hevc over tailscale holds 1440p 120 fps at 9-10ms, it's surprising\n3. I am open about using coding agents as long as you know what to do and there are several write-ups on my own blog"
+        },
+        {
+          "id": 51076669,
+          "author": "jingojango2",
+          "text": "Here's the blog:\nhttps://lewiso.com/writing/webrtc-remote-desktop-in-455kb"
+        },
+        {
+          "id": 51074274,
+          "author": "breakwaterlabs",
+          "text": "> Ask your agent to install it:\nRead https://tailremote.com/SKILL\nis anyone seriously giving this level of access to their LLM?"
+        },
+        {
+          "id": 51075735,
+          "author": "mircerlancerous",
+          "text": "What might be more interesting/important here is the replacement for Google's webrtc library. My understanding is that most browsers use it; if this is truly better, all browser brands should take a look. We could see some good webrtc improvements across the board."
+        },
+        {
+          "id": 51076573,
+          "author": "miggol",
+          "text": "It does in fact support audio! Took me a while to find that. Will give this a try soon"
+        },
+        {
+          "id": 51075001,
+          "author": "jarym",
+          "text": "I’ve been working on a Remote Desktop product and one thing I find frustrating is claims like 120fps - that might be the capture rate but it’s unlikely you’ll get that maintained at any quality over a network connection.\nThat bugbear aside, this is pretty neat."
+        },
+        {
+          "id": 51074153,
+          "author": "brk",
+          "text": "Very cool project, though I doubt if many machines with a native floppy drive could support all the other dependencies of this."
+        },
+        {
+          "id": 51074181,
+          "author": "mixdup",
+          "text": "if I have a Tailnet, I don't need any third party solution I'll just used the built in connectivity of whatever OS I need to access\nThe overhead of the other solutions is usually dealing with connectivity because your devices aren't on the same network\nAlso, it's not as \"clean room\" as you think if you let AI build the whole thing"
+        }
+      ],
+      "title_ja": "フロッピーディスクに収まるWebRTCデスクトップストリーミング、Tailremote",
+      "summary_ja": "ディスカッションのハイライト：ここで共有されていることに驚いています/ブログはこちらです：\nhttps://lewiso.com/writing/webrtc-remote-desktop-in-455kb / > エージェントにインストールするよう依頼してください。\nhttps://tailremote.com/SKILLをお読みください。\n本当にLLMにこれだけのアクセス権を与えている人がいるのでしょうか？",
+      "editor_note": "「フロッピーディスクに収まるWebRTCデスクトップストリーミング、Tailremote」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 10,
+      "id": 51071146,
+      "title_en": "Dav1d 1.6.0 Concorde",
+      "url": "https://jbkempf.com/blog/2026/dav1d-1.6.0/",
+      "hn_url": "https://news.ycombinator.com/item?id=51071146",
+      "score": 235,
+      "comment_count": 45,
+      "posted_at": "2026-12-27T06:48:48+00:00",
+      "comments": [
+        {
+          "id": 51072551,
+          "author": "JoelJacobson",
+          "text": "\"In 1.5.5, every time a thread took a task, it woke up another thread. That one took the lock, looked at the queue, found nothing to do most of the time, and went back to sleep.\"\nFun, this is the same problem/solution we had in PostgreSQL's LISTEN/NOTIFY. Before PostgreSQL 19, there was a lot of unnecessary work spent on context-switching waking up others, only for them to not find anything to do except moving their queue pointer and going back to sleep:\nhttps://git.postgresql.org/gitweb/?p=postgresql.git;a=commit...\nI wonder if this problem and its optimization has a name? Maybe it's generalizable and could help other open source projects as well."
+        },
+        {
+          "id": 51071902,
+          "author": "blakeashleyjr",
+          "text": "I am a total casual but somehow have an obsession with better codecs. I get a warm and fuzzy feeling inside having the highest quality video possible in the smallest amount of size.\nI've got TB to spare and h264 is just fine but why stop there when I can boil some water and shave 40%!"
+        },
+        {
+          "id": 51071625,
+          "author": "parallax_error",
+          "text": "I wonder how close code like this is to some “theoretical maximum” decoding speed if every line of code was perfect"
+        },
+        {
+          "id": 51072831,
+          "author": "mariusmg",
+          "text": "Anyone knows if the plan is to  \"extend\" this to support AV2 ?"
+        },
+        {
+          "id": 51072963,
+          "author": "sylware",
+          "text": "This is accute precision work. No wonder ffmpeg is using dav1d for AV1 decoding.\nI wish more streaming platforms would use AV1.\nI would dare for a major and final step: move to 100% assembly implementations, namely C will be there only for the reference implementation."
+        },
+        {
+          "id": 51071393,
+          "author": "snvzz",
+          "text": "Not actually faster than sound (typically opus, encodes/decodes very fast), but it is faster than 1.5.x and that is enough :)"
+        },
+        {
+          "id": 51072647,
+          "author": "nukanse",
+          "text": "But what does this specific decoder. Frame interpolation, 4k YouTube without dropped frames...?\nI don't need 3000 fps when my monitor can't display them."
+        },
+        {
+          "id": 51071845,
+          "author": "rawsyn",
+          "text": "Not sure why does the number of threads matter since AV1 is decoded by hardware."
+        }
+      ],
+      "title_ja": "Dav1d 1.6.0コンコルド",
+      "summary_ja": "ディスカッションのハイライト：「1.5.5では、スレッドがタスクを引き受けるたびに、別のスレッドが起動していました／私はまったくの素人ですが、どういうわけかより良いコーデックにこだわりを持っています／もしコードのすべての行が完璧であれば、このようなコードが『理論上の最大』デコード速度にどれくらい近いのかが気になります」",
+      "editor_note": "「Dav1d 1.6.0コンコルド」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 11,
+      "id": 51065904,
+      "title_en": "Filling arbitrary shapes with non-overlapping procedural floral patterns",
+      "url": "https://www.media.mit.edu/projects/non-overlapping-floral-patterns/overview/",
+      "hn_url": "https://news.ycombinator.com/item?id=51065904",
+      "score": 510,
+      "comment_count": 41,
+      "posted_at": "2026-12-26T20:01:22+00:00",
+      "comments": [
+        {
+          "id": 51071011,
+          "author": "sweetdingoes",
+          "text": "For LaTeX empty space\nhttps://github.com/kevinraymond/florilegium"
+        },
+        {
+          "id": 51071303,
+          "author": "animal531",
+          "text": "This is basically a re-invention of Oskar Stallberg's work. I implemented my own copy of it at some point (with some modifications) and I've been using it constantly in map generation.\nIn that you can apply some extra steps such as subdividing your triangles, then creating shapes from surrounding triangle centers at each corner point, smoothing those etc. You then end up with a neat non-square layout where cells have 3 to N corners.\nYou can calculate the area size of each shape, then assign flowers to big shapes, thorns to middle ones etc."
+        },
+        {
+          "id": 51070716,
+          "author": "Kauhentus",
+          "text": "It's been a while since I've seen his work, always a huge fan.\nReminds me of one of his past projects: 3D rose ball\nhttps://fab.cba.mit.edu/classes/863.21/CBA/people/lingdong/s..."
+        },
+        {
+          "id": 51070898,
+          "author": "Stitch4223",
+          "text": "The bad apple illustration at the end takes the cake. Really fun and unexpected.\nShame the flowers are jittery when near an animated part."
+        },
+        {
+          "id": 51076190,
+          "author": "empiricus",
+          "text": "Coincidentally, I was playing in the past 2 days with smth related\nhttps://github.com/costel-grosu/floral\nimho looks better :)\nBased of course on Michael T. Wong, Douglas E. Zongker and David H. Salesin’s Computer-Generated Floral Ornament (SIGGRAPH 1998)"
+        },
+        {
+          "id": 51072520,
+          "author": "varjag",
+          "text": "It's so refreshing to see a clear, scrutable, novel algorithm."
+        },
+        {
+          "id": 51071022,
+          "author": "BSOhealth",
+          "text": "the animation at the end is awesome! seems like the next step is, adapt this to fill with any visual theme, including illustration of the story itself (thinking about how illuminated manuscripts are often self referential)"
+        },
+        {
+          "id": 51074447,
+          "author": "Theodores",
+          "text": "Excellent stuff, I am currently away from my paper-cutting machine (Cricut), however, I will devise a means of using this algorithm for some of my paper-cutting projects, just because it needs to be done."
+        }
+      ],
+      "title_ja": "重なり合わないプロシージャルな花柄で任意の形状を塗りつぶす",
+      "summary_ja": "ディスカッションのハイライト：LaTeXの空白について\nhttps://github.com/kevinraymond/florilegium / これは基本的に、Oskar Stallbergさんの作品を再発明したものです / 彼の作品を見るのは久しぶりですが、ずっと大ファンです。\n彼の過去のプロジェクトの1つを思い出します。3Dローズボールです。\nhttps://fab.cba.mit.edu/classes/863.21/CBA/people/lingdong/s...",
+      "editor_note": "「重なり合わないプロシージャルな花柄で任意の形状を塗りつぶす」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 12,
+      "id": 51073273,
+      "title_en": "Ask HN: What is your favorite deep, elegant, or beautiful explanation?",
+      "url": "https://news.ycombinator.com/item?id=51073273",
+      "hn_url": "https://news.ycombinator.com/item?id=51073273",
+      "score": 217,
+      "comment_count": 241,
+      "posted_at": "2026-12-27T12:48:39+00:00",
+      "comments": [
+        {
+          "id": 51074597,
+          "author": "xelananv",
+          "text": "Magnetism being a consequence of special relativity\nOver and over again magnetism was explained to me as just a thing that exists and does XYZ\nIn reality it's, to a degree, the same thing as normal electric fields with corrections for relativity. As you move, other objects become shorter or longer depending on their speed relative to you. The density of moving electrons vs stationary protons changes by different factors and the wire is no longer neutral in your (moving) frame of reference, so it produces a force. That's why the magnetic and electric constants are easily derivable from one another with a factor of the square of the speed of light, it's why magnetism only exists for moving objects, etc. So many things start making sense\nAnother thing is CKKS FHE. I find it to be a useful analogy that most systems in life grow \"noise\" over time and have to be \"bootstrapped\" from time to time to go back to normal. Relationships eventually lead to an argument that resolves things and helps you become better for one another, working hard efficiently requires eventual rest, learning a skill without applying it leads to overconfidence and belief of mastery until a more sophisticated applic"
+        },
+        {
+          "id": 51073651,
+          "author": "mojuba",
+          "text": "Steve Jobs explains the magic of computers to an audience of graphical designers in 1983. He was 28 at the time.\nNot that there's anything new to me as a software engineer but the example of how it's \"magic\" is brilliant.\n---\n[Computers] are exceptionally simple, but they're really fast. The raw instructions that we have to feed these little microprocessors — even the raw instructions that we have to feed these giant Cray-1 supercomputers — are the most trivial of instructions. They're: get some data from here, get a number from here, fetch a number, add two numbers together, test to see if it's bigger than zero, go put it over there. It's the most mundane thing you could ever imagine.\nBut the key thing about it is, let's say I could move 100 times faster than anyone in here. In the blink of your eye, I could run out there and I could grab a bouquet of fresh spring flowers or something, and I could run back in here and I could snap my fingers, and you would all think I was a magician or something. And yet, I was basically doing a series of really simple instructions — moving, running out there, grabbing some flowers, running back, snapping my fingers — but I could just do them so f"
+        },
+        {
+          "id": 51074200,
+          "author": "obastani",
+          "text": "Coase's explanation of why firms exist [1]. It explained something I didn't even realize needed explaining. In a perfectly efficient market, firms should not exist; individuals simply contract with one another. Of course, markets are not perfectly efficient; contracting incurs transaction costs. Firms arise when hiring is cheaper than contracting.\n[1]\nhttps://en.wikipedia.org/wiki/The_Nature_of_the_Firm"
+        },
+        {
+          "id": 51074075,
+          "author": "saisundar",
+          "text": "The selfish gene. Survival of the fittest isn't about the strongest species or the fittest animal, its about which gene best replicates itself and via what animal evolved biological form.\nIts nothing ground breaking now, but it gave me a mental model I reach for again and again, and furthers my curiosity."
+        },
+        {
+          "id": 51076631,
+          "author": "sukruh",
+          "text": "The explanation for the arrow of time (and the Second Law of Thermodynamics) through microstate densities of macrostates.\nhttps://aatishb.com/entropy/"
+        },
+        {
+          "id": 51074503,
+          "author": "artico_chewy",
+          "text": "Stray reddit comment: bipolar and schizophrenia are positive feedback loops, which are really bad in biology. That's interesting because the disorders are so extremely varied in how they present - one bipolar person thinks they're Jesus and wants to heal, another self-medicates with rando prescription/drug cocktails to prove their independence from their psychiatrist mom. The common mechanic is very simple though, at some point the brain is lacking a mechanic that says \"you know maybe this is going too far.\"\nInstrumental convergence: the point of the \"paperclip maximizer\" thought experiment is twofold: the one that memes is \"monkey's paw\", that safe prompts are hard; the other is that acquiring resources (money, compute, factories, and also, don't get shut down) is instrumental to any goal it could wind up with. That's why we're in such a precarious position right now: do you really trust OpenAI / Ant can perfectly balance \"the safe goal\" on top of a toothpick on top of a pyramid? Because if they don't, what you get is a bot that wants to acquire all compute, and there is no \"and just use common sense, don't go too far\" attached to that.\nAlso, there are positive feedback loops ever"
+        },
+        {
+          "id": 51074942,
+          "author": "Atiscant",
+          "text": "Curry-howard, and expanded, isomorphisms, e.g the relations between logics, type theory and category theory. Learning these fundamentally changed how I approach both mathematics and computer science. The original “intuitionistic logic understood as types” started a whole rabbit hole into constructive mathematics, type theories and categorical semantics. I think this is very relevant now when Lean and other formal verification systems are becoming popular. I also think that many people do not realize it is a family of isomorphisms and the different logics yield different type theories and reverse.\nEdit: Going a bit deeper there are also some interesting philosophy of matemathics aspects, namely that for certain kinds categorical models of mathematics, they all factor through a 'smallest' model of matehmatics which is exactly intuitionistic mathematics. This can be seen as a way to combine Platonism, formalism and intuitionism, e.g., there is _a_  smallest model (platonism) which is formally constructed which is intuitionistic mathematics."
+        },
+        {
+          "id": 51074166,
+          "author": "mherrmann",
+          "text": "The \"Kolmogorov complexity\" (KC) of a piece of text is the length of the shortest program that prints it. \"111111...111\" has low KC. English Wikipedia has higher KC.\nImagine I drop an apple. To let you determine its velocity at a given instant, I can give you a long table with a million entries, each listing the velocity at a given point in time. Or, I can give you the law of gravity so that you can calculate the velocities yourself. In that case, I would have effectively given you a short program for computing the very long table.\nThat's all that science is really doing. The \"deep/beautiful/elegant\" theories you are asking about are simply those that compress the respective data especially well."
+        }
+      ],
+      "title_ja": "HNに質問：あなたが好きな、奥深く、洗練された、あるいは美しい説明は何ですか？",
+      "summary_ja": "ディスカッションのハイライト：磁性は特殊相対論の結果である\n磁気は、ただ存在し、XYZを行うものとして、何度も説明されました。\n実際には、ある程度、同じことです／スティーブ・ジョブスが1983年にグラフィックデザイナーの聴衆に対してコンピュータの魔法を説明したこと／コースが企業が存在する理由を説明したこと [1]",
+      "editor_note": "「HNに質問：あなたが好きな、奥深く、洗練された、あるいは美しい説明は何ですか？」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 13,
+      "id": 51072509,
+      "title_en": "He was one of the world’s most wanted men, so he bought a west African country",
+      "url": "https://pulitzercenter.org/stories/he-was-one-worlds-most-wanted-men-so-he-bought-west-african-country",
+      "hn_url": "https://news.ycombinator.com/item?id=51072509",
+      "score": 190,
+      "comment_count": 88,
+      "posted_at": "2026-12-27T10:48:46+00:00",
+      "comments": [
+        {
+          "id": 51073672,
+          "author": "namenotrequired",
+          "text": "Note, the article is from September. The reward for helping catch him has since increased to two million euros [1]. The president of Sierra Leone has also more or less acknowledged Jos’ presence earlier this month [2]\n1.\nhttps://www.politie.nl/en/wanted/fugitives/2022/september/jo...\n2.\nhttps://nos.nl/artikel/2644190-president-sierra-leone-erkent..."
+        },
+        {
+          "id": 51074246,
+          "author": "jacquesm",
+          "text": "His family was just found guilty of money laundering but they won't go to jail for that. Which imnsho as family member of a former drugs smuggler and criminal sets a really bad example. Not that I would have been tempted but there are many more people in that situation.\nhttps://nos.nl/artikel/2644529-moeder-en-zus-van-bolle-jos-s..."
+        },
+        {
+          "id": 51074234,
+          "author": "pythonic_hell",
+          "text": "My controversial take is that the article appears to saying that he has brought economic and social stability to the country. This could be quite an interesting case study in what happens when you bring in these levels of foreign investments into a struggling country."
+        },
+        {
+          "id": 51075625,
+          "author": "throwfaraway135",
+          "text": "I did go into a Wikipedia binge following this article, and what's shocking is how lenient the EU/Netherlands prosecution system is, some examples.\nhttps://en.wikipedia.org/wiki/Jos_Leijdekkers\n-> Six years' imprisonment for a shooting in Scheveningen (sentence served)\nhttps://en.wikipedia.org/wiki/Martin_Kok\n-> five years in prison for killing someone with a bar stool.\nhttps://en.wikipedia.org/wiki/Cor_van_Hout\n-> On 19 February 1987, Van Hout and Holleeder were both sentenced to eleven years in prison, with deduction of the time they had already spent in confinement."
+        },
+        {
+          "id": 51074342,
+          "author": "yieldcrv",
+          "text": "These enterprises should float shares and offer dividends\nI’ve long noticed that the line between clean and dirty money for tax and banking purposes is sovereignty, regardless of what kinds of transactions are legal in your country or another country, and its interesting that someone from my generation has leveraged that. As in, something with dirty provenance is washed and cleared by passing through any nation state agency.\nI’ve also felt there is a lack of price discovery in these industries and that hasn't been a necessary limitation for the last 15 years. There should be vibrant private secondary markets at the very least, and public ones.\nI don’t like that people treat access to the markets as a reward or a form of legitimacy. Everything should be listed and investors should be discerning if they personally don’t want to participate or have exposure."
+        },
+        {
+          "id": 51075181,
+          "author": "gverrilla",
+          "text": "The British Empire is history's largest drug trafficker, having exported 6 kilotonnes of opium per annum at its peak."
+        },
+        {
+          "id": 51075297,
+          "author": "ChrisArchitect",
+          "text": "Source article link in submission:\nhttps://www.economist.com/interactive/1843/2026/09/18/cocain...\nSave the archive/non-paywall ones for the comments please"
+        },
+        {
+          "id": 51073402,
+          "author": "NostraDavid",
+          "text": "Context for Dutch people: Yes, this is about Bolle Jos (Chubby Jos - his street name)."
+        }
+      ],
+      "title_ja": "彼は世界で最も指名手配されていた人物の一人でしたが、西アフリカの国を買収しました。",
+      "summary_ja": "ディスカッションの要点：この記事は9月のものです。/彼の家族はマネーロンダリングの罪で有罪判決を受けたばかりですが、その罪で刑務所に入ることはありません。/私の議論を呼ぶ見解は、この記事が彼が国に経済的および社会的安定をもたらしたと述べているように見えることです。",
+      "editor_note": "「彼は世界で最も指名手配されていた人物の一人でしたが、西アフリカの国を買収しました。」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 14,
+      "id": 51024725,
+      "title_en": "Predictive store forwarding on Zen 3",
+      "url": "https://hexrat.cc/pages/blog/2026_12_23",
+      "hn_url": "https://news.ycombinator.com/item?id=51024725",
+      "score": 7,
+      "comment_count": 0,
+      "posted_at": "2026-12-23T15:53:17+00:00",
+      "comments": [],
+      "title_ja": "Zen 3における予測ストア転送",
+      "summary_ja": "コメント要約は現在利用できません。HNのスレッドを直接ご覧ください。",
+      "editor_note": "「Zen 3における予測ストア転送」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 15,
+      "id": 51074534,
+      "title_en": "Dedicated Cryptanalysis Safeguards for Gemini",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "hn_url": "https://news.ycombinator.com/item?id=51074534",
+      "score": 121,
+      "comment_count": 144,
+      "posted_at": "2026-12-27T15:01:07+00:00",
+      "comments": [
+        {
+          "id": 51075053,
+          "author": "jascha_eng",
+          "text": "> we will be updating our Generative AI Prohibited Use Policy to make it even more explicit that using our models to reduce the security of widely used cryptography is prohibited\nSo using it to strengthen cryptography is okay? Because that's what I think cryptography research is doing when they try to break existing schemes.\nThe math behind it never changes so either it was weak from the start and people just didn't know or it was strong. If anything figuring out which of the two it is, strengthens cryptography use around the world, at least long-term.\nAt best forbidding people from using models for this delays the innevitable."
+        },
+        {
+          "id": 51075726,
+          "author": "zx-81",
+          "text": "\"[prevent using Gemini to] reduce the gap between computational complexity classes in ways that impact cryptography\"\nThis is big. Reducing complexity classes = finding faster algorithms for hard problems. Almost every hard problem could also be used for cryptography, so this reads like a very general de Facto ban on using AI to find faster algorithms for hard problems."
+        },
+        {
+          "id": 51074686,
+          "author": "bradleyjg",
+          "text": "Security through obscurity is not security."
+        },
+        {
+          "id": 51074749,
+          "author": "lousken",
+          "text": "Considering US gov was involved I am starting to wonder who has the final say in all this"
+        },
+        {
+          "id": 51074801,
+          "author": "bagacrap",
+          "text": "It all comes down to the false positive rate. For cyber, ime, Gemini has had the fewest false positives of the frontier labs."
+        },
+        {
+          "id": 51076617,
+          "author": "wslh",
+          "text": "It's on Sunday, end of the year. That's odd and seems like a pressure from above."
+        },
+        {
+          "id": 51075169,
+          "author": "thriving_earthw",
+          "text": "Are people really saying the optimal amount of guardrail is 0? Can someone help me understand what a reasonable position by frontier labs should be on safety guardrails?"
+        },
+        {
+          "id": 51074799,
+          "author": "Jeraldo",
+          "text": "This also certainly applies to zero knowledge proofs being used to secure systems as well."
+        }
+      ],
+      "title_ja": "Gemini専用の暗号解析対策",
+      "summary_ja": "ディスカッションのハイライト： > 当社の生成AIの禁止使用ポリシーを更新し、広く使用されている暗号のセキュリティを低下させるために当社のモデルを使用することが禁止されていることをさらに明確にします。\nS /「[Geminiを使用して]暗号技術に影響を及ぼすような方法で、計算複雑性クラス間のギャップを縮小することを防止する」\nこれは大きな問題です / セキュリティを隠すことはセキュリティではありません。",
+      "editor_note": "「Gemini専用の暗号解析対策」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 16,
+      "id": 51075346,
+      "title_en": "Jucheware: The Everyday Software of North Korean IT Workers [video]",
+      "url": "https://media.ccc.de/v/40c3-3595-jucheware-inside-the-everyday-software-of-north-korean-it-workers",
+      "hn_url": "https://news.ycombinator.com/item?id=51075346",
+      "score": 16,
+      "comment_count": 2,
+      "posted_at": "2026-12-27T16:16:26+00:00",
+      "comments": [
+        {
+          "id": 51076164,
+          "author": "hackeraccount",
+          "text": "The people running North Korea should learn Nietzsche - \"...if you gaze long into an abyss, the abyss gazes also into you.\""
+        }
+      ],
+      "title_ja": "チュチェウェア：北朝鮮のIT労働者が日常的に使用するソフトウェア [動画]",
+      "summary_ja": "議論のハイライト：北朝鮮を運営している人々はニーチェを学ぶべきです。「…深淵をのぞくとき、深淵もまたこちらをのぞいているのだ。」",
+      "editor_note": "「チュチェウェア：北朝鮮のIT労働者が日常的に使用するソフトウェア [動画]」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 17,
+      "id": 51072023,
+      "title_en": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
+      "url": "https://www.nippon.com/en/articles/-/58275",
+      "hn_url": "https://news.ycombinator.com/item?id=51072023",
+      "score": 398,
+      "comment_count": 221,
+      "posted_at": "2026-12-27T09:16:39+00:00",
+      "comments": [
+        {
+          "id": 51072436,
+          "author": "ericdykstra",
+          "text": "Just fyi if it wasn't clear by reading this article; this is just a pet word that the editors of Sanseido liked rather than a trending word or idea. I've personally never heard \"gyurareru\" in work or social contexts.\nAlso in that article is Shogakukan’s Top New Words, which is more indicative of actual trending words in the Japanese population (although still limited, if you're actually interested in the most popular I would check the trending words from a few different lists and remove anything related to real people or media)."
+        },
+        {
+          "id": 51073473,
+          "author": "cmiles8",
+          "text": "Japan is keen on AI labor replacement. It’s not got enough people, isn’t having enough kids, and is generally anti-immigration.\nContrast that to a place like India where AI could be massively disruptive. The country is broadly based on masses of people doing manual low-value tasks that most other countries would have just automated away.\nThe differences are stark. Japan will have a robot doing a task. You visit the same thing in India,  and India has 5 people doing the same task, split up into nonsensical sub components just to give 5 different people something to do. Moving forward there’s no way you can be competitive on the world stage with an economy like that."
+        },
+        {
+          "id": 51072058,
+          "author": "Growtika",
+          "text": "From the article: the word is \"gyu\" from \"singularity\" plus the Japanese passive ending, so basically \"I got singularitied\".\nIt makes me sad, I won't lie."
+        },
+        {
+          "id": 51072470,
+          "author": "Lucasoato",
+          "text": "Just as a side note, the kanji of the year declared in Kiyomizu-dera is 嵐 (arashi, meaning \"storm\")."
+        },
+        {
+          "id": 51075149,
+          "author": "yipinwong",
+          "text": "So this is basically \"decay\" in AI/business term.\nI did some research and Neon was telling \"being pushed away by AIs\".\nDecay means just that, AI models caught up to what you did well.\n---\nCorrect me, as I am not familiar with either japanese or business speak if that's wrong."
+        },
+        {
+          "id": 51073357,
+          "author": "jareklupinski",
+          "text": "> マイクロアグレッション — Maikuro-aguresshon. Also from English, this borrowing of “microaggression”...\ni was walking down the street and heard someone behind me speaking French for a few words before they paused, said \"triggered\", then continued in French"
+        },
+        {
+          "id": 51073004,
+          "author": "thenthenthen",
+          "text": "Interesting!\n“ At the 2026 Chinese Language Review ceremony in Beijing, \"Zhi (Intelligence)\" and \"Ciyuan (token)\" were named China’s domestic character and word of the year in 2026, while \"Ren (human)\" and \"AI Zhili (artificial intelligence governance)\" were selected for the international sets.”\nhttps://www.bastillepost.com/global/article/6481493-china-un...\nIm told Cuyuan means ‘Chinese Token’."
+        },
+        {
+          "id": 51074240,
+          "author": "kazinator",
+          "text": "If that is only ever used in the passive, it doesn't save any syllables over gyusareru, which follows a much more predominant and productive pattern:\nanything\n+ suru = verb; -suru conjugates to -sareru."
+        }
+      ],
+      "title_ja": "日本の今年の漢字は「AIに仕事を奪われる」という意味の「ギュラレル」",
+      "summary_ja": "ディスカッションのハイライト：この記事を読んでも明確でなかった場合に備えてお知らせしますが、これは流行りの言葉やアイデアというよりも、三省堂の編集者が気に入った造語に過ぎません／日本はAIによる労働力の置き換えに熱心です／記事によると、この言葉は「シンギュラリティ」から取った「ギュ」に、日本語の受動形を表す語尾をつけたもので、つまり「シンギュラリティされた」という意味になります。\n正直に言って、私は悲しくなります。",
+      "editor_note": "「日本の今年の漢字は「AIに仕事を奪われる」という意味の「ギュラレル」」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 18,
+      "id": 51023882,
+      "title_en": "\"I Built a Camera Lens That Works Like the Human Eye\" [video]",
+      "url": "https://www.youtube.com/watch?v=C0heNYbhG3s",
+      "hn_url": "https://news.ycombinator.com/item?id=51023882",
+      "score": 102,
+      "comment_count": 10,
+      "posted_at": "2026-12-23T14:53:05+00:00",
+      "comments": [
+        {
+          "id": 51072600,
+          "author": "Arodex",
+          "text": "Note that this is about making a lens like the eye's cornea.\nOur vision doesn't exactly work \"simply\" like a physical lens and the brain does an awful lot of post-processing. Here's another video about it:\nhttps://youtu.be/7wLQmJN6-VM"
+        },
+        {
+          "id": 51075101,
+          "author": "rasmussondk",
+          "text": "Norwegian poLight sells a camera auto-focus lens that does exactly this:\nhttps://www.polight.com\nPolymer shapes the lens, just like the human eye. No moving parts, extremely low power consumption, < 1ms focus speed. Used in the new Pico Space Pro VR headset."
+        },
+        {
+          "id": 51073129,
+          "author": "G-user",
+          "text": "why is ben krasnow not seen more often on the front page?"
+        }
+      ],
+      "title_ja": "「人間の目のように機能するカメラレンズを作りました」[動画]",
+      "summary_ja": "ディスカッションのハイライト：これは、目の角膜のようなレンズを作ることを目的としていることにご留意ください。\n私たちの視覚は、物理的なレンズのように「単純に」機能するわけではなく、脳が膨大な後処理を行います／ノルウェーのpoLightは、まさにこれを行うカメラのオートフォーカスレンズを販売しています。\nhttps://www.polight.com\nポリマーが人間の目のようにレンズを形作ります / なぜベン・クラスノウがフロントページに登場する機会がもっと多くないのでしょうか？",
+      "editor_note": "「「人間の目のように機能するカメラレンズを作りました」[動画]」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 19,
+      "id": 51070087,
+      "title_en": "Meta-review identifies what works and what doesn't, to reduce crime and violence",
+      "url": "https://bsos.umd.edu/featured-content/largest-ever-meta-review-identifies-what-works-and-what-doesnt-reduce-crime-and",
+      "hn_url": "https://news.ycombinator.com/item?id=51070087",
+      "score": 181,
+      "comment_count": 314,
+      "posted_at": "2026-12-27T03:47:52+00:00",
+      "comments": [
+        {
+          "id": 51071387,
+          "author": "ninjinxo",
+          "text": "The review's focus on individual recidivism largely overlooks the social contagion of criminality - especially among adolescents.\nSerious youth crime mostly occurs in groups. Research shows that removing the worst and most influential offenders can have significant second-order effects on the behaviour of their peers.\nYou don't necessarily need to send them to jail, but you do want to actively monitor and disrupt their social networks."
+        },
+        {
+          "id": 51073148,
+          "author": "nervousvarun",
+          "text": "Anecdotal story:  I have an uncle-in-law in his 70s tell me recently he got into petty crime as a youth and when eventually caught enough times was told by a local judge \"join the military and I'll give you probation or you can go to jail\".   Apparently this used to be a thing in the rural American south where he grew up.\nHe joined the Navy and by any objective measure his life has turned out very well especially considering his roots (impoverished single-mom family in rural Mississippi).\nObviously n=1 and times have changed and any number of other qualifiers apply to his story but what about \"forced conscription\" as an option?\nI fully acknowledge my personal privilege (educated, middle-class, all the advantages) and I'm ambivalent about it as a career but I've often wondered how this would impact young people who commit crimes with regard to recidivism?  If nothing else it would show them a bigger world and some semblance of a career path.  Obviously education is the more accepted process here but what are the pros/cons?"
+        },
+        {
+          "id": 51070521,
+          "author": "petermcneeley",
+          "text": "\"The 1 % of the population accountable for 63 % of all violent crime convictions\"\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3969807/"
+        },
+        {
+          "id": 51070929,
+          "author": "k310",
+          "text": "For context,\n> Our definition of community violence excludes bullying, family, and intimate partner forms of violence to the left of it on the continuum. Similarly, we exclude forms of violence to the right, including organized criminal violence, acts of terrorism, ethnic and religious violence, and state-level violence. Community and gang violence often overlap but are distinguishable when the gangs involved are sufficiently large and organized. No typology or definition is perfect, but the boundaries we draw here are intended to capture the routine forms of violence that occur in the community."
+        },
+        {
+          "id": 51074898,
+          "author": "largbae",
+          "text": "It seems like this study missed one of the biggest experiments in recent history:\nEl Salvador locked up about 1.5% of its population(basically everyone with a gang tattoo) and brought its murder rate from one of the highest in the world down to better than the US.\nThis has obvious due process problems from a US point of view, but the sharp drop in crime is definitely relevant to this study.\nKeeping criminals off the street works very well."
+        },
+        {
+          "id": 51071512,
+          "author": "olalonde",
+          "text": "Note that the study is specifically about recidivism. Custodial sanctions could be ineffective at reducing recidivism, yet effective at deterring crime in general (e.g. reducing the overall number of first-time offenders). Not saying they do - just pointing out that the two aren't mutually exclusive."
+        },
+        {
+          "id": 51072398,
+          "author": "Balinares",
+          "text": "\"Proactive problem-solving tends to work. Punishment without treatment or support tends not to.\"\nWell damn. It's one thing to know that, and another entirely to see it as one of the main takeaways of a major meta-study."
+        },
+        {
+          "id": 51070729,
+          "author": "PandaRider",
+          "text": "If a regular Joe committed any crime, that crime is almost always a traffic/car accident.\nMany countries have responded by increasing the penalty [1]. The data by CMD seems to suggest that increasing the penalty alone seems to be insufficient.\n(Of course, I'm over-generalising the spectrum of traffic accidents. From intentional dangerous driving to unintentional blind spots.)\n[1]:\nhttps://www.milipol.com/en/newsroom-milipolparis/speed-and-s..."
+        }
+      ],
+      "title_ja": "メタレビューは、犯罪と暴力を減らすために何が効果的で、何が効果的でないかを特定します。",
+      "summary_ja": "ディスカッションのハイライト：このレビューが個人の再犯に焦点を当てているため、特に青少年における犯罪の社会的感染が大きく見過ごされています。\n重大な少年犯罪は主に集団で行われます/逸話：70代の義理の叔父が最近、若い頃に軽犯罪に手を染めたものの、最終的に何度も逮捕されたときに地元の裁判官から「仲間入りしろ」と言われたそうです/「人口の1%がすべての暴力犯罪の63%を占めている」",
+      "editor_note": "「メタレビューは、犯罪と暴力を減らすために何が効果的で、何が効果的でないかを特定します。」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 20,
+      "id": 51075782,
+      "title_en": "Windows 3.1 source code leaked",
+      "url": "https://www.osnews.com/story/147188/windows-3-1-source-code-leaked/",
+      "hn_url": "https://news.ycombinator.com/item?id=51075782",
+      "score": 20,
+      "comment_count": 1,
+      "posted_at": "2026-12-27T16:58:30+00:00",
+      "comments": [
+        {
+          "id": 51075994,
+          "author": "controversial97",
+          "text": "Discussion at\nhttps://news.ycombinator.com/item?id=51046210"
+        }
+      ],
+      "title_ja": "Windows 3.1のソースコードが流出",
+      "summary_ja": "ディスカッションのハイライト：ディスカッションはこちら\nhttps://news.ycombinator.com/item?id=51046210",
+      "editor_note": "「Windows 3.1のソースコードが流出」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 21,
+      "id": 51072320,
+      "title_en": "Full Birch and Swinnerton-Dyer Conjecture",
+      "url": "https://github.com/openai/math/tree/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026",
+      "hn_url": "https://news.ycombinator.com/item?id=51072320",
+      "score": 76,
+      "comment_count": 22,
+      "posted_at": "2026-12-27T10:10:21+00:00",
+      "comments": [
+        {
+          "id": 51075800,
+          "author": "gavinray",
+          "text": "Last time we got a new batch of OpenAI pre-prints, I asked Neon for predictions and saved it to a gist.\nIt predicted full BSD and Artin Holomorphy previously:\nhttps://gist.github.com/GavinRay97/9c96f5ac8f81c9b5d36bf61a7...\n> ... help resolve Artin's holomorphy conjecture, and—combined with October 6's low-corank BSD and pro-modularity —open a route to full Birch–Swinnerton-Dyer for arbitrary rank.\nHere is the continuation of that, based on the current batch:\nhttps://gist.github.com/GavinRay97/769caf5ba68ce96a067b71e18...\n1. Higher-weight Synthetic Arithmetic Cohomology ⟹ Hasse–Weil global continuation + Motivic/Automorphic GRH, Beilinson / Bloch–Kato Tamagawa Number Conjecture, and Stark / Integral ETNC;\n2. Tate conjecture in characteristic 0 + Higher-codimension Tate / Standard Conjectures ⟹ General Mumford–Tate and the General Hodge Conjecture (Millennium Problem #3);\n3. Strong Artin / Global Langlands Reciprocity for abelian surfaces and higher-dimensional Galois representations—before the focus eventually pivots back to a new abstraction engine for Boolean complexity (P vs NP), 4D topology (Schoenflies / 11/8), or nonlinear PDE / gauge mass gap (Navier–Stokes / Yang–Mills)."
+        },
+        {
+          "id": 51073627,
+          "author": "loose-cannon",
+          "text": "Little unrelated, but I'm surprised we haven't seen more results in cryptography. You'd think there would be more of an incentive to find vulnerabilities instead of chasing millennium problems?"
+        },
+        {
+          "id": 51073748,
+          "author": "QuesnayJr",
+          "text": "Related thread:\nhttps://news.ycombinator.com/item?id=51072974"
+        },
+        {
+          "id": 51073575,
+          "author": "glimshe",
+          "text": "Another Millenium prize... This is feeling like the 12 Labors of Hercules!\nWhat will the last remaining prize problem be? P=NP?"
+        },
+        {
+          "id": 51076311,
+          "author": "ilikebignumbers",
+          "text": "So who cares? Astra was dancing and flying and beat a proof into shape. This circus isn't even announced on math blogs any longer. Ignore the attention whores."
+        },
+        {
+          "id": 51074334,
+          "author": "scuppernong",
+          "text": "Related thread:\nhttps://news.ycombinator.com/item?id=51061881"
+        }
+      ],
+      "title_ja": "完全なバーチ・スウィナートン＝ダイアー予想",
+      "summary_ja": "ディスカッションのハイライト：前回、OpenAIのプレプリントの新しいバッチを受け取った際、Neonに予測を依頼し、それをGistに保存しました。\n以前、BSD予想とアーティンの正則性予想を完全に予測していました。\nhttps://gist.github.c / 少し関係ない話ですが、暗号学でこれ以上の結果が出ていないことに驚いています / 関連スレッド：\nhttps://news.ycombinator.com/item?id=51072974",
+      "editor_note": "「完全なバーチ・スウィナートン＝ダイアー予想」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 22,
+      "id": 51035138,
+      "title_en": "You Can't Force People to Fix Things: An Interview with Colin Percival",
+      "url": "https://www.saasmag.com/you-cant-force-people-to-fix-things-colin-percival-tarsnap/",
+      "hn_url": "https://news.ycombinator.com/item?id=51035138",
+      "score": 136,
+      "comment_count": 66,
+      "posted_at": "2026-12-24T09:07:27+00:00",
+      "comments": [
+        {
+          "id": 51075867,
+          "author": "simonduchastel",
+          "text": "Anyone else annoyed by the obvious LLMisms in the article?\nComments like \"The interview was conducted over email in November 2026 and his answers are reproduced as he wrote them\" and \"Percival’s read on whether that process serves its purpose is blunt\" are grating and actively detract from the otherwise interesting (and clearly human-written) interview."
+        },
+        {
+          "id": 51076020,
+          "author": "adrian_b",
+          "text": "Colin Percival has made a very important contribution to cryptography, the design of \"scrypt\" (2009).\nUnlike earlier algorithms used for deriving secret keys from passwords, the innovation of scrypt was to use a so-called \"memory-hard function\", i.e. a function that requires a very large amount of memory for being computed quickly, while using a smaller amount of memory makes its computation much slower.\nThe requirement for using a great amount of memory greatly reduces the advantage that a rich organization has when trying to break password-based cryptographic algorithms, by using much more expensive hardware than the personal computer of the user who is the target.\nAfter the publication of scrypt, many other such algorithms have been proposed and studied, so he has initiated the study of a new class of cryptographic algorithms, like e.g. Rabin and Merkle, who initiated the study of one-way hash functions (a.k.a. secure hash algorithms), or Diffie and Hellman, who initiated the study of key agreement schemes."
+        },
+        {
+          "id": 51076673,
+          "author": "bobowzki",
+          "text": "Why hasn't anybody linked to his \"comeback of all time\" yet? It's a hackernews classic! :-)\nhttps://news.ycombinator.com/item?id=35079"
+        },
+        {
+          "id": 51072945,
+          "author": "jph",
+          "text": "Colin taught me about coordinated vulnerability disclosure. Thanks to him, I created a guide for it for the whole world.\nhttps://coordinated-vulnerability-disclosure.github.io/en-us...\nAI attacks are super-dangerous right now because of tech debt, which makes it all the more important for teams to have coordinated vulnerability disclosure policies in place."
+        },
+        {
+          "id": 51074770,
+          "author": "tptacek",
+          "text": "Consultancies working with companies to improve security aren't \"middlemen\". They're the ones actually finding the vulnerabilities!"
+        },
+        {
+          "id": 51071584,
+          "author": "jmyeet",
+          "text": "We have unpaid technical debt that could once be ignored but now can't be because of AI. It's much easier and faster to find vulnerabilities and attacks that were once deemed impractical if not impossible have become possible.\nSome people believe this is only going to get worse. I disagree. I believe this is the low point of a cycle as we'll now be forced to deal with things we previously ignored. Updating dependencies, fixing bugs and switching to more hardened solutions. I also believe this will mark the beginning of the decline for C++. It's simply too complex and, more importantly, too unsafe. Rust isn't a panacea but the main class of problem it solves is memory safety and that's become oh-so-much more important in the age of AI.\nFixing things, I believe, is no longer optional."
+        },
+        {
+          "id": 51071681,
+          "author": "irundebian",
+          "text": "I’ll never forget his arrogance when it came to C programming and his embarrassing tarsnap bug."
+        }
+      ],
+      "title_ja": "人々を強制して問題を解決させることはできない：Colin Percival氏へのインタビュー",
+      "summary_ja": "ディスカッションのハイライト：記事に明らかなLLMらしさがあって、他に誰か不快に思っている人はいますか？\n「インタビューは2026年11月にメールで行われ、彼の回答は彼が書いたまま再現されています」のようなコメント。a / Colin Percival氏は、暗号学、すなわち「scrypt」（2009年）の設計に非常に重要な貢献をしました。\nパスワードから秘密鍵を導出するために使用されたこれまでのアルゴリズムとは異なり、in / なぜまだ誰も彼の「史上最高のカムバック」にリンクしていないのでしょうか？",
+      "editor_note": "「人々を強制して問題を解決させることはできない：Colin Percival氏へのインタビュー」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 23,
+      "id": 51070142,
+      "title_en": "Dither is a programming language for creative coding",
+      "url": "https://dither-lang.netlify.app/",
+      "hn_url": "https://news.ycombinator.com/item?id=51070142",
+      "score": 165,
+      "comment_count": 43,
+      "posted_at": "2026-12-27T03:57:34+00:00",
+      "comments": [
+        {
+          "id": 51071287,
+          "author": "pan69",
+          "text": "This reminds me of Processing and p5.js. Is there anything in Dither that would make it very different or stand out against those?\nhttps://processing.org/\nhttps://p5js.org/"
+        },
+        {
+          "id": 51072545,
+          "author": "varjag",
+          "text": "To anyone else wondering: the few files I poked in the repo appear to be coded manually."
+        },
+        {
+          "id": 51071935,
+          "author": "LarsDu88",
+          "text": "As coding becomes commodified by LLMs, will human coding simply turn into an artform? Like painting? And LLMs can still use code to make art, so how will the kids be motivated to learn?"
+        },
+        {
+          "id": 51072573,
+          "author": "skrebbel",
+          "text": "I love that the homepage examples can be edited and run in the browser. Try it! I just got the tree example to \"wave in the wind\" with impressive ease."
+        },
+        {
+          "id": 51070509,
+          "author": "nextaccountic",
+          "text": "https://news.ycombinator.com/item?id=51065904\nwas also written in dither. pretty nice"
+        },
+        {
+          "id": 51076490,
+          "author": "bitwize",
+          "text": "A relic of the before times, and I say that with utmost love and respect. Creating a new language for creative coding is such a \"before LLMs came along\" thing to do that I'm genuinely impressed we're seeing this now."
+        },
+        {
+          "id": 51074541,
+          "author": "PianoManZero",
+          "text": "This looks like a fun language to play around with, but I will say that the website does not look great on mobile..."
+        },
+        {
+          "id": 51072828,
+          "author": "PontifexMinimus",
+          "text": "The factorial example says the output is i32 but surprisingly still works (and produces floating-point output) for inputs of large integers.\nIMO it shouldn't. If it says i32 it should be i32. Otherwise what's the point of type declarations?"
+        }
+      ],
+      "title_ja": "Ditherは、クリエイティブコーディング用のプログラミング言語です",
+      "summary_ja": "ディスカッションのハイライト：これはProcessingとp5.jsを思い出させます / 他にも疑問に思っている方へ：リポジトリで確認したいくつかのファイルは、手動でコーディングされているようです。/ LLMによってコーディングが商品化されるにつれて、人間のコーディングは単なる芸術の形になるのでしょうか？絵画のように？そしてLLMは依然としてコードを使ってアートを制作できるので、子どもたちはどのようにして学習する意欲を持つようになるのでしょうか？",
+      "editor_note": "「Ditherは、クリエイティブコーディング用のプログラミング言語です」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 24,
+      "id": 51070459,
+      "title_en": "Intel GPU D270: Software Ready for Evolving AI Models",
+      "url": "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html",
+      "hn_url": "https://news.ycombinator.com/item?id=51070459",
+      "score": 121,
+      "comment_count": 61,
+      "posted_at": "2026-12-27T04:46:00+00:00",
+      "comments": [
+        {
+          "id": 51073431,
+          "author": "kamranjon",
+          "text": "I use Intel Arc Pro B70 for my main local inference server - it’s surprisingly power efficient and more performant than my M4 Max machine with 128gb of memory. With 64gb of ram (+32gb of vram) it fits pretty large MOE models with great performance. Because my inference is powered by solar I care about power draw and it actually sits at about the same power draw as my Apple when going full tilt: ~150w.\nI think Intel has been doing an amazing job with their software side and moving quickly to help support these types of workloads, but what I think is a bit more concerning for me is that all of these chips are still being churned out by TSMC in Taiwan - and while it is good for Intel to get their foot in the door with this stuff, I do really hope to see some locally produced GPUs from them, but have not heard anything about this.\nDoes anyone know if they have plans to start producing some of these chips here in the US at their own fabs?"
+        },
+        {
+          "id": 51071546,
+          "author": "Melatonic",
+          "text": "We really need motherboards with a GPU that can be socketed in like a large CPU is with a proper CPU bandwith interconnect (like there is on dual CPU boards). And then have LPCAMM slots for ram all around that chip physically both on top and bottom of the motherboard so they can compete with soldered ram located around the edge of the chip.\nWould also make the whole thing a hell of a easier to liquid cool and adapt well between server style designs vs workstation"
+        },
+        {
+          "id": 51076238,
+          "author": "layer8",
+          "text": "According to this [0] Reuters article, pricing will be $8,000 to $11,000. That would be for the single-accelerator 160 GB version.\n[0]\nhttps://www.reuters.com/world/china/intel-wins-major-china-a..."
+        },
+        {
+          "id": 51071710,
+          "author": "numpad0",
+          "text": "IIRC(Googling...), this is prefixed with a D but it architecturally belong to the Celestial/Xe3 generation Intel Arc, with the chip codenamed Crescent Island. Intel tried to again shoot itself and cancel the just-established GPU division, presumably as a result between internal conflict with its CPU division against everybody, which cancelled the Celestial generation products altogether and delayed Druid generation designs, but it was too little/too late for Celestial chips itself against datacenter GPU demands, and Celestial chips ended up being launched as Druid generation products as seen here. The Druid/Xe4 generation chips are rumored to be still on track for 2027? 2028? launch from last wave of rumors."
+        },
+        {
+          "id": 51071422,
+          "author": "bestouff",
+          "text": "480GB of LPDDR5X is no small feat. I wonder how much that will cost and how speedy it will be. If they manage good numbers this may be a great contender."
+        },
+        {
+          "id": 51072230,
+          "author": "PaulKeeble",
+          "text": "So from the videos I managed to spot that Deepseek v4.1 did 7k tokens in 19.7seconds - 364 tok/s. Given the card can fit the full model that would put its memory bandwidth somewhere north of 5.8 TB/s. Its processing 16GB a token on decode if its FP8 or ~3TB/s if its FP4 for the half weights. So its packing serious memory bandwidth in a 350W envelope this looks very promising indeed, if its the official model and not a quant of it."
+        },
+        {
+          "id": 51071436,
+          "author": "userbinator",
+          "text": "Unfortunate choice of name; there's Atom CPUs (with integrated GPUs) that have very similar model numbers (N270, D2700)."
+        },
+        {
+          "id": 51074926,
+          "author": "FloatArtifact",
+          "text": "I've been using Xenithium it's like radiance but for intel. The performance has been great with one B70 or two or more.\nhttps://github.com/Niluthon/Xenithium"
+        }
+      ],
+      "title_ja": "インテルGPU D270：進化するAIモデルに対応するソフトウェア",
+      "summary_ja": "ディスカッションのハイライト：メインのローカル推論サーバーにIntel Arc Pro B70を使用しています。驚くほど省電力で、128GBのメモリを搭載したM4 Maxマシンよりも高性能です。/適切なCPU帯域幅のインターコネクト（デュアルCPUボードにあるようなもの）を備えた大型CPUのようにソケット接続できるGPUを搭載したマザーボードが本当に必要です。/この[0]ロイターの記事によると、価格は8,000ドルから11,000ドルになる見込みです。",
+      "editor_note": "「インテルGPU D270：進化するAIモデルに対応するソフトウェア」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 25,
+      "id": 51047217,
+      "title_en": "Verified optimization for Doppio, a Lean proof checker",
+      "url": "https://leanprover.github.io/doppio/",
+      "hn_url": "https://news.ycombinator.com/item?id=51047217",
+      "score": 31,
+      "comment_count": 2,
+      "posted_at": "2026-12-25T07:53:13+00:00",
+      "comments": [
+        {
+          "id": 51076784,
+          "author": "NooneAtAll5",
+          "text": "what's the smallest proof checker?\nsomething that can be checked by hand that its output can be trusted?"
+        },
+        {
+          "id": 51075035,
+          "author": "colseph",
+          "text": "oh nice i've been working on something in a similar vein\nhttps://leanlean.fillinger.xyz/"
+        }
+      ],
+      "title_ja": "Leanの証明チェッカーであるDoppioの検証済み最適化",
+      "summary_ja": "ディスカッションのハイライト：最小の証明チェッカーとは？\n出力が信頼できるかどうかを手作業で確認できるものですか？/おぉ、いいですね。私も似たようなものに取り組んでいます。\nhttps://leanlean.fillinger.xyz/",
+      "editor_note": "「Leanの証明チェッカーであるDoppioの検証済み最適化」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 26,
+      "id": 51036405,
+      "title_en": "How Does the P-85 EPiano2 Bark?",
+      "url": "https://www.jefftk.com/p/how-does-the-p-85-epiano2-bark",
+      "hn_url": "https://news.ycombinator.com/item?id=51036405",
+      "score": 15,
+      "comment_count": 3,
+      "posted_at": "2026-12-24T12:00:17+00:00",
+      "comments": [
+        {
+          "id": 51075355,
+          "author": "weinzierl",
+          "text": "I grew up with a Fender Rhodes in the house instead of a traditional piano, but had my piano lessons on an upright.\nWith a traditional piano velocity determines volume first and tone just a little and on the Rhodes (and its brethren) it's the opposite: Velocity can change the tone radically and volume just a little. I also think a Rhodes is almost unmanageable without some form of compression, be it the natural one from a tube amp or some extra explicit compression.\nFor recordings that masterfully demonstrate the seamless switch between pure bright bell, growl and bark just with the fingers, listen to everything from Joe Zawinul or Ramsey Lewis on the Rhodes.\nHere are two particular examples:\nMercy, Mercy, Mercy - Joe Zawinul\nhttps://youtube.com/watch?v=ycNv57aZFTg\nSummer Breeze - Ramsey Lewis Trio\nhttps://youtube.com/watch?v=u6j6Zk945ZY"
+        },
+        {
+          "id": 51075760,
+          "author": "codedokode",
+          "text": "I had to google how \"bark\" sounds and it doesn't really sound like a dog. Would be cool to include sound example in such articles for those of us not having electric piano at home."
+        }
+      ],
+      "title_ja": "P-85 EPiano2はどのように音を出すのですか？",
+      "summary_ja": "ディスカッションのハイライト：私は従来のピアノではなく、フェンダーローズが家にある環境で育ちましたが、ピアノのレッスンはアップライトピアノで行っていました。\n従来のピアノでは、ベロシティがまず音量を決定します。/「吠える」音がどのようなものかをGoogleで調べなければなりませんでした。実際には犬の鳴き声のように聞こえません。",
+      "editor_note": "「P-85 EPiano2はどのように音を出すのですか？」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 27,
+      "id": 51055663,
+      "title_en": "Pill designed to remove radioactive metals well tolerated in first human trial",
+      "url": "https://www.michiganmedicine.org/health-lab/pill-designed-remove-radioactive-metals-well-tolerated-first-human-trial",
+      "hn_url": "https://news.ycombinator.com/item?id=51055663",
+      "score": 361,
+      "comment_count": 84,
+      "posted_at": "2026-12-26T00:31:37+00:00",
+      "comments": [
+        {
+          "id": 51071923,
+          "author": "dimavolo",
+          "text": "Would this make it more viable to blast digestive system cancers with radiation?\nThen you take a pill afterward to clear out the worst effects."
+        },
+        {
+          "id": 51065333,
+          "author": "pfdietz",
+          "text": "Just actinides.  Not the important fission products.  Also, it's not clear this would have an effect on insoluble radioactive particles lodged in the lungs."
+        },
+        {
+          "id": 51065235,
+          "author": "Bender",
+          "text": "“In an emergency where radioactive metal exposure is involved, every minute matters,” Goonewardena said.\nThey beat me to it.  If it requires a prescription it's a non starter.  During a nuclear war doctors, pharmacies and very likely also power will not be available so it has to be something preppers, community organizers and churches can stock up on by the case.  The US military have already confirmed that most medications will be good long beyond their expiration.  This would be an excellent addition to my collection of chelation formulas.  I would be happy to buy a few cases of it under Research Use Only."
+        },
+        {
+          "id": 51066718,
+          "author": "Animats",
+          "text": "That's useful. A more narrowly targeted chelating agent can help."
+        },
+        {
+          "id": 51068564,
+          "author": "peter_d_sherman",
+          "text": "This might find great application in the future, in future spaceflight, in the onboard flight medicine (Rx) cabinet of\nfuture Mars missions\n(and far future deep space missions to places beyond!)"
+        },
+        {
+          "id": 51070150,
+          "author": "dopa42365",
+          "text": "https://www.nih.gov/news-events/news-releases/first-human-tr...\n>Results are expected in 2024.\nhuh\nNo idea how useful that would be in an emergency (being rushed to the hospital anyway?). Accidents in a high risk environment are rarely \"mild\" (just take a chill pill, everything will be fine) I guess."
+        },
+        {
+          "id": 51070072,
+          "author": "hefner1456",
+          "text": "Homer Simpson will be the first test subject"
+        },
+        {
+          "id": 51066271,
+          "author": "Onavo",
+          "text": "You have to be quick when it comes to chelation. Too late and you are dead (this applies to most chelation therapies, especially if you are a \"prepper\" and enjoys shooting with leader ammunition).\nI strongly recommend wiping and thoroughly cleaning any weapons and general aviation aircraft you have and switch to lead free ammunition and (if you can afford it) switch to a jet fuel (diesel) based aircraft. Heavy metal poisoning is no joke."
+        }
+      ],
+      "title_ja": "放射性金属を除去するように設計された錠剤が、最初のヒト試験で良好な忍容性を示す",
+      "summary_ja": "議論のハイライト：これにより、消化器系の癌を放射線で攻撃することがより現実的になるでしょうか？\nその後、最悪の影響を取り除くために錠剤を服用します。/アクチノイドのみ/「放射性金属への曝露を伴う緊急事態では、1分1分が重要です」とグーネワルデナ氏は述べています。\n彼らに先を越されました。",
+      "editor_note": "「放射性金属を除去するように設計された錠剤が、最初のヒト試験で良好な忍容性を示す」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 28,
+      "id": 51076681,
+      "title_en": "Tell HN: Dot refuses to run sudo, lies about reason",
+      "url": "https://news.ycombinator.com/item?id=51076681",
+      "hn_url": "https://news.ycombinator.com/item?id=51076681",
+      "score": 3,
+      "comment_count": 1,
+      "posted_at": "2026-12-27T18:26:01+00:00",
+      "comments": [],
+      "title_ja": "HNに報告：Dotがsudoの実行を拒否し、その理由について嘘をついています",
+      "summary_ja": "コメント要約は現在利用できません。HNのスレッドを直接ご覧ください。",
+      "editor_note": "「HNに報告：Dotがsudoの実行を拒否し、その理由について嘘をついています」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 29,
+      "id": 51034370,
+      "title_en": "Unraveling the Iridescence of Bird Feathers",
+      "url": "https://www.fau.eu/2026/12/news/dem-schillern-der-vogelfedern-auf-der-spur/",
+      "hn_url": "https://news.ycombinator.com/item?id=51034370",
+      "score": 26,
+      "comment_count": 1,
+      "posted_at": "2026-12-24T07:08:17+00:00",
+      "comments": [
+        {
+          "id": 51073992,
+          "author": "bartkappenburg",
+          "text": "Publisher: Prof. Dr. Nicolas Vogel\nNomen est omen."
+        }
+      ],
+      "title_ja": "鳥の羽の虹色現象を解明する",
+      "summary_ja": "ディスカッションのハイライト：パブリッシャー：",
+      "editor_note": "「鳥の羽の虹色現象を解明する」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 30,
+      "id": 51042691,
+      "title_en": "A geometric investigation of lunar orientation",
+      "url": "https://xnn.ch/research/lunar-orientation/",
+      "hn_url": "https://news.ycombinator.com/item?id=51042691",
+      "score": 5,
+      "comment_count": 0,
+      "posted_at": "2026-12-24T20:57:56+00:00",
+      "comments": [],
+      "title_ja": "月の向きに関する幾何学的な調査",
+      "summary_ja": "コメント要約は現在利用できません。HNのスレッドを直接ご覧ください。",
+      "editor_note": "「月の向きに関する幾何学的な調査」について、開発者コミュニティで注目が集まっています。",
+      "category": "Science"
+    }
+  ],
+  "metrics": {
+    "translate_requests": 30,
+    "translate_failures": 0,
+    "summarize_requests": 30,
+    "summaries_success": 27,
+    "slot": "23",
+    "started_at": "2026-12-28T03:45:26.934664+09:00",
+    "finished_at": "2026-12-28T03:46:56.763282+09:00",
+    "story_count": 30
+  }
+}
