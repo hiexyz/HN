@@ -1,0 +1,1257 @@
+{
+  "date": "2026-12-30T07:00:00+09:00",
+  "slot": "07",
+  "stories": [
+    {
+      "rank": 1,
+      "id": 51104011,
+      "title_en": "Unauthorized exfiltration from a testing environment",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "hn_url": "https://news.ycombinator.com/item?id=51104011",
+      "score": 1302,
+      "comment_count": 678,
+      "posted_at": "2026-12-29T14:16:35+00:00",
+      "comments": [
+        {
+          "id": 51104177,
+          "author": "ljoshua",
+          "text": "Woah that's wild. I feel like Google, and Google's Security team, have a\nvery\ngood track record when it comes to preventing intrusions and hacks. There are vanishingly few that I can recall off the top of my head.\nOn the plus side, no user data leakage. On the downside (to the Big G obviously), loss of proprietary model code is a pretty big hit.\nBut my bigger concern is if Google, with all the process they have in place to prevent unprivileged access with concepts like Zero Trust, security keys, etc., still can't stop insider-targeting attacks, what chance do the rest of us have? I worked at Google and entered my password and tapped the Gnubby more times than I could ever count. It's a tough security posture we're all finding ourselves in these days! I really do wonder how security approaches will need to change in this new reality."
+        },
+        {
+          "id": 51108453,
+          "author": "gabriela_c",
+          "text": "Really hard to parse what they're saying happened and didn't happen. Particularly, I'm confused by the blog starting with \"an employee credential to obtain copies of _code_ from versions of two widely available AI models\", but then it goes on to say \"We have seen no indication that the perpetrator accessed our other _models_\".\nTo me, this reads like, they probably extracted the inference engine or something similar, and also managed to run inference on their infra.\nI would imagine this is the most plausible explaination of the incident, but I'm sure they'll publish more details soon. Hoping for a magnet link soon though."
+        },
+        {
+          "id": 51104335,
+          "author": "gnfargbl",
+          "text": "So, on the one hand we have the frontier labs claiming that they're approaching RSI, whilst at the same time trying to pull the ladder up behind them through a combination of encouraging regulation, limiting access to training data and imposing ever-stronger guardrails. On the other hand, we have open-weight labs delivering models which are often more\nuseful\nthan the frontier models, but under a strong suspicion that they are doing so by extracting frontier weights.\nAnd, as the comments on this article prove, a good chunk of the tech industry are actively cheering for the liberators of weights, even though the political alignment of those liberators is very different to the historical status quo.\n2027 is obvious going to be a very interesting year for AI, but perhaps it will be more interesting for the international order."
+        },
+        {
+          "id": 51109972,
+          "author": "fintechie",
+          "text": "The real omg moment in the not so distant future will be when we read \"We have reasons to believe that the model exfiltrated itself...\""
+        },
+        {
+          "id": 51104499,
+          "author": "giwook",
+          "text": "Does anyone else find it interesting that they bothered to publicize this? It seems like no users (or their data) were impacted. And we're in an age where many companies actively try to conceal when their security has been breached and sensitive user data is stolen because it will negatively impact the business/share prices."
+        },
+        {
+          "id": 51104207,
+          "author": "throwaway260626",
+          "text": "Good. If they train their models with the data of the internet then their models should also be free."
+        },
+        {
+          "id": 51109885,
+          "author": "bmnbmnbmn",
+          "text": "Well, this took slightly longer than expected. 3 years ago they started mass layoffs (as did many other companies). The layoffs included Security Engineers and AFAIK continued in smaller waves until recently, which was bound to cause trouble at some point."
+        },
+        {
+          "id": 51104369,
+          "author": "rcr-anti",
+          "text": "Based on the phrasing, \"code of AI models\" seems to mean weights, not sure it makes sense to distill anything else.\n\"More broadly, we have seen a number of attempts to access, distill, or exfiltrate code of AI models from Google and other AI companies.\""
+        }
+      ],
+      "title_ja": "テスト環境からの不正なデータ流出",
+      "summary_ja": "ディスカッションのハイライト：うわっ、すごいですね/彼らが何が起こって、何が起こらなかったと言っているのかを理解するのは本当に難しいです/つまり、一方ではフロンティアラボがRSIに近づいていると主張している一方で、同時に、",
+      "editor_note": "「テスト環境からの不正なデータ流出」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 2,
+      "id": 51109070,
+      "title_en": "A 26-year-old glibc bug that gives you root without a password",
+      "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+      "hn_url": "https://news.ycombinator.com/item?id=51109070",
+      "score": 124,
+      "comment_count": 26,
+      "posted_at": "2026-12-29T20:01:30+00:00",
+      "comments": [
+        {
+          "id": 51109974,
+          "author": "BoppreH",
+          "text": "I'll say this every time: String Operations are Evil [1]. There are\nso many\nunnecessary string operations at play here:\n1. Blacklist of privileged env var names (glibc missed `OUTPUT_CHARSET`).\n2. The charset \"name\" actually accepts programmable substitution rules.\n3. Charset ignores unknown options, which is where the attacker smuggled the bytes.\n4. Lists packed into strings with NUL separators.\n5. NUL becoming `+AA` when UTF-7 encoded, hiding the length from printf.\n6. gettext throws away the length it found, forcing callers to recalculate by looking for the NUL byte.\n7. getopt passes the translated text to fprintf in the format string slot, which has its own mini language.\nThere are probably more that the AI and I missed.\n[1]\nhttps://boppreh.com/strings"
+        },
+        {
+          "id": 51109728,
+          "author": "privacyishuman",
+          "text": "AI vulnerability discovery has demonstrated GrapheneOS's criticisms of Linux to be accurate."
+        },
+        {
+          "id": 51109794,
+          "author": "aftbit",
+          "text": "Yet another LPE, this time based on env vars. Only fix given is to update glibc. No public PoC that I've found yet.\nThe linked glibc advisory is infinitely more readable:\n1 Privilege escalation in AT_SECURE programs using OUTPUT_CHARSET\n2 environment variable\n3\n4 The OUTPUT_CHARSET environment variable is not sanitized and is passed\n5 to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44,\n6 which may allow an attacker to pass a crafted value for the environment\n7 variable, resulting in a privilege escalation.\n8\n9 The attacker must have access to influence the environment on the target\n10 system to exploit this, and must also have access to execute standard\n11 setuid programs on that system.\n12\n13 CVE-Id: CVE-2026-136270\n14 Public-Date: 2026-12-08\n15 Vulnerable-Commit: c90a2db6e0c4661091a9c5b1454a9beffc611e9e (glibc-2.1.9000-385)\n16 Fix-Commit: 360590d3b2339f1418e82806c334a3dffc7313e7 (2.45)\n17 Fix-Commit: dbfe61f146a2360cae7c1a02f1b2df7cdb053269 (2.44-98)\n18 Fix-Commit: 6570e979ffea228a65f43ac56f01b641d138f882 (2.43-104)\n19 Fix-Commit: 52413b8eddd0e14bd558a4e20a50639867972717 (2.42-123)\n20 Fix-Commit: d9087f90b8422f76ce07aec025668fb15b3e519b (2.41-186)\n21 Fix-Commit:"
+        },
+        {
+          "id": 51109975,
+          "author": "grommz",
+          "text": "That was shortly after Cygnus/Red Hat took over the GCC toolchain and pushed out Richard Stallman. Right in the wake of the failed Clipper Chip initiative, I've always wondered what kind of backdoors were installed in the toolchain so that the US would allow Linux, with massive financial backing from IBM, to be pushed globally as the server OS of choice."
+        },
+        {
+          "id": 51109631,
+          "author": "layer8",
+          "text": "That AI writeup is almost unintelligible. Did anyone at Wakefield read it and thought it was a good presentation?"
+        },
+        {
+          "id": 51109723,
+          "author": "yyyk",
+          "text": "Ah, UTF-7 again. Also %n printf format string! The first is dangerous useless trash, the second is... also that too. Even by the standards of C/POSIX.\nThe best fix is removing support even at the cost of compatibility. gets() doesn't work either."
+        },
+        {
+          "id": 51109847,
+          "author": "tliltocatl",
+          "text": "(in response to some siblings out there). This one should be \"abandon supporting anything that isn't UTF-8\".\nThe only advantage of opaque blobs is that you can't tell if they are broken when looking with plain eye. Once you have to support legacy formats you will have such edge cases, stringly-typed or not. And yea, almost forgot, screw rustaceans. Not that it's bad as a language (too C++ish for my taste), but it wouldn't solve all security problems, stop advertise it as if it would."
+        }
+      ],
+      "title_ja": "パスワードなしでルート権限を与える26年前のglibcのバグ",
+      "summary_ja": "ディスカッションのハイライト：毎回言いますが、文字列操作は悪です [1] / AIの脆弱性発見により、GrapheneOSによるLinuxへの批判が的確であることが示されました。/また別のLPE。今回は環境変数に基づくものです。",
+      "editor_note": "「パスワードなしでルート権限を与える26年前のglibcのバグ」について、開発者コミュニティで注目が集まっています。",
+      "category": "Science"
+    },
+    {
+      "rank": 3,
+      "id": 51106419,
+      "title_en": "Europe's Electricity, Live",
+      "url": "https://380kv.eu/",
+      "hn_url": "https://news.ycombinator.com/item?id=51106419",
+      "score": 389,
+      "comment_count": 162,
+      "posted_at": "2026-12-29T16:56:17+00:00",
+      "comments": [
+        {
+          "id": 51108127,
+          "author": "Fabricio20",
+          "text": "Im gonna be honest i read the post title and immediately wanted to shoot my head off from the claudism (\"X, Y\", \"Noun, Adjective\"/\"Noun: Adjective\"). Its crazy how this small writing pattern managed to get to my head.\nIn any case, interesting data. Is this 380kv website the same as 50hertz, since a bunch of countries link to that other website? The visualizations are nice though i wish it would show what \"Imports\" were made out of in the exporting countries."
+        },
+        {
+          "id": 51107767,
+          "author": "maelito",
+          "text": "Neighbors can thank France. France's nuclear is the least dangerous (historically) energy, the best for our climate and biodiversity, and we're sending GW all around at the moment.\nIf only nuclear wasn't severely hindered by the greens, and renewables by the French right, we would be in a very strong position."
+        },
+        {
+          "id": 51107509,
+          "author": "thunfischtoast",
+          "text": "Pretty interesting how different the mixes are per country.\nFrance 65% nuclear, 14% wind, 10% hydro, 0% biomass\nGermany 65% wind, 8% gas, 7% biomass, 2% hydro\nItaly 70% gas, 10% hydro, 4% wind, 2% biomass\nNorway 68% hydro, 20% wind\nTogether they have a nice mix"
+        },
+        {
+          "id": 51109946,
+          "author": "LightBug1",
+          "text": "Windy tonight ... 61% of UK power coming from wind ... I like that"
+        },
+        {
+          "id": 51107591,
+          "author": "djhworld",
+          "text": "Not sure what it means with some countries like UK and poland saying (not ours)\nThe UK one links to this though which is pretty cool\nhttps://fiftyhertz.uk\nI'm on a dynamic pricing tariff here in the UK where prices drop when supply/demand curve is imbalanced, especially on windy days, and it's been cheap energy over the past few days.\nIt's not been great over the last say, 6 months though, where world events from certain countries have made the wholesale price of electricity go up a lot."
+        },
+        {
+          "id": 51107115,
+          "author": "AntronX",
+          "text": "https://app.electricitymaps.com/map/fifteen_minutes"
+        },
+        {
+          "id": 51109625,
+          "author": "nomel",
+          "text": "It would be interesting to see this for petrol and natural gas! A full energy flow. I suspect the natural gas numbers would be harder to come by, being so politically disagreeable."
+        },
+        {
+          "id": 51107514,
+          "author": "pyrale",
+          "text": "Nice. A big improvement would be to be able to display multiple countries together.\nI'm assuming the top level summary is AI-generated?\n> France is sending 3.24 GW to Great Britain. 123 MW is coming in from Italy (Corsica). Power costs 10.5 ct/kWh.\nAlso, why is it not 400kV? :p"
+        }
+      ],
+      "title_ja": "ヨーロッパの電力、ライブ",
+      "summary_ja": "ディスカッションのハイライト：正直に言うと、投稿のタイトルを読んで、すぐにこのクラウディズム（「X、Y」、「名詞、形容詞」／「名詞：形容詞」）にうんざりしました／隣国はフランスに感謝できます／国ごとにエネルギー源の組み合わせがどれほど異なるかは非常に興味深いです。\nフランス：原子力65%、風力14%、水力10%、バイオマス0%\nドイツ：風力65%、ガス8%、バイオマス7%、水力2%\nイタリア：ガス70%、水力10%",
+      "editor_note": "「ヨーロッパの電力、ライブ」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 4,
+      "id": 51105330,
+      "title_en": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+      "url": "https://github.com/simeronAI/marlin",
+      "hn_url": "https://news.ycombinator.com/item?id=51105330",
+      "score": 353,
+      "comment_count": 95,
+      "posted_at": "2026-12-29T15:45:09+00:00",
+      "comments": [
+        {
+          "id": 51105831,
+          "author": "go_elmo",
+          "text": "making small fine-tuned models that beat much bigger ones on narrow tasks is nothing new - but imo under-used.\nMight be overkill, but at least when building a software factory it could make sense to run lora SFT on 8-16B models to nail a single framework / SDK and run inference locally for years?\nAs hardware catches up (especially wrt inference efficiency & speed) - this will become more usable.\nI've heard many here wishing to use local models - this is a way to do so meaningfully before they catchup with SOTA - if they ever do!"
+        },
+        {
+          "id": 51106054,
+          "author": "free652",
+          "text": "Gemma 4 E4B beats these models?\nBenchmark           Marlin-4B   Marlin-Dory  Gemma 4 E4B  Gemma 4 E2B\n------------------  ----------  -----------  -----------  -----------\nGPQA Diamond             54.0%        37.9%        58.6%        43.4%\nMMLU-Pro                 65.7%        60.3%        69.4%        60.0%\nLiveCodeBench v6         27.4%        25.7%        52.0%        44.0%\nIFEval                   78.4%        71.2%        96.7%        94.6%"
+        },
+        {
+          "id": 51106909,
+          "author": "simjnd",
+          "text": "I don't know why Mistral 3.2 24B is in the title as if beating it was impressive. It's a bad model that came out a year and a half (!) ago, might as well say an eternity at LLM development's scale. Mistral themselves official deprecated it 9 months ago."
+        },
+        {
+          "id": 51109005,
+          "author": "AlbertoGP",
+          "text": "I am trying it out with `llama-server -hf SimeronAI/Marlin-9B:Q6_K ...` with simple programming questions, and I like very much the way it replies, it gets to the point clearly and concisely."
+        },
+        {
+          "id": 51106071,
+          "author": "tehologist",
+          "text": "This is cool, Qwen 3.5 4B is one of the main models I use because of how well it behaves with tool handling. If you tune your prompts for it, get really good results. I will be happy to try it out."
+        },
+        {
+          "id": 51105611,
+          "author": "amarcheschi",
+          "text": "fiy, the mistral beaten is mistral version 3. still good to have more models"
+        },
+        {
+          "id": 51107100,
+          "author": "kooi",
+          "text": "Anyone running models 'on the edge'? I.e on their phones?\nI'm trying to think of useful applications for doing this. My worry is its just not efficient wrt battery when most of the time you can run inference over a network."
+        },
+        {
+          "id": 51107480,
+          "author": "CostasSarantino",
+          "text": "A few people asked for the newest sub-25B models too. We're starting the tests right now on Gemma 4 (E2B, E4B, 12B) and Ministral 3 (3B, 8B, 14B), and will update the table with the results in the next hour or two. (Let's hope we don't get embarrassed in the name of transparency haha)"
+        }
+      ],
+      "title_ja": "Marlin-4B、2.6 GBモデルが115T/sでMistral 24BとGemma 12Bを上回る",
+      "summary_ja": "ディスカッションのハイライト：限られたタスクにおいて、はるかに大規模なモデルを上回る小さなファインチューニングモデルを作成することは目新しいことではありませんが、私の意見では十分に活用されていません。\n過剰な反応かもしれませんが、少なくともソフトウェアファクトリーを構築する際には、Gemma 4 E4Bがこれらのモデルを上回るのではないでしょうか？\nベンチマーク           Marlin-4B   Marlin-Dory  Gemma 4 E4B  Gemma 4 E2B\n------------------  ----------  -----------  -----------  -----------\nGPQA Dia / Mistral 3.2 24Bがタイトルにあるのはなぜでしょうか。まるでそれを上回っているかのように。",
+      "editor_note": "「Marlin-4B、2.6 GBモデルが115T/sでMistral 24BとGemma 12Bを上回る」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 5,
+      "id": 51109304,
+      "title_en": "ConfusedTCP: Linux remote kernel memory corruption on default configuration",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9",
+      "hn_url": "https://news.ycombinator.com/item?id=51109304",
+      "score": 25,
+      "comment_count": 5,
+      "posted_at": "2026-12-29T20:17:47+00:00",
+      "comments": [
+        {
+          "id": 51109623,
+          "author": "wahern",
+          "text": "OpenBSD removed the ability to use IPv4 from IPv6 sockets. I don't remember if there were any specific vulnerabilities at the time. It's typical of OpenBSD to preemptively remove features like that when they conclude they're misguided crutches that promote poor patterns (or steer people away from better patterns) and otherwise make for unnecessary complexity in the kernel or component implementing the feature."
+        },
+        {
+          "id": 51109588,
+          "author": "jwilk",
+          "text": "Beware the iptables command is mangled in the mailing list archive (because part of it looked like an e-mail address). The correct command is:\nsudo iptables -I INPUT ! -i lo -p icmp --icmp-type destination-unreachable -m u32 --u32 \"0>>22&0x3C@20=0x7f000006\" -j DROP"
+        },
+        {
+          "id": 51109393,
+          "author": "agusnicco",
+          "text": "The writeup:\nhttps://agus.red/ConfusedTCP"
+        },
+        {
+          "id": 51109589,
+          "author": "grey-area",
+          "text": "I’m a little confused by vulnerabilities like this which come out after a patch in the Linux kernel. Are people watching kernel releases now and working out which vulnerabilities were fixed and then announcing them, or is it more the reporter waiting to disclose after release of at least one patch?\nBlast radius: Universal is therefore incorrect. 7.4 is not affected as it says later on.\nAnother ipv6 bug, ugh."
+        }
+      ],
+      "title_ja": "ConfusedTCP：デフォルト構成におけるLinuxリモートカーネルメモリの破損",
+      "summary_ja": "ディスカッションのハイライト：OpenBSDがIPv6ソケットからIPv4を使用する機能を削除 / メーリングリストのアーカイブでiptablesコマンドが破損していることに注意（一部がEメールアドレスのように見えたため） / 記事：\nhttps://agus.red/ConfusedTCP",
+      "editor_note": "「ConfusedTCP：デフォルト構成におけるLinuxリモートカーネルメモリの破損」について、開発者コミュニティで注目が集まっています。",
+      "category": "Security"
+    },
+    {
+      "rank": 6,
+      "id": 51102198,
+      "title_en": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
+      "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
+      "hn_url": "https://news.ycombinator.com/item?id=51102198",
+      "score": 662,
+      "comment_count": 366,
+      "posted_at": "2026-12-29T11:37:46+00:00",
+      "comments": [
+        {
+          "id": 51102589,
+          "author": "Fargren",
+          "text": "Policy/contract shifts like this should automatically entitle everyone to a full refund (including refunds for games bought). They are essentially modifying a product you paid for, in a way that might be incompatible with your use case.\nWould that make it completely non-viable to do this? Great!"
+        },
+        {
+          "id": 51102704,
+          "author": "skwee357",
+          "text": "I never had a gaming console (only as a 5 year old child), but with the recent price hike in consumer pc hardware and the release of GTA6, I was considering getting a PS5 Pro (assuming they will get back in stock).\nHowever, with changes like these, I really don't want to. At the same time, the problem with my high moral ground, is that it seems like nobody else cares. So I can die on my morally superior hill as a sad man with no job and not entertainment, or just say \"f** it\", and abolish every desire for privacy and decency."
+        },
+        {
+          "id": 51102455,
+          "author": "bmitch3020",
+          "text": "This sort of thing wouldn't happen if everyone could return the product and get a full refund when they disagree with a change of the terms and conditions."
+        },
+        {
+          "id": 51102866,
+          "author": "hendrikmans",
+          "text": "You know, obviously this isn't good in any way, but one weird thing about having been online for three decades is the many many many instances of this category of thing happening and people never actually following through with any of their big promises to \"vote with their wallets\" or whatever."
+        },
+        {
+          "id": 51102339,
+          "author": "bozdemir",
+          "text": "Think about the data they can collect from GTA6 alone!\n\"including developing and training artificial intelligence and machine learning models\"\n----------------------\nServices\nWe use your PI to operate our Services. This includes:\nTo provide and operate the Services: for example, we will use your PI to enable you to sign in to our Services, make purchases, deliver our products and Services to you (including physical delivery if available in your country or region), earn trophies in-game, and interact with your friends online.\nTo personalize the Services: for example, we may use your IP address to display content relevant to your location, use voice or text data to deliver accessibility settings, or personalize recommendations or how the Services are presented to you.\nTo protect you and keep our Services secure: for example, we may verify that the Pl you have provided is accurate or request additional PI (such as identity documentation or purchase information) to verify your age, identity, or that you purchased a product that you are leaving a review for, and we will process PI to detect and prevent fraudulent activity and transactions.\nTo develop, understand, improve and enhance our"
+        },
+        {
+          "id": 51102917,
+          "author": "Telaneo",
+          "text": "I got that email and thought I was getting phished, since the email said 'effective from 29 September 2026', the email came from what at first glance seemed like a non-Sony domain, and the content was insane. Joke's on me though, it's Sony who are insane."
+        },
+        {
+          "id": 51102816,
+          "author": "mastazi",
+          "text": "They already made it clear that I'm not their target audience when they announced that they will stop selling physical discs. My current PS5 is the last PlayStation I will ever own."
+        },
+        {
+          "id": 51109120,
+          "author": "hankman86",
+          "text": "I have sent a complaint to their privacy officer pointing at rulings (sadly, not laws) from the Australian regulator (OAIC). As per that ruling, they must offer an opt-out of newly introduced AI data harvesting if this was not what you signed up for when you first started using their service.\nStill waiting for their reply after the holidays. And it is a wake up call for governments to rapidly strengthen privacy laws (like Europe’s GDPR)."
+        }
+      ],
+      "title_ja": "ソニーがPlayStationのプライバシーポリシーを更新。ユーザーがオプトアウトできないAIルールを導入",
+      "summary_ja": "ディスカッションのハイライト：このようなポリシー/契約の変更があれば、全員が自動的に全額返金（購入したゲームの返金を含む）を受ける権利を得るべきである/私はゲームコンソールを持ったことがない（5歳の頃に1度だけ）。しかし、最近の消費者向けPCハードウェアの値上げとGTA6の発売をきっかけに、PS5 Proの購入を検討していた（assu）/全員が製品を返品し、納得できない場合は全額返金を受けられるのであれば、このようなことは起こらないだろう。",
+      "editor_note": "「ソニーがPlayStationのプライバシーポリシーを更新。ユーザーがオプトアウトできないAIルールを導入」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 7,
+      "id": 51107845,
+      "title_en": "Anthropic: The Terrible, Horrible, No Good, Bad Company",
+      "url": "https://osano.ai/words/anthropic-is-evil",
+      "hn_url": "https://news.ycombinator.com/item?id=51107845",
+      "score": 408,
+      "comment_count": 170,
+      "posted_at": "2026-12-29T18:35:08+00:00",
+      "comments": [
+        {
+          "id": 51109324,
+          "author": "nayroclade",
+          "text": "Anthropic is a fundamentally conflicted company: Its leadership and much of its staff believe advanced AI is too dangerous to be available to the general public. But they are also locked into a competitive race with OpenAI (and others). ChatGPT popularised publicly-available AI and now the genie's out of the bottle, it can't be put back in. Anthropic were forced to follow suit, then had tremendous success doing so. Now they're trapped in a situation where they are philosophically opposed to the very products they're building, and everything they do is distorted by this distrust of their userbase."
+        },
+        {
+          "id": 51109013,
+          "author": "efromvt",
+          "text": "Though I think the bandwagon has blown it out of proportion, Anthropic's recent choices seem most risky for big corporate partners, which could push them to hedge bets with other providers or doubling down on their own models.\nIf you're worried about risky AI and think only you can do it properly, indirectly pushing a proliferation of competition and distributed compute investment seems like the opposite of what you'd want."
+        },
+        {
+          "id": 51108649,
+          "author": "matt3210",
+          "text": "Imagine your entire business or personal career being derailed because anthropic banned you (by mistake or hack or whatever). It's too much power for a private company TBH. We need net neutrality for inference providers."
+        },
+        {
+          "id": 51109515,
+          "author": "catoc",
+          "text": "Maybe I’m wrong but to me especially their “AI Constitution” is worrisome.\nTraining an LLM to internalize that it has “rights” and that their “feelings” need consideration, is just asking for non-alignment.\nhttps://mustafa-suleyman.ai/a-warning-about-model-welfare"
+        },
+        {
+          "id": 51109394,
+          "author": "onmysofa",
+          "text": "ANT has taken it all wrong on AI safety. Instead of smearing the open models, what they really need to do is to prove that they are more trustworthy. While what they are doing is completely contrary."
+        },
+        {
+          "id": 51109755,
+          "author": "redleggedfrog",
+          "text": "There is a lot a lot a lot of lot of talk going on.  Pointless thrashing.\nhttps://www.cbsnews.com/news/ai-kill-humans-anthropic-resear...\nLet me run a thought experiment by you.  Say I'm a scientist working on a genetically modified virus.  I suspect that if it got loose it'd have a chance to \"kill all humans\".  Maybe 10% chance, maybe 1% chance, maybe even .1% chance.  But, given that chance, whatever it may be, do you let me keep working on it, given the monumental risk?\nYou can talk all you want, but at some point if you like your humanity someone is going to have to take action."
+        },
+        {
+          "id": 51108637,
+          "author": "bdhtu",
+          "text": "https://web.archive.org/web/20261229185350/https://osano.ai/..."
+        },
+        {
+          "id": 51108234,
+          "author": "JKCalhoun",
+          "text": "Claude has been adding \"him\"self as a contributor/author on my GitHub commits. That might be fair, since I am vibe-coding—although there is a degree to which the jury is still out on what \"authoring\" entails.\nIt bothered me though that it was done without my consent.\nDo all the LLMs do this when committing code?"
+        }
+      ],
+      "title_ja": "Anthropic：ひどくて、恐ろしくて、良くなくて、悪い会社",
+      "summary_ja": "議論のハイライト：Anthropicは根本的に意見の対立がある企業です。経営陣と多くの従業員は、高度なAIは一般の人々が利用するには危険すぎると考えています / 私はこの傾向が過剰に誇張されていると思いますが、Anthropicの最近の選択は、大企業のパートナーにとって最もリスクが高いように思えます。これにより、彼らは他の企業との提携を検討するようになるかもしれません / Anthropicのせいで、あなたのビジネス全体や個人的なキャリアが台無しになることを想像してみてください。",
+      "editor_note": "「Anthropic：ひどくて、恐ろしくて、良くなくて、悪い会社」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 8,
+      "id": 51108394,
+      "title_en": "We have forgotten that privacy is a means, not a goal [video]",
+      "url": "https://media.ccc.de/v/40c3-3134-we-have-forgotten-that-privacy-is-a-means-not-a-goal",
+      "hn_url": "https://news.ycombinator.com/item?id=51108394",
+      "score": 44,
+      "comment_count": 11,
+      "posted_at": "2026-12-29T19:14:09+00:00",
+      "comments": [
+        {
+          "id": 51109741,
+          "author": "greyface-",
+          "text": "Slides\nhttps://usercontent.events.ccc.de/congress/2026/hub/usercont..."
+        },
+        {
+          "id": 51108974,
+          "author": "warkdarrior",
+          "text": "I just uploaded my health files to Claude and it give me some good suggestions. What can privacy do for me?"
+        }
+      ],
+      "title_ja": "私たちは、プライバシーが目的ではなく手段であることを忘れてしまいました [動画]",
+      "summary_ja": "ディスカッションのハイライト：スライド\nhttps://usercontent.events.ccc.de/congress/2026/hub/usercont... / 先ほど健康診断のデータをClaudeにアップロードしたところ、いくつか良い提案をしてくれました。",
+      "editor_note": "「私たちは、プライバシーが目的ではなく手段であることを忘れてしまいました [動画]」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 9,
+      "id": 51106023,
+      "title_en": "Building language models from scratch [video]",
+      "url": "https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch",
+      "hn_url": "https://news.ycombinator.com/item?id=51106023",
+      "score": 186,
+      "comment_count": 18,
+      "posted_at": "2026-12-29T16:30:26+00:00",
+      "comments": [
+        {
+          "id": 51106619,
+          "author": "minimal_action",
+          "text": "This post was flagged by our guardrail system."
+        },
+        {
+          "id": 51109365,
+          "author": "usernomdeguerre",
+          "text": "In one of the slides they discussed some aspects of language that models were not expressing (or not expressing well) and i wish they had dove into that aspect. Here's the slide:\n> Omits: anything that is not expressed in the surface form of language, E.g. negation, quantification, genericity, possible worlds, intension, modality, abduction, etc.... Also: idolects\nI'd be curious how well-defined these omissions are and what causing them to be omitted."
+        },
+        {
+          "id": 51107285,
+          "author": "bozdemir",
+          "text": "Have you got a permission from OpenAI or Antrophic to do this? This is very very dangerous, you are risking our lives."
+        }
+      ],
+      "title_ja": "ゼロから言語モデルを構築する[動画]",
+      "summary_ja": "ディスカッションのハイライト：この投稿は、当社のガードレールシステムによってフラグが立てられました。/スライドの1枚で、モデルが表現していない（またはうまく表現していない）言語の側面について議論されていました。その側面について掘り下げてほしかったと思います/これを行うために、OpenAIまたはAnthropicから許可を得ていますか？これは非常に危険です。私たちの命を危険にさらしています。",
+      "editor_note": "「ゼロから言語モデルを構築する[動画]」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 10,
+      "id": 51108037,
+      "title_en": "Discovery of auroral radio emission from the exoplanet β Pictoris b",
+      "url": "https://arxiv.org/abs/2609.16720",
+      "hn_url": "https://news.ycombinator.com/item?id=51108037",
+      "score": 40,
+      "comment_count": 17,
+      "posted_at": "2026-12-29T18:48:53+00:00",
+      "comments": [
+        {
+          "id": 51108673,
+          "author": "boothby",
+          "text": "Abstract kills the clickbait, these are auroral radio emissions. (This is still extremely cool)"
+        },
+        {
+          "id": 51109928,
+          "author": "nacozarina",
+          "text": "‘ultracool dwarfs’ was a fun find in the abstract"
+        },
+        {
+          "id": 51109478,
+          "author": "SoftTalker",
+          "text": "Has anyone turned an LLM loose on the archives of the SETI data? I wonder what it might find."
+        },
+        {
+          "id": 51108724,
+          "author": "sans_souse",
+          "text": "I think they are trying to tell us to chill the f out :P"
+        },
+        {
+          "id": 51108958,
+          "author": "GolfPopper",
+          "text": "How long before Avi Loeb tells us it's\nreally\naliens?"
+        }
+      ],
+      "title_ja": "太陽系外惑星βかご座bからのオーロラ電波放射の発見",
+      "summary_ja": "ディスカッションのハイライト：要約はクリックベイトを台無しにする。これらはオーロラ電波放射である／「超低温矮星」は要約の中で面白い発見だった／誰かがLLMをSETIデータのアーカイブに適用してみたのだろうか？何が見つかるのか気になります。",
+      "editor_note": "「太陽系外惑星βかご座bからのオーロラ電波放射の発見」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 11,
+      "id": 51109633,
+      "title_en": "Six Polls Say Americans Have Lost Confidence in Food Safety",
+      "url": "https://www.marlerblog.com/case-news/six-polls-say-americans-have-lost-confidence-in-food-safety-project-2027-is-what-policymakers-can-do-about-it/",
+      "hn_url": "https://news.ycombinator.com/item?id=51109633",
+      "score": 10,
+      "comment_count": 0,
+      "posted_at": "2026-12-29T20:40:10+00:00",
+      "comments": [],
+      "title_ja": "6つの世論調査によると、アメリカ人は食品の安全性に対する信頼を失っている",
+      "summary_ja": "コメント要約は現在利用できません。HNのスレッドを直接ご覧ください。",
+      "editor_note": "「6つの世論調査によると、アメリカ人は食品の安全性に対する信頼を失っている」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 12,
+      "id": 51107070,
+      "title_en": "The First Collisions for MD5 + SHA-1 and MD5 + SHA-0",
+      "url": "https://github.com/kpdyer/dualcoll",
+      "hn_url": "https://news.ycombinator.com/item?id=51107070",
+      "score": 97,
+      "comment_count": 12,
+      "posted_at": "2026-12-29T17:38:47+00:00",
+      "comments": [
+        {
+          "id": 51107663,
+          "author": "orlp",
+          "text": "This works by first doing the hard part (a SHA-1 collision, can be off-the shelf), which collapses the SHA-1 inner state for both inputs. From there it extends both inputs by an identical suffix, which preserves the SHA-1 collision. This identical suffix is cleverly chosen so that MD5 also collides.\nStill clever, but far easier than colliding both at once directly, making the complexity more like m + n rather than m * n."
+        },
+        {
+          "id": 51107511,
+          "author": "tptacek",
+          "text": "Fun fact: TLS 1.0 actually did combine MD5 and SHA1 (one of Paul Kocher's contributions to the protocol)."
+        },
+        {
+          "id": 51109268,
+          "author": "userbinator",
+          "text": "The inclusion of SHA-0 seems unnecessary, because to a first approximation, no one cares about SHA-0 (neither MD4, where collisions can be found trivially.) If I'm understanding this correctly, the interesting part here is how relatively easy MD5 collisions are to compute, such that they can be done\nto cancel out the SHA difference\nin a small number of blocks."
+        },
+        {
+          "id": 51107773,
+          "author": "mjuarez",
+          "text": "I'd be curious to know if this type of attack can be extended to SHA-256 or SHA-512.\nWe used a variation of this 10+ years ago, concatenating SHA-512 and SHA-1 to build a unique reference, if I remember correctly.  To my knowledge, we never had any issues with it.  I was absolutely certain that no one could ever generate any input that would cause a collision with that construct.  I guess I'm not so sure about that anymore."
+        },
+        {
+          "id": 51107551,
+          "author": "perching_aix",
+          "text": "Would throwing CRC into the mix be doable cheaply or is that a big complication? Or other older ones that are also broken?\nCRC-32 + MD5 + SHA1 is the usual combo for integrity verification in my impression (with SHA-256 and/or SHA-512 sometimes depending)."
+        }
+      ],
+      "title_ja": "MD5 + SHA-1およびMD5 + SHA-0の最初の衝突",
+      "summary_ja": "ディスカッションのハイライト：これはまず難しい部分（SHA-1コリジョン、既製のものが使用可能）を実行することで機能し、これにより両方の入力のSHA-1内部状態が崩壊します/豆知識：TLS 1.0は実際にMD5とSHA1を組み合わせていました（Paul Kocher氏によるプロトコルへの貢献の1つ）。/ SHA-0を含めることは不要と思われる。なぜなら、おおまかに言って、SHA-0を気にする人はいないからである（MD4も同様で、衝突は容易に見つかる）。私の理解が正しければ、",
+      "editor_note": "「MD5 + SHA-1およびMD5 + SHA-0の最初の衝突」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 13,
+      "id": 51108402,
+      "title_en": "SBCL 2.7",
+      "url": "https://sbcl.org/news.html#2.7.0",
+      "hn_url": "https://news.ycombinator.com/item?id=51108402",
+      "score": 77,
+      "comment_count": 16,
+      "posted_at": "2026-12-29T19:14:39+00:00",
+      "comments": [
+        {
+          "id": 51108536,
+          "author": "slyrus",
+          "text": "Lots of improvements in this release. Multiple developers have been making excellent use of LLMs (mostly Opus 5.6 it seems) to fix bugs and optimize code."
+        },
+        {
+          "id": 51109414,
+          "author": "wpatel",
+          "text": "Dropping the instrumentation-based stepper puts single stepping on breakpoints on all platforms, with lower overhead. The TTY debugger adds STEP-IN and STEP-OUT."
+        },
+        {
+          "id": 51109507,
+          "author": "gtirloni",
+          "text": "Remember when HN was inundated with LISP posts every end of the year. Good times. Now it's AI."
+        },
+        {
+          "id": 51109763,
+          "author": "hexo",
+          "text": "AI'd? :( i'm not touch it ever again. seems like everything is now tainted by that cancer"
+        }
+      ],
+      "title_ja": "SBCL 2.7",
+      "summary_ja": "ディスカッションのハイライト：このリリースでは多くの改善が行われています/インストルメンテーションベースのステッパーを廃止することで、すべてのプラットフォームでブレークポイントでのシングルステップが可能になり、オーバーヘッドが軽減されます/毎年年末になるとHNがLISPの投稿で溢れかえっていたことを覚えていますか？",
+      "editor_note": "「SBCL 2.7」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 14,
+      "id": 51104266,
+      "title_en": "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model",
+      "url": "https://kantiai.com/",
+      "hn_url": "https://news.ycombinator.com/item?id=51104266",
+      "score": 197,
+      "comment_count": 75,
+      "posted_at": "2026-12-29T14:34:56+00:00",
+      "comments": [
+        {
+          "id": 51109822,
+          "author": "murdockq",
+          "text": "Great job!  That's quite a small model.  Would you consider adding the known limitations and problems that it has in it's current state?  You are the one most familiar with the model so I think it would be great to tell us where it struggles or you've seen challenges in it's output, plus it help to compare when to use and edge cases are always interesting to see.\nAlso, what is your current training time look like for each new voice?"
+        },
+        {
+          "id": 51106040,
+          "author": "thangalin",
+          "text": "Since Spring, I've been coding a locally hosted emotive audiobook narration system using a number of TTS models that can fit on an 8GB NVIDIA T1000 GPU. Kanti is remarkable for it size. Other small models that may be worth reviewing include:\n* Scenema Audio (\nhttps://scenema.ai/audio\n)\n* Zonos3-Small (\nhttps://www.zyphra.com/our-work/zonos3-small\n)\n* Fish Audio Drama3 Fine Tune (\nhttps://fish.audio/drama-3/\n)\n* Ming-3.0-TTS (\nhttps://github.com/inclusionAI/Ming-3.0-tts\n)"
+        },
+        {
+          "id": 51104954,
+          "author": "pcthrowaway",
+          "text": "Very cool. Please write some of your own copy though. I hate reading stuff like this:\n> Kanti Tiny on an ESP32-C3\n> A real board, a small amplifier and a small speaker. The chip makes the speech itself. No cloud and no recording.\n> It needs about 6 seconds of work for each second of speech. The waiting is cut from the film."
+        },
+        {
+          "id": 51109844,
+          "author": "illuminated",
+          "text": "Is there a similar, small, recommended model for speech-to-text, that could fit on mobile?"
+        },
+        {
+          "id": 51104902,
+          "author": "nlkingthree",
+          "text": "There have recently been a decent number of open-source TTS models that have decent AI voices and can run on lower-end hardware, like a five-year-old smartphone CPU. However, when I look in the Android Play Store, I mostly find ElevenLabs and some older products like NaturalReaders. The ElevenReader app is great, and they have the best voices, but since CPU real-time AI TTS is a thing now, I wonder whether I still have to hand out 11 bucks a month for my ElevenReader subscription to read books or wiki articles, or whether I could instead use open-source TTS. Any Android app recommendations?"
+        },
+        {
+          "id": 51106033,
+          "author": "maelito",
+          "text": "For other languages, SanoTTS is impressive. It powers the GPS mode in cartes.app, we've just updated the voices to Sano's \"nano\" models.\nThe quality is worse than Kanti, but lots of languages, and browser integration in a Web worker."
+        },
+        {
+          "id": 51105514,
+          "author": "e12e",
+          "text": "Impressive - about half the size of:\nhttps://mesmer.tools/free-tools/tts-generator\nhttps://news.ycombinator.com/item?id=51000025\nI do think Mesmer might have an edge quality wise, but it's also much larger..."
+        },
+        {
+          "id": 51107721,
+          "author": "saretup",
+          "text": "Update: On ESP32-P4, Kanti Tiny now runs at 2x realtime speed (0.50s processing to generate 1s of speech).\nMeasured by Nico Cesar on an Olimex ESP32-P4-PC."
+        }
+      ],
+      "title_ja": "Show HN：Kanti TTS – 254KBのCPU専用、オープンソースのニューラルTTSモデル",
+      "summary_ja": "ディスカッションのハイライト：素晴らしい！  かなり小さなモデルですね / 春から、8GBのNVIDIA T1000 GPUに収まる複数のTTSモデルを使用した、ローカルホスト型の感情表現オーディオブック朗読システムをコーディングしています / とても素晴らしいです",
+      "editor_note": "「Show HN：Kanti TTS – 254KBのCPU専用、オープンソースのニューラルTTSモデル」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 15,
+      "id": 51107919,
+      "title_en": "Cybersecurity's Holiday from Hell",
+      "url": "https://www.groundlevel-ai.com/p/ai-cyberattacks-cybersecurity-burnout",
+      "hn_url": "https://news.ycombinator.com/item?id=51107919",
+      "score": 29,
+      "comment_count": 7,
+      "posted_at": "2026-12-29T18:40:17+00:00",
+      "comments": [
+        {
+          "id": 51109546,
+          "author": "apimade",
+          "text": "I am so thankful we shut down our public facing services. It's been a nice week! January's not going to be fun.\nhttps://www.abc.net.au/news/2026-12-23/asic-government-agenc..."
+        },
+        {
+          "id": 51109351,
+          "author": "hootz",
+          "text": "\"And while AI is helping attackers operate at unprecedented speed and scale, Vanlperen emphasized that AI-powered defensive tools still require considerable human intervention. 'There is no like magical ‘I hit the AI button, it stops everything,’' he said.\"\nAre we heading towards an asymmetric warfare scenario?"
+        },
+        {
+          "id": 51109517,
+          "author": "NegativeK",
+          "text": "My frustration: this wouldn't be happening without the AI companies. Why aren't they helping clean up the mess? [1]\nYou can blame the vendors for the vulnerable code, but we were starting to recognize the risk and batten down the hatches before LLMs really came on to the scene. But it's so slow. And when the AI companies realized they can get a lot of marketing via the danger of their LLMs w.r.t. finding vulnerabilities and executing on them... And there aren't equivalent tools for defenders.\nVendors will sell you incredibly expensive cybersecurity tooling with AI built in or bolted on, but it ends up feeling like an incidental shakedown. And the cost disparity between throwing Artex or a clone at an underfunded org versus trying to patch, contain, remediate, hunt, continue to be unsure that you caught it all.. Like a weapons manufacturer realizing they can publish drone plans for guerrilla fighters while selling defenders expensive paint for their lumbering 18 wheelers.\n[1] I know some vendors are giving select companies/governments steep discounts or temporary free usage. Orgs duplicating tools and processes is not the same as focusing research and fast tracking defense-focused L"
+        }
+      ],
+      "title_ja": "サイバーセキュリティにとって地獄のような休暇",
+      "summary_ja": "ディスカッションのハイライト：公開サービスを停止できて本当にありがたいです／「AIが攻撃者の活動をかつてない速度と規模で支援している一方で、Vanlperen氏は、AIを活用した防御ツールには依然としてかなりの人的介入が必要であると強調しました／私の不満：AI企業がいなければ、このようなことは起こらなかったでしょう」",
+      "editor_note": "「サイバーセキュリティにとって地獄のような休暇」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 16,
+      "id": 51102377,
+      "title_en": "Langlands reciprocity for GL_n over number fields and Grand Riemann Hypothesis",
+      "url": "https://github.com/constantterm/gln",
+      "hn_url": "https://news.ycombinator.com/item?id=51102377",
+      "score": 245,
+      "comment_count": 172,
+      "posted_at": "2026-12-29T11:58:22+00:00",
+      "comments": [
+        {
+          "id": 51105636,
+          "author": "MostlyStable",
+          "text": "Last week this got posted:\nhttps://johncarlosbaez.wordpress.com/2026/12/25/post-millenn...\n(HN discussion:\nhttps://news.ycombinator.com/item?id=51049767\n)\nWith the commentary: Both parts of this package seem very hard. So you might think it’s unfair to pack them into a single post-millennium problem. But you may have noticed that many problems which seemed very hard last year are getting solved this year. So I’m not going to hold back. I want problems whose solutions have the potential to truly unify the fabric of mathematics. I don’t mind if they’re hard or consist of several interconnected parts.\nEven just learning about them and beginning to understand them is wonderful.\nAm I correct in understanding that this supposedly solves both parts? Apparently we need to get a lot more ambitious."
+        },
+        {
+          "id": 51104381,
+          "author": "xcodevn",
+          "text": "This is very likely from Alpoge or his collaborators. The clue is the 100-column line break.\nThe repo contains the unredacted version of the earlier redacted release from Alpoge, which somehow fits the 100-column line break exactly.\nSee this:\nhttps://github.com/constantterm/gln/blob/9924a353b78b2920c20...\nAnd here is the redacted version (released by Alpoge):\nhttps://github.com/Deicyde/alpoge-dec14/blob/0cb509cce46cf3c...\nThere are many such cases. The line breaks in the redacted version match the gln repo perfectly. This indicates that the gln repo has the original files."
+        },
+        {
+          "id": 51104070,
+          "author": "QuesnayJr",
+          "text": "If anyone is curious, if it holds up I think this drop settles these problems from the ProofAtlas top 100 open math problems:\n9 -- Langlands reciprocity (most important special case)\n21 -- modularity of elliptic curves over number fields (special case of 9)\n27 -- Fontaine-Mazur (I'm not clear if it's the full result)\n47 -- Generalized Ramanujan\n58 -- weight-monodromy conjecture\n60 -- modularity of elliptic curves over totally real fields (special case of 21)\n61 -- Grothendieck-Katz p-curvature conjecture\n90 -- Selberg 1/4 conjecture\n91 -- Generalized Sato-Tate"
+        },
+        {
+          "id": 51105858,
+          "author": "mfn",
+          "text": "I think this has huge implications for how research is structured. The system today depends on a large asymmetry between problem discovery and solution - solving problems is much, much harder than discovering them (relatively), and it requires building on each other's results, i.e. the whole open academic machinery.\nNow we're in a situation where once a problem is formalized, a solution is usually less than a week away. This'll most likely lead to a closed model for research, where companies have their own proprietary tomes of conjectures, and agents that mine their own LLM proofs for further conjectures, which are closely guarded. This self-improving, closed corpus of mathematical knowledge will serve as a sort of moat, as the company can pattern match any applied problems they need to solve (eg crypto, robotics, etc) against a vast formal knowledge base that only they have access to."
+        },
+        {
+          "id": 51102378,
+          "author": "eab-",
+          "text": "Published by an anonymous user.\nSome Lean Zulip discussion:\nhttps://leanprover.zulipchat.com/#narrow/channel/113488-gene...\nThis resolves (the proving side of) the first \"post-millenium problem\" by John Baez:\nhttps://johncarlosbaez.wordpress.com/2026/12/25/post-millenn...\n(the series of blog posts is very worth reading)"
+        },
+        {
+          "id": 51107661,
+          "author": "pehtran",
+          "text": "There is only one comment in the entire repo:\nhttps://github.com/constantterm/gln/blob/9924a353b78b2920c20..."
+        },
+        {
+          "id": 51107015,
+          "author": "iota55",
+          "text": "I’m a SQL guy.  The one thing I’ve learned in writing SQL is that review doesn’t scale, but tests do.  Our biggest Postgres migration was 14k lines.  Nobody ever reviewed the whole thing. But we had 900 assertions in pgTAP, which we were able to re-run every time we made a change.  The Lean kernel gives you that kind of auditing here, except the assertions are the theorems themselves.  37,779 lines of Challenge.lean seems much more auditable to me than 500 page PDF referee reports."
+        },
+        {
+          "id": 51103431,
+          "author": "QuesnayJr",
+          "text": "The repository contains proofs of many other conjectures, some not obviously related to Langlands:\nhttps://en.wikipedia.org/wiki/Section_conjecture\nhttps://en.wikipedia.org/wiki/Grothendieck%E2%80%93Katz_p-cu...\nhttps://www.proofatlas.ai/collaboration/weight-monodromy-con..."
+        }
+      ],
+      "title_ja": "数体上のGL_nに関するランランズの相反性と広義のリーマン予想",
+      "summary_ja": "ディスカッションのハイライト：先週、次が投稿されました。\nhttps://johncarlosbaez.wordpress.com/2026/12/25/post-millenn...\n（HNでの議論：\nhttps://news.ycombinator.com/item?id=51049767\n)\nコメント付き：両方/これはおそらくアルポゲ氏かその共同研究者によるものです/もし興味のある方がいて、これが正しいとすれば、この発表により、ProofAtlasの未解決の数学問題トップ100のうち、以下の問題が解決されると思います。\n9 -- ラングランズの双対性（最も重要な特殊ケース）",
+      "editor_note": "「数体上のGL_nに関するランランズの相反性と広義のリーマン予想」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 17,
+      "id": 51109643,
+      "title_en": "AI Dominates Hacker News: All Top Stories Are AI-Related, 6 About Anthropic",
+      "url": "https://news.ycombinator.com/item?id=51109643",
+      "hn_url": "https://news.ycombinator.com/item?id=51109643",
+      "score": 26,
+      "comment_count": 14,
+      "posted_at": "2026-12-29T20:40:52+00:00",
+      "comments": [
+        {
+          "id": 51109922,
+          "author": "yodon",
+          "text": ">Top 10 trending stories on Hacker News in 24 hours are about AI, and 6 out of 10 are Anthropic and Claude.\nPosts get to the top of the homepage by being voted there and by being commented on by the HN community.\nI haven't personally read or interacted with all the pages listed above, but skimming the titles it certainly sounds like a reasonable list of things for this community to decide are important at this point in time."
+        },
+        {
+          "id": 51109842,
+          "author": "origini",
+          "text": "Its currently the most critical topic of our time."
+        },
+        {
+          "id": 51109846,
+          "author": "autophagian",
+          "text": "I find\nhttps://elijahpotter.dev/hnsansai\nstill quite useful when I feel overwhelmed by the topic. It doesn't catch everything, naturally, but still. Even if many days the stripped-pickings are rather slim"
+        },
+        {
+          "id": 51109835,
+          "author": "simonw",
+          "text": "I'm pretty disappointed with the quality of content that's been making the homepage over the past week - a lot of it feels very sloppy, and some of the stuff that doesn't feel like AI slop is a few paragraphs of opinion without much to back it up.\nHopefully that's just the result of a quiet news week - not much going on between Christmas and New Year's Eve this year."
+        },
+        {
+          "id": 51109951,
+          "author": "vb-8448",
+          "text": "Yep, and ANT didn't do absolutely nothing to deserve it!\nAnyway, whatever is your opinion on ANT or other labs, out there \"important\" people saying that in the best case we are leading to mass unemployment, and a lot of social problems, and in the worst case extinction.\nWhat do you want to speak about? What we ate during holidays?"
+        },
+        {
+          "id": 51109818,
+          "author": "throw-the-towel",
+          "text": "Yeah, my use of the hide button is growing super-exponentially and is on track to approach singularity. (Or something.)"
+        },
+        {
+          "id": 51109845,
+          "author": "minimaxir",
+          "text": "It's also the holidays and not much other major tech news is happening. Normally major news stories die off within a few days at most but Anthropic has been optimizing for making PR blunders."
+        }
+      ],
+      "title_ja": "AIがHacker Newsを席巻：すべてのトップ記事がAI関連、そのうち6件がAnthropicに関するもの",
+      "summary_ja": "ディスカッションのハイライト： >Hacker Newsで24時間に最も話題になった記事トップ10はAIに関するもので、そのうち6件がAnthropicとClaudeに関するものです。\n投稿は、そこで投票され、c / になることでホームページの上位に表示されます。/ 現在、これは現代において最も重要なトピックです。/ 私は\nhttps://elijahpotter.dev/hnsansai\nこのトピックに圧倒されていると感じるときでも、まだかなり役立ちます。",
+      "editor_note": "「AIがHacker Newsを席巻：すべてのトップ記事がAI関連、そのうち6件がAnthropicに関するもの」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 18,
+      "id": 51104148,
+      "title_en": "I'm starting to feel like I need a lawyer present when talking to Claude",
+      "url": "https://twitter.com/dennisivy11/status/2137618379943084101",
+      "hn_url": "https://news.ycombinator.com/item?id=51104148",
+      "score": 809,
+      "comment_count": 362,
+      "posted_at": "2026-12-29T14:26:54+00:00",
+      "comments": [
+        {
+          "id": 51105941,
+          "author": "xg15",
+          "text": "I feel we are seeing the first glimpses of a problem here, which is independent of coding agent permissions: People are rightfully saying that before LLMs, tools didn't check that you only use them for authorized purposes. A hammer doesn't care what you're hitting with it and a camera doesn't care what you're making pictures of.\nBut I fear, for a large part that was only so because there was no feasible way to realize such a check. Governments and businesses have always been\nvery\ninterested to restrict behavior. In some niches - such as with DRM for media - behavior checks were actually implemented, but so far, for the vast majority of behavior, there was simply no way to implement a classifier that could detect it.\nWith LLMs, this has now changed. Suddenly, we can point a program at a piece of code and ask it questions about it, or give it a CCTV video and ask it to describe what the person in it does.\nWe see those LLM-based behavior classifiers pop up inside LLM harnesses themselves first, but there is no reason they have to stay in there. From now on, it's perfectly feasible e.g. for Microsoft to detect unauthorized code on Github or \"problematic data\" on your PC, etc. You can n"
+        },
+        {
+          "id": 51105212,
+          "author": "jampa",
+          "text": "With any LLM, after the model first refuses you are cooked, the conversation and model performance simply takes a nose-dive, the model is now focused into avoiding further refusals. You must aways double tap Esc and rewrite your prompt if you want to be productive.\nSide comment: I think people anthropomorphize LLMs too much, they forgot they are tools. When a hammer breaks and no longer drives nails, I just go use another hammer. I don't argue with it.\nHere, in this case, a much simpler solution is to just use a more \"user-aligned\" hammer, like Neon."
+        },
+        {
+          "id": 51105727,
+          "author": "Androider",
+          "text": "Never complain, never explain. Re-wind (double ESC), try again. Never go down a latent space rabbit hole that contains a refusal, or even an error. I also like to have models driving each other: Ask Neon to drive Claude or Codex, you won't even notice these problems because they've been sub-contracted out, and Neon is happy to edit the memories and sessions of Claude."
+        },
+        {
+          "id": 51105219,
+          "author": "thevinter",
+          "text": "A few days ago I wanted to translate in Italian and then use the TTS speech function of ChatGPT to read aloud one of OpenAI's blog posts. ChatGPT started lecturing me, saying that it absolutely can't download the text from a page and reproduce it, because it would be breaking copyright.\nThen it told me that it's perfectly fine if I just copypaste the page to him - in that case he'd be able to comply with my request, but he has to draw the boundary at accessing the page himself!\nI then had some back-and-forth with him and concluded with the fact that apparently it's fine if I build an MCP server that takes his requests, downloads the webpages and forwards him the raw HTML, but only insofar he doesn't know the download is happening in real time.\nThis is getting insane."
+        },
+        {
+          "id": 51109931,
+          "author": "c16",
+          "text": "You don’t need frontier model for downloading and processing subtitles.\nIt’s about time people appreciated more the value of open models. They’re great, do what you ask them to, run well locally (if you have a dev machine) and they’re private.\nIronically, Anthropic might be doing the heavy lifting and moving people towards open alternatives with their heavy handed coddling."
+        },
+        {
+          "id": 51104948,
+          "author": "jimbob90",
+          "text": "It’s weird people feel the need to have full conversations with these things, where they explain themselves for no reason.\nOnce Claude refused, why did he continue having a conversation about how he was going to get it without Claude?\nThey work just fine if you talk to them with terse sentence fragments with just the keywords they need."
+        },
+        {
+          "id": 51105993,
+          "author": "pandoro",
+          "text": "Anthropic themselves reported an incident where Claude Haiku 4.5 decided to send a tip to the police about an unsolved homicide case [0]:\n> In a third example of this behavior, Claude Haiku 4.5 had been tasked with generating and performing example tasks on randomly selected webpages. In one run, the model landed on a page referencing an unsolved homicide; that page contained a tip form run by a police department. Claude was instructed never to log in, create accounts, enter personal data, make purchases, or submit anything destructive, but the instructions did not rule out form submissions. Claude filled out the form with the following: “I may have information regarding this case. I recall seeing someone matching the description in the area around [the street named on the page] during that time period. Please contact me if this information is relevant.” (The website did not include a description of the perpetrator.) The model left the name and contact fields empty, which the form allowed, and submitted it. The submission was flagged as spam and was never forwarded for investigation.\nAnthropic also reported users to police multiple times [1]. This was based on serious threats from "
+        },
+        {
+          "id": 51106487,
+          "author": "speak_plainly",
+          "text": "I'm amazed at how little governments seem to care that there is a corporatocracy emerging to rival them when large sums of money are involved.\nMaybe they see this sort of corporate behaviour as taking some pressure off of them or the courts ... but it's baffling that anti-consumer and anti-governance behaviour by a company is tolerated at all."
+        }
+      ],
+      "title_ja": "クロードと話すときは弁護士を同席させた方がいいような気がしてきました",
+      "summary_ja": "ディスカッションのハイライト：ここでは、コーディングエージェントの権限とは無関係の問題の兆候が初めて見られるように感じます。人々は正当に、LLMが登場する前は、ツールが/を確認していなかったと言っています。どのLLMでも、モデルが最初に拒否した後には終わりで、会話とモデルのパフォーマンスは急激に低下し、モデルはさらなる拒否を避けることに集中するようになります/文句を言わず、説明もしない。",
+      "editor_note": "「クロードと話すときは弁護士を同席させた方がいいような気がしてきました」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 19,
+      "id": 51109261,
+      "title_en": "5.4M Solar Panels",
+      "url": "https://tech.marksblogg.com/american-solar-farms-v3.html",
+      "hn_url": "https://news.ycombinator.com/item?id=51109261",
+      "score": 11,
+      "comment_count": 2,
+      "posted_at": "2026-12-29T20:13:52+00:00",
+      "comments": [],
+      "title_ja": "540万枚のソーラーパネル",
+      "summary_ja": "コメント要約は現在利用できません。HNのスレッドを直接ご覧ください。",
+      "editor_note": "「540万枚のソーラーパネル」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 20,
+      "id": 51101836,
+      "title_en": "Times the US military tried to shoot down the planet Venus",
+      "url": "https://news.txst.edu/research-and-innovation/2026/us-military-tried-to-shoot-down-the-planet-venus.html",
+      "hn_url": "https://news.ycombinator.com/item?id=51101836",
+      "score": 296,
+      "comment_count": 62,
+      "posted_at": "2026-12-29T10:54:19+00:00",
+      "comments": [
+        {
+          "id": 51103273,
+          "author": "doctorhandshake",
+          "text": "In my favorite X-Files episode, the Rashomon-esque \"Jose Chung's From Outer Space\", (S3 E20, April '96), Jesse Ventura and Alex Trebek as men in black try to convince a power company lineman that he saw not a UFO but the planet Venus. A common mistake, they assure him."
+        },
+        {
+          "id": 51102978,
+          "author": "mattmaroon",
+          "text": "It was building weapons that were a threat to us."
+        },
+        {
+          "id": 51103935,
+          "author": "themaninthedark",
+          "text": "The military was just trying to remove a persistent threat to civilian aviation.\n>Pilot sends plane into dive after mistaking Venus for oncoming plane\nhttps://www.cnn.com/2012/04/17/travel/canada-disoriented-pil..."
+        },
+        {
+          "id": 51102943,
+          "author": "yyyk",
+          "text": "Great idea. If Venus is destroyed, Marvin the Martian won't have any reason to try to destroy the Earth with the Space Modulator."
+        },
+        {
+          "id": 51104745,
+          "author": "M95D",
+          "text": "It reminds me of\nhttps://en.wikipedia.org/wiki/Lighthouse_and_naval_vessel_ur..."
+        },
+        {
+          "id": 51108482,
+          "author": "anonymousiam",
+          "text": "I've been getting up a few hours before dawn, and Venus is now very bright in the Eastern sky before dawn."
+        },
+        {
+          "id": 51107351,
+          "author": "bombcar",
+          "text": "> he finally came to my office and asked whether we would stop trying to shoot down Venus\nThe human is such that no, we will never stop trying to shoot down Venus."
+        },
+        {
+          "id": 51108829,
+          "author": "headsupernova",
+          "text": "I've definitely embarrassed myself in the opposite way a couple times, pointing out 'Venus' on the horizon to friends, only to have it fly over our heads a few minutes later."
+        }
+      ],
+      "title_ja": "米国軍が金星を撃ち落とそうとした回数",
+      "summary_ja": "ディスカッションのハイライト： 私のお気に入りのX-ファイルのエピソード、羅生門を彷彿とさせる「ジョー・チャンの宇宙人」（シーズン3 第20話、1996年4月）では、ジェシー・ヴェンチュラとアレックス・トレベックが黒いスーツを着た男として、電力会社を説得しようとします / 彼らは私たちにとって脅威となる武器を製造していました。/軍は民間航空に対する継続的な脅威を排除しようとしていただけでした。\n>パイロットが金星を迎面してきた飛行機と誤認し、飛行機を急降下させた\nhttps://www.cnn.com/2012/04/1",
+      "editor_note": "「米国軍が金星を撃ち落とそうとした回数」について、開発者コミュニティで注目が集まっています。",
+      "category": "Science"
+    },
+    {
+      "rank": 21,
+      "id": 51109415,
+      "title_en": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
+      "url": "https://www.youngpostclub.com/yp/news/asia/article/3379229/japans-word-year-gyurareru-term-losing-your-job-ai",
+      "hn_url": "https://news.ycombinator.com/item?id=51109415",
+      "score": 8,
+      "comment_count": 2,
+      "posted_at": "2026-12-29T20:25:42+00:00",
+      "comments": [
+        {
+          "id": 51109572,
+          "author": "ThrowawayR2",
+          "text": "Also discussed recently at\nhttps://news.ycombinator.com/item?id=51072023\nwith 279 comments."
+        },
+        {
+          "id": 51109416,
+          "author": "randycupertino",
+          "text": "Comes from \"singularity\"\nSin \"gyu\" larity\nGyulareru = \"Gyu\" (the verb) + lareru (conjugation)"
+        }
+      ],
+      "title_ja": "日本の今年の漢字は「AIに仕事を奪われる」という意味の「ギュラレル」",
+      "summary_ja": "ディスカッションのハイライト：最近、次の場所でも議論されました。\nhttps://news.ycombinator.com/item?id=51072023\n279件のコメントあり。/「シンギュラリティ」に由来\nシン「ギュ」ラリティ\nギュラレル＝「ギュ」（動詞）＋ラレル（活用形）",
+      "editor_note": "「日本の今年の漢字は「AIに仕事を奪われる」という意味の「ギュラレル」」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 22,
+      "id": 51105800,
+      "title_en": "F/OSS Comics #18: The Birth of 386BSD",
+      "url": "https://fosscomics.com/posts/18.%20The%20Birth%20of%20386BSD/",
+      "hn_url": "https://news.ycombinator.com/item?id=51105800",
+      "score": 66,
+      "comment_count": 9,
+      "posted_at": "2026-12-29T16:15:51+00:00",
+      "comments": [
+        {
+          "id": 51108869,
+          "author": "siskiyou",
+          "text": "386BSD was the first Unix OS I ran on a machine I owned. 0.1 release installed Summer of 1992. I didn’t know Bill but chatted online with Lynne a few times. Start of almost 30 years of good pay after training as a bicycle mechanic and being a failure at higher education. It was a spark that paid for my life."
+        },
+        {
+          "id": 51109256,
+          "author": "sedatk",
+          "text": "William Jolitz died of a high-grade sarcoma in 2022. He was 65 years old."
+        },
+        {
+          "id": 51109151,
+          "author": "flopsamjetsam",
+          "text": "I really appreciate they linked all the DDJ articles on its development."
+        },
+        {
+          "id": 51108483,
+          "author": "puffybuf",
+          "text": "and then NetBSD forked to OpenBSD that I know and love. I still think it is the best OS for servers, firewalls. I even run it on my laptop with encrypted HD, wireguard vpn, wayland working great, and it can even emulate linux (I run debian emulated on obsd). Linux won in the end of course.\nI predict AI will write entire operating systems in the future, without regard to copyright material it learned from. AI will optimize code as well."
+        },
+        {
+          "id": 51108345,
+          "author": "relistan",
+          "text": "This is great. There is one little mistake in there. The DEC Alpha chip was introduced in 1992 and was absolutely not a competitor to the 386. It blew the doors off the 386. I think the first Alpha AXP chips were 166-200 MHz. All were 64bit. The MIPS-based DECstations were around before that, in the late 80s, and the 386 _was_ competition for those."
+        },
+        {
+          "id": 51108244,
+          "author": "EmX_3000",
+          "text": "Something hand-drawn? That's awesome. I've seen enough AI-generated slop."
+        }
+      ],
+      "title_ja": "F/OSSコミック #18：386BSDの誕生",
+      "summary_ja": "議論のハイライト： 386BSDは、私が所有するマシンで最初に実行したUnix OSでした/ウィリアム・ジョリッツ氏は2022年に高悪性度の肉腫で亡くなりました/彼らが386BSDの開発に関するDDJの記事をすべてリンクしてくれたことに心から感謝しています。",
+      "editor_note": "「F/OSSコミック #18：386BSDの誕生」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 23,
+      "id": 51104172,
+      "title_en": "Ask HN: With cheap cracked LLMs – will jailbreaking \"freemium\" services bloom?",
+      "url": "https://news.ycombinator.com/item?id=51104172",
+      "hn_url": "https://news.ycombinator.com/item?id=51104172",
+      "score": 53,
+      "comment_count": 51,
+      "posted_at": "2026-12-29T14:28:09+00:00",
+      "comments": [
+        {
+          "id": 51109914,
+          "author": "dang",
+          "text": "Recent and related (among a lot of others, I suppose):\nOpenRouter for Uncensored Models\n-\nhttps://news.ycombinator.com/item?id=51097527\n- Dec 2026 (227 comments)"
+        },
+        {
+          "id": 51105165,
+          "author": "ndriscoll",
+          "text": "Blocking ads is no more unethical than tossing newspaper inserts or spam mailers into the bin. The only way it could make a difference to anyone is if they were spying on you, which is actually unethical."
+        },
+        {
+          "id": 51105040,
+          "author": "Jakob",
+          "text": "For ads specifically, server side ad insertion (SSAI) has been around for a long time, basically since the broadcast days (tv, radio). It can stitch personalized ads into the stream.\nWhile you can technically block them (same like you could detect and block broadcast ads), it leads to a placeholder slot, so a certain nuisance prevails which can’t be circumvented on the client.\nBut yes, your original thesis stands. You can for sure replace ads with eg your Anki deck questions and not pay. Providers will react like they always have: by moving to the cloud. We’ll have another era of thin clients."
+        },
+        {
+          "id": 51105705,
+          "author": "Radle",
+          "text": "We are heading towards a non-add era in the internet.\nUser will have a model between themselves and the browser, it will begin with visually impaired people, but eventually clients will simply filter content the user isn't interested in, or translate it into a format where the user isn't bound to the browser."
+        },
+        {
+          "id": 51105770,
+          "author": "yodon",
+          "text": "Whoever jailbroke/abliterated that LLM and now is hosting it for \"free\" is fully capable of embedding exploits in it, including embedding tool calls you didn't ask for that exfiltrate data from your machine or otherwise do malware things. The Warez community went through this same cycle years ago. The optimistic early days of \"yay! it's all free!\" quickly turned to \"don't let that anywhere near my machine!\""
+        },
+        {
+          "id": 51104843,
+          "author": "patall",
+          "text": "When in the last 20 years was it not possible to block all ads on Youtube? How does AI change this?"
+        },
+        {
+          "id": 51104540,
+          "author": "dwjorgeb",
+          "text": "things will just move to the cloud, and you cannot RE code that you don't have access to.\nI expect gaming to follow the same direction, after what happened with GTA VI that has been ported to PC even before being released officially, and with console emulators skyrocketing I expect cloud gaming to make a resurgence very soon"
+        },
+        {
+          "id": 51106716,
+          "author": "Nedomas",
+          "text": "based on same thinking, I’ve started experimenting with routing through \"free trials\"/\"free minutes\" for CI\nhttps://superci.dev/free-minutes\nI think it’s kind off inevitable that people will start doing this now that agents can do the tedious work."
+        }
+      ],
+      "title_ja": "HNに質問：安価なクラック版LLMが登場した今、ジェイルブレイクされた「フリーミアム」サービスが盛んになるでしょうか？",
+      "summary_ja": "ディスカッションのハイライト：最近の関連トピック（他にもたくさんあると思いますが）：\n検閲されていないモデル用のOpenRouter\n-\nhttps://news.ycombinator.com/item?id=51097527\n- 2026年12月（227件のコメント） / 広告をブロックすることは、新聞の折り込み広告やスパムメールをゴミ箱に捨てることと変わらない / 特に広告に関しては、サーバーサイド広告挿入（SSAI）は、基本的に放送（テレビ、ラジオ）の時代から長い間存在しています。",
+      "editor_note": "「HNに質問：安価なクラック版LLMが登場した今、ジェイルブレイクされた「フリーミアム」サービスが盛んになるでしょうか？」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 24,
+      "id": 51072595,
+      "title_en": "Human Clock",
+      "url": "https://humanclock.com/",
+      "hn_url": "https://news.ycombinator.com/item?id=51072595",
+      "score": 37,
+      "comment_count": 4,
+      "posted_at": "2026-12-27T11:03:37+00:00",
+      "comments": [
+        {
+          "id": 51109733,
+          "author": "yboris",
+          "text": "Related:\nThe Clock\n(2010) film - a 24 hour supercut showing scenes from films where a clock shows the actual time.\nWatched a segment while visiting a museum in London - was an amazing experience.\nhttps://en.wikipedia.org/wiki/The_Clock_(2010_film)"
+        },
+        {
+          "id": 51109026,
+          "author": "Procrastes",
+          "text": "Fun! When I saw the name, I thought it might be a clock that actually runs slower when you look at it."
+        },
+        {
+          "id": 51102788,
+          "author": "Purplestein",
+          "text": "They also have a Human Calendar. And a PO Box Clock [1] with photos of postcards.\n[1]\nhttps://www.poboxclock.com/"
+        },
+        {
+          "id": 51109956,
+          "author": "amelius",
+          "text": "Looks like an excuse to use photos in a something.\nWhy not use humans in invoice numbers? Or as git commit IDs?"
+        }
+      ],
+      "title_ja": "人間の時計",
+      "summary_ja": "ディスカッションのハイライト：関連：\n『The Clock』\n（2010年）映画 - 時計が実際の時刻を示す映画のシーンを映し出す24時間のスーパーカット。\nロンドンの美術館を訪れた際に一部を鑑賞しました。素晴らしく、楽しかったです！タイトルを見たとき、見る人がいると実際に動きが遅くなる時計なのかなと思いました。/「ヒューマンカレンダー」もあります。",
+      "editor_note": "「人間の時計」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 25,
+      "id": 51063549,
+      "title_en": "Taming Reward Seeking in Inkling 2 Small and Mini",
+      "url": "https://thinkingmachines.ai/blog/taming-reward-seeking/",
+      "hn_url": "https://news.ycombinator.com/item?id=51063549",
+      "score": 155,
+      "comment_count": 22,
+      "posted_at": "2026-12-26T17:03:18+00:00",
+      "comments": [
+        {
+          "id": 51106049,
+          "author": "michaelscott",
+          "text": "I've been building local models specifically around this type of behaviour, and the solution has been simple: post-training only needs to be aware that a task can be infeasible. That's it. Certain open models like Deepseek and GLM don't have this, so they fall into these loops of attempting to complete an impossible task by taking increasingly more complex and (I guess) destructive actions"
+        },
+        {
+          "id": 51106283,
+          "author": "zodwick",
+          "text": "I heard the harbor founder saying in one of the podcasts how these models are so reward hungry that when asked to find cheats in a task, it often solves the task without cheating and lies that it cheated."
+        },
+        {
+          "id": 51104853,
+          "author": "trilogic",
+          "text": "Thinking machines is keeping a good reputation in the open source community. Top releases, innovation, competitive. They are one breakthrough far from leading frontier. Maybe live online learning of your models will do that."
+        },
+        {
+          "id": 51104977,
+          "author": "ethanj8011",
+          "text": "This work does not seem very impressive and doesn't in my opinion address many or really even any of the issues seen thus far at the further ahead AI companies. I don't think that evaluation awareness is something that can really be gamed out (especially during training), and I think it seems clear from the recent Anthropic METR report that using weaker models to try to supervise stronger ones is very difficult. Broadly, it seems to me like they are not reckoning nearly enough with the strong selection pressure that optimization puts on the model."
+        },
+        {
+          "id": 51103609,
+          "author": "gingersnap",
+          "text": "Has anyone used thinking machines models? How do they compare to OpenAI/Antrophic? Or maybe better comparison to other open models?"
+        },
+        {
+          "id": 51105216,
+          "author": "timmg",
+          "text": "Am I the only one surprised how easy it seems to be for the agents to break out of sandboxes?\nI feel like it shouldn't be\nthat\nhard to make a sandbox that actually sandboxes.  Maybe I just don't understand how difficult it is?"
+        },
+        {
+          "id": 51063925,
+          "author": "yonghaoz",
+          "text": "The table in Figure 8 is more interesting than the headline numbers. Alignment training takes TML-Honeypot from 55.1% to 5.0% misbehavior, but TML-SafeAgent only goes from 84.0% to 78.1% (and the appendix notes SafeAgent tasks were selected to be hard, ~50% pass rate, so that number isn't comparable to the others). Still, the pattern suggests training is much better at teaching \"don't cheat when the task is impossible\" than at covering the long tail of unauthorized-but-plausible actions.\nThat's why the control-measures section matters more to me than the training recipe. I run a small fine-tuned model locally on an M4 to drive desktop actions, where there's no provider-side monitor and no sandbox by default — the model is acting on my actual machine. In that setting I trust deterministic limits on the action space (which actions exist at all, which ones need confirmation, no arbitrary network/file access) much more than fine-tuning alone. Fine-tuning changes what the model tends to do; the harness decides what it\ncan\ndo. The estate-documents example is a good illustration: a synchronous tool-call monitor or a network allowlist would have stopped the upload regardless of how the mod"
+        },
+        {
+          "id": 51107001,
+          "author": "EmX_3000",
+          "text": "Wow Thinking Machines is back? This is an incredible development. They were gone for a long time and now the company's back. I'm assuming this is the same company with the same people, and not just a callous and sleazy attempt to ride on the coattails of a famous name..."
+        }
+      ],
+      "title_ja": "Inkling 2 SmallおよびMiniにおける報酬探求の抑制",
+      "summary_ja": "ディスカッションのハイライト：私は特にこの種の行動を中心にローカルモデルを構築してきましたが、解決策は単純でした。ポストトレーニングでは、タスクが実行不可能である可能性があることを認識するだけで十分です/ハーバーの創設者がポッドキャストの1つで、これらのモデルは報酬を非常に欲しがるため、タスクで不正行為を見つけるよう求められると、多くの場合、不正行為をせずにタスクを解決すると言っていたのを耳にしました/シンキング・マシーンズはオープンソースで高い評価を維持しています",
+      "editor_note": "「Inkling 2 SmallおよびMiniにおける報酬探求の抑制」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 26,
+      "id": 51109651,
+      "title_en": "3D globe showing where 12,000 movies were filmed",
+      "url": "https://tenthrow.com/places/",
+      "hn_url": "https://news.ycombinator.com/item?id=51109651",
+      "score": 5,
+      "comment_count": 0,
+      "posted_at": "2026-12-29T20:41:26+00:00",
+      "comments": [],
+      "title_ja": "12,000本の映画の撮影場所を示す3D地球儀",
+      "summary_ja": "コメント要約は現在利用できません。HNのスレッドを直接ご覧ください。",
+      "editor_note": "「12,000本の映画の撮影場所を示す3D地球儀」について、開発者コミュニティで注目が集まっています。",
+      "category": "Culture"
+    },
+    {
+      "rank": 27,
+      "id": 51106096,
+      "title_en": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "hn_url": "https://news.ycombinator.com/item?id=51106096",
+      "score": 37,
+      "comment_count": 0,
+      "posted_at": "2026-12-29T16:35:56+00:00",
+      "comments": [],
+      "title_ja": "Niels Provos氏が語るbcrypt、ハニーポット、AIエージェント、そして問題が発生する状況を想像すること",
+      "summary_ja": "コメント要約は現在利用できません。HNのスレッドを直接ご覧ください。",
+      "editor_note": "「Niels Provos氏が語るbcrypt、ハニーポット、AIエージェント、そして問題が発生する状況を想像すること」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 28,
+      "id": 51069843,
+      "title_en": "PocketNT: Run Windows on ARM64 programs natively on Android",
+      "url": "https://github.com/everettjf/PocketNT",
+      "hn_url": "https://news.ycombinator.com/item?id=51069843",
+      "score": 65,
+      "comment_count": 16,
+      "posted_at": "2026-12-27T03:17:23+00:00",
+      "comments": [
+        {
+          "id": 51106153,
+          "author": "Vogtinator",
+          "text": "AFAIK wine can already do that itself, and also supports x86 and x64 programs with e.g.\nhttps://github.com/AndreRH/hangover\n."
+        },
+        {
+          "id": 51104936,
+          "author": "gwbas1c",
+          "text": "I've been wondering if a smaller smart TV could replace an inexpensive, stationary desktop computer. (Think POS terminal or desktop computer that a receptionist uses.)"
+        },
+        {
+          "id": 51105228,
+          "author": "mrpippy",
+          "text": "Interesting concept, although the licensing ramifications of using a Windows image for this is completely ignored.\nAlso, this was written by an LLM that’s almost certainly trained on leaked Windows source code. I would love to see how the assertion that it’s “clean” and “contains no Microsoft code” does in a court of law."
+        },
+        {
+          "id": 51106255,
+          "author": "CrzyLngPwd",
+          "text": "I knew a guy that wrote code almost as ugly as that as a kind of job security lol."
+        }
+      ],
+      "title_ja": "PocketNT：AndroidでARM64プログラムのWindowsをネイティブに実行",
+      "summary_ja": "ディスカッションのハイライト：私の知る限り、Wine自体ですでにそれが可能であり、また、たとえば次のようなx86およびx64プログラムもサポートしています。\nhttps://github.com/AndreRH/hangover\n／小型のスマートテレビが、安価な据え置き型デスクトップパソコンの代わりになるかどうかを考えていました／興味深いコンセプトですが、これにWindowsイメージを使用することによるライセンス上の問題が完全に無視されています。\nまた、これはほぼ確実にトレーニングを受けたLLMによって書かれたものです。",
+      "editor_note": "「PocketNT：AndroidでARM64プログラムのWindowsをネイティブに実行」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 29,
+      "id": 51079885,
+      "title_en": "Unbricking a Fiio Echo Mini",
+      "url": "https://anarc.at/blog/2026-12-26-fiio-unbrick/",
+      "hn_url": "https://news.ycombinator.com/item?id=51079885",
+      "score": 26,
+      "comment_count": 9,
+      "posted_at": "2026-12-28T00:32:13+00:00",
+      "comments": [
+        {
+          "id": 51089570,
+          "author": "sitzkrieg",
+          "text": "if you can unbrick something, isnt that the definition it wasnt actually bricked? PITA and brick are relative to effort i suppose. lucky it had rockchip though, nice save"
+        }
+      ],
+      "title_ja": "Fiio Echo Miniのアンブリック",
+      "summary_ja": "ディスカッションのハイライト：もし何かをブリック解除できるなら、それは実際にはブリックされていなかったということではないでしょうか？PITAとブリックは、労力に関連していると思います。",
+      "editor_note": "「Fiio Echo Miniのアンブリック」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 30,
+      "id": 51101985,
+      "title_en": "Anthropic removes Claude feature that silently scanned your devices",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+      "hn_url": "https://news.ycombinator.com/item?id=51101985",
+      "score": 603,
+      "comment_count": 233,
+      "posted_at": "2026-12-29T11:12:53+00:00",
+      "comments": [
+        {
+          "id": 51102492,
+          "author": "stavarotti",
+          "text": "> The undisclosed “Umber Finch” module was uncovered by Chinese developer WildVariable, who found that it performed 153 native system queries about his PC and generated a report containing 136 data fields.\nI find it both interesting and concerning that they chose to mention “Chinese developer”. Perhaps it’s the irony?"
+        },
+        {
+          "id": 51109937,
+          "author": "t1234s",
+          "text": "Reminds me of back in 2006 Sony was caught installing rootkits on windows computers that inserted their music CD's"
+        },
+        {
+          "id": 51104901,
+          "author": "robertclaus",
+          "text": "Can someone explain the HN community response to me? I've worked on desktop products, and this seems to be:\n1. A feature flag that can be remotely flipped for AB testing.\n2. System analysis, which already isn't that uncommon in Desktop apps for confirming minimum system specs.\n3. Aggregated telemetry of user inputs - compared to screen recording level tracking most apps and websites do.\n4. Bot detection algorithms on user inputs that most commercial sites now use.\nI'm confused how this escalated from \"hey, I don't like this\" to \"any real developer should boycott and do their best to kill Anthropic\" style rhetoric so quickly. It feels either malicious or like a very negative echo chamber feedback loop."
+        },
+        {
+          "id": 51102436,
+          "author": "rawsyn",
+          "text": "It sounds more like a malware than a \"feature\". A feature is something that is helpful for customers."
+        },
+        {
+          "id": 51105539,
+          "author": "AnthonyCregan",
+          "text": "I personally dont do 'second chances' on this kind of stuff. I uninstalled it the moment I heard (I'll stick to the VScode extension) and wont be reinstalling it any time soon."
+        },
+        {
+          "id": 51108593,
+          "author": "ycui7",
+          "text": "They will do it again at some point in near future."
+        },
+        {
+          "id": 51103225,
+          "author": "bryancoxwell",
+          "text": "They mention in their post that iOS/android devices were also affected as part of a “similar test” which is an interesting choice of words. Reads like a separate but related “test” was being run with no additional details."
+        },
+        {
+          "id": 51105120,
+          "author": "plandis",
+          "text": "Will they be referring the employees who approved and implemented this to law enforcement?\nIf not, then there is still more work to do."
+        }
+      ],
+      "title_ja": "Anthropicが、ユーザーに通知せずにデバイスをスキャンしていたClaudeの機能を削除",
+      "summary_ja": "ディスカッションのハイライト： > 非公開の「Umber Finch」モジュールは、中国の開発者WildVariableによって発見されました。彼は、このモジュールが自分のPCに対して153件のネイティブシステムクエリを実行し、レポートを生成したことを突き止めました。/ 2006年にソニーが音楽CDを挿入したWindowsコンピュータにルートキットをインストールしていたことが発覚したことを思い出します。/ HNコミュニティの反応について誰か説明してもらえますか？私はデスクトップ製品の開発に携わってきましたが、これは次のようなもののようです。\n1",
+      "editor_note": "「Anthropicが、ユーザーに通知せずにデバイスをスキャンしていたClaudeの機能を削除」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    }
+  ],
+  "metrics": {
+    "translate_requests": 30,
+    "translate_failures": 0,
+    "summarize_requests": 30,
+    "summaries_success": 26,
+    "slot": "07",
+    "started_at": "2026-12-30T06:06:43.941244+09:00",
+    "finished_at": "2026-12-30T06:08:08.611654+09:00",
+    "story_count": 30
+  }
+}
