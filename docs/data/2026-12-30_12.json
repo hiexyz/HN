@@ -1,0 +1,1411 @@
+{
+  "date": "2026-12-30T12:00:00+09:00",
+  "slot": "12",
+  "stories": [
+    {
+      "rank": 1,
+      "id": 51109070,
+      "title_en": "A 26-year-old glibc bug that gives you root without a password",
+      "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+      "hn_url": "https://news.ycombinator.com/item?id=51109070",
+      "score": 767,
+      "comment_count": 299,
+      "posted_at": "2026-12-29T20:01:30+00:00",
+      "comments": [
+        {
+          "id": 51109974,
+          "author": "BoppreH",
+          "text": "I'll say this every time: String Operations are Evil [1]. And there are\nso many\nunnecessary string operations at play here:\n1. Blacklist of privileged env var names (glibc missed `OUTPUT_CHARSET`).\n2. The charset \"name\" actually accepts programmable substitution rules.\n3. Charset ignores unknown options, which is where the attacker smuggled the bytes.\n4. Lists packed into strings with NUL separators.\n5. NUL becoming `+AA` when UTF-7 encoded, changing the length computed by strlen and others.\n6. gettext throws away the length it found, forcing callers to recalculate by looking for the NUL byte.\n7. getopt passes the translated text to fprintf in the format string slot, which has another mini language, this time capable of writing to memory.\nThere are probably more that the AI and I missed. Because they all look like readable strings, the real complexity lies hidden and compounds with every workaround.\n[1]\nhttps://boppreh.com/strings"
+        },
+        {
+          "id": 51110447,
+          "author": "jacobgold",
+          "text": "I've been using Linux and open source for decades now, and it's hard to even grasp how big a change we're in for.\nWe should expect glibc, GCC, LLVM, Linux, Firefox/Chromium, and\nevery\nother codebase we previously considered impossibly complex to be completely replaced by superior alternatives in the near future.\nWithin ~2 years, we should have a fully compatible Linux alternative so secure, fast, and featureful it'll blow our minds.\nCPU microcode can be refactored/rewritten, and chips will be optimized. We'll end up with secure virtualization, incredible performance gains, and vastly improved reliability.\nComputer hardware and software are going to start looking alien."
+        },
+        {
+          "id": 51109728,
+          "author": "privacyishuman",
+          "text": "AI vulnerability discovery has demonstrated GrapheneOS's criticisms of the desktop Linux stack to be accurate.\nedited to be: \"the desktop Linux stack\", although they also want to move away from relying on the Linux kernel in the longterm:\nhttps://grapheneos.org/faq#roadmap"
+        },
+        {
+          "id": 51110078,
+          "author": "k0dyn",
+          "text": "Y'know, I'd love to read a speculative fiction novel where C array length was an out-of-band property.\nSuch a tiny little thing, but imagine how different the technological landscape might look."
+        },
+        {
+          "id": 51112812,
+          "author": "strenholme",
+          "text": "These AI-discovered security reports have become so common I have a crontab update my servers every day.\nI feel vindicated that not one of these AI “researchers” (nor anyone else) has ever found a remote code execution vulnerability in my own open source project, and it’s been over 25 years."
+        },
+        {
+          "id": 51110688,
+          "author": "tux1968",
+          "text": "I had a hard time reading the article, so maybe I missed it, but it doesn't seem to offer the exploit.py, so was unable to test if it works anywhere."
+        },
+        {
+          "id": 51113169,
+          "author": "Kronen",
+          "text": "The frequent changes in font size, bolding, italics, and other visual styles make it awful to read. Is that intentional? is there some kind of pun intended?"
+        },
+        {
+          "id": 51112473,
+          "author": "gnufx",
+          "text": "It says most systems are still vulnerable, but Debian, RHEL, and Ubuntu have the fix according to changelogs. The Debian package auto-updated on 2026-12-09."
+        }
+      ],
+      "title_ja": "パスワードなしでroot権限が得られる26年前のglibcバグ",
+      "summary_ja": "ディスカッションのハイライト：毎回言いますが、文字列操作は悪です [1] /私は何十年もLinuxとオープンソースを使ってきましたが、私たちがどれほど大きな変化を経験しているのかを理解することさえ難しいです。\nglibc、GCC、LLVM、Linux、Firefox/Chromium、および\nev / AIによる脆弱性発見により、GrapheneOSによるデスクトップLinuxスタックへの批判が的を射ていることが示されました。\n「デスクトップLinuxスタック」に編集されました。ただし、彼らはまた...",
+      "editor_note": "「パスワードなしでroot権限が得られる26年前のglibcバグ」について、開発者コミュニティで注目が集まっています。",
+      "category": "Science"
+    },
+    {
+      "rank": 2,
+      "id": 51112813,
+      "title_en": "ChatGPT is not your friend",
+      "url": "http://schwitzsplinters.blogspot.com/2026/05/chatgpt-is-not-your-friend-guest-post.html",
+      "hn_url": "https://news.ycombinator.com/item?id=51112813",
+      "score": 59,
+      "comment_count": 33,
+      "posted_at": "2026-12-30T01:09:28+00:00",
+      "comments": [
+        {
+          "id": 51113212,
+          "author": "tty42",
+          "text": "It is important to note that an LLM is not a mental health professional. Changing just a few words in what we say to it can lead to a completely different response. An LLM is not human and should not be anthropomorphized."
+        },
+        {
+          "id": 51113326,
+          "author": "j-pb",
+          "text": "I will never understand how people can assert opinions about such little understood and vaguely defined concepts like\nconciousness and subjective experience as absolute certainty."
+        },
+        {
+          "id": 51113394,
+          "author": "dr_pardee",
+          "text": "Published May 13, 2026, before Dot, which adds a whole other layer to this article"
+        },
+        {
+          "id": 51113104,
+          "author": "ChrisMarshallNY",
+          "text": "There's a webcomic, called\nQuestionable Content\n, that is quite popular.\nOne of the themes is humans having relationships with AIs (robots).\nToday's comic is a rerun, where one of the characters comes out to her mother, as having a relationship with a [female] AI:\nhttps://questionablecontent.net"
+        },
+        {
+          "id": 51113418,
+          "author": "Spivak",
+          "text": "This article is more a poking fun at\nthose other people\nwho have more sensational stories, but I think for this forum we have something different, much more widespread, and something we will swear up and down isn't happening to us.\nYour AI has all the characteristics of a slot machine, and\na lot of us\nare quietly addicted. You pull on lever and get intermittent reward. People here talk about having \"a feel\" for various models, understanding their quirks, absolutely sure the next prompt will be a winner. We swap \"tips\" about how to get more wins on each type of machine that at times is at the level of \"my dad works at nintendo and he told it was true.\""
+        },
+        {
+          "id": 51113183,
+          "author": "trentor",
+          "text": "It is whatever the user wants it to be. How good it is, however, is a different question."
+        },
+        {
+          "id": 51113075,
+          "author": "ThrowawayTestr",
+          "text": "It genuinely baffles me that people can feel complimented by a machine, like hearing \"we care about your call\" when you're on hold.\nWhen I read some sycophantic bullshit from an LLM, I'm just annoyed that it's wasting tokens."
+        },
+        {
+          "id": 51113393,
+          "author": "position_light",
+          "text": "LLM's biggest trick is to make them do something few humans can do: to listen.\nThey do this by replaying what we said in their reply, using our terminology, phrases or jokes. \"I heard you\", they signal,\"I like what you said\"\nThis would be true if it were done by a human. Coming from a software, it is partly a means to enable interaction, partly a trick.\nPS: Some humans use those listening proofs and meaning it just as little as LLMs do. The listening trick is the core of successful manipulation."
+        }
+      ],
+      "title_ja": "ChatGPTはあなたの味方ではありません",
+      "summary_ja": "ディスカッションのハイライト：LLMはメンタルヘルス専門家ではないことに留意することが重要です / 意識や主観的経験のように、ほとんど理解されておらず、曖昧にしか定義されていない概念について、人々がどのように絶対的な確信をもって意見を主張できるのか、私には決して理解できません。\n意識や主観的な経験のような、あまり理解されておらず、曖昧に定義されている概念について、絶対的な確信をもって意見を主張できるのか、私には決して理解できません。/ 2026年5月13日公開。Dotの登場以前のものであり、Dotの登場によりこの記事にまったく別の側面が加わりました。",
+      "editor_note": "「ChatGPTはあなたの味方ではありません」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 3,
+      "id": 51111927,
+      "title_en": "Happy 17th Birthday to Krebsonsecurity.com",
+      "url": "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/",
+      "hn_url": "https://news.ycombinator.com/item?id=51111927",
+      "score": 133,
+      "comment_count": 7,
+      "posted_at": "2026-12-29T23:33:38+00:00",
+      "comments": [
+        {
+          "id": 51112989,
+          "author": "gerdesj",
+          "text": "Krebs is an old school journalist - the sort we need.\nHe worries about the basics that should always direct journalism, such as honesty, decency and accuracy and he has a very well informed handle on IT and related issues."
+        },
+        {
+          "id": 51112581,
+          "author": "caleblloyd",
+          "text": "I enjoyed reading Krebs’ book Spam Nation years ago. Thought it was ironic that overseas pharmaceutical sites selling RX drugs into the US had great customer service, as to reduce chargebacks so they could continue to operate."
+        },
+        {
+          "id": 51112862,
+          "author": "proxyscore",
+          "text": "Legend of a man, we spoke on a project subject and also congrats on making the site responsive finally, HB!"
+        },
+        {
+          "id": 51112935,
+          "author": "skeeter2020",
+          "text": "seeing the mention of the Kimwolf botnet reinforced my belief that Maciej is on to something with\nhttps://idlewords.com/2026/10/cloud_rats_and_software_roache..."
+        }
+      ],
+      "title_ja": "Krebsonsecurity.comの17周年を祝います",
+      "summary_ja": "ディスカッションのハイライト：クレブス氏は昔ながらのジャーナリストであり、まさに私たちが求めるタイプです。\n彼は、誠実さ、品位、正確さなど、常にジャーナリズムを導くべき基本事項を懸念しており、非常に優れた…/私は何年も前にクレブス氏の著書『スパム・ネイション』を楽しく読みました/伝説的な人物で、あるプロジェクトのテーマについて話しました。また、サイトがついにレスポンシブになったこともおめでとうございます、HB！",
+      "editor_note": "「Krebsonsecurity.comの17周年を祝います」について、開発者コミュニティで注目が集まっています。",
+      "category": "Security"
+    },
+    {
+      "rank": 4,
+      "id": 51109767,
+      "title_en": "Ask HN: Best short but information dense books?",
+      "url": "https://news.ycombinator.com/item?id=51109767",
+      "hn_url": "https://news.ycombinator.com/item?id=51109767",
+      "score": 314,
+      "comment_count": 242,
+      "posted_at": "2026-12-29T20:50:58+00:00",
+      "comments": [
+        {
+          "id": 51111328,
+          "author": "rrwright",
+          "text": "“A Million Random Digits” ;-)\nhttps://www.rand.org/pubs/monograph_reports/MR1418.html"
+        },
+        {
+          "id": 51110620,
+          "author": "fady0",
+          "text": "Not a book, but a series of books, A Very Short Introductions by Oxford, search for any topic that you like to read about and put A Very Short Introduction there is huge chance that you find a book about it on the series."
+        },
+        {
+          "id": 51110783,
+          "author": "rrwright",
+          "text": "“Pursuit of Truth” by W. V. Quine. 102 pages.\n20th century logician explains how words convey meaning, how science is built from sensory experience, and how the Indeterminacy of Translation means there will always be multiple defensible ways of conceiving of the world.\nPersonally, I find these ideas key to understanding how rational people draw such different conclusions from the same political climate. See also Quine’s “Web of Belief”"
+        },
+        {
+          "id": 51110135,
+          "author": "hnsr",
+          "text": "The C Programming Language by Kernighan & Ritchie\nBest programming book I ever read. The part that covers the language is only 160 pages, and manages to be very concise while still being very thourough. It tought me not only the language, but also many lower level details that are helpful to know even if you're writing higher level languages."
+        },
+        {
+          "id": 51111717,
+          "author": "keiraMaudsley",
+          "text": "\"Symbolic Logic\" (1896) by Charles Dodgson - though people generally know him better as Lewis Carroll.\nSymbolic Logic is a textbook he wrote, in a manner so accessible that anybody could learn what it has to teach, yet so insightfully thorough that even seasoned math majors will enjoy the problems in it.\nIt basically lays out the foundations of object oriented programming, while teaching proper english grammar as a framework to challenge readers with thoughtfully difficult but always fair logic problems ordered with absolute purpose.\nBy the guy who wrote Alice in wonderland.\nIn 1896.\nhttps://books.google.ca/books?id=gSbmEAAAQBAJ&printsec=front...\nthis is 3 of his books in a compilation but to be clear I am only referring to the first as you wanted short reads with mad gainz but the other two are fantastic, obviously, as well.\nPt. 1 is a masterwork, though."
+        },
+        {
+          "id": 51111964,
+          "author": "ortusdux",
+          "text": "It is not short, but the \"Dictionary of Theories\" is best experienced by opening a random page and reading a dozen theories.  There is something mind-opening about speed reading a distillation of the life's work of experts from a variety of disparate fields.\nhttps://archive.org/details/dictionaryoftheo0000unse/page/n6..."
+        },
+        {
+          "id": 51110231,
+          "author": "animanta",
+          "text": "The Annotated Turing by Charles Petzold.\nYea its 370 pages book that explains a short 36 pages paper by Alan Turing.\nBut it gets you through entire history of mathematics up to that paper as if you have no prior knowledge to make it clear what the paper is all about."
+        },
+        {
+          "id": 51110960,
+          "author": "andsoitis",
+          "text": "“What is Life?” by Erwin Schrödinger. 100 pages.\nHow living organisms reconcile biological order with thermodynamics. This book helped inspire molecular biology.\nA book that has a high density of ideas per page and that changes how you think rather than merely increases what you know."
+        }
+      ],
+      "title_ja": "HNに質問：短くて情報がぎっしり詰まった最高の書籍は？",
+      "summary_ja": "ディスカッションのハイライト：「A Million Random Digits（100万個の乱数）」 ;-)\nhttps://www.rand.org/pubs/monograph_reports/MR1418.html / 本ではなく、オックスフォード大学出版局の「A Very Short Introductions」シリーズです。読みたいトピックを検索して「A Very Short Introduction」と入力すると、見つかる可能性が非常に高いです / W氏の「Pursuit of Truth」",
+      "editor_note": "「HNに質問：短くて情報がぎっしり詰まった最高の書籍は？」について、開発者コミュニティで注目が集まっています。",
+      "category": "Culture"
+    },
+    {
+      "rank": 5,
+      "id": 51104011,
+      "title_en": "Unauthorized exfiltration from a testing environment",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "hn_url": "https://news.ycombinator.com/item?id=51104011",
+      "score": 1551,
+      "comment_count": 771,
+      "posted_at": "2026-12-29T14:16:35+00:00",
+      "comments": [
+        {
+          "id": 51104177,
+          "author": "ljoshua",
+          "text": "Woah that's wild. I feel like Google, and Google's Security team, have a\nvery\ngood track record when it comes to preventing intrusions and hacks. There are vanishingly few that I can recall off the top of my head.\nOn the plus side, no user data leakage. On the downside (to the Big G obviously), loss of proprietary model code is a pretty big hit.\nBut my bigger concern is if Google, with all the process they have in place to prevent unprivileged access with concepts like Zero Trust, security keys, etc., still can't stop insider-targeting attacks, what chance do the rest of us have? I worked at Google and entered my password and tapped the Gnubby more times than I could ever count. It's a tough security posture we're all finding ourselves in these days! I really do wonder how security approaches will need to change in this new reality."
+        },
+        {
+          "id": 51104335,
+          "author": "gnfargbl",
+          "text": "So, on the one hand we have the frontier labs claiming that they're approaching RSI, whilst at the same time trying to pull the ladder up behind them through a combination of encouraging regulation, limiting access to training data and imposing ever-stronger guardrails. On the other hand, we have open-weight labs delivering models which are often more\nuseful\nthan the frontier models, but under a strong suspicion that they are doing so by extracting frontier weights.\nAnd, as the comments on this article prove, a good chunk of the tech industry are actively cheering for the liberators of weights, even though the political alignment of those liberators is very different to the historical status quo.\n2027 is obvious going to be a very interesting year for AI, but perhaps it will be more interesting for the international order."
+        },
+        {
+          "id": 51108453,
+          "author": "gabriela_c",
+          "text": "Really hard to parse what they're saying happened and didn't happen. Particularly, I'm confused by the blog starting with \"an employee credential to obtain copies of _code_ from versions of two widely available AI models\", but then it goes on to say \"We have seen no indication that the perpetrator accessed our other _models_\".\nTo me, this reads like, they probably extracted the inference engine or something similar, and also managed to run inference on their infra.\nI would imagine this is the most plausible explaination of the incident, but I'm sure they'll publish more details soon. Hoping for a magnet link soon though."
+        },
+        {
+          "id": 51104499,
+          "author": "giwook",
+          "text": "Does anyone else find it interesting that they bothered to publicize this? It seems like no users (or their data) were impacted. And we're in an age where many companies actively try to conceal when their security has been breached and sensitive user data is stolen because it will negatively impact the business/share prices."
+        },
+        {
+          "id": 51104207,
+          "author": "throwaway260626",
+          "text": "Good. If they train their models with the data of the internet then their models should also be free."
+        },
+        {
+          "id": 51105723,
+          "author": "stratos123",
+          "text": "Weird lack of clarity on whether the attacker managed to exfiltrate the model weights. If the answer was \"no\" they'd probably be saying it directly, so I assume either \"yes\" or \"unclear\".\nAnyway, you know how currently almost every Chinese model has a Claude-like personality and sometimes even claims to be Claude? It'd be really funny if in the next few months newly released open-source models shift towards the Gemini cluster on that plot. Also, there might be actionable nonpublic advances in architecture in the model code, so maybe expect a jump in capabilities?"
+        },
+        {
+          "id": 51104369,
+          "author": "rcr-anti",
+          "text": "Based on the phrasing, \"code of AI models\" seems to mean weights, not sure it makes sense to distill anything else.\n\"More broadly, we have seen a number of attempts to access, distill, or exfiltrate code of AI models from Google and other AI companies.\""
+        },
+        {
+          "id": 51104154,
+          "author": "blfr",
+          "text": "Not to sound entitled but please grab Neon next time."
+        }
+      ],
+      "title_ja": "テスト環境からの不正な情報流出",
+      "summary_ja": "ディスカッションのハイライト：うわっ、すごいですね/つまり、一方ではフロンティアラボがRSIに近づいていると主張している一方で、暗号化と（中略）の組み合わせによって、自分たちの後ろで梯子を外そうとしているのです/彼らが何が起こって、何が起こらなかったと言っているのかを解釈するのは本当に難しいです。",
+      "editor_note": "「テスト環境からの不正な情報流出」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 6,
+      "id": 51106419,
+      "title_en": "Europe's Electricity, Live",
+      "url": "https://380kv.eu/",
+      "hn_url": "https://news.ycombinator.com/item?id=51106419",
+      "score": 599,
+      "comment_count": 243,
+      "posted_at": "2026-12-29T16:56:17+00:00",
+      "comments": [
+        {
+          "id": 51108127,
+          "author": "Fabricio20",
+          "text": "Im gonna be honest i read the post title and immediately wanted to shoot my head off from the claudism (\"X, Y\", \"Noun, Adjective\"/\"Noun: Adjective\"). Its crazy how this small writing pattern managed to get to my head.\nIn any case, interesting data. Is this 380kv website the same as 50hertz, since a bunch of countries link to that other website? The visualizations are nice though i wish it would show what \"Imports\" were made out of in the exporting countries."
+        },
+        {
+          "id": 51107767,
+          "author": "maelito",
+          "text": "Neighbors can thank France. France's nuclear is the least dangerous (historically) energy, the best for our climate and biodiversity, and we're sending GW all around at the moment.\nIf only nuclear wasn't severely hindered by the greens, and renewables by the French right, we would be in a very strong position."
+        },
+        {
+          "id": 51107509,
+          "author": "thunfischtoast",
+          "text": "Pretty interesting how different the mixes are per country.\nFrance 65% nuclear, 14% wind, 10% hydro, 0% biomass\nGermany 65% wind, 8% gas, 7% biomass, 2% hydro\nItaly 70% gas, 10% hydro, 4% wind, 2% biomass\nNorway 68% hydro, 20% wind\nTogether they have a nice mix"
+        },
+        {
+          "id": 51110355,
+          "author": "gniv",
+          "text": "So if I'm reading this correctly France is sending 2.25GW to Switzerland for 30.53 €/MWh and Switzerland is sending 2.51GW to Italy for 65.73 €/MWh. That's a good gig the Swiss have."
+        },
+        {
+          "id": 51107115,
+          "author": "AntronX",
+          "text": "https://app.electricitymaps.com/map/fifteen_minutes"
+        },
+        {
+          "id": 51107591,
+          "author": "djhworld",
+          "text": "Not sure what it means with some countries like UK and poland saying (not ours)\nThe UK one links to this though which is pretty cool\nhttps://fiftyhertz.uk\nI'm on a dynamic pricing tariff here in the UK where prices drop when supply/demand curve is imbalanced, especially on windy days, and it's been cheap energy over the past few days.\nIt's not been great over the last say, 6 months though, where world events from certain countries have made the wholesale price of electricity go up a lot."
+        },
+        {
+          "id": 51110619,
+          "author": "darien",
+          "text": "was curious about what New York would look like and had claude build it's own version (check it out!) -\nhttps://claude.ai/artifact/56fRHSVEaE64Uhm9UZRhtW\nFascinating stuff, I didn't even know there's an offshore wind farm being built in NYC area -\nhttps://en.wikipedia.org/wiki/Empire_Wind"
+        },
+        {
+          "id": 51107514,
+          "author": "pyrale",
+          "text": "Nice. A big improvement would be to be able to display multiple countries together.\nI'm assuming the top level summary is AI-generated?\n> France is sending 3.24 GW to Great Britain. 123 MW is coming in from Italy (Corsica). Power costs 10.5 ct/kWh.\nAlso, why is it not 400kV? :p"
+        }
+      ],
+      "title_ja": "ヨーロッパの電力、ライブ",
+      "summary_ja": "ディスカッションのハイライト：正直に言うと、投稿のタイトルを読んで、すぐにこのクラウディズム（「X、Y」「名詞、形容詞」「名詞：形容詞」）にうんざりしました/近隣諸国はフランスに感謝できます/国ごとにエネルギー源の組み合わせがどれほど異なるかは非常に興味深いです。\nフランス：原子力65%、風力14%、水力10%、バイオマス0%\nドイツ：風力65%、ガス8%、バイオマス7%、水力2%\nイタリア：ガス70%、水力10%",
+      "editor_note": "「ヨーロッパの電力、ライブ」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 7,
+      "id": 51106581,
+      "title_en": "Japan engineer behind QR code drew inspiration from Go board games with father",
+      "url": "https://mainichi.jp/english/articles/20261228/p2a/00m/0na/011000c",
+      "hn_url": "https://news.ycombinator.com/item?id=51106581",
+      "score": 175,
+      "comment_count": 19,
+      "posted_at": "2026-12-29T17:06:32+00:00",
+      "comments": [
+        {
+          "id": 51111012,
+          "author": "0_____0",
+          "text": "I like that he asked for 2 years, got 2 years, and delivered in 2 years.\nIn some of the orgs I've worked in, you'd ask for a year, get 6 months, and the project would indeed take 2 years."
+        },
+        {
+          "id": 51110545,
+          "author": "ternaus",
+          "text": "There is a great video from Veritasium about all the history behind QR codes, including the interview with that engineer:\nhttps://www.youtube.com/watch?v=w5ebcowAJD8"
+        },
+        {
+          "id": 51111459,
+          "author": "skrrtww",
+          "text": "> Together with colleagues, Hara gathered large quantities of printed materials and examined them one by one, checking the ratios. After three months of examining about 6,000 pages, they identified a black-white-black-white-black width ratio rarely found in print: 1:1:3:1:1.\nHmm; I don't understand what this ratio represents."
+        },
+        {
+          "id": 51111946,
+          "author": "Gravityloss",
+          "text": "Isaac Asimov presented an idea that is pretty similar, in his 1957 book \"The Naked Sun\". It was used to identify robots, of course. Didn't see it mentioned on wikipedia or in this article."
+        },
+        {
+          "id": 51112013,
+          "author": "derf_",
+          "text": "The \"way to reduce uneven distribution of black and white\" is just XORing the data bits with one of 8 fixed patterns:\n10101010  11111111  10010010  10010010\n01010101  00000000  10010010  00100100\n10101010  11111111  10010010  01001001\n01010101  00000000  10010010  10010010\n11100011  11111111  11111111  10101010\n11100011  10000010  11100011  00011100\n00011100  10010010  11011011  10001110\n00011100  10101010  10101010  01010101\nThe one to use is encoded directly in the code's format info. I am curious if someone who knows Go better can draw some insight about how this approach was inspired by the game.\nSimilarly, I am assuming the \"distortion correction\" function is referring to the alignment patterns found in the interior of the code, with the shape\n11111\n10001\n10101\n10001\n11111\nI am also curious how Go matches inspired this shape. Because these are so small (compared to, e.g., the finder patterns), these are actually somewhat finnicky to locate correctly in large codes (the ones that can have significant non-linear distortions). If one allows for damage or distortions in the pattern itself, it is fairly easy to land on an incorrect match, which mis-aligns the grid and prevents corr"
+        },
+        {
+          "id": 51112738,
+          "author": "jacquesm",
+          "text": "So many people have independently invented something very close to the QR code. Let me Schmidhuber this: I did it too, in the 80's for a guy called Hugo Krop. It wasn't all that difficult either. He applied for a patent but it wasn't accepted because there was too much prior art covering parts of it. I still have a couple, one of these days I'll dig them up and do a blog post, it was a funny little project."
+        },
+        {
+          "id": 51111804,
+          "author": "devy",
+          "text": "Original link is getting a 403 error from Cloudfront CDN\n403 ERROR\nThe request could not be satisfied.\nRequest blocked. We can't connect to the server for this app or website at this time. There might be too much traffic or a configuration error. Try again later, or contact the app or website owner.\nIf you provide content to customers through CloudFront, you can find steps to troubleshoot and help prevent this error by reviewing the CloudFront documentation.\nGenerated by cloudfront (CloudFront)\nRequest ID: R7wFOe9glzhCh3-qe4Y547y3rh3BxNMJrCb9VjOOPEP7WwdJrXdKSg=="
+        },
+        {
+          "id": 51111813,
+          "author": "mmooss",
+          "text": "I would love to ask Hara why QR codes are not human decodable (unless you are truly an exceptional human). It pisses me off a little. Why not make that possible so people - ok not many, but some - could have an idea what they are scanning beforehand, or if scanning isn't working? I'd even be willing to memorize more ASCII.\nI looked into it and don't remember the problem other than generally: I think they are encoded some other way - something like base64 - before being encoded again in the black/white QR code. Also I think linear text output content isn't linear in the QR code; it's distributed around the square for some reason.\nI've made enough mistaken judgments of others to know that Hara probably had relatively good reasons, but what reasons?"
+        }
+      ],
+      "title_ja": "QRコードを開発した日本のエンジニアは、父との囲碁から着想を得た",
+      "summary_ja": "ディスカッションのハイライト：彼は2年を要求し、2年を得て、2年で実現したという点が気に入っています。\n私が働いていた組織の中には、1年を希望しても6か月しか与えられず、実際にはプロジェクトに2年かかるというところもありました / Veritasiumが公開している、QRコードのすべての歴史に関する素晴らしい動画があります。この動画には、そのエンジニアへのインタビューも含まれています。\nhttps://www.youtube.com/watch?v=w5ebcowAJD8 / > 原氏は同僚とともに、大量の印刷物を集めました。",
+      "editor_note": "「QRコードを開発した日本のエンジニアは、父との囲碁から着想を得た」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 8,
+      "id": 51110905,
+      "title_en": "Why is everyone making the same game?",
+      "url": "https://hkattelu.com/blog/why-is-everyone-making-the-same-game/",
+      "hn_url": "https://news.ycombinator.com/item?id=51110905",
+      "score": 315,
+      "comment_count": 223,
+      "posted_at": "2026-12-29T22:09:08+00:00",
+      "comments": [
+        {
+          "id": 51111737,
+          "author": "gyomu",
+          "text": "I was in a RPG Maker developer community when I was a teenager over 20 years ago and most every game there was also kind of the same Final Fantasy ripoff, and 90% of them were limited to the creator posting a few demo screenshots and then never updating ever again.\nThen maybe 9% had a buggy, limited demo. And maybe 1% of them actually went through and released a mostly full-featured, actually interesting game.\nSo those proportions haven't changed much. I think it's inherent to the act of creation, regardless of the tools used. Coming up with a cool proof of concept that excites you is very easy; seeing it through to something worthwhile is extremely hard and time-consuming."
+        },
+        {
+          "id": 51113330,
+          "author": "ozgung",
+          "text": "Do you remember the Flash-based browser games? I do. It was an era when people made cool games and shared them with others for free. There were platform sites exactly like the ones in the article. Flash even had GPU-accelerated 3D rendering in the browser as early as 2011. Flash was actually a design tool, so most game makers were hobbyists that didn’t know how to code. Then Steve Jobs killed Flash, and we entered a new era. It was the age of app stores and distribution platforms. We haven't seen many free in-browser games made by the amateurs since then. Until this month.\nI find all of this extremely exciting. These games are actually fun to play, or at least to try out. They load in seconds. They're free. Both the maker and the players are happy. I don't see any problem here.\nI guess the real problem is that all of this is insane. This is alien technology, and people who make games professionally don't know how to respond. They have every right to hate this. Last month it was the mathematicians who were very angry (They wanted to see Levent Alpoge in prison). This month it's game designers and developers' turn. Who knows what will happen next in 2027."
+        },
+        {
+          "id": 51112067,
+          "author": "proc0",
+          "text": "> In the holiday subscription reset era, you are actively incentivized to blow all your quota on making things that can make you money\nI think the article is touching on one of the many factors but probably not on the biggest one. I think it's pretty obvious the common denominator here is AI capabilities. People are trying many ideas and sharing only the ones that work well, relatively speaking.\nThink about the power of prose. You can create literally any world, character, interaction. There is no limit as to what language can describe. Statistically I don't think it's likely that everyone trying out AI tools would converge. The convergence is happening due to AI limitations. It is being marketed implicitly as a tool that takes written language and gives you great results. The implication is that you can take literally anything in your imagination and it will produce a AAA quality of that concept. Reality is very far from this in my experience.\nIn reality, I cannot be that creative with the concept. AI tools have narrow constrains in which it will give you something that is worth exploring, let alone sharing with others. This creates a survivor bias where only the viable concepts w"
+        },
+        {
+          "id": 51111836,
+          "author": "rustyhancock",
+          "text": "The author doesn't understand the sunk cost fallacy.\nThat would be staying with Claude because your annual subscription hasn't lapsed despite it not working for your use-case. Instead you should fund a new service that will be productive to you and not let the money you can't recover that has been sunk-in influence your future decision making.\nThe idea of using your quota because it resets is more of a not leaving money on the table endeavour. And it's not necessarily a fallacy, or harmful or in any way toxic.\nMore people should program and make games, and music and art. And if a friend shows me something they painted and it objectively sucks I still ask about it and congratulate them for engaging in a creative endeavour."
+        },
+        {
+          "id": 51112008,
+          "author": "dbreunig",
+          "text": "Because they're using the same model.\nEverything you don't specify will return the in-distribution option.\nhttps://www.dbreunig.com/2026/11/24/using-ai-without-losing-..."
+        },
+        {
+          "id": 51113271,
+          "author": "alexhans",
+          "text": "I'd ask, why not? I remember an era where in order to get good at writing games you wrote games. What did you write? Well known ones like Tetris, pong, roguelikes with curses (good times), etc.  It was really educational to have to think about how to solve certain issues.\nWhile you may think that creating these is just one prompt, sometimes there's a whole loop of refinements which will also prove insightful for the person, regardless of how much social media engagement they have once they share it.\nAs for the \"token maxxing\". I'm pretty sure you can do this with local llms too, so I wouldn't be too concerned.\nI'm extremely happy to see projects like blender, which once was doubted for \"being open source\", like so many other design relates software, and now it's extremely popular due to it's extremely good programmatic interactivity.\nBuilders building is not a bad thing. I understand that the social media attention market is a complex beast but for the \"hacker\" in \"hackernews\" this should be a very fun era."
+        },
+        {
+          "id": 51112657,
+          "author": "throwyawayyyy",
+          "text": "I have to believe that there's fantastic, high-effort stuff out there, created with these new tools. They do genuinely work, after all, it's impossible to deny that now. The sheer deluge of low-effort, here today, gone tomorrow crud is so overwhelming though.\nI don't want to see the thing that would have taken a year before and is now shoveled out in a day. I want to see the thing that would have taken *a hundred* years before, and a team has spent the last year making it. Any recommendations?"
+        },
+        {
+          "id": 51112101,
+          "author": "ecliptik",
+          "text": "Not new games, but I've been using the Claude 2x promo to port games to other systems, specifically the Sony Vita. With an OLED touchscreen, dual analog sticks, triggers, gyros, multiple processors and wifi it's a perfect portable system for these types of games.\nVitaShell makes it relatively easy to get .vpk packages and logs on/off it with FTP, and pairing with an emulator makes for a tight build/test loop.\nSo far Claude has made new or updated existing ports of Half-Life (including Counter-Strike betas and expansions), Half-Life 2, Portal, Diablo, Diablo 2, SimCity 2000 (native, DOS and GBA versions), Quake Brutalist Jam III [1], IceWind Dale and Baulders Gate.\nAlmost all run at 60fps and I'm half-way through Half-Life since it plays extremely well. SimCity native with the wide touchscreen is great too.\nOnly bump is while optimizing HL2, Opus refused to go any further since it realized it was using leaked source code.\n1.\nhttps://www.slipseer.com/index.php?resources/quake-brutalist..."
+        }
+      ],
+      "title_ja": "なぜみんな同じゲームを作っているのか？",
+      "summary_ja": "ディスカッションのハイライト：20年以上前、10代の頃にRPG Makerの開発者コミュニティに参加していました。そこではほとんどすべてのゲームが同じようなファイナルファンタジーのパクリで、その90%がlimiでした/ Flashベースのブラウザゲームを覚えていますか？覚えています／ > ホリデーシーズンにサブスクリプションがリセットされる時代には、収益につながるものを作るために割り当てをすべて使い切るよう積極的に促されます。\nこの記事は、次のうちの1つに触れていると思います。",
+      "editor_note": "「なぜみんな同じゲームを作っているのか？」について、開発者コミュニティで注目が集まっています。",
+      "category": "Culture"
+    },
+    {
+      "rank": 9,
+      "id": 51098506,
+      "title_en": "A £6 radar motion sensor that detects people through a closed door",
+      "url": "https://shkspr.mobi/blog/2026/12/feeling-the-motion-a-4-in-1-zigbee-sensor-_tze284_gnpflcoq-ts0601/",
+      "hn_url": "https://news.ycombinator.com/item?id=51098506",
+      "score": 88,
+      "comment_count": 12,
+      "posted_at": "2026-12-29T03:36:59+00:00",
+      "comments": [
+        {
+          "id": 51111242,
+          "author": "H4ckb3rd",
+          "text": "There a lot of ultra cheap Hi-Link (FM)CW Radars available on Aliexpress.\nThe analog ones are super easy and fun to reverse engineer. Mostly they are STM32-Variants (GD32, etc.) that use 1 or 2 (for I/Q-Signals) analog inputs. The more sophisticated ones are utilizing a DAC for ramping the frequency modulation.\nBeware of the ICL1112/ICL1122. These are fully digital FMCW modules with bad documentation. Much of the >60GHz stuff is difficult too (with the exception of Infineon IoT 60GHz radars, all documentation available without bloody NDAs)."
+        },
+        {
+          "id": 51113368,
+          "author": "faangguyindia",
+          "text": "I use something similar in my pc, so when i go off the pc it locks the keyboard and mouse turns off the desktop screens.\nThis prevents pets or kids from ruining the work that's running on pc and i believe it also saves some energy over time as sometimes i stay off the desk for extended periods of time."
+        },
+        {
+          "id": 51111851,
+          "author": "Havoc",
+          "text": "LD2410 sensors.\nThey also have a decent bit of range (couple meters) and are quite accurate and reliable unlike the crappy IR sensors."
+        },
+        {
+          "id": 51111544,
+          "author": "anfractuosity",
+          "text": "Has anyone played with the Ti IWR6843AOPEVM per chance, curious if anyone has any recommendations for other similar boards, by different manufacturers, which might be more affordable."
+        },
+        {
+          "id": 51098608,
+          "author": "kooi",
+          "text": "Looks like a cool package. What is it and where to get? The only link is for AliExpress and it's out of stock."
+        },
+        {
+          "id": 51111630,
+          "author": "IshKebab",
+          "text": "For accurate humidity sensing you basically need to be spending at least £20 on the sensor BOM (so like £100 on a finished product. I tried a\nlot\nof sensors. The classic DHT-22 are shit. SHT7x were the best reasonably priced ones I found. Basically anything worse/cheaper than those is not useful."
+        },
+        {
+          "id": 51111807,
+          "author": "Mashimo",
+          "text": "> Annoyingly, it didn't work by default in HomeAssistant's ZHA. It needs a custom quirk added to it.\nOdd, at least from the looks of it I have the same and I had to do no such thing.\nWorks really well for me. Have one outside, with a few days of freezing temperature. I use it to turn on the carport lights and getting power to that place would have been a bit more work then I wanted to make."
+        }
+      ],
+      "title_ja": "閉まったドア越しに人を検出する6ポンドのレーダーモーションセンサー",
+      "summary_ja": "ディスカッションのハイライト：Aliexpressでは、非常に安価なHi-Link（FM）CWレーダーが多数販売されています。\nアナログのものはリバースエンジニアリングが非常に簡単で楽しいです。私はPCで似たようなものを使っています。そのため、PCから離れるとキーボードがロックされ、マウスがデスクトップ画面をオフにします。\nこれにより、ペットや子どもが実行中の作業を台無しにすることがなくなります。LD2410センサー。\nまた、ある程度の検出範囲（数メートル）があり、かなり正確で信頼性も高いです。",
+      "editor_note": "「閉まったドア越しに人を検出する6ポンドのレーダーモーションセンサー」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 10,
+      "id": 51105149,
+      "title_en": "The next wave of software innovation will come from removing layers",
+      "url": "https://serce.me/posts/2026-12-29-the-next-wave-of-software-innovation-will-come-from-removing-layers",
+      "hn_url": "https://news.ycombinator.com/item?id=51105149",
+      "score": 117,
+      "comment_count": 51,
+      "posted_at": "2026-12-29T15:33:56+00:00",
+      "comments": [
+        {
+          "id": 51113065,
+          "author": "kamk3",
+          "text": "This philosophy is extremely simple and understandable when you realize a fundamental truth: All of our machines are a very poor, clunky, error-prone attempt at creating what nature already has. Our goal was never to make operating systems or programming languages or any of that clunky, limited, over-engineered garbage that can't even adapt to how the world changes in a few years. What those are all meant to do is one very simple thing: Make a human assume a very talented human did something, when nobody did it. Free energy without the cost. I've said this a few times in the past, but if tomorrow we discovered a race of god-like pixies that did anything we asked, that would be the day the last commercial computer would ever be built.\nThere's a really interesting line in the book CLR via C#, which I believe the author got from someone else, but I can't remember the attribution. But to paraphrase it: Garbage collection is not about automated memory management, garbage collection is there to make the programmer feel like they have unlimited memory. And now we have systems like Rust's ownership system and drop semantics to perform the same task but without the extra runtime functionali"
+        },
+        {
+          "id": 51111504,
+          "author": "relyks",
+          "text": "From what I've found, what's good for humans is usually good for agents too, so I disagree. That applies to abstractions. Could simpler abstractions be better in many scenarios, as the author mentions, when more complicated ones are unwarranted? Sure, but you still need them. I actually believe there will be more layers, but with fewer disadvantages than before, because agents can manage the associated complexity. I spend a lot of time guiding my agents to build better abstractions so they can develop faster, reason more effectively, and build more complex ideas. Agents’ ability to manage complexity doesn't eliminate the value of abstraction. Agentic coding just changes the economics of abstraction"
+        },
+        {
+          "id": 51113219,
+          "author": "pron",
+          "text": "I frequently see people basing arguments on an assumption of a dropping cost in software production, and this simply cannot be true no matter how productive a technology we use because of economic forces. In a competitive market, a reduction in production cost doesn't stay with the producer, but is transferred to the consumer. Then, one of two things happen (well, it's a spectrum, really): either demand stays the same in which case the productive industry effectively collapses (as a portion of the economy; this is what happened with a lot of \"classic\" manufacturing), or demand rises by the same productivity factor, in which case a producer has to produce more. This is what happened with computer chips. In the last 40 years, the cost of producing a logic gate has gone down by a factor of 50,000. But Intel didn't collapse, nor did its profit grow by 50,000x; we're also not paying 50,000x less for a chip. Instead, cost and profit remained roughly the same, and chips grew 50,000 times bigger.\nIf software (and hardware along with it) doesn't collapse, it means that instead of producing the software you're producing today, you'll produce more software by the same factor that AI reduces y"
+        },
+        {
+          "id": 51113293,
+          "author": "ergodicthought",
+          "text": "I would rephrase the message a bit, to bring out what I see as the deeper insight.\nAbstraction is not the fundamental enemy, and we will continue to use abstraction to organize our understanding of a system.\nBut historically, the high cost of producing code meant that often the most valuable use of abstraction was to make code reusable for a wide variety of applications, to amortize the cost of building and maintaining it.\nSuch reusable pieces could be generated in one of two ways: 1. by discovering primitives that are extremely modular and flexible and easy to remix 2. By bolting on features so a hard piece of code only needs to be written & maintained once (\"invented, not discovered\")\nOnce code becomes cheap to generate, we can easily ditch the latter kind of complexity, and double down on the former to design purpose-built solutions. Much like manufacturing went through the \"just in time\" revolution to minimize inventory cost and the crap that came with it, code will go through the\n\"just in need\"\nrevolution -- where code will eschew generality along unnecessary axes to gain simplicity/robustness/maintainability/performance. Perhaps the abstractions will still need to allow flexi"
+        },
+        {
+          "id": 51112375,
+          "author": "indymike",
+          "text": "The article is really written with a heavy lean towards Java, so this idea of removing layers is probably very attractive, especially to a developer who has worked on production business code with lots of dependency and classpath conflicts, a measure of proxy magic thrown alongside a heaping helping of concurrency bugs.\nReality is that you should use ai to build useful abstractions that your future ai can continue to use - it will work better, and most importantly those abstractions are very useful for confirming functionality, validating behavior and in some cases making sure your LLM's work isn't a grand hallucination."
+        },
+        {
+          "id": 51113346,
+          "author": "vkvkakal",
+          "text": "Abstraction didn't arise just because of the limitations of the human mind. It's meaningful for agents as well. If you organize complex instructions or features into a single library, skill, or shorthand, you can convey the intended message simply without lengthy additional explanation.\nJust like the short word ELI5 contains far more information than asking it to explain it simply."
+        },
+        {
+          "id": 51113225,
+          "author": "SirensOfTitan",
+          "text": "A book to go dust off that runs contrary to the hype in a lot of ways, but might be more practically relevant than ever is Richard Gabriel's \"Patterns of Software.\"\nGabriel pushes habitability as one of the key important qualities of software: that current and future engineers feel comfortable living and and modifying it.  Standing contrary to habitability is compression, a term Gabriel borrows from poetry, where changing a single line of code can be harrowing because it references a whole tower of abstractions that one must understand before touching.\n\"Software patterns\" is a loaded term that has been misunderstood from both Gabriel and Alexander, and fundamentally it refers to idioms that are common in languages that are pointedly not abstracted, but left inline.  Gabriel likens this to writing: only very few of us create new words when we write (and it is often the great masters of the language who do so in novels); similarly: only a small few of us should invest in abstraction, and often it pays to delay abstraction until we understand our domain model well.\nThe \"quality without a name\" Gabriel mentions is not a recipe book, it is like morality, gained by exposure, making decis"
+        },
+        {
+          "id": 51112999,
+          "author": "tsarchitect",
+          "text": "The headline got my attention but the article got it wrong.\nI'm reminded of \"When the sage points at the moon, the fool looks at the finger.\"\nAs @malroc stated, AI is a new level of abstraction and we're all kinda stuck looking at AI. The innovation is that we don't need 'layers' of organization to deliver production. A single software engineer can do frontend, backend, database, infrastructure, devops, (what else?) without going through layers on layers of organization overhead just to get something looked at. That software engineer will be called an Operator, that uses AI to manage production and other environments. (Or a really small team of Operators)."
+        }
+      ],
+      "title_ja": "次のソフトウェアイノベーションの波は、レイヤーの排除から生まれる",
+      "summary_ja": "議論のハイライト：この哲学は、ある根本的な真実に気づくと非常にシンプルでわかりやすくなります。それは、私たちのすべての機械が、自然界が何百万年もかけて作り上げたものを再現しようとする、非常に拙く、ぎこちなく、エラーを起こしやすい試みであるということです／私が発見したことから考えると、人間にとって良いことは通常、エージェントにとっても良いことです。そのため、私はこの意見に同意しません／私はよく、ソフトウェア開発のコストが下がっていくという仮定に基づいて議論を展開する人たちを見かけます。しかし、どれほど生産性が向上しても、これは単純に真実ではありません。",
+      "editor_note": "「次のソフトウェアイノベーションの波は、レイヤーの排除から生まれる」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 11,
+      "id": 51109304,
+      "title_en": "ConfusedTCP: Linux remote kernel memory corruption on default configuration",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9",
+      "hn_url": "https://news.ycombinator.com/item?id=51109304",
+      "score": 163,
+      "comment_count": 27,
+      "posted_at": "2026-12-29T20:17:47+00:00",
+      "comments": [
+        {
+          "id": 51109623,
+          "author": "wahern",
+          "text": "OpenBSD removed the ability to use IPv4 from IPv6 sockets. I don't remember if there were any specific vulnerabilities at the time. It's typical of OpenBSD to preemptively remove features like that when they conclude they're misguided crutches that promote poor patterns (or steer people away from better patterns) and otherwise make for unnecessary complexity in the kernel or component implementing the feature."
+        },
+        {
+          "id": 51109588,
+          "author": "jwilk",
+          "text": "Beware the iptables command is mangled in the mailing list archive (because part of it looked like an e-mail address). The correct command is:\nsudo iptables -I INPUT ! -i lo -p icmp --icmp-type destination-unreachable -m u32 --u32 \"0>>22&0x3C@20=0x7f000006\" -j DROP"
+        },
+        {
+          "id": 51109589,
+          "author": "grey-area",
+          "text": "I’m a little confused by vulnerabilities like this which come out after a patch in the Linux kernel. Are people watching kernel releases now and working out which vulnerabilities were fixed and then announcing them, or is it more the reporter waiting to disclose after release of at least one patch?\nBlast radius: Universal is therefore incorrect. 7.4 is not affected as it says later on.\nAnother ipv6 bug, ugh."
+        },
+        {
+          "id": 51109393,
+          "author": "agusnicco",
+          "text": "The writeup:\nhttps://agus.red/ConfusedTCP"
+        },
+        {
+          "id": 51112463,
+          "author": "socketcluster",
+          "text": "I have a feeling that projects which exceed a certain threshold in terms of lines of code, are never going to be secure.\nBeyond a certain line count, it becomes impossible to patch a bug without creating new ones.\nI've encountered situations like this before where you patch something and the patch itself leaves a gap, and the second patch required to fix that gap is bigger than the original patch itself and leaves behind a smaller gap... And then the patch of the patch of the patch is bigger yet... You can never close all the gaps; they just get smaller and harder to exploit but they remain.\nIn this case, the solution is to find a way to avoid the first problem entirely at the root. Sometimes that involves telling the user \"No, this cannot be done!\"\nProviding flexibility to he user/client is extremely expensive. Much more so than it appears at first glance."
+        },
+        {
+          "id": 51111863,
+          "author": "babuskov",
+          "text": "I'm confused whether this affects systems with IPv6 disabled in kernel (via grub) ?\nThe report says that servers which support both IPv4 and IPv6 are vulnerable, but doesn't have say if \"only\" those are vulnerable and one of the preventive measures involves ICMPv4 packets (a packet sent from 127.0.0.6 to 127.0.0.6), which looks like pure IPv4 issue?"
+        },
+        {
+          "id": 51111840,
+          "author": "r1ch",
+          "text": "The fix applies to ICMPv4, but the reverse situation (IPv4 mapped address in an ICMPv6 packet) still seems possible. Though only the wrong route is overwritten, no memory corruption."
+        },
+        {
+          "id": 51113057,
+          "author": "jscd",
+          "text": "luckily the more severe effects of this require KASLR to be disabled"
+        }
+      ],
+      "title_ja": "ConfusedTCP：デフォルト構成におけるLinuxリモートカーネルメモリ破壊",
+      "summary_ja": "ディスカッションのハイライト：OpenBSDはIPv6ソケットからIPv4を使用する機能を削除しました／iptablesコマンドがメーリングリストアーカイブで破損していることに注意してください（その一部がメールアドレスのように見えたため）／Linuxカーネルのパッチ適用後に発生するこのような脆弱性に少し戸惑っています",
+      "editor_note": "「ConfusedTCP：デフォルト構成におけるLinuxリモートカーネルメモリ破壊」について、開発者コミュニティで注目が集まっています。",
+      "category": "Security"
+    },
+    {
+      "rank": 12,
+      "id": 51100388,
+      "title_en": "Building a joyful and extensive font-testing machine",
+      "url": "https://lucassifoni.info/blog/building-a-typographic-tester-station-with-elixir/",
+      "hn_url": "https://news.ycombinator.com/item?id=51100388",
+      "score": 35,
+      "comment_count": 2,
+      "posted_at": "2026-12-29T07:39:35+00:00",
+      "comments": [
+        {
+          "id": 51101514,
+          "author": "lsh0",
+          "text": "That keyboard is rad. I have an ergodox but now I want my keyboard to be super wide and luxurious with keys that invoke arcane functions and conjure agents. A Bloody Stupid Johnson keyboard."
+        }
+      ],
+      "title_ja": "楽しくて広範なフォントテストマシンを構築する",
+      "summary_ja": "ディスカッションのハイライト：あのキーボードはかっこいい",
+      "editor_note": "「楽しくて広範なフォントテストマシンを構築する」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 13,
+      "id": 51108394,
+      "title_en": "We have forgotten that privacy is a means, not a goal [video]",
+      "url": "https://media.ccc.de/v/40c3-3134-we-have-forgotten-that-privacy-is-a-means-not-a-goal",
+      "hn_url": "https://news.ycombinator.com/item?id=51108394",
+      "score": 155,
+      "comment_count": 75,
+      "posted_at": "2026-12-29T19:14:09+00:00",
+      "comments": [
+        {
+          "id": 51110307,
+          "author": "smallnix",
+          "text": "I feel like the talk is equating PETs with privacy and then argues we need to go beyond privacy (i.e. fight malicious usage/intend). I think its more correct to say that PETs do not equal privacy because of the reasons layed out in the talk, and privacy remains the goal.\nSemantics I guess, but it confused me."
+        },
+        {
+          "id": 51109741,
+          "author": "greyface-",
+          "text": "Slides\nhttps://usercontent.events.ccc.de/congress/2026/hub/usercont..."
+        },
+        {
+          "id": 51112137,
+          "author": "ohso4",
+          "text": "There's a difference between privacy and activism against big companies, or having issues with what they're doing. If you think privacy enhanced targeted advertising is evil, assuming it is done right, then that is a different issue. Technically speaking, PETs do solve the issue they're addressing. Algorithmic addiction and whatnot is just a different thing."
+        },
+        {
+          "id": 51110847,
+          "author": "elzbardico",
+          "text": "Every human right is a goal on itself. Considering it a mean for something else is opening the can of interpretative worms and all kind of utilitarian rabbit hole to complicate something that should be simple and straightforward as much as possible."
+        },
+        {
+          "id": 51111156,
+          "author": "EmbarrassedHelp",
+          "text": "Privacy Enhancing Technologies (PETs) are basically a scam when it comes to online age verification. There's no such thing as anonymous or privacy protecting age verification."
+        },
+        {
+          "id": 51112141,
+          "author": "bagacrap",
+          "text": "> privacy-preserving advertising that maintains the targeted advertisement business model, and results in the same harmful recommendations to users\nHuh? I do NOT miss the days of sitting through ads for diabetes medicine and car insurance. I sincerely don't know why this person thinks I'm harmed when I instead see ads for products related to my hobbies. Please don't white knight on my behalf.\nTo admit that you were lying all along about wanting privacy just makes it harder to take you as a good faith actor. This just feels like scope creep, a result of the same Darwinian pressure we always complain about corrupting our economic and governance institutions."
+        },
+        {
+          "id": 51110333,
+          "author": "brador",
+          "text": "It all started with seatbelts.\nAdults forced to take safety measures. Why did so few oppose forced seatbelts for adults yet you can jump from a plane with a parachute?"
+        },
+        {
+          "id": 51108974,
+          "author": "warkdarrior",
+          "text": "I just uploaded my health files to Claude and it give me some good suggestions. What can privacy do for me?"
+        }
+      ],
+      "title_ja": "私たちは、プライバシーが目的ではなく手段であることを忘れています [動画]",
+      "summary_ja": "ディスカッションのハイライト：この講演では、PETをプライバシーと同等に扱い、その後、プライバシーを超えた取り組みが必要であると主張しているように感じます（つまり/スライド\nhttps://usercontent.events.ccc.de/congress/2026/hub/usercont... / プライバシーと大企業に対する活動、あるいは大企業の活動に問題があると感じることの間には違いがあります。",
+      "editor_note": "「私たちは、プライバシーが目的ではなく手段であることを忘れています [動画]」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 14,
+      "id": 51104263,
+      "title_en": "1700 rave tapes uploaded to the Internet Archive",
+      "url": "https://boingboing.net/2026/12/27/1700-rave-tapes-uploaded-to-the-internet-archive.html",
+      "hn_url": "https://news.ycombinator.com/item?id=51104263",
+      "score": 375,
+      "comment_count": 122,
+      "posted_at": "2026-12-29T14:34:50+00:00",
+      "comments": [
+        {
+          "id": 51111131,
+          "author": "patrickod",
+          "text": "https://ravetapes.party\nI have been enjoying these tapes so much that I vibed together a radio website for the archive.\nFeedback and/or feature suggestions welcome :)"
+        },
+        {
+          "id": 51109476,
+          "author": "raffraffraff",
+          "text": "I wondered what a rave would be like in the 1700s. \"I peaked on my second laudanum just as the bagpipes dropped\""
+        },
+        {
+          "id": 51110766,
+          "author": "stranded22",
+          "text": "This has made my day, thank you.\nI was a teenager in the 90’s, just slightly too young for the full rave scene experience, more the cos play - bomber jacket from the local record shop along with tapes (heater skelter, ratpack etc).\nNice memories sitting in a friend’s house listening and smoking/drinking."
+        },
+        {
+          "id": 51112977,
+          "author": "ingvay7",
+          "text": "Always curious whats so appealing about rave music? is it just a group thing trance on a loop thats more a shared experience? Not judging but are there any virtuosos or any virtuostic playing in rave that musicians can recommend? Im only familiar with chemical brothers."
+        },
+        {
+          "id": 51109003,
+          "author": "zabriel_goss",
+          "text": "Picked a random mix and was greeted with the amen break! This is excellent"
+        },
+        {
+          "id": 51107495,
+          "author": "starshadowx2",
+          "text": "I didn't know they had raves that long ago."
+        },
+        {
+          "id": 51107057,
+          "author": "zhynn",
+          "text": "If you think this is cool, please donate to the Archive. It is an incredible resource, and shockingly fragile for the value that it contains."
+        },
+        {
+          "id": 51107968,
+          "author": "tyfon",
+          "text": "Excellent..\nThis is going down to the NAS in a jiffy. A file in hand is better than 10 in the cloud :)"
+        }
+      ],
+      "title_ja": "1,700本のレイブテープがインターネットアーカイブにアップロードされました",
+      "summary_ja": "ディスカッションのハイライト：https://ravetapes.party\nこれらのテープをとても楽しんでいたので、アーカイブ用のラジオウェブサイトを立ち上げました。\nフィードバックや機能に関するご提案をお待ちしています :) / 1700年代のレイブはどんな感じだったのだろうかと考えていました / これで一日が楽しくなりました。ありがとうございます。\n私は90年代にティーンエイジャーでした。本格的なレイブシーンを体験するには少し若すぎましたが、地元のレコードショップで買ったボンバージャケットを着てコスプレを楽しんでいました。",
+      "editor_note": "「1,700本のレイブテープがインターネットアーカイブにアップロードされました」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 15,
+      "id": 51105330,
+      "title_en": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+      "url": "https://github.com/simeronAI/marlin",
+      "hn_url": "https://news.ycombinator.com/item?id=51105330",
+      "score": 457,
+      "comment_count": 117,
+      "posted_at": "2026-12-29T15:45:09+00:00",
+      "comments": [
+        {
+          "id": 51105831,
+          "author": "go_elmo",
+          "text": "making small fine-tuned models that beat much bigger ones on narrow tasks is nothing new - but imo under-used.\nMight be overkill, but at least when building a software factory it could make sense to run lora SFT on 8-16B models to nail a single framework / SDK and run inference locally for years?\nAs hardware catches up (especially wrt inference efficiency & speed) - this will become more usable.\nI've heard many here wishing to use local models - this is a way to do so meaningfully before they catchup with SOTA - if they ever do!"
+        },
+        {
+          "id": 51106054,
+          "author": "free652",
+          "text": "Gemma 4 E4B beats these models?\nBenchmark           Marlin-4B   Marlin-Dory  Gemma 4 E4B  Gemma 4 E2B\n------------------  ----------  -----------  -----------  -----------\nGPQA Diamond             54.0%        37.9%        58.6%        43.4%\nMMLU-Pro                 65.7%        60.3%        69.4%        60.0%\nLiveCodeBench v6         27.4%        25.7%        52.0%        44.0%\nIFEval                   78.4%        71.2%        96.7%        94.6%"
+        },
+        {
+          "id": 51106909,
+          "author": "simjnd",
+          "text": "I don't know why Mistral 3.2 24B is in the title as if beating it was impressive. It's a bad model that came out a year and a half (!) ago, might as well say an eternity at LLM development's scale. Mistral themselves official deprecated it 9 months ago."
+        },
+        {
+          "id": 51112733,
+          "author": "keyle",
+          "text": "I've tested it and it works quite well and quite fast on a M2 air.\nIt's great for looking up stuff, say you forgot how to reverse a string in C.\nBut as soon as you invent a term, it totally hallucinate and the \"absolutely right to push back\" come flying fast.\nref.\nllama-cli -hf SimeronAI/Marlin-4B:Q4_K_M -ngl 99 -c 16384 -fa on --temp 0 --reasoning off\nor keep reasoning on."
+        },
+        {
+          "id": 51106071,
+          "author": "tehologist",
+          "text": "This is cool, Qwen 3.5 4B is one of the main models I use because of how well it behaves with tool handling. If you tune your prompts for it, get really good results. I will be happy to try it out."
+        },
+        {
+          "id": 51111565,
+          "author": "emersonrsantos",
+          "text": "If you are trying Marlin-4B on your computer and it shows \"Engine protocol runtime llama-server for LLdTnNHw6317...... exited before becoming healthy. just turn off \"Speculative Decoding\" from \"MTP\" to \"Off\"."
+        },
+        {
+          "id": 51109005,
+          "author": "AlbertoGP",
+          "text": "I am trying it out with `llama-server -hf SimeronAI/Marlin-9B:Q6_K ...` with simple programming questions, and I like very much the way it replies, it gets to the point clearly and concisely."
+        },
+        {
+          "id": 51105611,
+          "author": "amarcheschi",
+          "text": "fiy, the mistral beaten is mistral version 3. still good to have more models"
+        }
+      ],
+      "title_ja": "Marlin-4B、2.6 GBモデルがMistral 24BとGemma 12Bを115T/sで上回る",
+      "summary_ja": "ディスカッションのハイライト：限られたタスクにおいて、はるかに大きなモデルを上回る小さなファインチューニングモデルを作成することは目新しいことではありませんが、私の意見では十分に活用されていません。\n過剰な対応かもしれませんが、少なくともソフトウェアファクトリーを構築する際には、Gemma 4 E4Bがこれらのモデルを上回るのではないでしょうか？\nベンチマーク           Marlin-4B   Marlin-Dory  Gemma 4 E4B  Gemma 4 E2B\n------------------  ----------  -----------  -----------  -----------\nGPQA Dia / Mistral 3.2 24Bが、まるでそれを上回っているかのようにタイトルにある理由がわかりません。",
+      "editor_note": "「Marlin-4B、2.6 GBモデルがMistral 24BとGemma 12Bを115T/sで上回る」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 16,
+      "id": 51110347,
+      "title_en": "String operations are evil",
+      "url": "https://boppreh.com/strings",
+      "hn_url": "https://news.ycombinator.com/item?id=51110347",
+      "score": 87,
+      "comment_count": 40,
+      "posted_at": "2026-12-29T21:29:12+00:00",
+      "comments": [
+        {
+          "id": 51111566,
+          "author": "tikhonj",
+          "text": "One of my favorite examples of strings being trick is that if you run a command like\nrsync -r * ~/some/path\nand there is a file named --delete, rsync will interpret the file name as a flag and delete all your files.\nUnfortunately our whole shell system is built around using undifferentiated strings like this, so the only way to fully avoid this problem would be to either write a typed wrapper on top of shell operations or move to some other fundamentally redesigned system."
+        },
+        {
+          "id": 51113236,
+          "author": "layer8",
+          "text": "The problem isn’t really string operations, it’s representing structured data as mere strings, as an unstructured linear sequence of characters. Taking the arguably simplest example given in the article, a filesystem path, even this isn’t a string, it’s a list of strings (path elements) where the individual strings are constrained to certain characters and possibly additional conditions (so not arbitrary strings as well), plus perhaps a flag that marks whether the path is relative or absolute. It’s a data structure that has to conform to a certain grammar, or schema.\nFor the parsing side, there is the old rule “parse, don’t validate”, meaning that input should be parsed into a structured representation where invalid states are unrepresentable. One can imagine a corresponding rule for output, that data must be held in a structured representation as long as possible, only serializing it into a string at the interface boundary that requires it. That means that composing the output will always be done on the structured representation, where injection, escaping, and other similar considerations are not an issue."
+        },
+        {
+          "id": 51112018,
+          "author": "dijit",
+          "text": "Yet, strings are the most interoperable system we have...\nI wonder why perl fell out of fashion, I am not aware of any language that has gone further to support string manipulation as a first-class citizen, yet strings remain the single way that allows you to talk to anything....\nA lot of the grumblings in TFA are about shells, but shells are not universal. Some expand before execution, some pass globs direct to the binary... I learned all the special bash incantations a decade and a half ago as a sysadmin...\nif you want to keep it simple single quotes is literals, double quotes keeps it as \"one thing\" and it pays dividends to read the manual on the kinds of in-line operations you can do to variables (defaults, substitutions - even validations). It's very powerful."
+        },
+        {
+          "id": 51113071,
+          "author": "mahboi",
+          "text": "I read this and don't understand what I'm supposed to do differently. Yeah you should avoid string operations if possible, but sometimes you need to. \"there are only three good string operations: encoding, decoding, and rendering\" so should shells not exist?"
+        },
+        {
+          "id": 51112570,
+          "author": "MycroftJones",
+          "text": "The heavyweight solution to string operations is BNF grammars.  The HyperBNF project has been making BNF useful for this, it comes with prepackaged json, xml, sgml, toml, yaml and other grammars.  This works because it interprets each string in its proper context with its proper meaning."
+        },
+        {
+          "id": 51112729,
+          "author": "goffrie",
+          "text": "In a similar vein, there's the common mistake of using `sha256(string_a + string_b)` as a hash of `(string_a, string_b)`. Annoys me a lot.\n(use SequenceHash instead)"
+        },
+        {
+          "id": 51111275,
+          "author": "librasteve",
+          "text": "Guess I going to have to add regexen to\nhttps://omasheet.org\n, then"
+        },
+        {
+          "id": 51113001,
+          "author": "lacoolj",
+          "text": "This post has lots of great points, most that we've all come across as developers. But the use of python in the examples sorta just kills the weight of what I just read.\nUse a real language next time. Like Javascript."
+        }
+      ],
+      "title_ja": "文字列操作は悪である",
+      "summary_ja": "ディスカッションのハイライト：文字列が厄介なものであることのお気に入りの例の1つは、次のようなコマンドを実行した場合です。\nrsync -r * ~/some/path\nそして--deleteという名前のファイルがあると、rsyncはファイル名をaと解釈します。/問題は実際には文字列操作ではなく、構造化されたデータを単なる文字列、つまり構造化されていない線形文字シーケンスとして表現することです。/しかし、文字列は私たちが持っている中で最も相互運用性の高いシステムです...\nPerlがなぜ流行らなくなったのか不思議です。",
+      "editor_note": "「文字列操作は悪である」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 17,
+      "id": 51102377,
+      "title_en": "Langlands reciprocity for GL_n over number fields and Grand Riemann Hypothesis",
+      "url": "https://github.com/constantterm/gln",
+      "hn_url": "https://news.ycombinator.com/item?id=51102377",
+      "score": 297,
+      "comment_count": 204,
+      "posted_at": "2026-12-29T11:58:22+00:00",
+      "comments": [
+        {
+          "id": 51105636,
+          "author": "MostlyStable",
+          "text": "Last week this got posted:\nhttps://johncarlosbaez.wordpress.com/2026/12/25/post-millenn...\n(HN discussion:\nhttps://news.ycombinator.com/item?id=51049767\n)\nWith the commentary: Both parts of this package seem very hard. So you might think it’s unfair to pack them into a single post-millennium problem. But you may have noticed that many problems which seemed very hard last year are getting solved this year. So I’m not going to hold back. I want problems whose solutions have the potential to truly unify the fabric of mathematics. I don’t mind if they’re hard or consist of several interconnected parts.\nEven just learning about them and beginning to understand them is wonderful.\nAm I correct in understanding that this supposedly solves both parts? Apparently we need to get a lot more ambitious."
+        },
+        {
+          "id": 51104381,
+          "author": "xcodevn",
+          "text": "This is very likely from Alpoge or his collaborators. The clue is the 100-column line break.\nThe repo contains the unredacted version of the earlier redacted release from Alpoge, which somehow fits the 100-column line break exactly.\nSee this:\nhttps://github.com/constantterm/gln/blob/9924a353b78b2920c20...\nAnd here is the redacted version (released by Alpoge):\nhttps://github.com/Deicyde/alpoge-dec14/blob/0cb509cce46cf3c...\nThere are many such cases. The line breaks in the redacted version match the gln repo perfectly. This indicates that the gln repo has the original files."
+        },
+        {
+          "id": 51104070,
+          "author": "QuesnayJr",
+          "text": "If anyone is curious, if it holds up I think this drop settles these problems from the ProofAtlas top 100 open math problems:\n9 -- Langlands reciprocity (most important special case)\n21 -- modularity of elliptic curves over number fields (special case of 9)\n27 -- Fontaine-Mazur (I'm not clear if it's the full result)\n47 -- Generalized Ramanujan\n58 -- weight-monodromy conjecture\n60 -- modularity of elliptic curves over totally real fields (special case of 21)\n61 -- Grothendieck-Katz p-curvature conjecture\n90 -- Selberg 1/4 conjecture\n91 -- Generalized Sato-Tate"
+        },
+        {
+          "id": 51105858,
+          "author": "mfn",
+          "text": "I think this has huge implications for how research is structured. The system today depends on a large asymmetry between problem discovery and solution - solving problems is much, much harder than discovering them (relatively), and it requires building on each other's results, i.e. the whole open academic machinery.\nNow we're in a situation where once a problem is formalized, a solution is usually less than a week away. This'll most likely lead to a closed model for research, where companies have their own proprietary tomes of conjectures, and agents that mine their own LLM proofs for further conjectures, which are closely guarded. This self-improving, closed corpus of mathematical knowledge will serve as a sort of moat, as the company can pattern match any applied problems they need to solve (eg crypto, robotics, etc) against a vast formal knowledge base that only they have access to."
+        },
+        {
+          "id": 51102378,
+          "author": "eab-",
+          "text": "Published by an anonymous user.\nSome Lean Zulip discussion:\nhttps://leanprover.zulipchat.com/#narrow/channel/113488-gene...\nThis resolves (the proving side of) the first \"post-millenium problem\" by John Baez:\nhttps://johncarlosbaez.wordpress.com/2026/12/25/post-millenn...\n(the series of blog posts is very worth reading)"
+        },
+        {
+          "id": 51107015,
+          "author": "iota55",
+          "text": "I’m a SQL guy.  The one thing I’ve learned in writing SQL is that review doesn’t scale, but tests do.  Our biggest Postgres migration was 14k lines.  Nobody ever reviewed the whole thing. But we had 900 assertions in pgTAP, which we were able to re-run every time we made a change.  The Lean kernel gives you that kind of auditing here, except the assertions are the theorems themselves.  37,779 lines of Challenge.lean seems much more auditable to me than 500 page PDF referee reports."
+        },
+        {
+          "id": 51103431,
+          "author": "QuesnayJr",
+          "text": "The repository contains proofs of many other conjectures, some not obviously related to Langlands:\nhttps://en.wikipedia.org/wiki/Section_conjecture\nhttps://en.wikipedia.org/wiki/Grothendieck%E2%80%93Katz_p-cu...\nhttps://www.proofatlas.ai/collaboration/weight-monodromy-con..."
+        },
+        {
+          "id": 51107661,
+          "author": "pehtran",
+          "text": "There is only one comment in the entire repo:\nhttps://github.com/constantterm/gln/blob/9924a353b78b2920c20..."
+        }
+      ],
+      "title_ja": "数体上のGL_nに関するラングランズの相反律と広義のリーマン予想",
+      "summary_ja": "ディスカッションのハイライト：先週、次が投稿されました。\nhttps://johncarlosbaez.wordpress.com/2026/12/25/post-millenn...\n（HNでの議論：\nhttps://news.ycombinator.com/item?id=51049767\n)\nコメント付き：両方／これはアルポゲ氏かその共同研究者によるものである可能性が非常に高い／もし興味のある方がいれば、これが正しいとすれば、この発表により、ProofAtlasの未解決数学問題トップ100のうち、以下の問題が解決されると思います。\n9 -- ラングランズの相反性（最も重要な特殊ケース）",
+      "editor_note": "「数体上のGL_nに関するラングランズの相反律と広義のリーマン予想」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 18,
+      "id": 51103200,
+      "title_en": "Building a Statically Typed Shell",
+      "url": "https://crowdhailer.me/2026-12-29/statically-typed-shell/",
+      "hn_url": "https://news.ycombinator.com/item?id=51103200",
+      "score": 32,
+      "comment_count": 4,
+      "posted_at": "2026-12-29T13:15:33+00:00",
+      "comments": [
+        {
+          "id": 51111959,
+          "author": "relyks",
+          "text": "fyi, nu shell is gradually typed and strongly typed. I tried building an agent harness on top of it. My daily driver shell is fish though (which is neither). It's kinda funny that I write more shell code than any other type of code now since the advent of agentic coding lol. I wouldn't want to use extra keystrokes to declare types, but this is a great idea for agents. They make mistakes when using new CLIs that aren't part of their training data and they have to learn their commands on the spot"
+        },
+        {
+          "id": 51112619,
+          "author": "scotty79",
+          "text": "What makes shell, shell? Why Python or Rust or Clojure is not a shell?"
+        }
+      ],
+      "title_ja": "静的型付けされたシェルの構築",
+      "summary_ja": "ディスカッションのハイライト：参考までに、nuシェルは徐々に型付けされ、厳密に型付けされています/シェルをシェルたらしめているものは何でしょうか？PythonやRust、Clojureがシェルでないのはなぜでしょうか？",
+      "editor_note": "「静的型付けされたシェルの構築」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 19,
+      "id": 51108351,
+      "title_en": "Troomi: “Military-grade security” for kids, zero-grade security in practice",
+      "url": "https://pentester.ca/blog/troomi",
+      "hn_url": "https://news.ycombinator.com/item?id=51108351",
+      "score": 120,
+      "comment_count": 43,
+      "posted_at": "2026-12-29T19:11:52+00:00",
+      "comments": [
+        {
+          "id": 51112895,
+          "author": "tptacek",
+          "text": "I am ready for OWASP to stop making up new names for old vulnerabilities. \"IDOR\" was already a stupid name for authorization failure, and elite pentest firm reports I read tend to just call them \"authz vulnerabilities\". But now there's a whole taxonomy of \"BOLA\" and \"BOPLA\" and \"BFLA\" to replace \"IDOR\". Wrong direction, OWASP.\nWhat's most frustrating to me about this is that the taxonomy they're creating here actually obscures what's happening. An admin privesc, an id-incrementing customer data access, and a mass assignment all have at their root the same problem:\nbroken authorization controls\n. It's not like the code to authorize a side-effectful function is structurally different than the code to authorize a call to a getter."
+        },
+        {
+          "id": 51112455,
+          "author": "allthetime",
+          "text": "My first startup/tech job was at a company that maintained “secure” private image sharing networks for parents at private schools so they could confidently share (and scrapbook) images of their children with each other.\nThey hired me, a student with no experience, to be their singular DevOps guy, because I was capable of explaining what a reverse proxy was. Up until that point they had been using random contractors from around the world.\nOver my first week I did a security audit of their sprawling collection of ec2 instances. I quickly found that all of these random contractors  still had full root access to the system through leftover keys and custom firewall rules."
+        },
+        {
+          "id": 51112221,
+          "author": "StevenWaterman",
+          "text": "This really makes me feel better about the security of the things I've made. With AI pentesting it feels like I'm discovering an endless stream of issues to fix but at least they're niche and not \"the authentication doesn't do anything\""
+        },
+        {
+          "id": 51112396,
+          "author": "malfist",
+          "text": "I remember playing a silly little game on my phone that was that way. If you had a valid authorization token on the request all requests were permitted.\nOne of the main strategies of that game was building huge reserve armies and hiding them somewhere because the bigger the army the weaker they were individually, but you could recall them and assign them to other cities of yours and they'd be full strength. I could literally list where everyone's armies were. Could disband them. Dismiss the hero's they paid for. Whole nine yards.\nOne of the whales on my server would just outspend in real dollars to keep himself at the top of the leaderboard and I remember on several occasions \"accidentally\" finding his hidden reserves and taking them out"
+        },
+        {
+          "id": 51110503,
+          "author": "katdork",
+          "text": "this page hurts my eyes. please get rid of the static if you are who made this site."
+        },
+        {
+          "id": 51112760,
+          "author": "rudyp_dev",
+          "text": "Lot of critical comments on this thread for some reason. I thought it was well written and interesting. Would read again"
+        },
+        {
+          "id": 51112586,
+          "author": "ian_d",
+          "text": "In regards to response and disclosure, I had a similar issue with another kid-focused startup (this one with \"kidSAFE seal):\nhttps://amenbreakpoint.com/posts/zigazoo/\nI can only imagine this kind of low hanging fruit is abound in a bunch of these \"kid safe\" apps."
+        },
+        {
+          "id": 51111378,
+          "author": "jawns",
+          "text": "We have been satisfied users of a Troomi competitor called Pinwheel:\nhttps://www.pinwheel.com\nI can't necessary vouch for the security of their services under the hood, but three of our kids have used Pinwheel phones for several years without issue."
+        }
+      ],
+      "title_ja": "Troomi：「子ども向け軍用レベルのセキュリティ」だが、実際にはセキュリティレベルゼロ",
+      "summary_ja": "ディスカッションのハイライト：OWASPが古い脆弱性に新しい名前を付けるのをやめてほしい／私の最初のスタートアップ／テック業界での仕事は、私立学校の保護者向けに「安全な」プライベート画像共有ネットワークを維持する会社でした。これにより、保護者は安心して画像を共有（およびスクラップブックを作成）できました／これにより、自分が作ったもののセキュリティについて、本当に安心できるようになりました。",
+      "editor_note": "「Troomi：「子ども向け軍用レベルのセキュリティ」だが、実際にはセキュリティレベルゼロ」について、開発者コミュニティで注目が集まっています。",
+      "category": "Security"
+    },
+    {
+      "rank": 20,
+      "id": 51104864,
+      "title_en": "Show HN: Windows 3.1 ported to WebAssembly, no emulator or VM",
+      "url": "https://john-leitch.github.io/win31.html",
+      "hn_url": "https://news.ycombinator.com/item?id=51104864",
+      "score": 76,
+      "comment_count": 38,
+      "posted_at": "2026-12-29T15:16:26+00:00",
+      "comments": [
+        {
+          "id": 51113363,
+          "author": "jryan49",
+          "text": "Crashes if I try to run clock.exe via File Manager. It doesn't always crash either... only sometimes. Cool still, brings back many fond memories :)"
+        },
+        {
+          "id": 51112676,
+          "author": "anonymousiam",
+          "text": "Looks like the \"developer credits\" easter egg works just fine.\nhttps://en.wikipedia.org/wiki/List_of_Easter_eggs_in_Microso..."
+        },
+        {
+          "id": 51113252,
+          "author": "sufehmi",
+          "text": "I'm mind-blown. This brings back so much memories.\nThank you.\nOne thing - is it possible to upload files to a different folder than C:\\WINDOWS\\ ? Or perhaps change the default upload folder to C:\\WINDOWS\\temp\\ ?\nI can't upload various SETUP.EXE  , it seems to interfere with various windows' files."
+        },
+        {
+          "id": 51111469,
+          "author": "mrbuttons454",
+          "text": "canyon.mid plays. I consider this feature complete."
+        },
+        {
+          "id": 51111601,
+          "author": "userbinator",
+          "text": "Content-Length: 11231177\nInteresting how this is roughly in the same order of magnitude size as an original Windows 3.1 installation. Unfortunately it seems to download the whole thing again whenever I try to restart it.\nIt's extremely weird to see no DOS at all, since that was the first thing I went looking for in the file manager; I wanted to try running some DOS apps to test that part of the system, but it appears to be entirely missing here. Also, I intermittently got \"Stopped: RuntimeError: integer divide by zero\" when I tried to set the resolution to 800 x 600.\nDefinitely \"rough around the edges\".\nVery\nrough."
+        },
+        {
+          "id": 51112716,
+          "author": "SillyUsername",
+          "text": "Great, time to get\nhttp://www.calmira.de/\ninstalled so I can pretend I'm running Win95!"
+        },
+        {
+          "id": 51112663,
+          "author": "unleaded",
+          "text": "Isn't the whole design/idea of Windows 3.1 based around being an x86 system running DOS? Cool but somewhat confused how this even makes sense/what this even is."
+        },
+        {
+          "id": 51113260,
+          "author": "starik36",
+          "text": "Is it possible to somehow install Netscape Navigator into it?  And then hit an HTTP 1.x proxy that translates modern HTTPS/TLS traffic into plain HTTP and strips out unsupported modern scripts?"
+        }
+      ],
+      "title_ja": "Show HN：Windows 3.1をWebAssemblyに移植、エミュレータやVMは不要",
+      "summary_ja": "ディスカッションのハイライト：ファイルマネージャーからclock.exeを実行しようとするとクラッシュする／「開発者クレジット」のイースターエッグは問題なく機能しているようだ。\nhttps://en.wikipedia.org/wiki/List_of_Easter_eggs_in_Microso... / 驚きを隠せません",
+      "editor_note": "「Show HN：Windows 3.1をWebAssemblyに移植、エミュレータやVMは不要」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 21,
+      "id": 51106023,
+      "title_en": "Small, quirky, needy: building language models from scratch [video]",
+      "url": "https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch",
+      "hn_url": "https://news.ycombinator.com/item?id=51106023",
+      "score": 244,
+      "comment_count": 27,
+      "posted_at": "2026-12-29T16:30:26+00:00",
+      "comments": [
+        {
+          "id": 51110962,
+          "author": "Nzen",
+          "text": "tl;dw This is a 38 minute video of Aurelie Herbelot's [0] 2026 talk during the fortieth Chaos Communication Conference. She and her team have created a flask app [1] to train a 10 M parameter llm by conducting a conversation. They used this or prior tools to train a chatbot they call Botchen [2] on 3e5 words to guide its character to be interested in small animals and environmentalism. They have done so somewhat as an art project to democratize LLM capabilities and highlight deficiencies with the state of the art models.\n[0]\nhttps://aurelieherbelot.net/\n[1]\nhttps://code.retronlp.org/minimalparts/littlebot\n[2]\nhttps://www.botchen.org/\nThis sounds a little bit like it could enable gwern's Guardian Angels [3], albeit with fewer parameters and no agentic capability. Namely, a person could train it on their own writing to have a LLM similar to themselves for, say, replying to emails. I can't quibble about the model size, as that is an overt trade off to enable many more people to run one on typical hardware, rather than gaming PCs or gpu servers. On the more fantastic side, it could enable something like Winston Rowntree's\njust A minute\ncomic [4] of imitating a (desceased) loved one in "
+        },
+        {
+          "id": 51106619,
+          "author": "minimal_action",
+          "text": "This post was flagged by our guardrail system."
+        },
+        {
+          "id": 51109365,
+          "author": "usernomdeguerre",
+          "text": "In one of the slides they discussed some aspects of language that models were not expressing (or not expressing well) and i wish they had dove into that aspect. Here's the slide:\n> Omits: anything that is not expressed in the surface form of language, E.g. negation, quantification, genericity, possible worlds, intension, modality, abduction, etc.... Also: idolects\nI'd be curious how well-defined these omissions are and what causing them to be omitted."
+        },
+        {
+          "id": 51107285,
+          "author": "bozdemir",
+          "text": "Have you got a permission from OpenAI or Antrophic to do this? This is very very dangerous, you are risking our lives."
+        },
+        {
+          "id": 51113371,
+          "author": "teravor",
+          "text": "she doesn't want to use a pretrained local model because she doesn't want to have a dependency on a corporation? I would of thought a linguist would know the definition of dependency. when you have a static artifact you are not dependent on anything other than the storage containing it.\njust admit having your mind subscribed to a particular ideology opposing this for some reason instead of this silly gaslighting."
+        }
+      ],
+      "title_ja": "小さく、奇妙で、手のかかる：ゼロから言語モデルを構築する [動画]",
+      "summary_ja": "ディスカッションのハイライト：tl;dw これは、第40回Chaos Communication Conferenceにおけるオーレリー・エルブロ氏[0]の2026年の講演を収録した38分の動画です/この投稿は、当社のガードレールシステムによってフラグが立てられました。/ スライドの1枚で、モデルが表現していない（あるいはうまく表現していない）言語の側面について議論されていました。その側面についてもっと掘り下げてほしかったと思います。",
+      "editor_note": "「小さく、奇妙で、手のかかる：ゼロから言語モデルを構築する [動画]」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 22,
+      "id": 51106701,
+      "title_en": "TexFont: A font that typesets LaTeX",
+      "url": "https://theblazehen.github.io/texfont/",
+      "hn_url": "https://news.ycombinator.com/item?id=51106701",
+      "score": 64,
+      "comment_count": 11,
+      "posted_at": "2026-12-29T17:13:12+00:00",
+      "comments": [
+        {
+          "id": 51112518,
+          "author": "svat",
+          "text": "Looks like everyone is discovering that font formats support computation. (Apparently TrueType hinting is Turing-complete(?), but this one is just using OpenType layout (GPOS/GSUB) which is not even Turing-complete, thus the limits: 7 levels of nesting, \"up to 10 columns by 20 rows\", \"up to 4 arguments\", etc.)\nMinor aside: The digital version of Computer Modern that many people use these days are very light; it would be better to use MLModern (\nhttps://ctan.org/pkg/mlmodern\n): see comparison:\nhttps://en.wikipedia.org/w/index.php?title=Computer_Modern&o..."
+        },
+        {
+          "id": 51113267,
+          "author": "someothherguyy",
+          "text": "this seems like it could be useful in\nsome\napplication. the woff2 file is slightly larger than something like katex is (compressed). it seemed very slow to render though. interesting never the less."
+        },
+        {
+          "id": 51111098,
+          "author": "lifthrasiir",
+          "text": "Maybe the best application in the recent trend of doing weird things with fonts."
+        },
+        {
+          "id": 51111182,
+          "author": "cge",
+          "text": "I skimmed this expecting that it would have the typical, annoying conflation of LaTeX with LaTeX\nmath\n, and the explanation superficially makes it seem that way.  But, while the support isn't great, the font actually does support some subset of LaTeX outside of math."
+        },
+        {
+          "id": 51113303,
+          "author": "vtjeng",
+          "text": "Next up we're going to get a font that generates a proof when you type in the statement of the theorem"
+        },
+        {
+          "id": 51111794,
+          "author": "andai",
+          "text": "Wow, that's actually amazing.\nWhat else can you do with fonts?"
+        },
+        {
+          "id": 51111789,
+          "author": "slashdave",
+          "text": "Site doesn't render correctly in Safari (or is that just me?)\nIs the 3 on the root in slightly the wrong place?"
+        }
+      ],
+      "title_ja": "TexFont：LaTeXを組版するフォント",
+      "summary_ja": "ディスカッションのハイライト：どうやら誰もが、フォント形式が計算をサポートしていることに気づいているようです。これは、\nいくつかの\nアプリケーションで役立つ可能性があるようです／おそらく、フォントを使って奇妙なことを行うという最近のトレンドにおける最高の用途でしょう。",
+      "editor_note": "「TexFont：LaTeXを組版するフォント」について、開発者コミュニティで注目が集まっています。",
+      "category": "Programming"
+    },
+    {
+      "rank": 23,
+      "id": 51102137,
+      "title_en": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
+      "url": "https://github.com/colombo-77/trapman",
+      "hn_url": "https://news.ycombinator.com/item?id=51102137",
+      "score": 68,
+      "comment_count": 6,
+      "posted_at": "2026-12-29T11:30:35+00:00",
+      "comments": [
+        {
+          "id": 51113445,
+          "author": "SubiculumCode",
+          "text": "What is the end game here? These get.put on a bunch of instances around the Internet and burn their tokens until they are poor and quit?"
+        },
+        {
+          "id": 51111274,
+          "author": "bitbuilder",
+          "text": "Great idea, looks like this would be a lot of fun to experiment with. I may give it a go on some of my personal projects later.\nHowever, it feels like if this ever got any traction (and by virtue of being on the HN front page, it essentially already has), the first thing any ARTEX attack would do would look for any indication of a Trapman instance being in place. And with the source being available, I assume it would be trivial to pull together some sort of (evil) SKILL.md to detect a Trapman instance.\nHave you put any thought into various ways you could randomize the exposed surface area or signature of a Trapman instance?\nThe other issue I see is that if the Trapman instance shows little resemblance to the attackers objective, that itself could be enough for the attacker to abort mission (either with a human in the loop, or an agent given a known objective). I see you're already planning to add more business types, but it would be hard to make a particularly convincing match to most businesses.\nHave you considered perhaps letting Trapmap first profile your own product and/or infrastructure, and then crafting more of a bespoke honeypot and endless maze? This would solve both the i"
+        },
+        {
+          "id": 51104996,
+          "author": "saanist",
+          "text": "fun to see this from the other side you work on agents that buys things and land on fake stores but agent believes whatever the page says my question is did anything made the agent suspicious"
+        },
+        {
+          "id": 51112981,
+          "author": "wakawaka28",
+          "text": "Would anyone like to explain to me how ARTEX is worse than Metasploit or other red team frameworks? I wonder if the hype matches the reality."
+        }
+      ],
+      "title_ja": "Show HN：Trapman – ARTEXなどのAI攻撃エージェント向けの無限のハニーポット迷路",
+      "summary_ja": "ディスカッションのハイライト：ここで目指す最終目標は何ですか？これらはインターネット上の多数のインスタンスに配置され、貧乏になって辞めるまでトークンを使い果たすということですか？/素晴らしいアイデアですね。これを使って実験するのはとても楽しそうです。/反対側からこれを見るのも楽しそうです。あなたは物を購入して偽のストアにたどり着くエージェントに取り組んでいますが、エージェントはページに書かれていることを信じます。私の質問は、何かエージェントを...",
+      "editor_note": "「Show HN：Trapman – ARTEXなどのAI攻撃エージェント向けの無限のハニーポット迷路」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 24,
+      "id": 51099258,
+      "title_en": "EWM – Emacs Wayland Manager",
+      "url": "https://codeberg.org/ezemtsov/ewm",
+      "hn_url": "https://news.ycombinator.com/item?id=51099258",
+      "score": 108,
+      "comment_count": 10,
+      "posted_at": "2026-12-29T05:16:12+00:00",
+      "comments": [
+        {
+          "id": 51111454,
+          "author": "dicytea",
+          "text": "The years-long dream has finally come true:\nEmacs should become a Wayland compositor\n-\nhttps://news.ycombinator.com/item?id=33849556\n- Dec 2022 (147 comments)"
+        },
+        {
+          "id": 51111379,
+          "author": "correlatequint",
+          "text": "One of the only genuinely kinda cool things vibe-coding era that I've seen for Emacs. Too bay I still hate Wayland too much to use it so I stick with X11."
+        },
+        {
+          "id": 51111909,
+          "author": "lll-o-lll",
+          "text": "Ha! Good timing. I am using this and it is genuinely a game changer. A fully customized desktop with elisp changes at a whim. Agents make this incredibly productive."
+        },
+        {
+          "id": 51112709,
+          "author": "malroc",
+          "text": "Oh that's good actually.\nWould absolutely love something like this for Mac OS, as strange as it may sound."
+        },
+        {
+          "id": 51111474,
+          "author": "shevy-java",
+          "text": "Something interesting struck me right now - not with\nregards to EWM, but with regards to codeberg.org.\nBy actually having an anti-LLM policy in place,\ncodeberg actually enforces \"this is for humans\".\nSo, if I understood it correctly, if I look at a\nproject at codeberg, it means that's a human,\nin theory, for a project. (Could be someone posing\nas human, of course, but I think most projects\nare then operated by humans.)\nI am not sure if github and gitlab have a similar\npolicy in place. If not then I may look at a\nproject site at github, but never know whether\nthis is a human or a bot or AI. (We don't have\nthis as a guarantee either at codeberg, but I\nstill think this may qualitatively be a difference,\nif my thinking is correct here. I hadn't had\nthat thought process before.)"
+        }
+      ],
+      "title_ja": "EWM – Emacs Waylandマネージャー",
+      "summary_ja": "ディスカッションのハイライト：長年の夢がついに実現しました。\nEmacsはWaylandコンポジターになるべきです\n-\nhttps://news.ycombinator.com/item?id=33849556\n- 2022年12月（147件のコメント） / Emacsで見かけた、バイブコーディング時代の本当にクールなものの1つ / ハハ！絶妙なタイミングだ。",
+      "editor_note": "「EWM – Emacs Waylandマネージャー」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 25,
+      "id": 51109261,
+      "title_en": "5.4M Solar Panels",
+      "url": "https://tech.marksblogg.com/american-solar-farms-v3.html",
+      "hn_url": "https://news.ycombinator.com/item?id=51109261",
+      "score": 80,
+      "comment_count": 34,
+      "posted_at": "2026-12-29T20:13:52+00:00",
+      "comments": [
+        {
+          "id": 51110331,
+          "author": "dan_grec",
+          "text": "I got 7.6kw on my roof in Canada, it makes 7.72Mwh per calendar year, this year worth $1060.\nI’m in a tight valley with tons of snow.\nThe whole install was $13k, minus a $5k greener homes grant and the $8k is on a 10 year interest free loan.\nSo for about 7 years we’ll put the $1000 a year onto the loan instead of paying a power bill, then we’ll profit $1k a year for the next 20.\nEasiest $20k I’ll ever make. Never mind the environment benefits. It is the biggest no brainer of my life.\nSooner or later I’ll add a battery so we can be off grid when the grid goes down.\nI’ll also cover my garage with the same size array so I can drive an EV without paying again.\nNote the numbers are better than this, because the price of power is pre-approved to increase a minimum of 5% a year every year."
+        },
+        {
+          "id": 51112688,
+          "author": "cprayingmantis",
+          "text": "There's a giant hole over Appalachia, wonder if that's due to terrain or permitting? We've got plenty of former mountain top removal sites that would be perfect."
+        },
+        {
+          "id": 51111718,
+          "author": "Devasta",
+          "text": "I recently put panels on my roof, and a 9 kWh battery at the back of my house.\nEven if I pretended that climate change is a hoax it's a no brainer; the panels generate electricity during the day I sell for 18c/kWh, and at night between 2-5AM I charge the battery for 11c/kWh. I don't need to worry about day vs evening vs peak rates, I can do whatever.\nThe governments of the world should be rolling them out with the same intensity as the COVID lockdowns: we have seen large scale reorganizing of society is possible and this is an obvious social good. There is no excuse not to."
+        },
+        {
+          "id": 51110912,
+          "author": "petcat",
+          "text": "Are solar farms actually an efficient use of land area?  Does it do damage to the underlying soil and growth (just thinking maybe it doesn't get as much direct sunlight anymore)"
+        }
+      ],
+      "title_ja": "540万枚のソーラーパネル",
+      "summary_ja": "ディスカッションのハイライト：カナダの私の家の屋根には7.6kWのソーラーパネルがあり、年間7.72MWhの発電量で、今年は1,060ドル相当の発電を行いました。\n私は雪がたくさん降る狭い谷に住んでいます。\n設置にかかった費用は合計で13,000ドルでしたが、5,000ドルのグリーンエネルギー補助金が適用されました。/ アパラチア山脈の上には大きな空白地帯があります。地形のせいでしょうか、それとも許可の問題でしょうか？山頂を削平した跡地がたくさんあり、そこは最適でしょう。/ 最近、屋根にパネルを設置し、家の裏に9kWhのバッテリーを設置しました。\nE",
+      "editor_note": "「540万枚のソーラーパネル」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 26,
+      "id": 51112272,
+      "title_en": "Oooops they did it again",
+      "url": "https://streaming.media.ccc.de/40c3/relive/d9a83535-ae20-5d7c-bef6-634fcabc78d6",
+      "hn_url": "https://news.ycombinator.com/item?id=51112272",
+      "score": 24,
+      "comment_count": 5,
+      "posted_at": "2026-12-30T00:04:58+00:00",
+      "comments": [
+        {
+          "id": 51112687,
+          "author": "NikxDa",
+          "text": "The talk is really interesting but the way its presented seems very lazy. It's clearly a Claude script just being read out with little intonation. We even have \"not x, not y, but z\" twice, and \"load-bearing\" as a bonus, within the first 5 minutes. I find it really hard to listen to.\nI really wish we could go back to communicating as humans. Especially in talks, where I always really value the personal perspectives and quirks of the presenter."
+        },
+        {
+          "id": 51113226,
+          "author": "senectus1",
+          "text": "great video. quite enjoyed that.\nWas an effort to listen too though."
+        }
+      ],
+      "title_ja": "またやってしまいました",
+      "summary_ja": "ディスカッションのハイライト：トークは非常に興味深いものの、プレゼンテーションの方法が非常に手抜きのように感じられる／素晴らしい動画",
+      "editor_note": "「またやってしまいました」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 27,
+      "id": 51098743,
+      "title_en": "Scientists turned fish cells into lasers",
+      "url": "https://arstechnica.com/science/2026/12/scientists-turned-fish-cells-into-lasers/",
+      "hn_url": "https://news.ycombinator.com/item?id=51098743",
+      "score": 27,
+      "comment_count": 3,
+      "posted_at": "2026-12-29T04:10:38+00:00",
+      "comments": [
+        {
+          "id": 51113253,
+          "author": "xeonmc",
+          "text": "Hope this can be grown on sharks as well"
+        },
+        {
+          "id": 51111866,
+          "author": "mrcartmeneses",
+          "text": "“There have been other examples of random laser emissions in everything from stained bovine bones and blue coral skeletons to insect wings, parrot feathers, and human tissue…”"
+        },
+        {
+          "id": 51112148,
+          "author": "kraken_cult",
+          "text": "Quick! Get it into the classifiers right this minute. There could be armies of Doctor Evils out there right now, using claude to build fish with lasers in their garage! It's for your own good! Fear the sea, it's for you own safety!"
+        }
+      ],
+      "title_ja": "科学者が魚の細胞をレーザーに変えた",
+      "summary_ja": "ディスカッションのハイライト：これもサメで育てられることを願っています / 「着色された牛の骨や青いサンゴの骨格から、昆虫の羽、オウムの羽、ヒトの組織に至るまで、あらゆるものにおいてランダムなレーザー発光の例が報告されています…」/ 急いでください！今すぐ分類器に入れてください。",
+      "editor_note": "「科学者が魚の細胞をレーザーに変えた」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 28,
+      "id": 51099219,
+      "title_en": "Show HN: Melbourne in 3D, with its real trams, trains and buses moving live",
+      "url": "https://melb.now/",
+      "hn_url": "https://news.ycombinator.com/item?id=51099219",
+      "score": 77,
+      "comment_count": 34,
+      "posted_at": "2026-12-29T05:12:17+00:00",
+      "comments": [
+        {
+          "id": 51113425,
+          "author": "scriptsmith",
+          "text": "Nice! I made a Brisbane public transport live map a couple of years ago that Claude recently re-wrote with Opus 5.6. I will have to see if I can improve the very basic 3D buildings mode.\nhttps://brisbus.com/\nhttps://github.com/ScriptSmith/brisbus"
+        },
+        {
+          "id": 51111213,
+          "author": "thih9",
+          "text": "OpenStreetMap attribution is displayed only during loading and quickly disappears (without being dismissed by the user). This does not meet attribution guidelines[1].\n[1]:\nhttps://osmfoundation.org/wiki/Licence/Attribution_Guideline..."
+        },
+        {
+          "id": 51112379,
+          "author": "coldstreamflowi",
+          "text": "Doesn't have the ice cream truck at the end of the Tullamarine runway! 0 out of 10!\nBut nah, very cool."
+        },
+        {
+          "id": 51111305,
+          "author": "jaqalopes",
+          "text": "I agree this is a little impractical, but if it makes people happy that seems plenty valuable—like hobbyists building model trains in their basements.\nIt was basically the same thing with TinySFO or BikeNYC. It's genuinely cool that AI makes this kind of thing feasible and actually quite easy. But probably none of these is actually going to stick around except inasmuch as they provide entertainment (game) or educational value."
+        },
+        {
+          "id": 51112062,
+          "author": "oooyay",
+          "text": "Incredible!\nI did a similar project with\nhttps://portland.ooo-yay.com\nI may need to take some inspiration from your rendering though. Much more smooth and the detail is very nice."
+        },
+        {
+          "id": 51111028,
+          "author": "zmmmmm",
+          "text": "The level of detail is astonishing.\nThe trees sway in the breeze! Cars queue up behind stopped busses. Clouds move overhead and their shadows cast on the roads.\nI went to some places I'm familiar with in the suburbs and it disintegrated a bit - most of the buildings are not even remotely modeled on what is really there (some of them are, so I'm curious how that works).\nAn impressive feat, even fully AI coded as it obviously is!"
+        },
+        {
+          "id": 51111950,
+          "author": "bytecraftsman",
+          "text": "What happens if a tram gets stuck at a red light just before my stop? It'd be handy to see a little dot where it was last seen so I can tell if it actually went past me or the map just thinks it did."
+        },
+        {
+          "id": 51110874,
+          "author": "tantalor",
+          "text": "> Who runs melb.now?\n> It is an independent project.\nOkay, but who runs it?"
+        }
+      ],
+      "title_ja": "HNで紹介：メルボルンを3Dで、実際のトラム、電車、バスがリアルタイムで走行",
+      "summary_ja": "ディスカッションのハイライト：いいね！数年前にブリスベンの公共交通機関のライブマップを作ったんだけど、最近ClaudeがOpus 5.6で書き直したんだ。/ OpenStreetMapのクレジットは読み込み中のみ表示され、すぐに消える（ユーザーが閉じることなく）。/ タラマリン空港の滑走路の端にアイスクリームトラックがない！10点満点中0点！\nでも、いや、とてもかっこいいです。",
+      "editor_note": "「HNで紹介：メルボルンを3Dで、実際のトラム、電車、バスがリアルタイムで走行」について、開発者コミュニティで注目が集まっています。",
+      "category": "AI/ML"
+    },
+    {
+      "rank": 29,
+      "id": 51109285,
+      "title_en": "How Postgres Gets Developed",
+      "url": "https://www.snowflake.com/en/blog/engineering/how-postgres-actually-gets-built/",
+      "hn_url": "https://news.ycombinator.com/item?id=51109285",
+      "score": 40,
+      "comment_count": 9,
+      "posted_at": "2026-12-29T20:16:18+00:00",
+      "comments": [
+        {
+          "id": 51111673,
+          "author": "dzonga",
+          "text": "the beauty of capitalism.\nno one coordinates or orchestrates the development of a fundamental piece of infra but everyone due to their own selfish reasons puts forward time & money towards the effort."
+        }
+      ],
+      "title_ja": "Postgresの開発方法",
+      "summary_ja": "ディスカッションのハイライト：資本主義の美しさ。\nインフラの基盤となる部分の開発を調整したり、指揮したりする人はいないものの、誰もが自分勝手な理由から時間とお金を費やしている。",
+      "editor_note": "「Postgresの開発方法」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    },
+    {
+      "rank": 30,
+      "id": 51098273,
+      "title_en": "Using Merkle trees as a final line of defense and a challenge",
+      "url": "https://blog.magnolia-ca.eu/signer/",
+      "hn_url": "https://news.ycombinator.com/item?id=51098273",
+      "score": 77,
+      "comment_count": 5,
+      "posted_at": "2026-12-29T03:01:36+00:00",
+      "comments": [
+        {
+          "id": 51111937,
+          "author": "progbits",
+          "text": "It's a shame that these super interesting technical posts get barely any discussion on HN these days just because they are not about LLMs."
+        },
+        {
+          "id": 51111969,
+          "author": "progbits",
+          "text": "If I understand the setup correctly this still brings all of linux networking stack right?\nI know authors say it's preference because they are familiar with linux but recent months have shown any complex software has a lot of RCEs...\nHave you considered running some BSD flavor? Or if not baremetal Go, how about USB network card and userspace driver for it? I would assume neither throughput nor latency is important here, so it could be a really simple TCP stack."
+        }
+      ],
+      "title_ja": "最終的な防御手段およびチャレンジとしてMerkleツリーを使用する",
+      "summary_ja": "ディスカッションのハイライト：これらの非常に興味深い技術記事が、LLMに関するものではないという理由だけで、最近のHNではほとんど議論されないのは残念です。/ セットアップを正しく理解しているなら、これでもLinuxのネットワークスタック全体が組み込まれているんですよね？\n著者はLinuxに精通しているからこそ、Linuxを好むと言っているのはわかりますが、ここ数か月は",
+      "editor_note": "「最終的な防御手段およびチャレンジとしてMerkleツリーを使用する」について、開発者コミュニティで注目が集まっています。",
+      "category": "Other"
+    }
+  ],
+  "metrics": {
+    "translate_requests": 30,
+    "translate_failures": 0,
+    "summarize_requests": 30,
+    "summaries_success": 30,
+    "slot": "12",
+    "started_at": "2026-12-30T11:25:32.376722+09:00",
+    "finished_at": "2026-12-30T11:27:02.268240+09:00",
+    "story_count": 30
+  }
+}
